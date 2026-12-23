@@ -1,0 +1,53 @@
+slice: bookcatalog-read
+tickets:
+  - id: BCR-101
+    title: Complete the read customer spec from rulings and best available evidence
+    role: afs-characterizer
+    specialty: null
+    files:
+      - .migration/spec/bookcatalog-read/
+      - .migration/evidence/bookcatalog-read/characterization.md
+      - .migration/ledger/books.list.yaml
+      - .migration/ledger/books.details.yaml
+      - .migration/ledger/books.list.user-agent.yaml
+      - .migration/ledger/books.list.last-updated.yaml
+      - .migration/ledger/catalog.book-entity.yaml
+      - .migration/ledger/catalog.routing.yaml
+    capabilities:
+      - books.list
+      - books.details
+      - catalog.book-entity
+      - catalog.routing
+    blocked_by: []
+  - id: BCR-102
+    title: Deliver the two read functions with isolated SQL-backed test reset
+    role: afs-migrator
+    specialty: null
+    files:
+      - BookCatalog.slnx
+      - src/BookCatalog.Functions/
+      - tests/BookCatalog.Functions.Tests/
+      - tests/BookCatalog.SpecReset/
+      - .migration/profile.yaml
+      - .migration/ledger/books.list.yaml
+      - .migration/ledger/books.details.yaml
+      - .migration/ledger/catalog.book-entity.yaml
+      - .migration/ledger/catalog.routing.yaml
+      - .migration/ledger/catalog.request-data-chain.yaml
+      - .migration/ledger/catalog.sample-seed-data.yaml
+      - .migration/ledger/catalog.localdb.yaml
+      - .migration/ledger/catalog.startup-wiring.yaml
+    capabilities:
+      - books.list
+      - books.details
+      - catalog.book-entity
+      - catalog.routing
+      - catalog.request-data-chain
+      - catalog.sample-seed-data
+      - catalog.localdb
+      - catalog.startup-wiring
+    blocked_by: [BCR-101]
+    builds:
+      - "endpoint=GET /api/books"
+      - "endpoint=GET /api/books/{id}"
+cross_slice: []

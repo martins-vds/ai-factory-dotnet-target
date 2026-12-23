@@ -13,7 +13,7 @@ verification: spec-derived
 characterization_tier: C
 evidence:
   - .migration/evidence/bookcatalog-read/characterization.md
-notes: "No implementation ticket is published by this characterization ticket."
+notes: "The approved target routes are GET /api/books and GET /api/books/{id:int} (#15); the six recorded legacy requests are replayed to these routes with when.replay.as."
 rules:
   - id: list-route
     kind: interface

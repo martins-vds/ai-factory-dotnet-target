@@ -1,13 +1,25 @@
 capability: books.details
 title: Book details
 cases:
-  - title: A book is represented as a JSON object
-    rule: json-response
+  - title: Details return the active book with its approved JSON fields and date
+    rule: [find-by-id, json-response]
     ruling: martins-vds/ai-factory-dotnet-target#23
     when:
-      http: {method: GET, path: /api/books/1}
+      replay:
+        recording: .migration/characterization/bookcatalog-read.json
+        exchange: active-book-details
+        as: {method: GET, path: /api/books/101}
     then:
       status: 200
+      replay: {body: ignore}
+      json:
+        id: 101
+        title: alpha
+        author: Ada Alpha
+        isbn: "9780000000101"
+        publishedYear: 2001
+        isActive: true
+        createdDate: "2020-01-02T03:04:05"
       schema:
         type: object
         required: [id, title, author, isbn, publishedYear, isActive, createdDate]
@@ -20,3 +32,68 @@ cases:
           publishedYear: {type: [integer, "null"]}
           isActive: {type: boolean}
           createdDate: {type: string}
+
+  - title: Details return an inactive book and include its null fields and date
+    rule: [find-by-id, json-response]
+    ruling: martins-vds/ai-factory-dotnet-target#23
+    when:
+      replay:
+        recording: .migration/characterization/bookcatalog-read.json
+        exchange: inactive-book-details
+        as: {method: GET, path: /api/books/106}
+    then:
+      status: 200
+      replay: {body: ignore}
+      json:
+        id: 106
+        title: Hidden book
+        author: H. Reader
+        isbn: null
+        publishedYear: null
+        isActive: false
+        createdDate: "2025-06-07T08:09:10"
+      schema:
+        type: object
+        required: [id, title, author, isbn, publishedYear, isActive, createdDate]
+        additionalProperties: false
+        properties:
+          id: {type: integer}
+          title: {type: string}
+          author: {type: string}
+          isbn: {type: [string, "null"]}
+          publishedYear: {type: [integer, "null"]}
+          isActive: {type: boolean}
+          createdDate: {type: string}
+
+  - title: A missing id returns not found
+    rule: missing-book-404
+    when:
+      replay:
+        recording: .migration/characterization/bookcatalog-read.json
+        exchange: missing-book-details
+        as: {method: GET, path: /api/books/2147483647}
+    then:
+      status: 404
+      replay: {body: ignore}
+
+  - title: Id zero returns not found
+    rule: missing-book-404
+    when:
+      replay:
+        recording: .migration/characterization/bookcatalog-read.json
+        exchange: zero-book-details
+        as: {method: GET, path: /api/books/0}
+    then:
+      status: 404
+      replay: {body: ignore}
+
+  - title: A negative id returns not found
+    rule: missing-book-404
+    when:
+      replay:
+        recording: .migration/characterization/bookcatalog-read.json
+        exchange: negative-book-details
+        as: {method: GET, path: /api/books/-1}
+    then:
+      status: 404
+      replay: {body: ignore}

@@ -16,7 +16,7 @@ evidence:
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Imported_record_keeps_identity_nulls_and_full_creation_timestamp_when_edited"
 quirks:
   - "martins-vds/ai-factory-dotnet-target#23"
-notes: "Read JSON field names and CreatedDate representation are decided in martins-vds/ai-factory-dotnet-target#23."
+notes: "Read JSON field names, explicit nulls, and CreatedDate representation are decided in #23. The deterministic target read fixture and its explicit ids are documented in .migration/evidence/bookcatalog-read/characterization.md; they are not legacy identity guarantees."
 rules:
   - id: title-required-max-length
     rule: "Title is required and is limited to 200 characters."

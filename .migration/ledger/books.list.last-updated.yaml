@@ -11,4 +11,4 @@ tickets: ["martins-vds/ai-factory-dotnet-target#15"]
 quirks: ["martins-vds/ai-factory-dotnet-target#19"]
 status: pending
 verification: pending
-notes: "Whether this UI-only timestamp belongs in JSON is unresolved; preserve or omit only after human ruling."
+notes: "The last-updated label remains a UI behavior governed by #19; ruling #23 excludes it from the BookCatalog JSON response."

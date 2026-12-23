@@ -12,4 +12,4 @@ tickets: ["martins-vds/ai-factory-dotnet-target#15"]
 quirks: ["martins-vds/ai-factory-dotnet-target#17"]
 status: pending
 verification: pending
-notes: "JSON representation is unresolved; preserve, omit, or otherwise transform only after human ruling."
+notes: "The User-Agent display remains a UI behavior governed by #17; ruling #23 excludes it from the BookCatalog JSON response."

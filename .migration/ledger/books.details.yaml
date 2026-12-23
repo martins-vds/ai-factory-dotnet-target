@@ -10,10 +10,11 @@ boundary: "GET /api/books/{id:int} returns JSON for the matching book or 404 whe
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
 status: pending
-verification: spec-derived
-characterization_tier: C
+verification: characterized
+characterization_tier: A
 evidence:
   - .migration/evidence/bookcatalog-read/characterization.md
+  - .migration/characterization/bookcatalog-read.json
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Missing_records_return_404"
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Imported_record_keeps_identity_nulls_and_full_creation_timestamp_when_edited"
 quirks:
@@ -23,11 +24,9 @@ rules:
   - id: find-by-id
     rule: "Return the book matching the requested integer id."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:25
-    no_spec: "BCR-101 will replay the Windows recording."
   - id: missing-book-404
     rule: "Return 404 when the requested id does not identify a book."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:26-29
-    no_spec: "BCR-101 will replay the Windows recording."
   - id: json-response
     kind: interface
     rule: "The approved target representation is JSON, not the legacy HTML page."

@@ -1,6 +1,8 @@
 role: afs-characterizer
 ticket: planning-bookcatalog
 issue: martins-vds/ai-factory-dotnet-target#15
+pr: martins-vds/ai-factory-dotnet-target#22
+handoff: .migration/handoffs/planning-bookcatalog.md
 tier_used:
   A: 0
   B: 0

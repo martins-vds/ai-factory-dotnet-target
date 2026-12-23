@@ -25,3 +25,5 @@ Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-
 | 2026-12-23T15:24:37+00:00 | legacy-tier-b-build | 1 | 0.6 | `dotnet build /tmp/bookcatalog-characterization-b5a6605/src/BookCatalog.Web/BookCatalog.Web.csproj --nologo` | `1c3681ec6c8721a7` | /tmp/bookcatalog-characterization-b5a6605/src/BookCatalog.Web/BookCatalog.Web.csproj(144,3): error MSB4019: The imported |  |
 | 2026-12-23T15:24:45+00:00 | spec-render | 0 | 0.05 | `python .migration/harness/tools/afs-spec render bookcatalog-read` | `2075fe0bb99f68ce` |  |  |
 | 2026-12-23T15:24:46+00:00 | spec-check | 0 | 0.11 | `python .migration/harness/tools/afs-spec check --require` | `0cc7db2304033b98` |  | gate=spec-check files=2 problems=0 |
+| 2026-12-23T15:57:47+00:00 | setup-probe | 0 | 0.0 | `true` | `e3b0c44298fc1c14` |  |  |
+| 2026-12-23T15:58:28+00:00 | preflight | 0 | 2.06 | `python .migration/harness/tools/afs-preflight` | `2d2210f672eb2495` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |

@@ -59,3 +59,24 @@ After the operator records the setup/checklist decision on #15, rerun setup and 
 
 ### Next step for the next session
 Restore the Python YAML dependency in the harness interpreter, open/rule the two quirk drafts, then run tier-B or tier-A characterization again against a real executable environment before implementation.
+
+## Handoff — afs-characterizer · 2026-12-23T15:58:02Z
+**State:** blocked  ·  **Branch / PR:** `afs/bookcatalog-characterizer-15` / https://github.com/martins-vds/ai-factory-dotnet-target/pull/22  ·  **Last commit:** 046d64ecd52a0fa28041e3d6731d0718458eeec0
+### Done
+- Verified branch, clean starting tree, source SHA `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`, source read-only access, complete history, runtime and ticket inputs.
+- Baseline `validate.py` exited 0 (29 files, 0 errors); ticket setup probe passed and is recorded in `.migration/evidence/runs/planning-bookcatalog.md`.
+- Checkout-only `afs-preflight` exited 0 through `afs-run`; see the ticket journal. This does not resolve the service blocker or prove the requested changes.
+- No spec, request, plan, source or characterization report was changed in this session.
+### Remaining
+- [ ] Restore the required test service and Python dependencies, then rerun the entire setup check.
+- [ ] Execute the operator's PR #22 scope extension: replace decision oracles with ruling #23, prepare valid `afs-record` requests for legacy behavior and move those cases to BCR-101, update the characterization report and plan if present.
+- [ ] Run the required validation, preflight and finish checks, then commit and push on this PR branch only.
+### Decisions made
+- None.
+### Blockers / questions
+- Setup stop rule: the `db` test service is down. The one permitted service startup attempt failed because the Python interpreter cannot import `yaml`. Restore the service and harness environment before restarting setup; do not invent observed outputs.
+### Failing commands
+- `python .migration/harness/tools/afs-services check` → exit 1: `services DOWN: db: exited`.
+- `python .migration/harness/tools/afs-services up` → exit 1: `ModuleNotFoundError: No module named 'yaml'`.
+### Next step for the next session
+Repair the service and Python environment, rerun setup from the beginning, and only then carry out the operator's scoped PR #22 changes.

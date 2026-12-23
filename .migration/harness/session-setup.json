@@ -1,0 +1,64 @@
+{
+  "rtk": {
+    "repo": "rtk-ai/rtk",
+    "version": "1.1.0",
+    "asset": "rtk-oss-x86_64-unknown-linux-musl.tar.gz",
+    "assets": {
+      "x86_64": "rtk-oss-x86_64-unknown-linux-musl.tar.gz",
+      "aarch64": "rtk-oss-aarch64-unknown-linux-gnu.tar.gz"
+    }
+  },
+  "python": "3.12",
+  "pip_packages": [
+    "jsonschema",
+    "pyyaml",
+    "lizard",
+    "tree-sitter==0.25.2",
+    "tree-sitter-c-sharp==0.23.5"
+  ],
+  "copilot_sdk": "1.0.28",
+  "understand_anything": {
+    "repo": "Egonex-AI/Understand-Anything",
+    "commit": "4e6d3299017a7432da15957874992837a315c5b4",
+    "patches": [
+      "understand-anything/argument-hint.patch"
+    ]
+  },
+  "source_build_outputs": [
+    "bin/",
+    "obj/",
+    "packages/"
+  ],
+  "in_repo_source": false,
+  "dotnet_tools": [
+    {
+      "name": "crap4csharp",
+      "command": "crap4csharp",
+      "runtime": "8.0",
+      "source": {
+        "repo": "martins-vds/crap4csharp",
+        "commit": "06efbb273212b50fa0eaceaef9a20ebf0890c40b",
+        "license": "CC0-1.0",
+        "licenseEvidence": "LICENSE"
+      },
+      "build": {
+        "project": "src/Crap4CSharp/Crap4CSharp.csproj",
+        "package_id": "Microsoft.Crap4CSharp",
+        "version": "1.1.0"
+      },
+      "notes": "The operator's C# port of crap4java: Coverlet Cobertura per member; exit 2 over --crap-threshold. Not on NuGet: built from the pinned commit.",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "dotnet-stryker",
+      "command": "dotnet-stryker",
+      "runtime": "10.0",
+      "nuget": {
+        "package_id": "dotnet-stryker",
+        "version": "5.2.0"
+      },
+      "notes": "Stryker.NET, which afs-mutation drives for C# (`dotnet stryker`).",
+      "license": "Apache-2.0"
+    }
+  ]
+}

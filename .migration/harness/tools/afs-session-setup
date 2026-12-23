@@ -1,0 +1,642 @@
+#!/usr/bin/env python3
+"""Prepare a target clone for an agent session: the steps a cloud session gets from copilot-setup-steps and a
+local worker session gets from afs-worker (ADR-0085). One script, so both kinds of session start alike.
+
+  afs-session-setup STEP... [--home DIR] [--env-file F] [--path-file F] [--isolate NAME]
+
+Steps, run in the order given (`all` = source rtk python runtimes tools services snapshot understand):
+  source      check out the pinned source (.migration/source.lock) read-only into .source, git-excluded
+  rtk         install the pinned RTK into DIR/bin
+  python      a uv virtual environment in DIR/venv with the pinned Python, the harness packages and the target's
+              dev requirements (Playwright's browser too, when the requirements bring Playwright)
+  runtimes    the JDK the profile declares (target.stacks, or source.stacks for the legacy app) as JAVA_HOME, its
+              bin first on the PATH, from a runner's JAVA_HOME_<v>_* or /usr/lib/jvm (ADR-0089); the .NET SDK
+              it declares (dotnet-11): the PATH's if it has one, else installed into DIR/dotnet (ADR-0100)
+  tools       the .NET tools the selected stack packs pin (`dotnet_tools`: crap4csharp, Stryker.NET) into DIR/dotnet-tools,
+              first on the PATH; each built from its pinned commit or installed from NuGet at its pinned version, with
+              the .NET runtime it needs installed beside the SDK (ADR-0100)
+  services    start the profile's test services (afs-services up)
+  snapshot    fetch the newest data snapshot, when the profile defines data.snapshot
+  understand  Understand Anything at its pinned commit, patched, in DIR/understand-anything
+  down        stop and remove the services an --isolate run started
+
+Pins come from .migration/harness/session-setup.json, which bootstrap writes from the same lock it fills
+copilot-setup-steps from. Before bootstrap there is no harness and no pins; steps that need them say so and skip.
+
+--env-file and --path-file get KEY=VALUE lines and PATH entries for the session (a cloud job passes $GITHUB_ENV
+and $GITHUB_PATH; the local worker passes files in the session's log folder and starts the agent with them).
+
+--isolate NAME is for local sessions, which run in Copilot CLI's OS sandbox. That sandbox reaches no TCP port on
+the machine and ends whatever a command started when the command finishes, but it reaches a Unix socket file in
+the session's folder (ADR-0087). So the services start as their own compose project (afs-NAME) with no published
+ports, so parallel sessions don't share a database or fight over a port, and nothing listens on the machine.
+A relay serves each published port as DIR/s/<service>-<port>.sock with the container behind it, and
+AFS_SERVICES_SOCKETS maps the profile's 127.0.0.1:<port> to it. Inside the sandbox, afs-run listens on those ports
+while its command runs, so services.env stays as the profile wrote it. `down` stops the relay and the services.
+"""
+import argparse
+import json
+import os
+import pathlib
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import signal
+import tempfile
+import time
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import afs_sockets  # noqa: E402  (beside this script, in the harness's tools)
+
+HARNESS = pathlib.Path(".migration/harness")
+PINS = HARNESS / "session-setup.json"
+STEPS = ("source", "rtk", "python", "runtimes", "tools", "services", "snapshot", "understand", "graphify")
+LOOPBACK = {"127.0.0.1", "localhost", "::1", "0.0.0.0"}
+EXCLUDE_MARK = "# afs-session-setup"
+REACH = ("sockets", "ports")
+GRAPHIFY_PYTHON = "3.12"   # the lock's wheels are for CPython 3.12, as the workflow's graphify venv
+
+
+class SetupError(Exception):
+    pass
+
+
+MACHINE_NAMES = {"x86_64": "x86_64", "amd64": "x86_64", "aarch64": "aarch64", "arm64": "aarch64"}
+
+
+def rtk_asset(rtk, machine=None):
+    """The pinned RTK build for this machine's architecture (ADR-0086): an x86_64 binary can't run on an ARM
+    machine, such as WSL on Windows on ARM."""
+    raw = machine or platform.machine()
+    arch = MACHINE_NAMES.get(raw.lower(), raw.lower())
+    assets = rtk.get("assets") or {"x86_64": rtk["asset"]}
+    if arch not in assets:
+        raise SetupError(f"rtk: no RTK build is pinned for this machine's architecture ({raw}); pinned: "
+                         f"{', '.join(sorted(assets))}")
+    return assets[arch]
+
+
+def run(cmd, **kw):
+    print("+", " ".join(str(c) for c in cmd), flush=True)
+    r = subprocess.run([str(c) for c in cmd], **kw)
+    if r.returncode:
+        raise SetupError(f"{' '.join(str(c) for c in cmd[:3])} exited {r.returncode}")
+    return r
+
+
+def load_yaml(path):
+    import yaml
+    return yaml.safe_load(pathlib.Path(path).read_text(encoding="utf-8")) or {}
+
+
+def jdk_version(home):
+    """The major version `<home>/bin/java -version` reports, or None."""
+    java = pathlib.Path(home) / "bin/java"
+    if not java.exists():
+        return None
+    r = subprocess.run([str(java), "-version"], capture_output=True, text=True)
+    m = re.search(r'version "(?:1\.)?(\d+)', r.stdout + r.stderr)
+    return m.group(1) if m else None
+
+
+def find_jdk(want, env=None, jvm_dir=pathlib.Path("/usr/lib/jvm")):
+    """A JDK whose java reports major version `want`: a GitHub runner's JAVA_HOME_<want>_<arch> first, then
+    /usr/lib/jvm (Debian and Ubuntu packages, Temurin)."""
+    env = os.environ if env is None else env
+    candidates = [env[k] for k in sorted(env) if re.fullmatch(rf"JAVA_HOME_{want}_[A-Z0-9]+", k)]
+    if jvm_dir.is_dir():
+        candidates += [str(d) for d in sorted(jvm_dir.iterdir())
+                       if d.is_dir() and re.search(rf"(?:^|[-_.]){want}(?:[-_.]|$)", d.name)]
+    return next((c for c in candidates if jdk_version(c) == str(want)), None)
+
+
+DOTNET_INSTALL = "https://dot.net/v1/dotnet-install.sh"
+
+
+def dotnet_sdk(root, want):
+    """The SDK version under `root`/sdk that matches `want` (`11`, `8.0`), or None."""
+    sdk = pathlib.Path(root) / "sdk"
+    if not sdk.is_dir():
+        return None
+    return next((d.name for d in sorted(sdk.iterdir())
+                 if d.is_dir() and (d.name == want or d.name.startswith(want + "."))), None)
+
+
+def read_lock(root):
+    lock = {}
+    path = root / ".migration/source.lock"
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if ":" in line and not line.lstrip().startswith("#"):
+                k, v = line.split(":", 1)
+                lock[k.strip()] = v.strip()
+    return lock
+
+
+def exclude(root, *patterns):
+    """Keep session-only paths out of the agent's commits, before any .gitignore covers them (ADR-0055)."""
+    path = root / ".git/info/exclude"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    have = set(path.read_text(encoding="utf-8").splitlines()) if path.exists() else set()
+    new = [p for p in patterns if p not in have]
+    if new:
+        with path.open("a", encoding="utf-8") as f:
+            f.write("".join(f"{p}\n" for p in [EXCLUDE_MARK, *new]))
+
+
+class Setup:
+    def __init__(self, root, home, env_file=None, path_file=None, isolate=None, out=lambda m: print(m, flush=True),
+                 reach="sockets"):
+        self.root, self.home = pathlib.Path(root).resolve(), pathlib.Path(home).expanduser().resolve()
+        self.env_file, self.path_file, self.isolate, self.out = env_file, path_file, isolate, out
+        if reach not in REACH:
+            raise SetupError(f"--reach must be one of {', '.join(REACH)}")
+        self.reach = reach
+        # Copilot CLI's OS sandbox: a private home and no TCP to the machine (ADR-0087, ADR-0088)
+        self.sandboxed = bool(isolate) and reach == "sockets"
+        self.pins = json.loads((self.root / PINS).read_text(encoding="utf-8")) if (self.root / PINS).is_file() else None
+        self.env, self.paths = {}, []
+
+    # -- outputs
+    def export(self, **values):
+        self.env.update({k: str(v) for k, v in values.items()})
+        if self.env_file:
+            with open(self.env_file, "a", encoding="utf-8") as f:
+                f.write("".join(f"{k}={v}\n" for k, v in values.items()))
+
+    def add_path(self, d):
+        self.paths.insert(0, str(d))
+        os.environ["PATH"] = f"{d}{os.pathsep}{os.environ.get('PATH', '')}"
+        if self.path_file:
+            with open(self.path_file, "a", encoding="utf-8") as f:
+                f.write(f"{d}\n")
+
+    def need_pins(self, step):
+        if self.pins is None:
+            self.out(f"{step}: harness not installed yet (no {PINS}); skipped")
+            return False
+        return True
+
+    def python(self):
+        venv = self.home / "venv/bin/python"
+        return str(venv) if venv.exists() else sys.executable
+
+    def inside_home(self):
+        try:
+            return self.home.relative_to(self.root).as_posix()
+        except ValueError:
+            return None
+
+    # -- steps
+    def step_source(self):
+        lock = read_lock(self.root)
+        if not lock.get("repo") or not lock.get("sha"):
+            self.out("source: no .migration/source.lock with repo and sha; skipped")
+            return
+        src = self.root / ".source"
+        if src.exists():
+            subprocess.run(["chmod", "-R", "u+w", str(src)])
+            shutil.rmtree(src)
+        run(["git", "init", "-q", src])
+        run(["git", "-C", src, "fetch", "-q", "--depth", "1", f"https://github.com/{lock['repo']}.git", lock["sha"]])
+        run(["git", "-C", src, "checkout", "-q", "FETCH_HEAD"])
+        run(["git", "-C", src, "remote", "add", "origin", f"https://github.com/{lock['repo']}.git"])
+        run(["git", "-C", src, "remote", "set-url", "--push", "origin", "DISABLED-read-only-source"])
+        run(["chmod", "-R", "a-w", src])
+        patterns = [".source/"]
+        path = lock.get("path", "").strip("/")
+        if self.pins and path and path != "." and self.pins.get("in_repo_source"):
+            patterns += [f"/{path}/{p}" for p in self.pins.get("source_build_outputs", [])]
+        exclude(self.root, *patterns)
+        self.out(f"source: {lock['repo']} pinned at {lock['sha'][:12]}, read-only in .source")
+
+    def step_rtk(self):
+        if not self.need_pins("rtk"):
+            return
+        rtk = dict(self.pins["rtk"], asset=rtk_asset(self.pins["rtk"]))
+        bin_dir = self.home / "bin"
+        bin_dir.mkdir(parents=True, exist_ok=True)
+        url = f"https://github.com/{rtk['repo']}/releases/download/v{rtk['version']}/{rtk['asset']}"
+        with tempfile.TemporaryDirectory() as d:
+            # the release download URL, not the API: the API quota is shared and runs out (ADR-0054)
+            run(["curl", "-fsSL", "--retry", "5", "--retry-all-errors", "--retry-delay", "3", "-o",
+                 f"{d}/{rtk['asset']}", url])
+            run(["tar", "-xzf", f"{d}/{rtk['asset']}", "-C", d])
+            found = next((p for p in pathlib.Path(d).rglob("rtk") if p.is_file()), None)
+            if not found:
+                raise SetupError(f"rtk: {rtk['asset']} holds no rtk binary")
+            shutil.copyfile(found, bin_dir / "rtk")
+            (bin_dir / "rtk").chmod(0o755)
+        self.add_path(bin_dir)
+        run([bin_dir / "rtk", "--version"])
+
+    def step_python(self):
+        if not self.need_pins("python"):
+            return
+        uv = shutil.which("uv")
+        if not uv:
+            raise SetupError("python: uv isn't on the PATH (https://docs.astral.sh/uv/)")
+        venv = self.home / "venv"
+        env = dict(os.environ)
+        if self.sandboxed:
+            # A sandboxed local session sees its clone, not the user's home: the interpreter the venv links to
+            # must be inside the clone too (ADR-0088), so uv installs the pinned Python here.
+            env.update(UV_PYTHON_INSTALL_DIR=str(self.home / "python"), UV_PYTHON_PREFERENCE="only-managed")
+        run([uv, "venv", "-q", "--allow-existing", "--python", self.pins["python"], venv], env=env)
+        py = venv / "bin/python"
+        if self.sandboxed:
+            real = pathlib.Path(os.path.realpath(py))
+            if not real.is_relative_to(self.home):
+                raise SetupError(f"python: the venv's interpreter is {real}, outside {self.home}, where the sandbox "
+                                 "can't see it")
+        run([uv, "pip", "install", "-q", "--python", py, *self.pins["pip_packages"]])
+        for name in ("requirements-dev.txt", "requirements.txt"):
+            if (self.root / name).is_file():
+                run([uv, "pip", "install", "-q", "--python", py, "-r", self.root / name])
+                break
+        self.export(VIRTUAL_ENV=venv)       # before the browser: a failed download mustn't lose the venv
+        self.add_path(venv / "bin")
+        if self.sandboxed:
+            # caches tools write to under the home folder, which the sandbox can't see, go in the clone (ADR-0088)
+            caches = self.home / "cache"
+            self.export(XDG_CACHE_HOME=caches, PLAYWRIGHT_BROWSERS_PATH=caches / "ms-playwright")
+        if subprocess.run([py, "-c", "import playwright"], capture_output=True).returncode == 0:
+            # browsers only: installing their system libraries needs root, which the worker never asks for
+            run([py, "-m", "playwright", "install", "chromium"],
+                env={**os.environ, **({"PLAYWRIGHT_BROWSERS_PATH": self.env["PLAYWRIGHT_BROWSERS_PATH"]}
+                                      if self.sandboxed else {})})
+
+    def step_runtimes(self):
+        profile_path = self.root / ".migration/profile.yaml"
+        if not (self.root / HARNESS / "tools/check_runtime.py").is_file() or not profile_path.is_file():
+            self.out("runtimes: harness not installed yet; skipped")
+            return
+        import check_runtime
+        declared = check_runtime.checked(load_yaml(profile_path))
+        dotnet = next((v for rt, v, _ in declared if rt == "dotnet"), None)
+        if dotnet:
+            self.dotnet(dotnet)
+        want = next((v for rt, v, _ in declared if rt == "java"), None)
+        if not want:
+            self.out("runtimes: the profile declares no Java")
+            return
+        home = find_jdk(want)
+        if not home:
+            raise SetupError(f"runtimes: the profile declares java-{want}, and no JDK {want} was found (a runner's "
+                             f"JAVA_HOME_{want}_*, or /usr/lib/jvm); install it, e.g. openjdk-{want}-jdk")
+        self.export(JAVA_HOME=home)
+        self.add_path(pathlib.Path(home) / "bin")
+        self.out(f"runtimes: java {want} at {home}")
+
+    def dotnet(self, want):
+        """The .NET SDK the profile declares (ADR-0100). SDKs install side by side: use the PATH's dotnet when it
+        has one for `want`, else install that channel into DIR/dotnet with Microsoft's dotnet-install.sh."""
+        import check_runtime
+        if check_runtime.matches(want, check_runtime.actual("dotnet", want)):
+            self.out(f"runtimes: dotnet SDK {check_runtime.actual('dotnet', want)} on the PATH")
+            return
+        root = self.home / "dotnet"
+        if not dotnet_sdk(root, want):
+            script = self.home / "dotnet-install.sh"
+            self.home.mkdir(parents=True, exist_ok=True)
+            try:
+                import urllib.request
+                urllib.request.urlretrieve(DOTNET_INSTALL, script)
+            except OSError as e:
+                raise SetupError(f"runtimes: the profile declares dotnet-{want}; no SDK {want} is installed, and "
+                                 f"{DOTNET_INSTALL} couldn't be fetched ({e}). Install the .NET {want} SDK, or let "
+                                 "the session reach builds.dotnet.microsoft.com") from e
+            channel = want if "." in want else f"{want}.0"
+            run(["bash", str(script), "--channel", channel, "--install-dir", str(root), "--no-path"])
+        found = dotnet_sdk(root, want)
+        if not found:
+            raise SetupError(f"runtimes: dotnet-install.sh ran, but {root} has no SDK {want}")
+        self.export(DOTNET_ROOT=root, DOTNET_CLI_TELEMETRY_OPTOUT=1, DOTNET_NOLOGO=1)
+        self.add_path(root)
+        self.out(f"runtimes: dotnet SDK {found} at {root}")
+
+    def step_tools(self):
+        """ADR-0100: the .NET tools the stack packs pin (session_pins.json `dotnet_tools`)."""
+        tools = (self.pins or {}).get("dotnet_tools") or []
+        if not tools:
+            self.out("tools: no stack pack pins a tool")
+            return
+        if not shutil.which("dotnet"):
+            raise SetupError("tools: the stack packs pin .NET tools, and dotnet isn't on the PATH (the runtimes step "
+                             "installs the SDK the profile declares)")
+        tool_dir = self.home / "dotnet-tools"
+        for t in tools:
+            if t.get("runtime"):
+                self.dotnet_runtime(t["runtime"])
+            if (tool_dir / t["command"]).exists():
+                self.out(f"tools: {t['name']} already installed")
+                continue
+            if t.get("nuget"):
+                n = t["nuget"]
+                run(["dotnet", "tool", "install", "--tool-path", str(tool_dir), n["package_id"], "--version",
+                     n["version"]], env={**os.environ, **self.env})
+            else:
+                src, build = t["source"], t["build"]
+                work = self.home / "src" / t["name"]
+                if not (work / ".git").is_dir():
+                    work.mkdir(parents=True, exist_ok=True)
+                    run(["git", "init", "-q", str(work)])
+                    run(["git", "-C", str(work), "fetch", "-q", "--depth", "1",
+                         f"https://github.com/{src['repo']}.git", src["commit"]])
+                    run(["git", "-C", str(work), "checkout", "-q", "FETCH_HEAD"])
+                feed = self.home / "nupkgs"
+                run(["dotnet", "pack", str(work / build["project"]), "-c", "Release", "-o", str(feed), "--nologo"],
+                    env={**os.environ, **self.env})
+                run(["dotnet", "tool", "install", "--tool-path", str(tool_dir), build["package_id"], "--version",
+                     build["version"], "--add-source", str(feed)], env={**os.environ, **self.env})
+            self.out(f"tools: {t['name']} installed")
+        self.add_path(tool_dir)
+
+    def dotnet_runtime(self, want):
+        """The .NET runtime a tool targets (crap4csharp: 8.0), beside the SDK. The PATH's dotnet may be a system one
+        this session can't write to: then the profile's SDK and this runtime go into DIR/dotnet together."""
+        listed = subprocess.run(["dotnet", "--list-runtimes"], capture_output=True, text=True, env={**os.environ, **self.env}).stdout
+        if re.search(rf"^Microsoft\.NETCore\.App {re.escape(want)}\.", listed, re.M):
+            return
+        root = self.home / "dotnet"
+        script = self.home / "dotnet-install.sh"
+        self.home.mkdir(parents=True, exist_ok=True)
+        if not script.is_file():
+            import urllib.request
+            try:
+                urllib.request.urlretrieve(DOTNET_INSTALL, script)
+            except OSError as e:
+                raise SetupError(f"tools: a pinned tool needs the .NET {want} runtime, and {DOTNET_INSTALL} couldn't be "
+                                 f"fetched ({e})") from e
+        if pathlib.Path(self.env.get("DOTNET_ROOT", "")) != root:
+            sdk = re.search(r"^(\d+\.\d+)\.", subprocess.run(["dotnet", "--version"], capture_output=True, text=True,
+                                                               env={**os.environ, **self.env}).stdout or "")
+            if sdk:
+                run(["bash", str(script), "--channel", sdk.group(1), "--install-dir", str(root), "--no-path"])
+            self.export(DOTNET_ROOT=root, DOTNET_CLI_TELEMETRY_OPTOUT=1, DOTNET_NOLOGO=1)
+            self.add_path(root)
+        run(["bash", str(script), "--runtime", "dotnet", "--channel", want, "--install-dir", str(root), "--no-path"])
+        self.out(f"tools: .NET runtime {want} at {root}")
+
+    def compose_env(self):
+        env = dict(os.environ)
+        if self.isolate:
+            env["COMPOSE_PROJECT_NAME"] = f"afs-{self.isolate}"
+            env["AFS_COMPOSE_OVERLAY"] = str(self.home / "compose.isolate.yaml")
+        return env
+
+    def step_services(self):
+        tools = self.root / HARNESS / "tools"
+        if not (tools / "afs-services").is_file():
+            self.out("services: harness not installed yet; no test services")
+            return
+        profile = load_yaml(self.root / ".migration/profile.yaml")
+        services = profile.get("services") or {}
+        if not services:
+            self.out("services: the profile defines none")
+            return
+        if not shutil.which("docker"):
+            raise SetupError("services: the profile's test services need Docker, and docker isn't on the PATH")
+        env = self.compose_env()
+        if self.isolate:
+            self.write_overlay(services, self.published(services, env) if self.reach == "ports" else None)
+        # afs-services exports services.env itself ($GITHUB_ENV in a cloud job); --isolate rewrites it below
+        run([self.python(), tools / "afs-services", "up"], cwd=self.root, env=env)
+        if self.isolate and self.reach == "ports":
+            self.export(**self.port_env(services, env), COMPOSE_PROJECT_NAME=env["COMPOSE_PROJECT_NAME"],
+                        AFS_COMPOSE_OVERLAY=env["AFS_COMPOSE_OVERLAY"])
+        elif self.isolate:
+            entries, targets = self.service_sockets(services, env)
+            if targets:
+                self.start_relay(targets)
+            # services.env stays as the profile wrote it: afs-run listens on those loopback ports in the sandbox
+            self.export(**{k: str(v) for k, v in (services.get("env") or {}).items()},
+                        COMPOSE_PROJECT_NAME=env["COMPOSE_PROJECT_NAME"], AFS_COMPOSE_OVERLAY=env["AFS_COMPOSE_OVERLAY"],
+                        **{afs_sockets.ENV: afs_sockets.render(entries)})
+
+    def write_overlay(self, services, published=None):
+        """sockets: no published ports at all. ports: each published port again, on a free loopback port Docker
+        picks (ADR-0088). Either way nothing listens beyond loopback and parallel sessions don't clash.
+        `!reset` and `!override` need Docker Compose 2.24 or later."""
+        self.home.mkdir(parents=True, exist_ok=True)
+        lines = [f"# afs-session-setup --isolate --reach {self.reach} (ADR-0087, ADR-0088)", "services:"]
+        for name in services.get("test", []):
+            if published is None:
+                lines += [f"  {name}:", "    ports: !reset []"]
+            elif published.get(name):
+                ports = ", ".join(f'"127.0.0.1::{p["target"]}"' for p in published[name])
+                lines += [f"  {name}:", f"    ports: !override [{ports}]"]
+        (self.home / "compose.isolate.yaml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def published(self, services, env):
+        """{service: [{published, target}]} from the compose file as written, before the overlay."""
+        base = subprocess.run(self.compose(services, "config", "--format", "json"), cwd=self.root, env={
+            k: v for k, v in env.items() if k != "AFS_COMPOSE_OVERLAY"}, capture_output=True, text=True)
+        if base.returncode:
+            raise SetupError(f"services: docker compose config failed: {base.stderr.strip()}")
+        defined = json.loads(base.stdout).get("services") or {}
+        return {name: [p for p in (defined.get(name) or {}).get("ports") or [] if isinstance(p, dict)]
+                for name in services.get("test", [])}
+
+    def port_env(self, services, env):
+        """services.env with each published port replaced by the free one Docker picked for this session. Only
+        variables named like a port are rewritten, so a value that merely equals a port number stays."""
+        moved = {}
+        for name, ports in self.published(services, env).items():
+            for p in ports:
+                out = subprocess.run(self.compose(services, "-f", env["AFS_COMPOSE_OVERLAY"], "port", name,
+                                                  str(p["target"])), cwd=self.root, env=env, capture_output=True,
+                                     text=True).stdout.strip().splitlines()
+                if not out or ":" not in out[0]:
+                    raise SetupError(f"services: {name} publishes no port for {p['target']}")
+                moved[str(p["published"])] = out[0].rsplit(":", 1)[1]
+        result = {}
+        for key, value in (services.get("env") or {}).items():
+            value = str(value)
+            result[key] = moved.get(value, value) if "PORT" in key.upper() else value
+        return result
+
+    def compose(self, services, *args):
+        return ["docker", "compose", "-f", str(self.root / services["compose"]), *args]
+
+    def service_sockets(self, services, env):
+        """Each published port of each test service, as a socket file in the session's folder, with the
+        container's address behind it (ADR-0087): the sandbox reaches no TCP port on the machine."""
+        base = subprocess.run(self.compose(services, "config", "--format", "json"), cwd=self.root, env={
+            k: v for k, v in env.items() if k != "AFS_COMPOSE_OVERLAY"}, capture_output=True, text=True)
+        if base.returncode:
+            raise SetupError(f"services: docker compose config failed: {base.stderr.strip()}")
+        defined = json.loads(base.stdout).get("services") or {}
+        entries, targets = [], []
+        for name in services.get("test", []):
+            mapped = [p for p in (defined.get(name) or {}).get("ports") or [] if isinstance(p, dict)]
+            if not mapped:
+                continue
+            cid = subprocess.run(self.compose(services, "-f", env["AFS_COMPOSE_OVERLAY"], "ps", "-q", name),
+                                 cwd=self.root, env=env, capture_output=True, text=True).stdout.split()
+            if not cid:
+                raise SetupError(f"services: {name} has no container")
+            ip = subprocess.run(["docker", "inspect", "-f",
+                                 "{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}", cid[0]],
+                                capture_output=True, text=True).stdout.split()
+            if not ip:
+                raise SetupError(f"services: {name}'s container has no network address")
+            for p in mapped:
+                host = p.get("host_ip") or "127.0.0.1"
+                host = "127.0.0.1" if host in LOOPBACK else host
+                path = str(self.home / "s" / f"{name}-{p['target']}.sock")
+                entries.append((host, int(p["published"]), path))
+                targets.append((path, ip[0], int(p["target"])))
+        return entries, targets
+
+    def start_relay(self, targets):
+        """The outside half: one process serving the socket files, in the session's process group, so a stop
+        that signals the group ends it too; `down` ends it otherwise."""
+        self.stop_relay()
+        log = open(self.home / "relay.log", "ab")
+        proc = subprocess.Popen([sys.executable, str(pathlib.Path(__file__).resolve()), "_relay", json.dumps(targets)],
+                                cwd=self.root, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        (self.home / "relay.pid").write_text(str(proc.pid), encoding="utf-8")
+        for _ in range(100):
+            if all(os.path.exists(path) for path, _, _ in targets):
+                return
+            if proc.poll() is not None:
+                break
+            time.sleep(0.05)
+        raise SetupError(f"services: the socket relay didn't start (see {self.home / 'relay.log'})")
+
+    def stop_relay(self):
+        pid_file = self.home / "relay.pid"
+        if pid_file.is_file():
+            try:
+                os.kill(int(pid_file.read_text().strip()), signal.SIGTERM)
+            except (ValueError, ProcessLookupError, PermissionError):
+                pass
+            pid_file.unlink()
+        shutil.rmtree(self.home / "s", ignore_errors=True)
+
+    def step_down(self):
+        self.stop_relay()
+        profile = load_yaml(self.root / ".migration/profile.yaml") if (self.root / ".migration/profile.yaml").is_file() else {}
+        services = profile.get("services") or {}
+        if not services or not self.isolate or not shutil.which("docker"):
+            return
+        env = self.compose_env()
+        cmd = self.compose(services, "down", "-v", "--remove-orphans")
+        print("+", " ".join(cmd), flush=True)
+        subprocess.run(cmd, cwd=self.root, env=env)
+
+    def step_snapshot(self):
+        tools = self.root / HARNESS / "tools"
+        if not (tools / "data_snapshot.py").is_file():
+            self.out("snapshot: harness not installed yet; skipped")
+            return
+        data = load_yaml(self.root / ".migration/profile.yaml").get("data") or {}
+        if not data.get("snapshot"):
+            self.out("snapshot: profile defines no data.snapshot; skipped")
+            return
+        repo = os.environ.get("GITHUB_REPOSITORY") or self.origin_repo()
+        r = subprocess.run([self.python(), tools / "data_snapshot.py", "fetch", "--repo", repo], cwd=self.root)
+        if r.returncode:
+            self.out("snapshot: no data snapshot yet")
+
+    def origin_repo(self):
+        url = subprocess.run(["git", "-C", str(self.root), "remote", "get-url", "origin"], capture_output=True,
+                             text=True).stdout.strip()
+        return url.removesuffix(".git").split("github.com/")[-1].split("github.com:")[-1]
+
+    def step_understand(self):
+        if not self.need_pins("understand") or not (self.root / HARNESS / "patches").is_dir():
+            return
+        ua, pin = self.home / "understand-anything", self.pins["understand_anything"]
+        if ua.exists():
+            shutil.rmtree(ua)
+        run(["git", "init", "-q", ua])
+        run(["git", "-C", ua, "fetch", "-q", "--depth", "1", f"https://github.com/{pin['repo']}", pin["commit"]])
+        run(["git", "-C", ua, "checkout", "-q", "FETCH_HEAD"])
+        for patch in pin.get("patches", []):
+            run(["git", "-C", ua, "apply", self.root / HARNESS / "patches" / patch])
+        self.export(AFS_UNDERSTAND_ANYTHING=ua)
+        self.out(f"understand: Understand Anything {pin['commit'][:7]} ready at {ua}")
+        sdk = self.pins.get("copilot_sdk")
+        if sdk:
+            # what afs-understand's full build drives Understand Anything with (ADR-0095); a failure here leaves
+            # Understand Anything in place for the session's own /understand runs
+            py = self.python()
+            installer = ([shutil.which("uv"), "pip", "install", "-q", "--python", py] if shutil.which("uv")
+                         else [py, "-m", "pip", "install", "-q"])
+            run([*installer, f"github-copilot-sdk=={sdk}"])
+            self.export(AFS_UNDERSTAND_PYTHON=py)
+            self.out(f"understand: Copilot SDK {sdk} in {py}")
+
+    def step_graphify(self):
+        """Graphify, the language-level layer of the code graph (ADR-0025), in its own venv with every package
+        hash-pinned, as the afs-understand workflow installs it: afs-understand builds a graph locally (ADR-0095)."""
+        lock = self.root / HARNESS / "tools/locks/graphify.lock"
+        if not lock.is_file():
+            self.out("graphify: harness not installed yet; skipped")
+            return
+        venv = self.home / "graphify-venv"
+        uv = shutil.which("uv")
+        if uv:
+            env = dict(os.environ)
+            if self.sandboxed:
+                env.update(UV_PYTHON_INSTALL_DIR=str(self.home / "python"), UV_PYTHON_PREFERENCE="only-managed")
+            run([uv, "venv", "-q", "--allow-existing", "--python", GRAPHIFY_PYTHON, venv], env=env)
+            run([uv, "pip", "install", "-q", "--python", venv / "bin/python", "--require-hashes", "--no-deps",
+                 "-r", lock])
+        else:
+            py = shutil.which(f"python{GRAPHIFY_PYTHON}")
+            if not py:
+                raise SetupError(f"graphify: needs uv or python{GRAPHIFY_PYTHON} on the PATH")
+            run([py, "-m", "venv", venv])
+            run([venv / "bin/pip", "install", "-q", "--require-hashes", "--no-deps", "-r", lock])
+        exe = venv / "bin/graphify"
+        if not exe.exists():
+            raise SetupError(f"graphify: installed, but {exe} is missing")
+        self.export(AFS_GRAPHIFY=exe)
+        self.out(f"graphify: ready at {exe}")
+
+    def run_steps(self, steps):
+        inside = self.inside_home()
+        if inside:
+            exclude(self.root, f"/{inside}/")
+        failed = []
+        for step in steps:
+            try:
+                getattr(self, f"step_{step}")()
+            except (SetupError, OSError) as e:   # one step's failure doesn't skip the rest (cloud did the same)
+                print(f"afs-session-setup: {e}", file=sys.stderr, flush=True)
+                failed.append(step)
+        return failed
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["_relay"]:          # the outside half of ADR-0087, started by the services step
+        afs_sockets.relay([tuple(t) for t in json.loads(argv[1])])
+        return 0
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("steps", nargs="+", choices=[*STEPS, "all", "down"])
+    ap.add_argument("--root", default=".", help="the target clone (default: here)")
+    ap.add_argument("--home", default="~/.afs", help="where RTK, the venv and Understand Anything go")
+    ap.add_argument("--env-file", help="append KEY=VALUE lines for the session here")
+    ap.add_argument("--path-file", help="append PATH entries for the session here")
+    ap.add_argument("--isolate", metavar="NAME", help="services as compose project afs-NAME (a local session)")
+    ap.add_argument("--reach", choices=REACH, default="sockets",
+                    help="with --isolate: sockets for Copilot CLI's sandbox (ADR-0087), ports for a session that "
+                         "runs unsandboxed in a dedicated distribution (ADR-0088)")
+    a = ap.parse_args(argv)
+    steps = [s for x in a.steps for s in (STEPS if x == "all" else (x,))]
+    setup = Setup(a.root, a.home, a.env_file, a.path_file, a.isolate, reach=a.reach)
+    failed = setup.run_steps(steps)
+    if failed:
+        print(f"afs-session-setup: failed: {', '.join(failed)}", file=sys.stderr)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    import afs_trace
+    afs_trace.run(main)

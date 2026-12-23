@@ -1,0 +1,50 @@
+name: Probe Windows recording (temporary)
+on:
+  push:
+    branches: [probe/windows-recording]
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the pinned source
+        shell: pwsh
+        run: |
+          git init -q src; cd src
+          git fetch -q --depth 1 https://github.com/microsoft/dotnet-modernization-for-beginners b5a660551c75405a0a1e5ac7e7cdc06379b429c8
+          git checkout -q FETCH_HEAD
+      - name: Tools on the image
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          "VS: $vs"
+          & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find MSBuild\**\Bin\MSBuild.exe
+          "4.8 reference assemblies: $(Test-Path "${env:ProgramFiles(x86)}\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8")"
+          "IIS Express: $(Test-Path "$env:ProgramFiles\IIS Express\iisexpress.exe")"
+          sqllocaldb info
+          "nuget: $((Get-Command nuget -ErrorAction SilentlyContinue).Source)"
+          Get-ChildItem "$vs\MSBuild\Microsoft\VisualStudio" -Directory | Select-Object -ExpandProperty Name
+          "WebApplication targets: $(Test-Path "$vs\MSBuild\Microsoft\VisualStudio\v18.0\WebApplications\Microsoft.WebApplication.targets")"
+      - name: Restore and build
+        shell: pwsh
+        working-directory: src/shared-legacy-app
+        run: |
+          nuget restore BookCatalog.sln
+          $msb = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find MSBuild\**\Bin\MSBuild.exe | Select-Object -First 1
+          & $msb BookCatalog.sln /p:Configuration=Debug /v:minimal /nologo
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Start under IIS Express and fetch the book list
+        shell: pwsh
+        working-directory: src/shared-legacy-app
+        run: |
+          sqllocaldb start MSSQLLocalDB
+          $site = (Resolve-Path src/BookCatalog.Web).Path
+          $p = Start-Process "$env:ProgramFiles\IIS Express\iisexpress.exe" -ArgumentList "/path:$site","/port:8080" -PassThru -RedirectStandardOutput iis.out -RedirectStandardError iis.err
+          $ok = $false
+          foreach ($i in 1..60) { try { $r = Invoke-WebRequest http://localhost:8080/ -UseBasicParsing -TimeoutSec 30; $ok = $true; break } catch { Start-Sleep 3 } }
+          "ready=$ok status=$($r.StatusCode)"
+          $r = Invoke-WebRequest http://localhost:8080/Books -UseBasicParsing -SkipHttpErrorCheck
+          "GET /Books -> $($r.StatusCode), $($r.Content.Length) chars"
+          ($r.Content -split "`n" | Select-String -Pattern "<td" | Select-Object -First 12) -join "`n"
+          Get-Content iis.out -Tail 20
+          Stop-Process $p

@@ -1,0 +1,58 @@
+[
+  {
+    "at": "2026-12-23T15:21:03Z",
+    "python": "/tmp/claude-1000/s/731775366831/scratchpad/m7/rtkhome/venv/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 1842,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "planning-bookcatalog",
+    "role": "afs-analyst",
+    "changed": [
+      ".migration/evidence/runs/planning-bookcatalog.md",
+      ".migration/ledger/application.errors.yaml",
+      ".migration/ledger/books.create.screen.yaml",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.delete.screen.yaml",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.details.screen.yaml",
+      ".migration/ledger/books.details.yaml",
+      ".migration/ledger/books.edit.screen.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/ledger/books.list.last-updated.yaml",
+      ".migration/ledger/books.list.screen.yaml",
+      ".migration/ledger/books.list.user-agent.yaml",
+      ".migration/ledger/books.list.yaml",
+      ".migration/ledger/books.shared-layout.yaml",
+      ".migration/ledger/catalog.book-entity.yaml",
+      ".migration/ledger/catalog.localdb.yaml",
+      ".migration/ledger/catalog.request-data-chain.yaml",
+      ".migration/ledger/catalog.routing.yaml",
+      ".migration/ledger/catalog.sample-seed-data.yaml",
+      ".migration/ledger/catalog.startup-wiring.yaml",
+      ".migration/ledger/catalog.startup.schema-initialization.yaml",
+      ".migration/returns/planning-bookcatalog.afs-analyst.yaml",
+      ".migration/risk-map/source.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
+  }
+]

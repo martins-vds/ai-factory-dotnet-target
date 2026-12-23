@@ -9,7 +9,14 @@ boundary: "Book persistence and the validation/default values exposed through ca
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
 status: pending
-verification: pending
+verification: spec-derived
+characterization_tier: C
+evidence:
+  - .migration/evidence/bookcatalog-read/characterization.md
+  - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Imported_record_keeps_identity_nulls_and_full_creation_timestamp_when_edited"
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#23"
+notes: "Read JSON field names and CreatedDate representation are decided in martins-vds/ai-factory-dotnet-target#23."
 rules:
   - id: title-required-max-length
     rule: "Title is required and is limited to 200 characters."

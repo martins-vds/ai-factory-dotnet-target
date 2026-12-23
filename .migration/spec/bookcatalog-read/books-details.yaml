@@ -1,0 +1,22 @@
+capability: books.details
+title: Book details
+cases:
+  - title: A book is represented as a JSON object
+    rule: json-response
+    ruling: martins-vds/ai-factory-dotnet-target#23
+    when:
+      http: {method: GET, path: /api/books/1}
+    then:
+      status: 200
+      schema:
+        type: object
+        required: [id, title, author, isbn, publishedYear, isActive, createdDate]
+        additionalProperties: false
+        properties:
+          id: {type: integer}
+          title: {type: string}
+          author: {type: string}
+          isbn: {type: [string, "null"]}
+          publishedYear: {type: [integer, "null"]}
+          isActive: {type: boolean}
+          createdDate: {type: string}

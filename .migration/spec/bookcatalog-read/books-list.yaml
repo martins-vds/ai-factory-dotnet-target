@@ -1,0 +1,24 @@
+capability: books.list
+title: Active books list
+cases:
+  - title: Books are represented as a JSON array
+    rule: json-response
+    ruling: martins-vds/ai-factory-dotnet-target#23
+    when:
+      http: {method: GET, path: /api/books}
+    then:
+      status: 200
+      schema:
+        type: array
+        items:
+          type: object
+          required: [id, title, author, isbn, publishedYear, isActive, createdDate]
+          additionalProperties: false
+          properties:
+            id: {type: integer}
+            title: {type: string}
+            author: {type: string}
+            isbn: {type: [string, "null"]}
+            publishedYear: {type: [integer, "null"]}
+            isActive: {type: boolean}
+            createdDate: {type: string}

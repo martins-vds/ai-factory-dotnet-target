@@ -1,0 +1,32 @@
+role: afs-characterizer
+ticket: planning-bookcatalog
+issue: martins-vds/ai-factory-dotnet-target#15
+pr: martins-vds/ai-factory-dotnet-target#22
+handoff: .migration/handoffs/planning-bookcatalog.md
+tier_used:
+  A: 0
+  B: 0
+  C: 4
+suite:
+  path: .migration/spec/bookcatalog-read
+  cases: 6
+  passing: 0
+  run_log: .migration/evidence/runs/planning-bookcatalog.md
+predicted_vs_observed:
+  match: 0
+  differs: 0
+ledger_updated:
+  - books.list
+  - books.details
+  - catalog.book-entity
+  - catalog.routing
+quirk_tickets:
+  - martins-vds/ai-factory-dotnet-target#23
+  - martins-vds/ai-factory-dotnet-target#24
+review_only_requests: []
+spec:
+  files:
+    - .migration/spec/bookcatalog-read/books-list.yaml
+    - .migration/spec/bookcatalog-read/books-details.yaml
+  cases: 6
+  rules_proved: 7

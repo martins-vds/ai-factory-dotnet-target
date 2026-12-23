@@ -1,0 +1,6 @@
+{
+  "start": "p=$(git ls-files '*.csproj' | xargs grep -l -E 'Azure\\.Functions\\.Sdk|Microsoft\\.Azure\\.Functions\\.Worker' | grep -v -i test | head -1); [ -n \"$p\" ] || { echo 'no Azure Functions project in the repository' >&2; exit 1; }; cd \"$(dirname \"$p\")\" && exec func start --port {port}",
+  "port": 7071,
+  "ready": "/",
+  "ready_timeout": 300
+}

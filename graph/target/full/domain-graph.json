@@ -1,0 +1,370 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "BookCatalog.Functions",
+    "languages": [
+      "csharp",
+      "json"
+    ],
+    "frameworks": [
+      "Azure Functions",
+      "Entity Framework Core"
+    ],
+    "description": "Read-only book catalog API exposing active books for browsing and lookup.",
+    "analyzedAt": "2026-12-23T22:55:00.000Z",
+    "gitCommitHash": "ad9fed6da4c4d5d89ce48d1771d90014abf26f6b",
+    "analyzedCommit": "85f6f24666c31a29d0f3b0301b4c432b423f5f14"
+  },
+  "nodes": [
+    {
+      "id": "domain:book-catalog",
+      "type": "domain",
+      "name": "Book Catalog",
+      "summary": "Serves the catalog of books to API consumers. Supports listing active books and retrieving a single book by id.",
+      "tags": [
+        "catalog",
+        "books",
+        "read-only"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entities": [
+          "Book"
+        ],
+        "businessRules": [
+          "Only active books (IsActive) appear in the listing",
+          "Listing is ordered by case-insensitive title, then id",
+          "Lookup by id returns 404 when the book does not exist"
+        ],
+        "crossDomainInteractions": [
+          "Reads persisted book data from the Catalog Data Access domain"
+        ]
+      }
+    },
+    {
+      "id": "domain:catalog-data-access",
+      "type": "domain",
+      "name": "Catalog Data Access",
+      "summary": "Provides persistence for book records via an EF Core DbContext against SQL Server, wired up at host startup.",
+      "tags": [
+        "persistence",
+        "ef-core",
+        "sql-server"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entities": [
+          "Book",
+          "BookCatalogDbContext"
+        ],
+        "businessRules": [
+          "The BookCatalog connection string is required at startup"
+        ],
+        "crossDomainInteractions": [
+          "Supplies queries consumed by the Book Catalog domain"
+        ]
+      }
+    },
+    {
+      "id": "flow:list-books",
+      "type": "flow",
+      "name": "List Books",
+      "summary": "Returns all active books ordered by title as a 200 OK response.",
+      "tags": [
+        "list",
+        "http"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /books",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:get-book",
+      "type": "flow",
+      "name": "Get Book",
+      "summary": "Returns a single book by id, or 404 if it does not exist.",
+      "tags": [
+        "lookup",
+        "http"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /books/{id}",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:configure-catalog-host",
+      "type": "flow",
+      "name": "Configure Catalog Host",
+      "summary": "Boots the Functions host, reads the connection string and registers the DbContext and query service.",
+      "tags": [
+        "startup",
+        "configuration"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "Functions host startup (Program.cs)",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:list-books:receive-list-request",
+      "type": "step",
+      "name": "Receive list request",
+      "summary": "HTTP trigger ListBooks accepts GET /books.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        9,
+        13
+      ]
+    },
+    {
+      "id": "step:list-books:query-active-books",
+      "type": "step",
+      "name": "Query active books in title order",
+      "summary": "Filters to active books, orders by case-insensitive title then id, without tracking.",
+      "tags": [
+        "query",
+        "ordering"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
+      "lineRange": [
+        7,
+        12
+      ]
+    },
+    {
+      "id": "step:list-books:return-book-list",
+      "type": "step",
+      "name": "Return book list",
+      "summary": "Wraps the result in a 200 OK response.",
+      "tags": [
+        "response"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "step:get-book:receive-get-request",
+      "type": "step",
+      "name": "Receive get request",
+      "summary": "HTTP trigger GetBook accepts GET /books/{id} with an integer id.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        15,
+        20
+      ]
+    },
+    {
+      "id": "step:get-book:find-book-by-id",
+      "type": "step",
+      "name": "Find book by id",
+      "summary": "Looks up a single book by id without tracking.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
+      "lineRange": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "step:get-book:return-book-or-not-found",
+      "type": "step",
+      "name": "Return book or 404",
+      "summary": "Returns 200 OK with the book, or 404 Not Found when missing.",
+      "tags": [
+        "response",
+        "not-found"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "step:configure-catalog-host:build-functions-host",
+      "type": "step",
+      "name": "Build Functions host",
+      "summary": "Creates the Functions application builder and configures web application integration.",
+      "tags": [
+        "startup"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/Program.cs",
+      "lineRange": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "step:configure-catalog-host:read-connection-string",
+      "type": "step",
+      "name": "Read connection string",
+      "summary": "Reads the BookCatalog connection string and fails startup if missing.",
+      "tags": [
+        "configuration",
+        "validation"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/Program.cs",
+      "lineRange": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "step:configure-catalog-host:register-services",
+      "type": "step",
+      "name": "Register DbContext and queries",
+      "summary": "Registers the SQL Server BookCatalogDbContext and scoped BookQueries in DI.",
+      "tags": [
+        "dependency-injection"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/Program.cs",
+      "lineRange": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "step:configure-catalog-host:run-host",
+      "type": "step",
+      "name": "Run host",
+      "summary": "Builds and runs the Functions host.",
+      "tags": [
+        "startup"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/Program.cs",
+      "lineRange": [
+        14,
+        14
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "domain:book-catalog",
+      "target": "flow:list-books",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:book-catalog",
+      "target": "flow:get-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-data-access",
+      "target": "flow:configure-catalog-host",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:receive-list-request",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:query-active-books",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:return-book-list",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "flow:get-book",
+      "target": "step:get-book:receive-get-request",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:get-book",
+      "target": "step:get-book:find-book-by-id",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:get-book",
+      "target": "step:get-book:return-book-or-not-found",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "flow:configure-catalog-host",
+      "target": "step:configure-catalog-host:build-functions-host",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:configure-catalog-host",
+      "target": "step:configure-catalog-host:read-connection-string",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:configure-catalog-host",
+      "target": "step:configure-catalog-host:register-services",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:configure-catalog-host",
+      "target": "step:configure-catalog-host:run-host",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "domain:book-catalog",
+      "target": "domain:catalog-data-access",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Catalog queries read Book records through the EF Core DbContext",
+      "weight": 0.6
+    }
+  ],
+  "layers": [],
+  "tour": []
+}

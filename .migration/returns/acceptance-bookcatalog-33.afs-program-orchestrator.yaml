@@ -1,0 +1,32 @@
+role: afs-program-orchestrator
+ticket: acceptance-bookcatalog-33
+issue: martins-vds/ai-factory-dotnet-target#33
+phase: 6
+decisions:
+  - "Acceptance evidence is tied to successful Actions run 51457112868 attempt 1 at ad9fed6da4c4d5d89ce48d1771d90014abf26f6b."
+dispatched:
+  - agent: afs-auditor
+    ticket: acceptance-bookcatalog-33
+    status: returned
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#33: compare the six recorded legacy exchanges with target read behavior as detailed in .migration/evidence/bookcatalog-read/report.md."
+  - "Reconcile BCR-101 (#34): its return reports seven spec cases with passing n/a; the passing run is in a later commit, so stacked-spec attribution is unresolved."
+  - "Review gate 7 follow-ups #18, #50, #51 and #52."
+next_step: "Review the requested side-by-side check and resolve the outstanding reconciliation and capability gaps."
+acceptance:
+  slice: bookcatalog-read
+  tickets:
+    total: 2
+    merged: 2
+    open: 0
+    blocked:
+      - "martins-vds/ai-factory-dotnet-target#34: stacked-spec reconciliation evidence needs operator review."
+  report: .migration/evidence/bookcatalog-read/report.md
+  gates: "acceptance run passed; BCR-101 ticket reconciliation unresolved"
+  mutation_score: 1.0
+  coverage_gaps: 4
+  human_check: requested
+  human_check_issues: []
+  quirk_tickets:
+    - martins-vds/ai-factory-dotnet-target#18
+pr: null

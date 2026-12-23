@@ -1,0 +1,21 @@
+role: afs-auditor
+ticket: acceptance-bookcatalog-33
+issue: martins-vds/ai-factory-dotnet-target#33
+scope: bookcatalog-read
+report: .migration/evidence/bookcatalog-read/report.md
+capabilities_checked: 15
+gaps:
+  - class: missing
+    ledger_id: application.errors
+    ticket: martins-vds/ai-factory-dotnet-target#50
+  - class: untested
+    ledger_id: catalog.routing
+    ticket: martins-vds/ai-factory-dotnet-target#51
+  - class: missing
+    ledger_id: catalog.sample-seed-data
+    ticket: martins-vds/ai-factory-dotnet-target#52
+  - class: missing
+    ledger_id: catalog.startup.schema-initialization
+    ticket: martins-vds/ai-factory-dotnet-target#18
+graph_inconsistencies: []
+verdict: gaps-remain

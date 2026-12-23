@@ -1,0 +1,19 @@
+epic: 33
+scope: slice-epic-descendants
+generated_by: reconcile_epic.py (ADR-0049)
+issues:
+- number: 34
+  disposition: completed
+  pull_requests:
+  - 37
+  returns:
+  - .migration/returns/BCR-101.afs-characterizer.yaml
+  needs_review: 'BCR-101 return records 7 spec cases with passing n/a; PR #44 later
+    records the 7/7 spec pass in a different commit, so the stacked-spec same-commit
+    rule does not verify this completed issue. Operator review required.'
+- number: 35
+  disposition: completed
+  pull_requests:
+  - 44
+  returns:
+  - .migration/returns/BCR-102.afs-migrator.yaml

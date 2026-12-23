@@ -23,10 +23,10 @@ graph:
   tool: understand-anything
   commit: 4e6d3299017a7432da15957874992837a315c5b4
   patches: [understand-anything/argument-hint.patch]
-  enrich: {source: [aspnet-mvc5], target: [azure-functions, efcore]}   # the stack packs' graph blocks (ADR-0020)
+  enrich: {source: [aspnet-mvc5], target: [azure-functions, efcore, csharp-di]}   # the stack packs' graph blocks (ADR-0020)
   require:
     source: {nodes: [table, endpoint, page], edges: [reads_from, writes_to, routes]}
-    target: {nodes: [endpoint, table], edges: [routes, reads_from, writes_to]}
+    target: {nodes: [endpoint, table], edges: [routes, reads_from]}   # a read-only first slice; each slice's data_paths hold its own
 risk_map:
   exclude: ["*/packages/*", "*/Scripts/*.min.js", "*/obj/*", "*/bin/*"]
 skills:

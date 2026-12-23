@@ -12,7 +12,7 @@
 | CRAP | Acceptance run | 0 | Profile threshold 30. |
 | Full mutation | Acceptance run | 0 | Score 1.000, threshold 0.8; 7 killed, 0 survived, 4 files. Full mutation artifact: `.migration/evidence/mutants/acceptance-bookcatalog-33.md`. |
 | Spec mutation report | `afs-mutation --all --spec` through afs-run | 0 | `spec_mutation_score: n/a: no C# runner for spec mutation`; tool reported 4 C# files left out. This is report-only, not a gate or numeric score. See `.migration/evidence/runs/acceptance-bookcatalog-33.md`. |
-| Ticket reconciliation | `reconcile_epic.py --repo martins-vds/ai-factory-dotnet-target --epic 33` | 1 | Generated and reviewed `.migration/evidence/ticket-reconciliation/33.yaml`. BCR-101 needs operator review: its Characterizer return records seven cases with `passing: n/a`; the later 7/7 spec pass is in PR #44, a different commit, so the stacked-spec same-commit proof is unavailable. BCR-102 is evidenced by PR #44 and its Migrator return. |
+| Ticket reconciliation | `reconcile_epic.py --repo martins-vds/ai-factory-dotnet-target --epic 33`; `ticket_guard.py --repo martins-vds/ai-factory-dotnet-target --reconcile-epic 33` | 1 / 1 | Generated and reviewed `.migration/evidence/ticket-reconciliation/33.yaml`. The committed guard verifies BCR-102 and fails only BCR-101: its Characterizer return records seven cases with `passing: n/a`; the later 7/7 spec pass is in PR #44, a different commit, so the stacked-spec same-commit proof is unavailable. Operator review required. |
 
 ## Characterization (tier A)
 

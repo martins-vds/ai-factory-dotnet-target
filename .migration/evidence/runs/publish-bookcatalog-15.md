@@ -8,3 +8,4 @@ Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-
 | 2026-12-23T17:44:06+00:00 | state-validation | 0 | 0.68 | `python .migration/harness/tools/validate.py .migration` | `e422044d94e80af1` |  |  |
 | 2026-12-23T17:44:06+00:00 | plan-validation | 0 | 0.1 | `python .migration/harness/tools/check_plan.py .migration` | `306a3d46818a12b5` |  |  |
 | 2026-12-23T17:44:16+00:00 | preflight | 0 | 3.86 | `python .migration/harness/tools/afs-preflight --base origin/main` | `ce9e8e1505fd691c` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |
+| 2026-12-23T17:44:31+00:00 | final-validation | 0 | 0.58 | `python .migration/harness/tools/validate.py .migration` | `e422044d94e80af1` |  |  |

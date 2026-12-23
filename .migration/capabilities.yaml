@@ -1,0 +1,64 @@
+# Capability checklist (ADR-0012), written by bootstrap. A gap blocks Phase 2 until its ticket is resolved.
+harness_version: 0.2.0
+checked_at: '2026-12-23T00:02:59Z'
+characterization:
+  legacy_environment: unavailable
+  source_builds: unknown
+  blockers:
+  - 'Windows-only: IIS Express, SQL Server LocalDB, .NET Framework 4.8'
+  tier: B
+  reason: Linux sessions build and test at seams; Windows recording on windows-latest is planned.
+capabilities:
+- id: stack-pack
+  applies_to: source
+  status: gap
+  ticket: martins-vds/ai-factory-dotnet-target#1
+  stacks:
+  - net-framework-4.8
+  - aspnet-mvc-5
+  - ef-6
+  - sql-server-localdb
+  notes: dotnet language pack (both sides) and an aspnet-mvc5 framework pack with EF6 graph rules (#329).
+- id: stack-pack
+  applies_to: target
+  status: gap
+  ticket: martins-vds/ai-factory-dotnet-target#2
+  stacks:
+  - dotnet-11
+  - azure-functions-4
+  - sql-server-2022
+  notes: dotnet language pack and an azure-functions framework pack (#329).
+- id: code-graph
+  applies_to: both
+  status: met
+  provided_by:
+  - kind: tool
+    name: understand-anything
+    version: 2.9.8
+- id: graph-data-links
+  applies_to: both
+  status: gap
+  ticket: martins-vds/ai-factory-dotnet-target#3
+  notes: Rule packs for ASP.NET MVC 5 / EF6 and Azure Functions, drafted by the onboarding flow (ADR-0101).
+- id: complexity
+  applies_to: both
+  status: met
+  provided_by:
+  - kind: tool
+    name: lizard
+- id: crap
+  applies_to: target
+  status: gap
+  ticket: martins-vds/ai-factory-dotnet-target#4
+  notes: crap4csharp, pinned and installed by the dotnet pack (#329).
+- id: mutation-testing
+  applies_to: target
+  status: gap
+  ticket: martins-vds/ai-factory-dotnet-target#5
+  notes: Stryker.NET through afs-mutation; pinned and installed by the dotnet pack (#329).
+- id: output-filtering
+  applies_to: both
+  status: met
+  provided_by:
+  - kind: tool
+    name: rtk

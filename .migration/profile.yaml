@@ -1,0 +1,60 @@
+# M7 stand-in (martins-vds/ai-factory-swarm#329): BookCatalog endpoints, ASP.NET MVC 5 -> Azure Functions on .NET 11.
+harness_version: 0.2.0
+source:
+  repo: microsoft/dotnet-modernization-for-beginners
+  sha: b5a660551c75405a0a1e5ac7e7cdc06379b429c8
+  path: shared-legacy-app
+  # Windows-only: IIS Express, SQL Server LocalDB, .NET Framework 4.8
+  stacks: [net-framework-4.8, aspnet-mvc-5, ef-6, sql-server-localdb]
+target:
+  repo: martins-vds/ai-factory-dotnet-target
+  stacks:
+    backend: [dotnet-11, azure-functions-4]
+    data: [sql-server-2022]
+  architecture:
+    style: clean-architecture
+    adrs: []
+characterization:
+  tier: B
+  reason: >-
+    The legacy app runs only on Windows (IIS Express, LocalDB, .NET Framework 4.8). Linux sessions build and test at
+    seams (tier B); recording on GitHub's windows-latest runner is planned (#329), which would make it tier A.
+graph:
+  tool: understand-anything
+  commit: 4e6d3299017a7432da15957874992837a315c5b4
+  patches: [understand-anything/argument-hint.patch]
+  enrich: {}                 # no stack pack gives graph rules yet: the onboarding flow drafts them (ADR-0101)
+  require: {}
+risk_map:
+  exclude: ["*/packages/*", "*/Scripts/*.min.js", "*/obj/*", "*/bin/*"]
+skills: {}
+gates:
+  build: ["dotnet build --nologo"]
+  idiom: ["dotnet format --verify-no-changes"]
+  tests: ["dotnet test --nologo"]
+  crap: ["crap4csharp --changed --crap-threshold 30"]
+  mutation_changed: ["python .migration/harness/tools/afs-mutation"]
+  mutation_full: ["python .migration/harness/tools/afs-mutation --all"]
+thresholds:
+  crap_max_per_method: 30
+  mutation_score_min: 0.8
+concurrency:
+  max_parallel_workers: 2
+  remote_workers: true
+context:
+  working_budget: 0.45
+  soft_limit: 0.6
+rtk:
+  edition: oss
+  version: 1.1.0
+data:
+  masking: false
+  snapshot_owner: martins-vds
+services:
+  compose: compose.yaml
+  test: [db]
+signoff:
+  approvers: [martins-vds]
+self_heal:
+  enabled: false
+  max_blocks: 2

@@ -1,0 +1,1577 @@
+#!/usr/bin/env python3
+"""afs-worker: a local worker that pulls labelled tickets into sandboxed agent sessions (ADR-0080).
+
+Usage (on the worker's own machine, e.g. WSL):
+  afs-worker check  [--config PATH]        # preflight only: sandbox prerequisites, agent CLI, gh auth
+  afs-worker once   [--config PATH]        # admit what fits once, then reconcile until those sessions end
+  afs-worker run    [--config PATH]        # the controller loop, until stopped (or drained)
+  afs-worker status | drain | abort [SESSION]  # sessions held; stop claiming, exit when idle; stop one or all now
+
+The worker is a controller loop (ADR-0081): GitHub's labels are the desired state, the session records under
+<config dir>/sessions and their process groups the actual state, and each pass reconciles the two.
+
+Config (YAML, default ~/.afs-worker/config.yaml; never read from a checkout):
+  worker_id: wsl-vinny-1          # [a-z0-9-], at most 20 characters
+  targets: [owner/repo, ...]
+  work_root: ~/afs-work           # each session gets a fresh clone under here
+  interval: 60                    # seconds between polls
+  max_parallel: 3                 # capped by each target profile's concurrency.max_parallel_workers
+  lease_minutes: 30
+  session_minutes: 120             # or unlimited
+  sandbox: none                   # copilot (Copilot CLI's local sandbox) | distro (a WSL distribution kept for
+                                  # the worker, ADR-0088: Copilot runs without --sandbox) | none (unsandboxed and
+                                  # unchecked: agents run with your full rights) | sbx (Docker Sandboxes)
+  agent_command: [copilot, --sandbox, "--agent={agent}", --allow-all-tools, --no-ask-user, "--log-dir={log_dir}",
+                  -p, "{prompt}"]
+
+The default agent command uses only options in GitHub's Copilot CLI command reference: `--sandbox` (the OS-level
+sandbox for this session only), `--agent=AGENT` (a custom agent), `--allow-all-tools` (required for non-interactive
+mode), `--no-ask-user` (no pausing for input), `--log-dir` and `-p`. `{agent}` is the ticket's declared role, which
+must exist as `.github/agents/<role>.agent.md` in the clone; `{log_dir}` is the session's own log folder.
+
+A ticket is an open issue labelled `afs:worker:local` without `afs:claimed`, `afs:delivered` or `afs:handoff`.
+The claim and the lease are labels: `afs:claimed` and `afs:lease:<worker-id>:<YYYYMMDDTHHMMZ>`. Among the lease
+labels on an issue, the earliest `labeled` event wins (ties: the lower worker id). The worker renews its lease
+add-before-remove and takes lease labels off the issue only: two sessions claimed in one minute share a label's
+name, and deleting the repository label would take it off both. It deletes repository lease labels only once
+expired (a minute's grace), and may clear any lease past its expiry. A handoff says why in an issue comment. The agent pushes and
+opens its PR through the sandbox's credential proxy; the worker owns the labels and checks the session's result.
+"""
+import argparse
+import contextlib
+import fcntl
+import datetime as dt
+import json
+import os
+import tempfile
+import pathlib
+import re
+import shutil
+import stat
+import signal
+import socket
+import subprocess
+import sys
+import threading
+import time
+import urllib.parse
+import uuid
+
+import yaml
+
+LOCAL, CLAIMED, DELIVERED, HANDOFF = "afs:worker:local", "afs:claimed", "afs:delivered", "afs:handoff"
+LEASE = re.compile(r"^afs:lease:([a-z0-9-]{1,20}):(\d{8}T\d{4}Z)$")
+WORKER_ID = re.compile(r"^[a-z0-9-]{1,20}$")
+TICKET = (re.compile(r"\*\*Ticket:\*\*\s*`([^`\s]+)`"),
+          re.compile(r"\*\*Role:\*\*\s*`afs-[a-z-]+`,\s*ticket\s*`([^`\s]+)`"))
+ROLE = re.compile(r"\*\*Role:\*\*\s*`(afs-[a-z-]+)`")
+BASE = re.compile(r"\*\*Base branch:\*\*\s*`([^`\s]+)`")
+STAMP = "%Y%m%dT%H%MZ"
+DEFAULTS = {"work_root": "~/afs-work", "interval": 60, "max_parallel": 3, "lease_minutes": 30, "label": LOCAL,
+            "session_minutes": 120, "sandbox": "none",       # ADR-0093: the mode that has run real tickets
+            "agent_command": ["copilot", "--sandbox", "--agent={agent}", "--allow-all-tools", "--no-ask-user",
+                              "--log-dir={log_dir}", "-p", "{prompt}"]}
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+# ---- leases -------------------------------------------------------------------------------------------------
+
+def lease_label(worker, expiry):
+    return f"afs:lease:{worker}:{expiry.strftime(STAMP)}"
+
+
+def parse_lease(name):
+    """(worker, expiry) for a lease label, else None."""
+    m = LEASE.match(name or "")
+    if not m:
+        return None
+    return m.group(1), dt.datetime.strptime(m.group(2), STAMP).replace(tzinfo=dt.timezone.utc)
+
+
+def winner(leases_on_issue, labeled_at):
+    """The lease label that holds the claim: the earliest `labeled` event, ties to the lower worker id.
+    `labeled_at` maps label name -> ISO time of its latest `labeled` event. A label with no event yet sorts last."""
+    present = [n for n in leases_on_issue if parse_lease(n)]
+    if not present:
+        return None
+    far = "9999-12-31T23:59:59Z"
+    return min(present, key=lambda n: (labeled_at.get(n, far), parse_lease(n)[0]))
+
+
+def parse_ticket(body):
+    """(ticket, role, base) the issue declares."""
+    body = body or ""
+    ticket = next((m.group(1) for m in (r.search(body) for r in TICKET) if m), None)
+    role = ROLE.search(body).group(1) if ROLE.search(body) else None
+    base = BASE.search(body).group(1) if BASE.search(body) else None
+    return ticket, role, base
+
+
+# ---- tracker (GitHub first; ADR-0080 decision 8) ---------------------------------------------------------------
+
+class GitHub:
+    """The only tracker calls the worker makes. Another tracker implements the same methods."""
+
+    def gh(self, path, method="GET", data=None):
+        cmd = ["gh", "api", path, "-X", method] + (["--input", "-"] if data is not None else [])
+        r = subprocess.run(cmd, input=json.dumps(data) if data is not None else None, capture_output=True,
+                           text=True)
+        if r.returncode:
+            raise RuntimeError(f"gh api {method} {path}: {(r.stderr or r.stdout).strip()}")
+        return json.loads(r.stdout) if r.stdout.strip() else None
+
+    def candidates(self, repo, label=LOCAL):
+        issues = self.gh(f"repos/{repo}/issues?labels={urllib.parse.quote(label)}&state=open&sort=created"
+                         "&direction=asc&per_page=100") or []
+        return [i for i in issues if "pull_request" not in i]
+
+    def issue(self, repo, number):
+        return self.gh(f"repos/{repo}/issues/{number}")
+
+    def labels(self, repo, number):
+        return [l["name"] for l in self.gh(f"repos/{repo}/issues/{number}/labels?per_page=100") or []]
+
+    def add_labels(self, repo, number, names):
+        self.gh(f"repos/{repo}/issues/{number}/labels", "POST", {"labels": list(names)})
+
+    def remove_label(self, repo, number, name):
+        q = urllib.parse.quote(name, safe="")
+        try:
+            self.gh(f"repos/{repo}/issues/{number}/labels/{q}", "DELETE")
+        except RuntimeError:
+            pass                                       # already gone
+
+    def delete_label(self, repo, name):
+        """Delete a repository label. GitHub takes it off every issue that has it, so only for a label no live
+        session can hold: an expired lease (the lifecycle drill: two sessions claimed in one minute share one)."""
+        try:
+            self.gh(f"repos/{repo}/labels/{urllib.parse.quote(name, safe='')}", "DELETE")
+        except RuntimeError:
+            pass
+
+    def repo_labels(self, repo):
+        out, page = [], 1
+        while True:
+            batch = self.gh(f"repos/{repo}/labels?per_page=100&page={page}") or []
+            out += [l["name"] for l in batch]
+            if len(batch) < 100:
+                return out
+            page += 1
+
+    def comment(self, repo, number, body):
+        try:
+            self.gh(f"repos/{repo}/issues/{number}/comments", "POST", {"body": body})
+        except RuntimeError:
+            pass                                       # the labels carry the outcome; the comment is a courtesy
+
+    def labeled_at(self, repo, number):
+        """label name -> ISO time of its latest `labeled` event."""
+        out, page = {}, 1
+        while True:
+            events = self.gh(f"repos/{repo}/issues/{number}/timeline?per_page=100&page={page}") or []
+            for e in events:
+                if e.get("event") == "labeled" and e.get("label"):
+                    out[e["label"]["name"]] = e["created_at"]
+            if len(events) < 100:
+                return out
+            page += 1
+
+    def pulls_for(self, repo, branch):
+        owner = repo.split("/")[0]
+        return self.gh(f"repos/{repo}/pulls?head={owner}:{urllib.parse.quote(branch, safe='')}&state=all") or []
+
+    def branch_exists(self, repo, branch):
+        try:
+            self.gh(f"repos/{repo}/branches/{urllib.parse.quote(branch, safe='')}")
+            return True
+        except RuntimeError:
+            return False
+
+    def open_pull(self, repo, branch, base, title, body):
+        return self.gh(f"repos/{repo}/pulls", "POST", {"head": branch, "base": base, "title": title, "body": body})
+
+    def file_on_branch(self, repo, path, branch):
+        try:
+            self.gh(f"repos/{repo}/contents/{urllib.parse.quote(path)}?ref={urllib.parse.quote(branch, safe='')}")
+            return True
+        except RuntimeError:
+            return False
+
+    def max_parallel_workers(self, repo):
+        """The target profile's concurrency.max_parallel_workers, or None."""
+        try:
+            import base64
+            doc = self.gh(f"repos/{repo}/contents/.migration/profile.yaml")
+            prof = yaml.safe_load(base64.b64decode(doc["content"]).decode("utf-8")) or {}
+            return (prof.get("concurrency") or {}).get("max_parallel_workers")
+        except (RuntimeError, KeyError, ValueError, yaml.YAMLError):
+            return None
+
+    def default_branch(self, repo):
+        return self.gh(f"repos/{repo}")["default_branch"]
+
+    def clone_command(self, repo, path):
+        # Plain git over HTTPS, with the same credentials the session's final push uses (gh auth setup-git).
+        # `gh repo clone` resolves the repository through GraphQL, which some environments don't allow.
+        return ["git", "clone", "--quiet", f"https://github.com/{repo}.git", str(path)]
+
+
+# ---- preflight ------------------------------------------------------------------------------------------------
+
+def version_of(cmd):
+    try:
+        r = subprocess.run([cmd, "--version"], capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    m = re.search(r"(\d+)\.(\d+)(?:\.(\d+))?", r.stdout + r.stderr)
+    return tuple(int(x or 0) for x in m.groups()) if m else None
+
+
+def copilot_agents_dir():
+    return pathlib.Path(os.path.expanduser(os.environ.get("COPILOT_HOME") or "~/.copilot")) / "agents"
+
+
+COPILOT_TOKEN_VARS = ("COPILOT_GITHUB_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
+
+
+def auth_problems(run=subprocess.run, env=None, which=shutil.which):
+    """The sign-ins the worker needs, by name. Installing needs none; working does:
+    - gh, for the tracker: claim, lease and relabel are writes (`gh auth login`);
+    - git, for the session's clone and its final push (`gh auth setup-git`);
+    - Copilot CLI uses COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN before its own login and gh's token, and doesn't
+      accept classic PATs (ghp_), so a classic PAT in one of those variables would fail every session (GitHub's
+      Copilot CLI authentication docs). With none set, it uses `copilot login`, else gh's token.
+    Whether the account has a Copilot plan isn't checked here: only a session can tell."""
+    env = os.environ if env is None else env
+    problems = []
+    quiet = {"capture_output": True, "text": True, "timeout": 30}
+    if which("gh"):
+        try:
+            signed_in = run(["gh", "auth", "status", "--hostname", "github.com"], **quiet).returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            signed_in = False
+        if not signed_in:
+            problems.append("gh isn't signed in to github.com: run gh auth login")
+    try:
+        cred = run(["git", "credential", "fill"], input="protocol=https\nhost=github.com\n\n",
+                   env={**env, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "", "SSH_ASKPASS": ""},
+                   capture_output=True, text=True, timeout=30)
+        has_cred = cred.returncode == 0 and "password=" in cred.stdout
+    except (OSError, subprocess.TimeoutExpired):
+        has_cred = False
+    if not has_cred:
+        problems.append("git has no credentials for github.com (the session's clone and final push): "
+                        "run gh auth setup-git")
+    for var in COPILOT_TOKEN_VARS:
+        if (env.get(var) or "").startswith("ghp_"):
+            problems.append(f"{var} holds a classic PAT (ghp_), which Copilot CLI doesn't accept and uses before your "
+                            "login: unset it, or use a fine-grained PAT")
+            break
+        if env.get(var):
+            break                                     # the variable Copilot CLI will use; later ones are ignored
+    return problems
+
+
+UNSANDBOXED = ("distro", "none")      # Copilot runs without --sandbox; services by port (ADR-0088)
+
+
+def copilot_sandbox_saved(settings=None):
+    """Copilot CLI's saved setting sandboxes every session, with or without --sandbox: there's no flag to turn it
+    off for one run. settings: ~/.copilot/settings.json, or $COPILOT_HOME's."""
+    if settings is None:
+        home = os.environ.get("COPILOT_HOME") or os.path.expanduser("~/.copilot")
+        settings = pathlib.Path(home) / "settings.json"
+    try:
+        data = json.loads(pathlib.Path(settings).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    sandbox = data.get("sandbox") if isinstance(data, dict) else None
+    return bool(isinstance(sandbox, dict) and sandbox.get("enabled"))
+
+
+def distro_problems(proc=pathlib.Path("/proc"), settings=None):
+    """sandbox: distro runs agents unsandboxed in a WSL distribution kept for the worker (ADR-0088). It is a
+    boundary only if the agent can't reach Windows: no Windows drives mounted, no Windows programs runnable."""
+    problems = []
+    if copilot_sandbox_saved(settings):
+        problems.append("sandbox: distro, but Copilot CLI's saved setting still sandboxes every session (sandbox."
+                        "enabled in ~/.copilot/settings.json): run `copilot`, then `/sandbox disable`")
+    version = proc / "version"
+    wsl = version.exists() and "microsoft" in version.read_text(errors="replace").lower()
+    if not wsl:
+        return problems                  # a dedicated Linux machine or VM: nothing here can tell more
+    mounts = proc / "mounts"
+    drives = []
+    if mounts.exists():
+        for line in mounts.read_text(errors="replace").splitlines():
+            parts = line.split()
+            if len(parts) > 2 and parts[2] in ("drvfs", "9p") and parts[1].startswith("/mnt/"):
+                drives.append(parts[1])
+    if drives:
+        problems.append(f"sandbox: distro, but Windows drives are mounted ({', '.join(sorted(drives))}): set "
+                        "[automount] enabled=false in /etc/wsl.conf, then `wsl --terminate <distro>`")
+    interop = proc / "sys/fs/binfmt_misc/WSLInterop"
+    if interop.exists() and interop.read_text(errors="replace").startswith("enabled"):
+        problems.append("sandbox: distro, but Windows interop is on (agents could start Windows programs): set "
+                        "[interop] enabled=false in /etc/wsl.conf, then `wsl --terminate <distro>`")
+    return problems
+
+
+def preflight(cfg, which=shutil.which, version=version_of, agents_dir=None, auth=None):
+    """Problems that stop this machine from claiming work. A machine that can't sandbox never claims."""
+    problems = []
+    agents_dir = agents_dir or copilot_agents_dir()
+    # Copilot CLI uses a user-level custom agent over a repository's when both have the same id, so a personal
+    # afs-* agent would silently replace the target's role.
+    shadows = sorted(f.name for f in agents_dir.glob("afs-*.md")) if agents_dir.is_dir() else []
+    if shadows:
+        problems.append(f"{agents_dir} has {', '.join(shadows)}: a user-level agent replaces the target's agent "
+                        "of the same id; move it out")
+    if not WORKER_ID.match(str(cfg.get("worker_id") or "")):
+        problems.append("worker_id must be 1-20 characters of [a-z0-9-]")
+    if not cfg.get("targets"):
+        problems.append("targets lists no owner/repo")
+    try:
+        _session_minutes(cfg.get("session_minutes"))
+    except ValueError as e:
+        problems.append(f"session_minutes is {cfg.get('session_minutes')!r}: use {e}")
+    if cfg["sandbox"] == "copilot":
+        bwrap = version("bwrap") if which("bwrap") else None
+        if not bwrap or bwrap < (0, 5, 0):
+            problems.append("bubblewrap (bwrap) 0.5.0 or later is required by Copilot CLI's local sandbox on Linux")
+        if not which("slirp4netns"):
+            problems.append("slirp4netns is required for sandboxed outbound traffic (push, PR, packages)")
+    elif cfg["sandbox"] == "sbx":
+        if not which("sbx"):
+            problems.append("sandbox: sbx needs the Docker Sandboxes CLI (sbx) on the PATH")
+    elif cfg["sandbox"] == "distro":
+        problems += distro_problems()
+    elif cfg["sandbox"] == "none":
+        # unsandboxed by the operator's explicit choice: no isolation checks, but a saved Copilot sandbox would
+        # still sandbox every session and break it (ADR-0088)
+        if copilot_sandbox_saved():
+            problems.append("sandbox: none, but Copilot CLI's saved setting still sandboxes every session (sandbox."
+                            "enabled in ~/.copilot/settings.json): run `copilot`, then `/sandbox disable`")
+    else:
+        problems.append(f"unknown sandbox {cfg['sandbox']!r}: use copilot, distro, none or sbx")
+    agent = (cfg.get("agent_command") or [None])[0]
+    if not agent or not which(agent):
+        problems.append(f"agent CLI {agent!r} isn't on the PATH")
+    if not which("uv"):
+        problems.append("uv isn't on the PATH: each session's Python environment is a uv venv (ADR-0085)")
+    if not which("gh"):
+        problems.append("gh (GitHub CLI) isn't on the PATH")
+    if not which("git"):
+        problems.append("git isn't on the PATH")
+    else:
+        problems.extend((auth or auth_problems)())
+    return problems
+
+
+def agent_problem(ws, role):
+    """The role the session runs as must be one of the target's own custom agents."""
+    if not role:
+        return "the ticket declares no role (**Role:** `afs-...`), so there is no agent to run"
+    if not (pathlib.Path(ws) / ".github" / "agents" / f"{role}.agent.md").is_file():
+        return f"the target has no .github/agents/{role}.agent.md, so there is no {role} agent to run"
+    return None
+
+
+# ---- processes ------------------------------------------------------------------------------------------------
+
+class Procs:
+    """Sessions run as their own process groups. A session is identified by (pid, start time), so a reused pid is
+    never mistaken for it, and a worker that restarts can adopt sessions it didn't start."""
+
+    def __init__(self):
+        self.children = {}
+
+    def launch(self, argv, cwd, log):
+        with open(log, "ab") as out:
+            p = subprocess.Popen(argv, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                 start_new_session=True)
+        self.children[p.pid] = p
+        return p.pid, self.start_time(p.pid)
+
+    @staticmethod
+    def start_time(pid):
+        """The process's start time since boot, or None if it isn't running (gone or a zombie)."""
+        try:
+            stat = pathlib.Path(f"/proc/{pid}/stat").read_text()
+        except OSError:
+            return None
+        rest = stat.rsplit(")", 1)[1].split()
+        return None if rest[0] in ("Z", "X") else rest[19]
+
+    def alive(self, pid, start):
+        child = self.children.get(pid)
+        if child is not None and child.poll() is not None:      # our own child has exited: reap it
+            self.children.pop(pid, None)
+            return False
+        return bool(pid) and start is not None and self.start_time(pid) == start
+
+    @staticmethod
+    def marked(token, proc=pathlib.Path("/proc")):
+        """Processes whose environment carries the session's AFS_SESSION_TOKEN, other than this one: what a session
+        started, including those in a process group or session of their own (DR-04: Copilot's shell tool starts
+        each command in a new session, so `afs-run ... sleep 480` outlived the stop). Only a session's own
+        processes inherit the token, so nothing else on the machine matches."""
+        needle = f"AFS_SESSION_TOKEN={token}".encode()
+        found = []
+        for entry in proc.iterdir() if token and proc.is_dir() else []:
+            if not entry.name.isdigit() or int(entry.name) == os.getpid():
+                continue
+            try:
+                if needle in (entry / "environ").read_bytes().split(b"\0"):
+                    found.append(int(entry.name))
+            except OSError:
+                continue
+        return found
+
+    def sweep(self, token, grace=5):
+        """TERM, then KILL, every process still carrying the session's token."""
+        pids = self.marked(token)
+        if not pids:
+            return []
+        for pid in pids:
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except (ProcessLookupError, PermissionError):
+                pass
+        deadline = time.monotonic() + grace
+        while time.monotonic() < deadline and self.marked(token):
+            time.sleep(0.2)
+        left = self.marked(token)
+        for pid in left:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+        return pids
+
+    def stop(self, pid, start, grace=10, token=None):
+        """End the session's whole process group: TERM, then KILL whatever is left after `grace` seconds. Then
+        whatever escaped the group but carries the session's token."""
+        if not pid or not self.alive(pid, start):
+            self.sweep(token)
+            return
+        try:
+            os.killpg(pid, signal.SIGTERM)
+        except (ProcessLookupError, PermissionError):
+            return
+        deadline = time.monotonic() + grace
+        while time.monotonic() < deadline and self.alive(pid, start):
+            time.sleep(0.2)
+        try:
+            os.killpg(pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+        self.alive(pid, start)
+        self.sweep(token)
+
+
+class Records:
+    """The actual state this worker keeps: one JSON record per session it holds, written before each step it takes
+    (write-ahead), so any pass can crash and the next one carries on from the record."""
+
+    def __init__(self, root):
+        self.root = pathlib.Path(os.path.expanduser(str(root)))
+
+    def path(self, repo, number):
+        return self.root / f"{repo.replace('/', '__')}#{number}.json"
+
+    def all(self):
+        if not self.root.is_dir():
+            return []
+        out = []
+        for p in sorted(self.root.glob("*.json")):
+            try:
+                out.append(json.loads(p.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                continue
+        return out
+
+    def get(self, repo, number):
+        p = self.path(repo, number)
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+    def save(self, rec):
+        self.root.mkdir(parents=True, exist_ok=True)
+        p = self.path(rec["repo"], rec["number"])
+        tmp = p.with_suffix(".tmp")
+        tmp.write_text(json.dumps(rec, indent=1), encoding="utf-8")
+        tmp.replace(p)
+
+    def drop(self, rec):
+        self.path(rec["repo"], rec["number"]).unlink(missing_ok=True)
+
+    @contextlib.contextmanager
+    def locked(self, rec):
+        """Hold one record while acting on it, so the loop and an operator command never act on it at once. Yields
+        the record as it is now, or None if it was dropped meanwhile."""
+        self.root.mkdir(parents=True, exist_ok=True)
+        with open(self.path(rec["repo"], rec["number"]).with_suffix(".lock"), "w") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            try:
+                yield self.get(rec["repo"], rec["number"])
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)
+
+    def find(self, which):
+        """The records `which` names: a ticket (HM-07), owner/repo#7, #7 or 7. Raises ValueError unless exactly one."""
+        w = str(which).strip()
+        hits = [r for r in self.all() if w in (r.get("ticket"), f"{r['repo']}#{r['number']}", f"#{r['number']}",
+                                               str(r["number"]))]
+        if len(hits) != 1:
+            held = ", ".join(f"{r.get('ticket')} ({r['repo']}#{r['number']})" for r in self.all()) or "none"
+            raise ValueError(f"{'no' if not hits else 'more than one'} session matches {w!r}; held: {held}")
+        return hits[0]
+
+
+def write_json(path, data):
+    path = pathlib.Path(path)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data), encoding="utf-8")
+    tmp.replace(path)
+
+
+def read_json(path):
+    try:
+        return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def run_session(record_path):
+    """The session process (`afs-worker _session RECORD`): clone, branch, check the role, run the agent, then write
+    result.json. It runs in its own process group, so it outlives a worker restart, and the result file tells any
+    worker how it ended."""
+    rec = json.loads(pathlib.Path(record_path).read_text(encoding="utf-8"))
+    logs, ws = pathlib.Path(rec["logs"]), pathlib.Path(rec["workspace"])
+    write_json(logs / "started.json", {"pid": os.getpid(), "start": Procs.start_time(os.getpid())})
+
+    def result(outcome):
+        write_json(logs / "result.json", {"outcome": outcome})
+        return 0
+    try:
+        if ws.exists():
+            if not remove_tree(ws):
+                raise OSError(f"can't remove the old clone {ws}")
+        ws.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(rec["clone"], check=True)
+        subprocess.run(["git", "-C", str(ws), "checkout", "-q", rec["base"]], check=True)
+        subprocess.run(["git", "-C", str(ws), "checkout", "-q", "-b", rec["branch"]], check=True)
+    except (OSError, subprocess.CalledProcessError) as e:
+        return result(f"setup failed: {e}")
+    problem = agent_problem(ws, rec.get("role"))
+    if problem:
+        return result(problem)
+    setup = session_setup(ws, logs, rec.get("reach", "sockets"))
+    if setup is None:
+        return result(f"the target has no {SETUP_TOOL}, which prepares a local session (ADR-0085); re-pin its "
+                      "harness")
+    # a stop (abort, deadline, lost lease) signals the whole group; exit through `finally` so the services go
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    try:
+        sys.stdout.flush()
+        if subprocess.run(setup["command"], cwd=ws).returncode:
+            return result(f"session setup failed (afs-session-setup; see {logs / 'session.log'})")
+        env = session_env(os.environ, setup["env"], setup["path"])
+        # what the session's own checks compare against (ADR-0096): afs-preflight, afs-gates, the finish check
+        env.update({k: v for k, v in (("AFS_BASE_REF", f"origin/{rec['base']}" if rec.get("base") else ""),
+                                      ("AFS_TICKET", rec.get("ticket") or ""), ("AFS_ROLE", rec.get("role") or ""),
+                                      ("AFS_SESSION_TOKEN", rec.get("session_token") or ""))
+                    if v})
+        r = subprocess.run(rec["command"], cwd=ws, env=env)
+    finally:
+        subprocess.run(setup["down"], cwd=ws)
+    add_copilot_summary(ws, logs / "session.log")
+    finish = commit_session_records(ws, rec["branch"], rec["ticket"])
+    print(f"afs-worker session: {finish}", flush=True)
+    print(f"afs-worker session: {push_cost_records(ws)}", flush=True)
+    write_json(logs / "result.json", {"outcome": "ok" if r.returncode == 0 else f"exit {r.returncode}",
+                                      "finish": finish})
+    return 0
+
+
+SETUP_TOOL = ".migration/harness/tools/afs-session-setup"
+
+
+def session_setup(ws, logs, reach="sockets"):
+    """The commands that prepare the clone like a cloud session (ADR-0085): pinned source, RTK and a uv venv under
+    the clone's .afs-local/, and the test services as the session's own compose project. None when the target's
+    harness predates the script."""
+    ws, logs = pathlib.Path(ws), pathlib.Path(logs)
+    tool = ws / SETUP_TOOL
+    if not tool.is_file():
+        return None
+    env, path = logs / "session.env", logs / "session.path"
+    for f in (env, path):
+        f.write_text("", encoding="utf-8")
+    name = re.sub(r"[^a-z0-9-]", "-", logs.name.lower())
+    common = ["--root", str(ws), "--home", str(ws / ".afs-local"), "--isolate", name]
+    if reach != "sockets":      # older target harness copies know only sockets (ADR-0087); pass it only when needed
+        common += ["--reach", reach]
+    return {"command": [sys.executable, str(tool), "all", *common, "--env-file", str(env), "--path-file", str(path)],
+            "down": [sys.executable, str(tool), "down", *common], "env": env, "path": path}
+
+
+def session_env(base, env_file, path_file):
+    """The agent's environment: the worker's, plus what setup exported, its PATH entries first (later lines win)."""
+    env = dict(base)
+    for line in pathlib.Path(env_file).read_text(encoding="utf-8").splitlines():
+        key, sep, value = line.partition("=")
+        if sep and key:
+            env[key] = value
+    dirs = [d for d in pathlib.Path(path_file).read_text(encoding="utf-8").splitlines() if d]
+    env["PATH"] = os.pathsep.join([*reversed(dirs), env.get("PATH", "")])
+    return env
+
+
+COST_RECORD = re.compile(r"\.migration/costs/[A-Za-z0-9._-]+\.json")
+
+
+SUMMARY_CREDITS = re.compile(r"^\s*AI Credits\s+([\d.,]+)\s*(?:\(([^)]*)\))?", re.M)
+SUMMARY_TOKENS = re.compile(
+    r"^\s*Tokens\s+\u2191\s*([\d.]+[kmb]?)\s*(?:\(([\d.]+[kmb]?) cached(?:,\s*([\d.]+[kmb]?) written)?\))?"
+    r"\s*\u2022\s*\u2193\s*([\d.]+[kmb]?)(?:\s*\(([\d.]+[kmb]?) reasoning\))?", re.M | re.I)
+
+
+def amount(text):
+    """`1.7m` -> 1700000, `72.3k` -> 72300, `9.9k` -> 9900, `512` -> 512 (the CLI rounds what it shows)."""
+    if text is None:
+        return None
+    scale = {"k": 1e3, "m": 1e6, "b": 1e9}.get(text[-1].lower(), 1)
+    return int(round(float(text.rstrip("kmbKMB")) * scale))
+
+
+def copilot_summary(text):
+    """Copilot CLI's exit summary (`AI Credits 15.37 (4m 16s)`, `Tokens ↑ 1.7m (1.6m cached, 72.3k written) •
+    ↓ 9.9k (1.9k reasoning)`), the last one in the session's log, or None. Shown rounded, and not a documented
+    format, so it is recorded as unverified next to the hook's usage checkpoint (ADR-0082)."""
+    credits = list(SUMMARY_CREDITS.finditer(text))
+    tokens = list(SUMMARY_TOKENS.finditer(text))
+    if not credits and not tokens:
+        return None
+    out = {"source": "Copilot CLI exit summary (rounded, undocumented)", "verified": False}
+    if credits:
+        c = credits[-1]
+        out["ai_credits"] = float(c.group(1).replace(",", ""))
+        if c.group(2):
+            out["duration"] = c.group(2).strip()
+    if tokens:
+        t = tokens[-1]
+        out["tokens"] = {k: amount(v) for k, v in zip(("input", "cached", "written", "output", "reasoning"),
+                                                       t.groups()) if v is not None}
+    return out
+
+
+def add_copilot_summary(ws, log):
+    """Put Copilot's exit summary into the session's new cost records, before the session commits them."""
+    try:
+        text = pathlib.Path(log).read_bytes()[-65536:].decode("utf-8", errors="replace")
+    except OSError:
+        return None
+    summary = copilot_summary(text)
+    if not summary:
+        return None
+    status = subprocess.run(["git", "-C", str(ws), "status", "--porcelain", "--untracked-files=all", "--",
+                             ".migration/costs"], capture_output=True, text=True).stdout
+    for line in status.splitlines():
+        name = line[3:].strip()
+        if COST_RECORD.fullmatch(name):
+            path = pathlib.Path(ws) / name
+            try:
+                record = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            record["copilot_summary"] = summary
+            path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return summary
+
+
+def commit_session_records(ws, branch, ticket):
+    """The session's own last step, as Copilot's final commit is in the cloud: the cost hook writes
+    .migration/costs/<session>.json at sessionEnd, after the agent pushed, so the session commits those records
+    (and nothing else) to its branch and pushes them. The PR check fails an agent PR without one (ADR-0082)."""
+    def git(*args, check=True):
+        return subprocess.run(["git", "-C", str(ws), *args], capture_output=True, text=True, check=check)
+    status = git("status", "--porcelain", "--untracked-files=all", "--", ".migration/costs").stdout
+    files = [line[3:].strip() for line in status.splitlines() if COST_RECORD.fullmatch(line[3:].strip())]
+    if not files:
+        return "no session record to commit"
+    if git("ls-remote", "--exit-code", "origin", f"refs/heads/{branch}", check=False).returncode:
+        return f"{branch} isn't pushed; the session record stays uncommitted"
+    who = [] if git("config", "user.email", check=False).stdout.strip() else [
+        "-c", "user.name=afs-worker", "-c", "user.email=afs-worker@users.noreply.github.com"]
+    try:
+        git("add", "--", *files)
+        git(*who, "commit", "-q", "-m", f"{ticket}: session record (ADR-0021)", "--", *files)
+        git(*who, "pull", "-q", "--rebase", "--autostash", "origin", branch)
+        git("push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+    except subprocess.CalledProcessError as e:
+        return f"couldn't commit the session record: {(e.stderr or e.stdout or str(e)).strip()}"
+    return f"committed {', '.join(files)} to {branch}"
+
+
+COSTS_BRANCH = "afs/costs/"
+
+
+def push_cost_records(ws):
+    """Every session's cost record also goes to its own branch `afs/costs/<session>`, one commit on the default
+    branch that adds only that record, whatever happens to the session's PR. The AFS costs workflow collects them
+    (`afs-costs collect`), so a handed-off session whose PR is closed, or one that pushed nothing, still counts
+    (synthetic LI-AUDIT2 and LI-ACCEPT2: 29.18 credits never reached main). Built with plumbing, so the clone's
+    checkout and index are untouched."""
+    def git(*args, env=None, check=True):
+        return subprocess.run(["git", "-C", str(ws), *args], capture_output=True, text=True, check=check,
+                              env={**os.environ, **(env or {})})
+    files = sorted(str(p.relative_to(ws)) for p in (pathlib.Path(ws) / ".migration/costs").glob("*.json")
+                   if COST_RECORD.fullmatch(str(p.relative_to(ws))))
+    head = git("symbolic-ref", "-q", "--short", "refs/remotes/origin/HEAD", check=False).stdout.strip() \
+        or "origin/main"
+    pushed = []
+    try:
+        git("fetch", "-q", "origin", head.removeprefix("origin/"))
+        base = git("rev-parse", "FETCH_HEAD").stdout.strip()
+        for f in files:
+            if git("cat-file", "-e", f"{base}:{f}", check=False).returncode == 0:
+                continue                                   # already on the default branch
+            stem = pathlib.Path(f).stem
+            with tempfile.TemporaryDirectory() as d:
+                idx = {"GIT_INDEX_FILE": str(pathlib.Path(d) / "index")}
+                git("read-tree", base, env=idx)
+                blob = git("hash-object", "-w", f).stdout.strip()
+                git("update-index", "--add", "--cacheinfo", f"100644,{blob},{f}", env=idx)
+                tree = git("write-tree", env=idx).stdout.strip()
+            who = {"GIT_AUTHOR_NAME": "afs-worker", "GIT_AUTHOR_EMAIL": "afs-worker@users.noreply.github.com",
+                   "GIT_COMMITTER_NAME": "afs-worker", "GIT_COMMITTER_EMAIL": "afs-worker@users.noreply.github.com"}
+            commit = git("commit-tree", tree, "-p", base, "-m", f"Session record {stem} (ADR-0021)", env=who).stdout.strip()
+            git("push", "-q", "-f", "origin", f"{commit}:refs/heads/{COSTS_BRANCH}{stem}")
+            pushed.append(stem)
+    except subprocess.CalledProcessError as e:
+        return f"couldn't push the session record to {COSTS_BRANCH}: {(e.stderr or e.stdout or str(e)).strip()}"
+    return f"pushed {', '.join(COSTS_BRANCH + s for s in pushed)}" if pushed else "no session record to push"
+
+
+def copilot_session_log(workspace, since, home=None):
+    """The events.jsonl of the Copilot session that ran in `workspace`: the newest under ~/.copilot/session-state
+    changed since the session launched whose log names the clone."""
+    home = pathlib.Path(home or os.environ.get("COPILOT_HOME") or os.path.expanduser("~/.copilot"))
+    ws = str(pathlib.Path(workspace).resolve())
+    best = None
+    for log in (home / "session-state").glob("*/events.jsonl"):
+        try:
+            mtime = log.stat().st_mtime
+            if since and mtime < since:
+                continue
+            with open(log, encoding="utf-8", errors="replace") as fh:
+                head = fh.read(200_000)
+        except OSError:
+            continue
+        if ws in head and (best is None or mtime > best[0]):
+            best = (mtime, log)
+    return best[1] if best else None
+
+
+def record_stopped_session(rec):
+    """A session the worker stopped (time limit, abort, cancel) never reaches Copilot's sessionEnd, so its cost
+    hook never runs and Copilot prints no summary (DR-04: a time-limit handoff left no record). Run the clone's
+    cost hook on the session's own event log instead, then push the record to afs/costs/<session> (ADR-0097)."""
+    ws = rec.get("workspace")
+    hook = pathlib.Path(ws or "") / ".migration/harness/tools/afs-cost-hook"
+    if not ws or not hook.is_file():
+        return None
+    since = None
+    if rec.get("launched_at"):
+        since = dt.datetime.fromisoformat(rec["launched_at"]).timestamp() - 60
+    log = copilot_session_log(ws, since)
+    if not log:
+        return "no Copilot session log found for the stopped session; its cost is unknown"
+    payload = json.dumps({"sessionId": log.parent.name, "transcriptPath": str(log),
+                          "stoppedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds")})
+    r = subprocess.run([sys.executable, str(hook), "--event", "stopped", "--grace", "0"], cwd=ws, input=payload,
+                       capture_output=True, text=True, env={**os.environ, "AFS_COST_GRACE": "0"})
+    if r.returncode:
+        return f"couldn't record the stopped session's cost: {(r.stderr or r.stdout).strip()[:300]}"
+    return f"recorded the stopped session {log.parent.name}; {push_cost_records(ws)}"
+
+
+def session_pulls(pulls, launched_at):
+    """The PRs this session opened on its branch: those created since it launched. A rerun of a ticket reuses the
+    branch name, and an earlier session's closed PR on it isn't this session's. A record from before launched_at
+    was kept counts open PRs only."""
+    pulls = list(pulls or [])
+    if not launched_at:
+        return [p for p in pulls if p.get("state", "open") == "open"]
+    since = dt.datetime.fromisoformat(launched_at)
+    out = []
+    for p in pulls:
+        created = p.get("created_at")
+        if not created:
+            out.append(p)
+            continue
+        if dt.datetime.fromisoformat(created.replace("Z", "+00:00")) >= since:
+            out.append(p)
+    return out
+
+
+# ---- the controller -----------------------------------------------------------------------------------------
+
+class Worker:
+    """A controller loop (ADR-0081). GitHub's labels are the desired state; the session records and their process
+    groups are the actual state. Each pass observes both and acts on every difference, so it is level-triggered:
+    nothing depends on catching an event, and a pass that crashes halfway is completed by the next."""
+
+    def __init__(self, cfg, tracker=None, procs=None, records=None, clock=now, log=None, sleep=time.sleep,
+                 self_cmd=None):
+        self.cfg, self.t, self.clock, self.sleep = cfg, tracker or GitHub(), clock, sleep
+        # flushed and stamped: the loop's output goes to worker.log, and a buffered line is lost when it's stopped
+        self.log = log or (lambda m: print(f"{now().strftime('%Y-%m-%dT%H:%M:%SZ')} {m}", flush=True))
+        self.me = cfg["worker_id"]
+        self.procs = procs or Procs()
+        self.records = records or Records(cfg.get("state_dir") or "~/.afs-worker/sessions")
+        self.self_cmd = self_cmd or [sys.executable, str(pathlib.Path(__file__).resolve())]
+        self.seen = set()          # sessions this loop launched or has already reported holding
+
+    # -- leases on one issue
+    def reap(self, repo, number, labels):
+        """Clear every lease past its expiry; drop `afs:claimed` when no lease is left. Returns the labels left."""
+        left = list(labels)
+        for name in labels:
+            lease = parse_lease(name)
+            if lease and lease[1] <= self.clock():
+                self.t.remove_label(repo, number, name)
+                self.t.delete_label(repo, name)              # expired: no live session can hold it
+                left.remove(name)
+                self.log(f"{repo}#{number}: cleared expired lease {name}")
+        if CLAIMED in left and not any(parse_lease(n) for n in left):
+            self.t.remove_label(repo, number, CLAIMED)
+            left.remove(CLAIMED)
+        return left
+
+    def claim(self, repo, number):
+        """Add the claim and our lease, then keep it only if our lease wins the timeline rule."""
+        mine = lease_label(self.me, self.clock() + dt.timedelta(minutes=self.cfg["lease_minutes"]))
+        self.t.add_labels(repo, number, [CLAIMED, mine])
+        for attempt in range(3):
+            labels = self.t.labels(repo, number)
+            at = self.t.labeled_at(repo, number)
+            leases = [n for n in labels if parse_lease(n)]
+            if all(n in at for n in leases):
+                break
+            self.sleep(2)                                 # the timeline can lag the label list
+        won = winner(leases, at) == mine
+        if not won:
+            self.t.remove_label(repo, number, mine)          # our other sessions may share this label's name
+            self.log(f"{repo}#{number}: lost the claim to {winner(leases, at)}")
+            return None
+        return mine
+
+    def renew(self, repo, number, current):
+        new = lease_label(self.me, self.clock() + dt.timedelta(minutes=self.cfg["lease_minutes"]))
+        if new == current:
+            return current
+        self.t.add_labels(repo, number, [new])            # add before remove: the issue always shows a lease
+        self.t.remove_label(repo, number, current)        # never delete: another session may hold the same name
+        return new
+
+    def release(self, repo, number, lease, final=None, problems=(), notes=()):
+        """Take our lease and claim off the issue, adding `final` (delivered or handoff) first."""
+        if final:
+            self.t.add_labels(repo, number, [final])
+        self.t.remove_label(repo, number, lease)          # the repository label goes once expired (sweep)
+        self.t.remove_label(repo, number, CLAIMED)
+        for p in problems:
+            self.log(f"{repo}#{number}: {p}")
+        where = ("Its session log is in the job's log." if os.environ.get("GITHUB_ACTIONS")
+                 else "Its session log stays on that machine (`afs-worker logs <ticket>`).")
+        if final == HANDOFF:
+            reasons = "\n".join(f"- {p}" for p in [*problems, *notes]) or "- no reason recorded"
+            self.t.comment(repo, number, f"The worker `{self.me}` handed this ticket off:\n\n{reasons}\n\n{where}")
+        elif final == DELIVERED:
+            # WSL, LI-ACCEPT2: a delivery added no comment, so the issue's newest comment was an earlier run's
+            # out-of-date handoff note
+            done = "\n".join(f"- {n}" for n in notes) or "- the session's PR is linked from this issue"
+            self.t.comment(repo, number, f"The worker `{self.me}` delivered this ticket:\n\n{done}")
+
+    def sweep(self, repo):
+        """Delete repository lease labels past their expiry. A minute's grace covers clocks a little apart."""
+        try:
+            names = self.t.repo_labels(repo)
+        except RuntimeError:
+            return
+        for name in names:
+            lease = parse_lease(name)
+            if lease and lease[1] + dt.timedelta(minutes=1) <= self.clock():
+                self.t.delete_label(repo, name)
+
+    # -- the end of a session
+    def deliver(self, rec, outcome, problems=None):
+        """Check the labels and the PR, fall back to opening it, relabel, forget the session."""
+        repo, number, lease, ticket, branch, base = (rec[k] for k in
+                                                     ("repo", "number", "lease", "ticket", "branch", "base"))
+        problems = list(problems or [])
+        labels = self.t.labels(repo, number)
+        foreign = [n for n in labels if parse_lease(n) and n != lease]
+        if lease not in labels and not problems:
+            problems.append("the worker's lease label was removed during the session")
+        if foreign:
+            problems.append("other lease labels appeared during the session: " + ", ".join(foreign))
+        pulls = session_pulls(self.t.pulls_for(repo, branch), rec.get("launched_at"))
+        if len(pulls) > 1:
+            problems.append(f"the session opened {len(pulls)} PRs for {branch}")
+        pushed = self.t.branch_exists(repo, branch)
+        handoff = pushed and self.t.file_on_branch(repo, f".migration/handoffs/{ticket}.md", branch)
+        if not pulls and pushed:
+            try:
+                pr = self.t.open_pull(repo, branch, base, f"{ticket}: local session",
+                                      f"Ticket #{number} (`{ticket}`), worked locally by `{self.me}` (ADR-0080). "
+                                      f"The session pushed `{branch}` but opened no PR; the worker opened it.")
+                self.log(f"{repo}#{number}: opened PR #{pr['number']} for the session")
+                pulls = [pr]
+            except RuntimeError as e:
+                # DR-05 on the self-hosted runner: the credential couldn't create PRs, and every pass retried for
+                # 18 minutes until the job was cancelled. A PR that can't be opened is a handoff, said once.
+                problems.append(f"the session pushed `{branch}`, but the worker couldn't open its PR: "
+                                f"{str(e).splitlines()[0][:300]}")
+        if not pulls and not problems:
+            problems.append(f"the session pushed nothing ({outcome})")
+        if outcome != "ok" and not any(outcome in p for p in problems):
+            problems.append(f"the session ended: {outcome}")
+        final = HANDOFF if (problems or handoff) else DELIVERED
+        notes = []
+        if handoff:
+            # synthetic LI-AUDIT2: the comment said "no reason recorded" while the pushed handoff explained it
+            path = f".migration/handoffs/{ticket}.md"
+            notes.append(f"the session wrote a handoff: [`{path}`](https://github.com/{repo}/blob/{branch}/{path})"
+                         + (f" (PR #{pulls[0]['number']})" if pulls else ""))
+        if final == DELIVERED and pulls:
+            notes.append(f"PR #{pulls[0]['number']}")
+        self.release(repo, number, lease, final, problems, notes)
+        self.records.drop(rec)
+        self.log(f"{repo}#{number}: {ticket} {final}")
+        if final == DELIVERED and rec.get("workspace"):
+            # the work is on its branch; a handed-off clone stays for a look (`afs-worker clean` removes it later)
+            if remove_tree(rec["workspace"]):
+                self.log(f"{repo}#{number}: removed the clone {rec['workspace']}")
+            else:
+                self.log(f"{repo}#{number}: couldn't fully remove the clone {rec['workspace']}; "
+                         "`afs-worker clean` retries")
+        return final, problems
+
+    # -- reconcile one session
+    def stop_session(self, rec):
+        """Stop a running session: its process group, then whatever escaped it (its token), then record what it
+        cost from Copilot's own event log, since a stopped session never reaches its sessionEnd hook (DR-04)."""
+        self.procs.stop(rec.get("pid"), rec.get("start"), token=rec.get("session_token"))
+        note = record_stopped_session(rec)
+        if note:
+            self.log(f"{rec['repo']}#{rec['number']}: {note}")
+
+    def reconcile(self, rec):
+        repo, number = rec["repo"], rec["number"]
+        issue = self.t.issue(repo, number)
+        labels = [l["name"] if isinstance(l, dict) else l for l in issue.get("labels") or []]
+        running = rec.get("phase") == "running"
+        if issue.get("state") != "open" or self.cfg["label"] not in labels:
+            # desired: no session. Closing the issue or removing afs:worker:local cancels it.
+            if running:
+                self.stop_session(rec)
+            self.release(repo, number, rec["lease"])
+            self.records.drop(rec)
+            self.log(f"{repo}#{number}: cancelled (issue closed or {self.cfg['label']} removed); session stopped")
+            return "cancelled"
+        if rec["lease"] not in labels:
+            if running:
+                self.stop_session(rec)
+            return self.deliver(rec, "stopped", ["the worker's lease label was removed; the session was stopped"])[0]
+        if not running:
+            started = read_json(pathlib.Path(rec["logs"]) / "started.json") if rec.get("logs") else None
+            if started and self.procs.alive(started["pid"], started["start"]):   # launched, then the worker died
+                rec.update(phase="running", pid=started["pid"], start=started["start"])
+                self.records.save(rec)
+            else:
+                return self.launch(rec)
+        if self.procs.alive(rec["pid"], rec["start"]):
+            if rec.get("deadline") and self.clock() >= dt.datetime.fromisoformat(rec["deadline"]):
+                self.stop_session(rec)
+                return self.deliver(rec, "timeout",
+                                    [f"the session exceeded session_minutes ({self.cfg['session_minutes']}); "
+                                     "it was stopped"])[0]
+            expiry = parse_lease(rec["lease"])[1]
+            if expiry - self.clock() <= dt.timedelta(minutes=self.cfg["lease_minutes"] * 2 / 3):
+                old_lease, rec["lease"] = rec["lease"], self.renew(repo, number, rec["lease"])
+                self.records.save(rec)
+                if rec["lease"] != old_lease:
+                    self.log(f"{repo}#{number}: {rec.get('ticket')} lease renewed to {rec['lease']}")
+            if (repo, number) not in self.seen:
+                self.seen.add((repo, number))
+                self.log(f"{repo}#{number}: {rec.get('ticket')} adopted: session pid {rec['pid']} still running")
+            return "running"
+        result = read_json(pathlib.Path(rec["logs"]) / "result.json")
+        outcome = result["outcome"] if result else "lost: it ended without a result (killed or the machine restarted)"
+        if result and result.get("finish"):
+            self.log(f"{repo}#{number}: session finish: {result['finish']}")
+        return self.deliver(rec, outcome)[0]
+
+    def launch(self, rec):
+        root = pathlib.Path(os.path.expanduser(self.cfg["work_root"]))
+        name = f"{rec['ticket']}-{self.clock().strftime('%Y%m%dT%H%M%S')}"
+        ws = root / rec["repo"].replace("/", "__") / name
+        logs = root / "logs" / name
+        logs.mkdir(parents=True, exist_ok=True)
+        prompt = (f"{rec.get('body') or ''}\n\nWork on branch `{rec['branch']}` (base `{rec['base']}`). When done, "
+                  f"push `{rec['branch']}` and open a PR against `{rec['base']}` that names issue #{rec['number']}. "
+                  "Never change issue labels.")
+        command = [part.replace("{agent}", rec.get("role") or "").replace("{log_dir}", str(logs))
+                   .replace("{prompt}", prompt) for part in self.cfg["agent_command"]]
+        if self.cfg["sandbox"] == "sbx":
+            command = ["sbx", "run", "--workspace", str(ws), "--"] + command
+        elif self.cfg["sandbox"] in UNSANDBOXED:
+            # ADR-0088: the dedicated distribution is the boundary (distro), or the operator chose none
+            command = [c for c in command if c != "--sandbox"]
+        rec.update(reach="ports" if self.cfg["sandbox"] in UNSANDBOXED else "sockets")
+        rec.update(workspace=str(ws), logs=str(logs), command=command, clone=self.t.clone_command(rec["repo"], ws),
+                   launched_at=self.clock().isoformat(),
+                   deadline=(d.isoformat() if (d := deadline_for(self.cfg, self.clock())) else None))
+        self.records.save(rec)                            # write-ahead: what is about to run
+        pid, start = self.procs.launch(self.self_cmd + ["_session", str(self.records.path(rec["repo"], rec["number"]))],
+                                       cwd=str(root), log=str(logs / "session.log"))
+        rec.update(phase="running", pid=pid, start=start)
+        self.records.save(rec)
+        self.seen.add((rec["repo"], rec["number"]))
+        self.log(f"{rec['repo']}#{rec['number']}: session for {rec['ticket']} as {rec.get('role')} (pid {pid}); "
+                 f"log {logs / 'session.log'}")
+        return "launched"
+
+    # -- one pass
+    def capacity(self, repo):
+        cap = self.cfg["max_parallel"]
+        prof = self.t.max_parallel_workers(repo)
+        return min(cap, prof) if isinstance(prof, int) and prof > 0 else cap
+
+    def draining(self):
+        return (self.records.root / "draining").exists()
+
+    def release_orphans(self, repo, candidates):
+        """A lease of ours with no session record (the worker died between claiming and recording): release it."""
+        for issue in candidates:
+            labels = [l["name"] for l in issue.get("labels") or []]
+            mine = [n for n in labels if parse_lease(n) and parse_lease(n)[0] == self.me]
+            if mine and not self.records.get(repo, issue["number"]):
+                for name in mine:
+                    self.release(repo, issue["number"], name)
+                self.log(f"{repo}#{issue['number']}: released {', '.join(mine)}: no session holds it")
+
+    def admit(self, repo, candidates):
+        started = []
+        for issue in candidates:
+            held = self.records.all()
+            if len(held) >= self.cfg["max_parallel"] or \
+                    sum(1 for r in held if r["repo"] == repo) >= self.capacity(repo):
+                break
+            if self.records.get(repo, issue["number"]):
+                continue
+            labels = self.reap(repo, issue["number"], [l["name"] for l in issue.get("labels") or []])
+            if any(l in labels for l in (CLAIMED, DELIVERED, HANDOFF)):
+                continue
+            ticket, role, base = parse_ticket(issue.get("body"))
+            if not ticket:
+                self.log(f"{repo}#{issue['number']}: no declared ticket (**Ticket:** or **Role:** ..., ticket); "
+                         "skipped")
+                continue
+            lease = self.claim(repo, issue["number"])
+            if not lease:
+                continue
+            rec = {"repo": repo, "number": issue["number"], "ticket": ticket, "role": role,
+                   "session_token": uuid.uuid4().hex,
+                   "base": base or self.t.default_branch(repo), "branch": f"local/{ticket}", "lease": lease,
+                   "body": issue.get("body") or "", "phase": "claimed"}
+            self.records.save(rec)
+            self.launch(rec)
+            started.append((repo, issue["number"]))
+        return started
+
+    def tick(self, admit=True):
+        """One reconcile pass. Returns the tickets admitted on this pass."""
+        for listed in self.records.all():
+            try:
+                with self.records.locked(listed) as rec:
+                    if rec:                               # an operator command may have ended it meanwhile
+                        self.reconcile(rec)
+            except Exception as e:  # noqa: BLE001 (the next pass retries; one record never stops the others)
+                self.log(f"{listed.get('repo')}#{listed.get('number')}: reconcile failed, retrying next pass: {e}")
+        started = []
+        for repo in self.cfg["targets"]:
+            try:
+                if self.cfg.get("only_issue"):           # a self-hosted runner job works the one issue it was given
+                    # read directly: the label listing lags a label added seconds before (DR-09 retest: the job
+                    # started by hand labelled the issue, then listed by label and found nothing)
+                    one = self.t.issue(repo, self.cfg["only_issue"]) or {}
+                    names = [l["name"] if isinstance(l, dict) else l for l in one.get("labels") or []]
+                    candidates = [one] if one.get("state") == "open" and "pull_request" not in one \
+                        and self.cfg["label"] in names else []
+                else:
+                    candidates = (self.t.candidates(repo, self.cfg["label"]) if self.cfg["label"] != LOCAL
+                                  else self.t.candidates(repo))
+                self.release_orphans(repo, candidates)
+                self.sweep(repo)
+                if admit and not self.draining():
+                    started += self.admit(repo, candidates)
+            except Exception as e:  # noqa: BLE001
+                self.log(f"{repo}: pass failed, retrying next pass: {e}")
+        return started
+
+    def once(self):
+        """Admit what fits once, then reconcile until every session has ended.
+
+        A self-hosted runner's job (`--issue`) hands its session off when the job is cancelled: the runner signals
+        the step (SIGINT, then SIGTERM), then kills every process the job started. Without this the ticket stayed
+        claimed with a live lease, and the stopped session's cost was never recorded (DR-10)."""
+        if not self.cfg.get("only_issue"):
+            return self._once()
+        previous = {s: signal.signal(s, _cancelled) for s in (signal.SIGINT, signal.SIGTERM)}
+        try:
+            return self._once()
+        except Cancelled as c:
+            for s in previous:
+                signal.signal(s, signal.SIG_IGN)          # a second signal mustn't cut the handoff short
+            stopped = self.abort(reason=f"the runner's job was cancelled ({c})")
+            self.log(f"cancelled ({c}): handed off {', '.join(r['ticket'] for r in stopped) or 'nothing'}")
+            raise SystemExit(130)
+        finally:
+            for s, h in previous.items():
+                signal.signal(s, h)
+
+    def _once(self):
+        started = self.tick(admit=True)
+        while self.records.all():
+            self.sleep(min(self.cfg["interval"], 15))
+            self.tick(admit=False)
+        return started
+
+    def why_not(self, repo, number):
+        """Why `once --issue` started nothing for this issue (DR-09: a run started by hand for an issue without the
+        label found no candidate and ended green, having done nothing)."""
+        issue = self.t.issue(repo, number) or {}
+        labels = [l["name"] for l in issue.get("labels") or []]
+        if "pull_request" in issue:
+            return "it is a pull request, not a ticket"
+        if issue.get("state") != "open":
+            return "it is closed"
+        if self.cfg["label"] != LOCAL and self.cfg["label"] not in labels:
+            return f"it doesn't have the label `{self.cfg['label']}`"
+        for label, what in ((DELIVERED, "already delivered"), (HANDOFF, "handed off"), (CLAIMED, "claimed")):
+            if label in labels:
+                return f"it is {what} (`{label}`): remove that label to work it again"
+        if not parse_ticket(issue.get("body"))[0]:
+            return "its body declares no ticket (**Ticket:** or **Role:** ..., ticket)"
+        return "another worker claimed it first, or this worker is full (see the lines above)"
+
+    def run(self):
+        while True:
+            self.tick()
+            if self.draining() and not self.records.all():
+                (self.records.root / "draining").unlink(missing_ok=True)
+                self.log("drained: no sessions left; stopping")
+                return 0
+            self.sleep(self.cfg["interval"])
+
+    def abort(self, which=None, reason="stopped by the operator"):
+        """Stop sessions now and hand their tickets off: the one `which` names, or every session."""
+        targets = [self.records.find(which)] if which else self.records.all()
+        stopped = []
+        for listed in targets:
+            with self.records.locked(listed) as rec:
+                if not rec:
+                    continue
+                if rec.get("phase") == "running":
+                    self.stop_session(rec)
+                self.release(rec["repo"], rec["number"], rec["lease"], HANDOFF, [reason])
+                self.records.drop(rec)
+                stopped.append(rec)
+        return stopped
+
+
+class Cancelled(BaseException):
+    """A runner job's cancel signal (BaseException, so the passes' `except Exception` don't swallow it)."""
+
+
+def _cancelled(signum, _frame):
+    raise Cancelled(signal.Signals(signum).name)
+
+
+def loop_log(path=None):
+    """For operator commands (`stop --session`): print, and add the line to the loop's log too, so worker.log
+    tells the whole story (the wrapper passes it as AFS_WORKER_LOG)."""
+    path = path or os.environ.get("AFS_WORKER_LOG")
+
+    def log(message):
+        line = f"{now().strftime('%Y-%m-%dT%H:%M:%SZ')} {message}"
+        print(line, flush=True)
+        if path:
+            try:
+                with open(os.path.expanduser(path), "a", encoding="utf-8") as f:
+                    f.write(line + "\n")
+            except OSError:
+                pass
+    return log
+
+
+def remove_tree(path):
+    """Delete a session folder, read-only parts included: afs-source-copy leaves `.source` read-only (ADR-0090), and
+    shutil.rmtree can't unlink a file in a folder without write permission. Returns True when the folder is gone."""
+    def writable(func, target, _exc):
+        parent = os.path.dirname(target)
+        for t in (parent, target):
+            try:
+                os.chmod(t, os.stat(t).st_mode | stat.S_IWUSR | stat.S_IXUSR | stat.S_IRUSR)
+            except OSError:
+                pass
+        func(target)
+    try:
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(path, onexc=writable)
+        else:
+            shutil.rmtree(path, onerror=writable)
+    except OSError:
+        pass
+    return not os.path.lexists(path)
+
+
+OWN_RECORDS = (".migration/costs/", ".migration/evidence/finish-check/")   # the hooks' records, rewritten at stop
+
+
+def unsaved_work(ws):
+    """What a session clone holds that no remote has: commits no remote branch has (after pruning branches deleted
+    on GitHub) and uncommitted files other than the hooks' records. [] when it holds nothing; a folder that isn't a
+    git clone holds nothing. A failed fetch keeps the clone: it can't be checked (WSL, 2026-12-20)."""
+    if not (pathlib.Path(ws) / ".git").exists():
+        return []
+    git = lambda *a: subprocess.run(["git", "-C", str(ws), *a], capture_output=True, text=True)
+    if git("remote").stdout.strip() and git("fetch", "-q", "--prune", "origin").returncode:
+        return ["couldn't fetch from origin to check what is pushed"]
+    r = git("log", "--format=%h %s", "HEAD", "--not", "--remotes")
+    out = r.stdout.splitlines() if r.returncode == 0 else []
+    dirty = [l[3:].strip().strip('"') for l in git("status", "--porcelain", "--untracked-files=all").stdout.splitlines()
+             if l.strip()]
+    dirty = [f for f in dirty if not f.startswith(OWN_RECORDS)]
+    if dirty:
+        out.append(f"{len(dirty)} uncommitted file(s), e.g. {', '.join(dirty[:3])}")
+    return out
+
+
+def clean(cfg, days, records=None, now_ts=None, force=False):
+    """Remove session clones under <work_root> that no held session uses and that are older than `days` days;
+    logs stay. A clone holding work no remote has (unsaved_work) is kept unless `force`: it can hold the only copy
+    of a handed-off session's work (WSL, 2026-12-20). Returns (removed, kept: {folder: [what it holds]})."""
+    root = pathlib.Path(os.path.expanduser(cfg["work_root"]))
+    held = {str(pathlib.Path(r["workspace"])) for r in (records or Records(cfg["state_dir"])).all()
+            if r.get("workspace")}
+    cutoff = (now_ts if now_ts is not None else time.time()) - days * 86400
+    removed, kept = [], {}
+    for repo_dir in sorted(root.iterdir()) if root.is_dir() else []:
+        if not repo_dir.is_dir() or repo_dir.name == "logs":
+            continue
+        for ws in sorted(repo_dir.iterdir()):
+            if ws.is_dir() and str(ws) not in held and ws.stat().st_mtime < cutoff:
+                commits = [] if force else unsaved_work(ws)
+                if commits:
+                    kept[str(ws)] = commits
+                elif remove_tree(ws):
+                    removed.append(str(ws))
+    return removed, kept
+
+
+def session_log(cfg, which):
+    """The session.log of the session `which` names, as `stop --session` names it: a held session's own log, or
+    for a ticket that's no longer held, its newest session folder under <work_root>/logs."""
+    try:
+        rec = Records(cfg["state_dir"]).find(which)
+        if rec.get("logs"):
+            return str(pathlib.Path(rec["logs"]) / "session.log")
+    except ValueError as held:
+        ticket = str(which).strip()
+        root = pathlib.Path(os.path.expanduser(cfg["work_root"])) / "logs"
+        past = sorted((d for d in root.glob(f"{ticket}-*") if d.is_dir()), key=lambda d: d.name) if root.is_dir() else []
+        if past:
+            return str(past[-1] / "session.log")
+        raise held
+    raise ValueError(f"session {which!r} has no log folder yet")
+
+
+def active_logs(cfg):
+    """One line per held session with its log, for `logs` with no session."""
+    return [f"{r.get('ticket')} ({r['repo']}#{r['number']}): {pathlib.Path(r['logs']) / 'session.log'}"
+            for r in Records(cfg["state_dir"]).all() if r.get("logs")]
+
+
+def load_config(path):
+    p = pathlib.Path(os.path.expanduser(path))
+    cfg = dict(DEFAULTS)
+    cfg.update(yaml.safe_load(p.read_text(encoding="utf-8")) or {} if p.exists() else {})
+    return cfg
+
+
+# ---- configure ------------------------------------------------------------------------------------------------
+
+TARGET = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+
+
+def default_worker_id(hostname=None):
+    """This machine's hostname, lowercased and made a valid worker id: DESKTOP-AB12CD_Vinny -> desktop-ab12cd-vinny."""
+    h = re.sub(r"[^a-z0-9-]+", "-", (hostname if hostname is not None else socket.gethostname()).lower())
+    h = re.sub(r"-+", "-", h).strip("-")[:20].rstrip("-")
+    return h or "afs-worker"
+
+
+def _int(low):
+    def check(text):
+        try:
+            v = int(str(text).strip())
+        except ValueError:
+            raise ValueError(f"a whole number of at least {low}") from None
+        if v < low:
+            raise ValueError(f"a whole number of at least {low}")
+        return v
+    return check
+
+
+def _worker_id(text):
+    v = str(text).strip()
+    if not WORKER_ID.match(v):
+        raise ValueError("1-20 characters of a-z, 0-9 and - (it appears in lease labels)")
+    return v
+
+
+def _targets(value):
+    items = value if isinstance(value, list) else [t for t in str(value).replace(" ", "").split(",") if t]
+    bad = [t for t in items if not TARGET.match(t)]
+    if bad:
+        raise ValueError(f"OWNER/REPO, comma-separated ({', '.join(bad)} isn't)")
+    return items
+
+
+def _sandbox(text):
+    v = str(text).strip()
+    if v not in ("copilot", "distro", "none", "sbx"):
+        raise ValueError("copilot (Copilot CLI's local sandbox), distro (a WSL distribution kept for the worker, "
+                         "ADR-0088), none (unsandboxed, your choice) or sbx (Docker Sandboxes)")
+    return v
+
+
+UNLIMITED = "unlimited"
+
+
+def _session_minutes(text):
+    """Minutes (at least 5), or `unlimited` (also `0` or `none`): the session runs until it ends by itself."""
+    v = str(text).strip().lower()
+    if v in (UNLIMITED, "none", "0"):
+        return UNLIMITED
+    try:
+        return _int(5)(v)
+    except ValueError:
+        raise ValueError("a whole number of minutes of at least 5, or unlimited") from None
+
+
+def deadline_for(cfg, start):
+    """When a session started at `start` must stop, or None when sessions are unlimited."""
+    limit = _session_minutes(cfg["session_minutes"])
+    return None if limit == UNLIMITED else start + dt.timedelta(minutes=limit)
+
+
+def _path(text):
+    v = str(text).strip()
+    if not v:
+        raise ValueError("a folder path")
+    return v
+
+
+# key, prompt, parse, comment. Each is a setup option --<key with dashes> (targets: --target, repeatable).
+SETTINGS = [
+    ("worker_id", "Worker ID", _worker_id, "[a-z0-9-], at most 20 characters; it appears in lease labels"),
+    ("targets", "Target repositories (OWNER/REPO, comma-separated)", _targets, "repositories whose tickets it works"),
+    ("work_root", "Work folder", _path, "a fresh clone per session; session logs in <work_root>/logs"),
+    ("max_parallel", "Most sessions at once", _int(1), "also capped by each target's concurrency.max_parallel_workers"),
+    ("interval", "Seconds between polls", _int(10), "how often it looks for tickets"),
+    ("lease_minutes", "Lease minutes", _int(6), "a claim lapses this long after its last renewal"),
+    ("session_minutes", "Session time limit (minutes, or unlimited)", _session_minutes,
+     "a longer session is stopped and handed off; unlimited: it runs until it ends"),
+    ("sandbox", "Sandbox (copilot, distro, none or sbx)", _sandbox,
+     "copilot (Copilot CLI's local sandbox) | distro (a WSL distribution kept for the worker) | none (unsandboxed) | "
+     "sbx (Docker Sandboxes)"),
+]
+
+
+def show(value):
+    return ", ".join(value) if isinstance(value, list) else str(value)
+
+
+def configure(path, given, interactive, ask=None, say=None, hostname=None):
+    """Settle every setting: a given value wins; otherwise ask (Enter keeps the value in brackets) or, unattended,
+    keep the configured value or the default. Writes the config and returns it."""
+    p = pathlib.Path(os.path.expanduser(path))
+    current = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) if p.exists() else {}
+    defaults = dict(DEFAULTS, worker_id=default_worker_id(hostname), targets=[])
+    ask = ask or (lambda q: (sys.stderr.write(q), sys.stderr.flush(), sys.stdin.readline())[2])
+    say = say or (lambda m: print(m, file=sys.stderr))
+    out = {}
+    for key, prompt, parse, _ in SETTINGS:
+        fallback = current.get(key, defaults[key])
+        if given.get(key) is not None:
+            try:
+                out[key] = parse(given[key])
+            except ValueError as e:
+                raise SystemExit(f"afs-worker: --{key.replace('_', '-')}: use {e}")
+            continue
+        if not interactive:
+            try:
+                out[key] = parse(fallback)
+            except ValueError as e:
+                raise SystemExit(f"afs-worker: {key} in {p} is {fallback!r}; use {e}, or pass --{key.replace('_', '-')}")
+            continue
+        while True:
+            answer = (ask(f"{prompt} [{show(fallback) or 'none'}]: ") or "").strip()
+            try:
+                out[key] = parse(answer) if answer else parse(fallback)
+                break
+            except ValueError as e:
+                say(f"  use {e}")
+    if "agent_command" in current:
+        out["agent_command"] = current["agent_command"]
+    lines = ["# AFS local worker config (ADR-0080), written by `afs-worker setup`; rerun it to change a setting."]
+    for key, _, _, comment in SETTINGS:
+        lines.append(f"{key}: {json.dumps(out[key])}  # {comment}")
+    if "agent_command" in out:
+        lines.append("agent_command: " + json.dumps(out["agent_command"]))
+    else:
+        lines.append("# agent_command: unset, so the documented default runs:")
+        lines.append("#   copilot --sandbox --agent={agent} --allow-all-tools --no-ask-user --log-dir={log_dir} -p {prompt}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp.chmod(0o600)
+    tmp.replace(p)
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=["check", "once", "run", "configure", "status", "drain", "abort", "session-log",
+                                    "clean", "_session"])
+    ap.add_argument("--days", type=float, default=7, help="clean: remove clones older than this many days")
+    ap.add_argument("--force", action="store_true", help="clean: remove clones with unpushed commits too")
+    ap.add_argument("--label", help=f"once/run: work tickets with this label instead of {LOCAL} "
+                                    "(a self-hosted runner: afs:worker:self-hosted, ADR-0099)")
+    ap.add_argument("--issue", type=int, help="once: work only this issue number")
+    ap.add_argument("record", nargs="?", help=argparse.SUPPRESS)
+    ap.add_argument("--config", default="~/.afs-worker/config.yaml")
+    opts = ap.add_argument_group("configure", "each setting; a missing one is asked for, or unattended keeps "
+                                              "its configured value or the default")
+    for key, prompt, _, _ in SETTINGS:
+        if key == "targets":
+            opts.add_argument("--target", dest="targets", action="append", metavar="OWNER/REPO",
+                              help="a target repository (repeat for more)")
+        else:
+            opts.add_argument(f"--{key.replace('_', '-')}", dest=key, metavar="VALUE", help=prompt)
+    mode = opts.add_mutually_exclusive_group()
+    mode.add_argument("--unattended", action="store_true", help="never prompt")
+    mode.add_argument("--interactive", action="store_true", help="prompt even when stdin isn't a terminal")
+    a = ap.parse_args(argv)
+    if a.cmd == "_session":                       # the session process the controller launches
+        return run_session(a.record)
+    given = {key: getattr(a, key) for key, *_ in SETTINGS}
+    if a.cmd == "configure":
+        interactive = a.interactive or (not a.unattended and sys.stdin.isatty())
+        cfg = configure(a.config, given, interactive)
+        for key, *_ in SETTINGS:
+            print(f"{key}: {show(cfg[key]) or 'none'}")
+        if not cfg["targets"]:
+            print("note: no targets yet; rerun afs-worker setup --target OWNER/REPO", file=sys.stderr)
+        return 0
+    if any(v is not None for v in given.values()) or a.unattended or a.interactive:
+        ap.error("setting options go with configure (or afs-worker setup)")
+    cfg = load_config(a.config)
+    cfg.setdefault("state_dir", str(pathlib.Path(os.path.expanduser(a.config)).parent / "sessions"))
+    if a.cmd == "status":
+        return status(cfg)
+    if a.cmd == "drain":
+        root = pathlib.Path(cfg["state_dir"])
+        root.mkdir(parents=True, exist_ok=True)
+        (root / "draining").touch()
+        print("draining: no new claims; the running worker stops once its sessions end")
+        return 0
+    if a.cmd == "clean":
+        gone, kept = clean(cfg, a.days, force=a.force)
+        print(f"removed {len(gone)} clone(s) older than {a.days:g} day(s)" + "".join(f"\n  {g}" for g in gone))
+        for ws, commits in kept.items():
+            print(f"kept {ws}: it holds work no remote has" + "".join(f"\n    {c}" for c in commits[:6]))
+        if kept:
+            print("push or copy that work first, or run `afs-worker clean --force` to remove these clones too")
+        return 0
+    if a.cmd == "session-log":
+        try:
+            if a.record:
+                print(session_log(cfg, a.record))
+            else:
+                for line in active_logs(cfg):
+                    print(line)
+        except ValueError as e:
+            print(f"afs-worker: {e}", file=sys.stderr)
+            return 1
+        return 0
+    if a.cmd == "abort":
+        try:
+            stopped = Worker(cfg, log=loop_log()).abort(a.record)
+        except ValueError as e:
+            print(f"afs-worker: {e}", file=sys.stderr)
+            return 1
+        for r in stopped:
+            print(f"stopped {r['ticket']} ({r['repo']}#{r['number']}); handed off")
+        return 0
+    problems = preflight(cfg)
+    for p in problems:
+        print(f"afs-worker: {p}", file=sys.stderr)
+    if cfg.get("sandbox") == "none":
+        print("afs-worker: warning: sandbox: none: agents run unsandboxed with this user's full rights, and nothing "
+              "checks what they can reach (ADR-0088)", file=sys.stderr)
+    print(f"AFS-RESULT gate=worker-preflight worker={cfg.get('worker_id')} problems={len(problems)}")
+    if problems or a.cmd == "check":
+        return 1 if problems else 0
+    if a.label:
+        cfg["label"] = a.label
+    if a.issue:
+        cfg["only_issue"] = a.issue
+    w = Worker(cfg)
+    if a.cmd == "once":
+        started = w.once()
+        if a.issue and not started:
+            for repo in cfg["targets"]:
+                print(f"afs-worker: {repo}#{a.issue}: not worked: {w.why_not(repo, a.issue)}", file=sys.stderr)
+            return 1
+        return 0
+    return w.run()
+
+
+def status(cfg, procs=None):
+    procs = procs or Procs()
+    recs = Records(cfg["state_dir"]).all()
+    draining = (pathlib.Path(cfg["state_dir"]) / "draining").exists()
+    print(f"sessions: {len(recs)} of {cfg['max_parallel']}" + (" (draining)" if draining else ""))
+    for r in recs:
+        alive = r.get("phase") == "running" and procs.alive(r.get("pid"), r.get("start"))
+        lease = parse_lease(r.get("lease") or "")
+        print(f"  {r['repo']}#{r['number']} {r['ticket']} as {r.get('role')}: "
+              f"{'running pid ' + str(r['pid']) if alive else r.get('phase')}"
+              f"; lease to {lease[1].strftime('%H:%MZ') if lease else '?'}; deadline {r.get('deadline') or 'none'}"
+              f"; log {r.get('logs', '?')}")
+    return 0
+
+
+if __name__ == "__main__":
+    import afs_trace
+    afs_trace.run(main)

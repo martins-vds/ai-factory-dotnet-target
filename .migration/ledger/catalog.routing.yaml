@@ -8,12 +8,18 @@ source:
 boundary: "MVC default route maps the site root to Books/Index and dispatches controller/action/id URLs, including book list and details."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-status: pending
+target:
+  components:
+    - src/BookCatalog.Functions/BooksFunctions.cs::ListBooks
+    - src/BookCatalog.Functions/BooksFunctions.cs::GetBook
+status: in-progress
 verification: spec-derived
 characterization_tier: C
 evidence:
   - .migration/evidence/bookcatalog-read/characterization.md
-notes: "The approved target routes are GET /api/books and GET /api/books/{id:int} (#15); the six recorded legacy requests are replayed to these routes with when.replay.as."
+  - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::ReadFunctions_RequireFunctionAuthorization
+  - .migration/evidence/runs/BCR-102.md
+notes: "The approved target routes are GET /api/books and GET /api/books/{id:int} (#15); the six recorded legacy requests are replayed to these routes with when.replay.as. This entry remains in progress because the legacy default route and the remaining write routes are outside BCR-102."
 rules:
   - id: list-route
     kind: interface

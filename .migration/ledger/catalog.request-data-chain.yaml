@@ -8,6 +8,17 @@ source:
 boundary: "BooksController directly constructs ApplicationDbContext; its actions query DbSet<Book>, and Dispose releases the context."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-status: pending
-verification: pending
+target:
+  components:
+    - src/BookCatalog.Functions/BooksFunctions.cs::BooksFunctions
+    - src/BookCatalog.Functions/BookQueries.cs::BookQueries
+    - src/BookCatalog.Functions/BookCatalogDbContext.cs::BookCatalogDbContext
+status: in-progress
+verification: spec-derived
+characterization_tier: C
+evidence:
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_ExcludesInactiveBooks
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::FindAsync_IncludesInactiveAndReturnsNullForMissing
+  - .migration/evidence/runs/BCR-102.md
+no_rules: "This entry records dependency/data-flow structure only; observable list and detail rules are recorded under books.list and books.details."
 notes: "Graph/import/config enrichment chain: MVC route → BooksController → ApplicationDbContext (BookCatalogContext from Web.config) → Books DbSet/table → Book. The source has no separate service or repository node."

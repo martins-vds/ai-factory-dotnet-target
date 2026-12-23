@@ -10,6 +10,21 @@ boundary: "Application_Start creates the data directory, initializes and checks 
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
 quirks: ["martins-vds/ai-factory-dotnet-target#18"]
-status: pending
-verification: pending
-notes: "Related wiring: Global.asax calls FilterConfig.RegisterGlobalFilters (HandleErrorAttribute) and RouteConfig.RegisterRoutes; the target is Azure Functions isolated worker, whose startup/data lifecycle must be assessed separately."
+target:
+  components:
+    - src/BookCatalog.Functions/Program.cs
+    - src/BookCatalog.Functions/host.json
+status: in-progress
+verification: spec-derived
+characterization_tier: C
+evidence:
+  - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::ReadFunctions_RequireFunctionAuthorization
+  - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs::HostStartup_DoesNotCreateSchemaOrSeed
+  - .migration/evidence/runs/BCR-102.md
+rules:
+  - id: no-startup-schema-or-seed
+    rule: "Cold-starting the Functions host does not create, drop, or seed the SQL database."
+    source: "Operator acceptance criterion, martins-vds/ai-factory-dotnet-target#35"
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#18"
+notes: "Related legacy wiring: Global.asax calls FilterConfig.RegisterGlobalFilters (HandleErrorAttribute) and RouteConfig.RegisterRoutes. The read-only Functions host is wired in BCR-102; this entry remains in progress because MVC filters, write routes, and production data lifecycle remain outside this ticket."

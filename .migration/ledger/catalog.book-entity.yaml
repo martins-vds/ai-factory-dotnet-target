@@ -14,9 +14,15 @@ characterization_tier: C
 evidence:
   - .migration/evidence/bookcatalog-read/characterization.md
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Imported_record_keeps_identity_nulls_and_full_creation_timestamp_when_edited"
+  - tests/BookCatalog.Functions.Tests/ResetRunnerTests.cs::Reset_DefaultState_LoadsExactFixture
+  - .migration/evidence/runs/BCR-102.md
 quirks:
   - "martins-vds/ai-factory-dotnet-target#23"
-notes: "Read JSON field names, explicit nulls, and CreatedDate representation are decided in #23. The deterministic target read fixture and its explicit ids are documented in .migration/evidence/bookcatalog-read/characterization.md; they are not legacy identity guarantees."
+target:
+  components:
+    - src/BookCatalog.Functions/Book.cs::Book
+    - src/BookCatalog.Functions/BookCatalogDbContext.cs::BookCatalogDbContext
+notes: "Read JSON field names, explicit nulls, and CreatedDate representation are decided in #23. The deterministic target read fixture and its explicit ids are documented in .migration/evidence/bookcatalog-read/characterization.md; they are not legacy identity guarantees. This entry remains in progress: BCR-102 carries the read entity shape only, not the legacy write validation/default rules below; writable capabilities are outside this ticket."
 rules:
   - id: title-required-max-length
     rule: "Title is required and is limited to 200 characters."

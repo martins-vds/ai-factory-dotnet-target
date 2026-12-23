@@ -9,7 +9,11 @@ source:
 boundary: "GET /api/books/{id:int} returns JSON for the matching book or 404 when no book exists."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-status: pending
+target:
+  components:
+    - src/BookCatalog.Functions/BooksFunctions.cs::GetBook
+    - src/BookCatalog.Functions/BookQueries.cs::FindAsync
+status: migrated
 verification: characterized
 characterization_tier: A
 evidence:
@@ -17,6 +21,9 @@ evidence:
   - .migration/characterization/bookcatalog-read.json
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Missing_records_return_404"
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Imported_record_keeps_identity_nulls_and_full_creation_timestamp_when_edited"
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::FindAsync_IncludesInactiveAndReturnsNullForMissing
+  - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::GetBook_MissingId_ReturnsNotFound
+  - .migration/evidence/runs/BCR-102.md
 quirks:
   - "martins-vds/ai-factory-dotnet-target#17"
   - "martins-vds/ai-factory-dotnet-target#23"

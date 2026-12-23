@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BookCatalog.Functions/BookCatalog.Functions.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BookCatalog.Functions.Tests/BookCatalog.Functions.Tests.csproj" />
+    <Project Path="tests/BookCatalog.SpecReset/BookCatalog.SpecReset.csproj" />
+  </Folder>
+</Solution>

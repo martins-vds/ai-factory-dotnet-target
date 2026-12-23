@@ -1,0 +1,87 @@
+[
+  {
+    "at": "2026-12-23T16:31:41Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5356,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/bookcatalog-read/books-list.yaml",
+      ".migration/spec/bookcatalog-read/books-details.yaml",
+      ".migration/characterization/requests/",
+      ".migration/evidence/bookcatalog-read/characterization.md",
+      ".migration/ledger/books.list.yaml",
+      ".migration/ledger/books.details.yaml"
+    ],
+    "enabled": false,
+    "ticket": "28",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/28.md",
+      ".migration/handoffs/28.md",
+      ".migration/returns/28.afs-characterizer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
+  },
+  {
+    "at": "2026-12-23T16:37:22Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 14267,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/bookcatalog-read/books-list.yaml",
+      ".migration/spec/bookcatalog-read/books-details.yaml",
+      ".migration/characterization/requests/",
+      ".migration/evidence/bookcatalog-read/characterization.md",
+      ".migration/ledger/books.list.yaml",
+      ".migration/ledger/books.details.yaml"
+    ],
+    "enabled": false,
+    "ticket": "28",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/requests/bookcatalog-read.yaml",
+      ".migration/costs/cc528278-e421-4632-9900-e7968e9900fd.json",
+      ".migration/evidence/bookcatalog-read/characterization.md",
+      ".migration/evidence/runs/28.md",
+      ".migration/handoffs/28.md",
+      ".migration/ledger/books.details.yaml",
+      ".migration/ledger/books.list.yaml",
+      ".migration/returns/28.afs-characterizer.yaml",
+      ".migration/spec/bookcatalog-read/books-details.yaml",
+      ".migration/spec/bookcatalog-read/books-list.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
+  }
+]

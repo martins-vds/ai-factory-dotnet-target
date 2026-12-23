@@ -1,0 +1,27 @@
+role: afs-planner
+ticket: PLAN-BOOKS-01
+issue: martins-vds/ai-factory-dotnet-target#15
+handoff: .migration/handoffs/PLAN-BOOKS-01.md
+plan: .migration/plan/bookcatalog-read.md
+slices:
+  - name: bookcatalog-read
+    anchor: "GET /Books/Index and GET /Books/Details/{id}"
+    tickets: 2
+    blocked_by: []
+design_tickets: []
+data_slices: []
+unmapped_capabilities:
+  - "Write validation/defaults on catalog.book-entity: proposed deferral to write slice."
+  - "Non-read catalog.routing: proposed deferral with UI and write flows."
+  - "Production data fate for catalog.localdb and catalog.sample-seed-data: proposed deferral pending data strategy."
+  - "Non-read catalog.startup-wiring and catalog.startup.schema-initialization: proposed deferral pending #18."
+  - "books.list.user-agent and books.list.last-updated: proposed UI deferral pending #17 and #19."
+  - "application.errors: proposed deferral pending characterization and human decision."
+  - "books.list.screen, books.details.screen, books.shared-layout: UI excluded by #15."
+  - "books.create, books.edit, books.delete and their screens: write flows excluded by #15."
+open_questions:
+  - "Approve the slice and land PRs #21 and #22 before dispatch?"
+  - "Resolve #23 JSON representation and #24 title collation and ties."
+  - "Resolve #17 User-Agent, #19 timestamp, and #18 production startup behavior."
+  - "Approve shared-capability remainders and deferrals; is a separate production data migration required?"
+  - "Provide real SQL Server and Functions host; how will per-case empty-list fixtures and tier-C/recording limitations be resolved?"

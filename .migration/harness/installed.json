@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "27c981432b1507ce1819250db8033ce3e2e44111",
-  "installed_at": "2026-12-23T18:35:48Z",
+  "harness_commit": "fb0b25081f2a18c4889a7ba19d1ead5cacbf9eda",
+  "installed_at": "2026-12-23T19:37:28Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -994,7 +994,7 @@
         ".migration/harness/tools/afs_serve.py": "17f8914e7163198fa2edc18eeb1431d688253acb2e561d6f9b2c8b33be0ebe55",
         ".migration/harness/tools/afs_sockets.py": "d9f8a91654e9cb3634e07f435451466a6489322ece837a2113f574f6a5182044",
         ".migration/harness/tools/afs_spec_django.py": "29972361059692ad2c51ac4fba8d60f1ada550883f435020dd24f604b837e85f",
-        ".migration/harness/tools/afs_spec_http.py": "cddb1bd7e113ac89364e3b2658cc5915ad3877dfc704affb7ce15a854bf12174",
+        ".migration/harness/tools/afs_spec_http.py": "ddbe4166f28a43f0871479f05a510a9222ecb21c329039572611c4b6dd556930",
         ".migration/harness/tools/afs_spec_stub.py": "b9e788ef150c73c67df897f7145bbc63c2210fb4e9244db4b0a5574d7afced10",
         ".migration/harness/tools/afs_trace.py": "68e27fa4ffc01cd1f423f0120935c342d91479db3ccfd7b6f0cc4da4276110bf",
         ".migration/harness/tools/check_dispatch_paths.py": "6bcd83a896825f9f81c9418577050b03f0a083466b82e8b81c59f8848822b43f",
@@ -1055,7 +1055,7 @@
         ".migration/harness/schemas/capabilities.schema.json": "efe9321f5cc5183b31ac9c153be3398f19f77d94cf9ea6cfb1e9d771047e5923",
         ".migration/harness/schemas/ledger-entry.schema.json": "a7db1d30bc9cd2bfb805318a88b73cd43296ae1d0ae56604ba17bbdf99c474f6",
         ".migration/harness/schemas/plan-tickets.schema.json": "3b7b8259a0c7900120767349d536ff70c5179a0a171fadb4bf7b85fde1155e67",
-        ".migration/harness/schemas/profile.schema.json": "c9a030798da75b58dd5039f499f49f331c188a826077b31ffd9e3d7391ec6adb",
+        ".migration/harness/schemas/profile.schema.json": "3879e6e6fe24fba542df1bd91bd97661aab5bc0b92754873b6bbffcd2137b023",
         ".migration/harness/schemas/return.schema.json": "ff1fe532e773865fdcae5ab0f321b26376802567270d4753f5e01e22e85b7d21",
         ".migration/harness/schemas/slice.schema.json": "4697d465a8e85177184f1699af4d7a290e15922e9e92e799cc68ba96da2db706",
         ".migration/harness/schemas/spec.schema.json": "b00de0f040146733f44dbefc24fff1d1bb7dd30eb6c235e75ffcbd8d35c6826e"

@@ -59,7 +59,9 @@ public class BookQueriesTests
         await database.Db.SaveChangesAsync();
         var queries = new BookQueries(database.Db);
 
-        Assert.Equal("Hidden", (await queries.FindAsync(hidden.Id))?.Title);
+        var found = await queries.FindAsync(hidden.Id);
+        Assert.Equal(hidden.Id, found?.Id);
+        Assert.False(found?.IsActive);
         Assert.Null(await queries.FindAsync(int.MaxValue));
     }
 }

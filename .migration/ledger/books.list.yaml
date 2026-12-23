@@ -14,13 +14,22 @@ quirks:
   - "martins-vds/ai-factory-dotnet-target#19"
   - "martins-vds/ai-factory-dotnet-target#23"
   - "martins-vds/ai-factory-dotnet-target#24"
-status: in-progress
+target:
+  components:
+    - src/BookCatalog.Functions/BooksFunctions.cs::ListBooks
+    - src/BookCatalog.Functions/BookQueries.cs::ListAsync
+status: migrated
 verification: characterized
 characterization_tier: A
 evidence:
   - .migration/evidence/bookcatalog-read/characterization.md
   - .migration/characterization/bookcatalog-read.json
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Index_filters_inactive_books_sorts_titles_and_shows_user_agent"
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_ExcludesInactiveBooks
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_NoActiveBooks_ReturnsEmpty
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_OrdersBySqlCollationThenId
+  - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs::GetBooks_NoActiveBooks_Returns200AndEmptyJsonArray
+  - .migration/evidence/runs/BCR-102.md
 rules:
   - id: active-only
     rule: "Exclude books whose IsActive value is false."

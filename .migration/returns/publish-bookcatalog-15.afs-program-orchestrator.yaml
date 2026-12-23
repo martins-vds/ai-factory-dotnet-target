@@ -1,0 +1,11 @@
+role: afs-program-orchestrator
+ticket: publish-bookcatalog-15
+issue: martins-vds/ai-factory-dotnet-target#15
+phase: 5
+decisions:
+  - "martins-vds/ai-factory-dotnet-target#15: publish the approved slice plan without dispatch."
+dispatched: []
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#33: operator controls dispatch and slice acceptance."
+next_step: "Review the epic linkage PR; the operator dispatches the child tickets."
+pr: martins-vds/ai-factory-dotnet-target#36

@@ -9,4 +9,4 @@ dispatched: []
 awaiting_human:
   - "martins-vds/ai-factory-dotnet-target#15: review the rebuilt slice plan."
 next_step: "Obtain plan approval before publishing worker tickets."
-pr: null
+pr: martins-vds/ai-factory-dotnet-target#31

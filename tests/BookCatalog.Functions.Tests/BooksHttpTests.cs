@@ -8,6 +8,44 @@ namespace BookCatalog.Functions.Tests;
 public class BooksHttpTests
 {
     [Fact]
+    public async Task HostStartup_DoesNotCreateSchemaOrSeed()
+    {
+        var baseConnection = Environment.GetEnvironmentVariable("ConnectionStrings__BookCatalog")
+            ?? throw new InvalidOperationException("ConnectionStrings__BookCatalog is required.");
+        var target = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(baseConnection);
+        BookCatalog.SpecReset.ResetSafety.ValidateConnection(baseConnection);
+        var databaseName = $"BookCatalog{Guid.NewGuid():N}Spec";
+        target.InitialCatalog = databaseName;
+        var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+
+        var start = CreateHostStartInfo(port, target.ConnectionString);
+        using var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
+        host.BeginOutputReadLine();
+        host.BeginErrorReadLine();
+        try
+        {
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
+            await WaitForHostAsync(host, client, port);
+
+            var admin = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(baseConnection) { InitialCatalog = "master" };
+            await using var connection = new Microsoft.Data.SqlClient.SqlConnection(admin.ConnectionString);
+            await connection.OpenAsync();
+            await using var command = connection.CreateCommand();
+            command.CommandText = "SELECT COUNT(*) FROM sys.databases WHERE name = @name";
+            command.Parameters.AddWithValue("@name", databaseName);
+
+            Assert.Equal(0, (int)await command.ExecuteScalarAsync());
+        }
+        finally
+        {
+            await StopHostAsync(host);
+        }
+    }
+
+    [Fact]
     public async Task GetBooks_NoActiveBooks_Returns200AndEmptyJsonArray()
     {
         await using var database = new SqlTestDatabase();
@@ -20,6 +58,25 @@ public class BooksHttpTests
         var port = ((IPEndPoint)listener.LocalEndpoint).Port;
         listener.Stop();
 
+        var start = CreateHostStartInfo(port, database.ConnectionString);
+        using var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
+        host.BeginOutputReadLine();
+        host.BeginErrorReadLine();
+        try
+        {
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
+            using var response = await WaitForHostAsync(host, client, port, "/api/books");
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal("[]", await response.Content.ReadAsStringAsync());
+        }
+        finally
+        {
+            await StopHostAsync(host);
+        }
+    }
+
+    private static ProcessStartInfo CreateHostStartInfo(int port, string connectionString)
+    {
         var start = new ProcessStartInfo("func")
         {
             WorkingDirectory = Path.GetFullPath("../../../../../src/BookCatalog.Functions", AppContext.BaseDirectory),
@@ -30,45 +87,46 @@ public class BooksHttpTests
         start.ArgumentList.Add("start");
         start.ArgumentList.Add("--port");
         start.ArgumentList.Add(port.ToString(System.Globalization.CultureInfo.InvariantCulture));
-        start.Environment["ConnectionStrings__BookCatalog"] = database.ConnectionString;
+        start.Environment["ConnectionStrings__BookCatalog"] = connectionString;
         start.Environment["FUNCTIONS_WORKER_RUNTIME"] = "dotnet-isolated";
+        return start;
+    }
 
-        using var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
-        host.BeginOutputReadLine();
-        host.BeginErrorReadLine();
-        try
+    private static async Task<HttpResponseMessage> WaitForHostAsync(
+        Process host,
+        HttpClient client,
+        int port,
+        string path = "/")
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(90);
+        while (DateTime.UtcNow < deadline && !host.HasExited)
         {
-            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
-            var deadline = DateTime.UtcNow.AddSeconds(90);
-            while (DateTime.UtcNow < deadline && !host.HasExited)
+            try
             {
-                try
+                var response = await client.GetAsync($"http://127.0.0.1:{port}{path}");
+                if ((int)response.StatusCode < 500)
                 {
-                    using var response = await client.GetAsync($"http://127.0.0.1:{port}/api/books");
-                    if (response.IsSuccessStatusCode)
-                    {
-                        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-                        Assert.Equal("[]", await response.Content.ReadAsStringAsync());
-                        return;
-                    }
+                    return response;
                 }
-                catch (HttpRequestException)
-                {
-                }
-                catch (TaskCanceledException)
-                {
-                }
-                await Task.Delay(500);
+                response.Dispose();
             }
-            throw new InvalidOperationException("Functions host did not return 200 for the empty-list request.");
+            catch (HttpRequestException)
+            {
+            }
+            catch (TaskCanceledException)
+            {
+            }
+            await Task.Delay(500);
         }
-        finally
+        throw new InvalidOperationException($"Functions host did not answer GET {path}.");
+    }
+
+    private static async Task StopHostAsync(Process host)
+    {
+        if (!host.HasExited)
         {
-            if (!host.HasExited)
-            {
-                host.Kill(entireProcessTree: true);
-                await host.WaitForExitAsync();
-            }
+            host.Kill(entireProcessTree: true);
+            await host.WaitForExitAsync();
         }
     }
 }

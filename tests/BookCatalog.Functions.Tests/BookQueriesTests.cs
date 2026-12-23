@@ -20,6 +20,19 @@ public class BookQueriesTests
     }
 
     [Fact]
+    public async Task ListAsync_NoActiveBooks_ReturnsEmpty()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        database.Db.Books.Add(new Book { Title = "Hidden", Author = "Author", IsActive = false });
+        await database.Db.SaveChangesAsync();
+
+        var books = await new BookQueries(database.Db).ListAsync();
+
+        Assert.Empty(books);
+    }
+
+    [Fact]
     public async Task ListAsync_OrdersBySqlCollationThenId()
     {
         await using var database = new SqlTestDatabase();

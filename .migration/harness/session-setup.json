@@ -60,5 +60,27 @@
       "notes": "Stryker.NET, which afs-mutation drives for C# (`dotnet stryker`).",
       "license": "Apache-2.0"
     }
+  ],
+  "host_tools": [
+    {
+      "name": "azure-functions-core-tools",
+      "version": "4.17.0",
+      "command": "func",
+      "executables": [
+        "gozip"
+      ],
+      "license": "MIT",
+      "notes": "The Functions host. `func start` serves the app for specs, and on .NET 11 `dotnet run` itself needs it (AZFW0100). Checked on ubuntu-latest in M7: Core Tools 4.17.0 serves an Azure.Functions.Sdk 1.1.0 / net11.0 isolated-worker app, with no AzureWebJobsStorage for HTTP triggers.",
+      "assets": {
+        "x86_64": {
+          "url": "https://github.com/Azure/azure-functions-core-tools/releases/download/4.17.0/Azure.Functions.Cli.linux-x64.4.17.0.zip",
+          "sha256": "39a83314502804bcfb70b5a9f280ae9a1afe7fe6a6c33386a05087a2c424ecd3"
+        },
+        "aarch64": {
+          "url": "https://github.com/Azure/azure-functions-core-tools/releases/download/4.17.0/Azure.Functions.Cli.linux-arm64.4.17.0.zip",
+          "sha256": "5cac628fc65beabf8bce9119183bccb0aa5808294f596a9b7cbc839e2e68bfe6"
+        }
+      }
+    }
   ]
 }

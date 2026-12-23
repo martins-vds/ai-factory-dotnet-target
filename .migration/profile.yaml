@@ -62,6 +62,10 @@ rtk:
 data:
   masking: false
   snapshot_owner: martins-vds
+spec:
+  # ADR-0105: specs run against the function app as a running HTTP app, started from the azure-functions
+  # pack's serve block (func start); recorded legacy exchanges replay with when.replay.as
+  adapter: http
 services:
   compose: compose.yaml
   test: [db]

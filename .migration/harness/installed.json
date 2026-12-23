@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "2c97b10cf0e16070993472821fa565e5e27fa370",
-  "installed_at": "2026-12-23T22:28:30Z",
+  "harness_commit": "9d4f587b119b5ee7033720888fb7ab42a6529257",
+  "installed_at": "2026-12-23T23:23:59Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -74,7 +74,7 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-setup-check/SKILL.md": "7edd9cae56e910cf6abc3e644430641f43aaf67186969e0a7318716d2e3b186b"
+        ".github/skills/afs-setup-check/SKILL.md": "a16cf216ef129cf0e78395052fa5c454796133b2fe712784e98d7a78e0c4057a"
       }
     },
     {
@@ -984,7 +984,7 @@
         ".migration/harness/tools/afs-record": "c5ed1e49b54cc730855ab5ad36fcb4718b6fae6158c5caaf9543afedbd677568",
         ".migration/harness/tools/afs-refactor-ticket": "3b852894f7deb780301714044d8cae0d77c83a0eecea22c83bb66074da9a4952",
         ".migration/harness/tools/afs-run": "fdfc66e5c193949190d11d5a6065c0af73ee1e5b4babca47d41cd6fd048bbea9",
-        ".migration/harness/tools/afs-services": "a995665b3084bf1303a9ed29089eb603e67f54909babd4f1c4cc0ac4f2dca4b4",
+        ".migration/harness/tools/afs-services": "8b86407ebf0edfdecaf062499435166fd97f5924cfe57d7ccdf0e26167908b2a",
         ".migration/harness/tools/afs-session-setup": "b28766893ee4e394ab2171b700086e27c9171e5e7138a1a0586248099ffa7e3f",
         ".migration/harness/tools/afs-source-copy": "957e9acb198e788f0bd29131011cfc33f0711c02856057ecc71603b2f7f99938",
         ".migration/harness/tools/afs-spec": "31ece2fd70d0619d5660c2c4aa0a1258838c207fe5e9198b9c2d151064a2176d",

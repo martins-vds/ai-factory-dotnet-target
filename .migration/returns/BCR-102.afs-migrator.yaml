@@ -7,7 +7,7 @@ gates:
   behavior: 0
   idiom: 0
   crap: 0
-  mutation_changed: null
+  mutation_changed: 0.467
   regression: 0
   spec: 0
   graph: 0

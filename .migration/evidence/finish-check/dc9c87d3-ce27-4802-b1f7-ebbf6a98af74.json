@@ -1,0 +1,47 @@
+[
+  {
+    "at": "2026-12-23T15:26:07Z",
+    "python": "/tmp/claude-1000/s/731775366831/scratchpad/m7/rtkhome/venv/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3186,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "planning-bookcatalog",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/bookcatalog-read/characterization.md",
+      ".migration/evidence/runs/planning-bookcatalog.md",
+      ".migration/handoffs/planning-bookcatalog.md",
+      ".migration/ledger/books.details.yaml",
+      ".migration/ledger/books.list.yaml",
+      ".migration/ledger/catalog.book-entity.yaml",
+      ".migration/ledger/catalog.routing.yaml",
+      ".migration/quirks/read-json-contract.md",
+      ".migration/quirks/read-title-collation.md",
+      ".migration/returns/planning-bookcatalog.afs-characterizer.yaml",
+      ".migration/spec/bookcatalog-read/books-details.yaml",
+      ".migration/spec/bookcatalog-read/books-list.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
+  }
+]

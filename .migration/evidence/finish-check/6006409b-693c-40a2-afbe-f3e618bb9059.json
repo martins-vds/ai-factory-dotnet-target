@@ -1,0 +1,41 @@
+[
+  {
+    "at": "2026-12-23T15:29:27Z",
+    "python": "/tmp/claude-1000/s/731775366831/scratchpad/m7/rtkhome/venv/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4483,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "PLAN-BOOKS-01",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/PLAN-BOOKS-01.md",
+      ".migration/handoffs/PLAN-BOOKS-01.md",
+      ".migration/plan/bookcatalog-read.md",
+      ".migration/plan/bookcatalog-read.tickets.yaml",
+      ".migration/returns/PLAN-BOOKS-01.afs-planner.yaml",
+      ".migration/slices/bookcatalog-read.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
+  }
+]

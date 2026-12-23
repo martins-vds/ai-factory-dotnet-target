@@ -1,0 +1,18 @@
+# Probe only (ADR-0104 trial); not the Characterizer's request file.
+exchanges:
+  list-active:
+    request: {method: GET, path: /Books}
+  details-1:
+    request: {method: GET, path: /Books/Details/1}
+  details-missing:
+    request: {method: GET, path: /Books/Details/9999}
+  create-active:
+    request: {method: POST, path: /Books/Create, form: {Title: Dune, Author: Frank Herbert, ISBN: "9780441013593", PublishedYear: "1965", IsActive: "true"}}
+    form_from: /Books/Create
+  create-missing-title:
+    request: {method: POST, path: /Books/Create, form: {Author: Nobody, IsActive: "true"}}
+    form_from: /Books/Create
+  create-without-token:
+    request: {method: POST, path: /Books/Create, form: {Title: X, Author: Y}}
+  list-after-create:
+    request: {method: GET, path: /Books}

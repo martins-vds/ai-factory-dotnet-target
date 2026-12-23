@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "bc9352f32216a952abcc0aa3909e7e3c5cf8129b",
-  "installed_at": "2026-12-23T03:53:25Z",
+  "harness_commit": "912d6d8d24762118fbae67ccf643f57bf54fbf30",
+  "installed_at": "2026-12-23T04:40:09Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -60,7 +60,7 @@
       "files": {
         ".github/skills/afs-migration-contract/SKILL.md": "02a4056a75ae46a10b71a0ed5c882a5ffc0bdca789bb99a700b3838740ab5bb3",
         ".github/skills/afs-migration-contract/references/capability-coverage.md": "a0b43baddc3a0e2be7396e68361704d9db49761698c10c3753545038c8782ffd",
-        ".github/skills/afs-migration-contract/references/characterization.md": "0c4677646e45898b00e5afc35566697d1c52cdd72d56bf77bcf277f7d63cf3e3",
+        ".github/skills/afs-migration-contract/references/characterization.md": "238698007d354348905231cbfbb0d2b8ea08a1cea273a2451520e5861cf6d41d",
         ".github/skills/afs-migration-contract/references/final-verification.md": "847e361034d3f5a7f0ddcf26a0602183588b752cb91206c298c55c4c3cfcb12b",
         ".github/skills/afs-migration-contract/references/gates.md": "1ed9d073b20353bc88160062e598ba866096befe27e5ab17e053eea3a6dc6f01",
         ".github/skills/afs-migration-contract/references/lifecycle.md": "0ade5f4d93757c3f9de0e175c55f4d024d6e8be0098cef302e5fcbbdfb9b378f",
@@ -959,6 +959,7 @@
         ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
         ".migration/harness/tools/afs-mutation": "50103380c3f489d13bb4fb4ffc494f7791bdb02e528202bebc3c039ea1dedec1",
         ".migration/harness/tools/afs-preflight": "7f2ceeb1687d5a4575711f0a141389463a4eea16c3ee118a8667d802e018021c",
+        ".migration/harness/tools/afs-record": "bb8fb7dde57a507f7cb4cbd47bb254dc499fc75e8799f3ea6856ba293b90699e",
         ".migration/harness/tools/afs-refactor-ticket": "3b852894f7deb780301714044d8cae0d77c83a0eecea22c83bb66074da9a4952",
         ".migration/harness/tools/afs-run": "fdfc66e5c193949190d11d5a6065c0af73ee1e5b4babca47d41cd6fd048bbea9",
         ".migration/harness/tools/afs-services": "be035fced875606e0136fb95b3fa1e84496342bfa0538b4671cefd7c2941658c",
@@ -998,7 +999,7 @@
         ".migration/harness/tools/enrich_graph.py": "666516772088b8f09f62b70c7af14d09cb53b9a08c4b3cade61a5acf970850e3",
         ".migration/harness/tools/extract_slice.py": "80199267a5a100fd40b2ffd383aa4977bb3a2c9ad75641ecfac66442013a3f98",
         ".migration/harness/tools/fog_rewalk.py": "338a300383b107bd3942f94989a90d9b4bd9a137c639c9b7fb4ce1d92f6ba596",
-        ".migration/harness/tools/graph_gate.py": "a4c4cdcccb448084cc51fe601de47db50fd5dc9e18067cedaab685485ee5ba77",
+        ".migration/harness/tools/graph_gate.py": "ae9a1c37b933e15a8fe08de90a5f57a6bd6bcd44c8d8a87be81aa8b78b20f9a9",
         ".migration/harness/tools/graph_rules.py": "8d3b55e5c155f0c9d88ff8488edf3a1277f70f44fcd0bebaa1f1f71d452922c3",
         ".migration/harness/tools/harness_coverage.py": "85d89cdb78fda259af762bb8b59ad60aa3ec9f1a7ba5fffead8e7e27e67b2d8e",
         ".migration/harness/tools/java/JdbcSnapshot.java": "7b234d7904fd49627577668d817dc1e03070874dca3d647acba10906ca8cd845",
@@ -1009,7 +1010,7 @@
         ".migration/harness/tools/rules/azure-functions.yaml": "5011438f06f2d63e36f9085e0f4c834accf0077ede54c79546bc1ad2458cca1f",
         ".migration/harness/tools/rules/efcore.yaml": "fb582ddb5077d1fc4ca5caa2b7455dbd968115eb7f07372fe9fa8f7e379be562",
         ".migration/harness/tools/stack_gaps.py": "5e40e7493cda22ecf54bca108b9f7d66b385921eb655e524e762c15f5aa09807",
-        ".migration/harness/tools/stack_packs.py": "f0a506d59c03e450e2f1bf0526ff60cd8229f317b4c88664dc30f8cfd1b58083",
+        ".migration/harness/tools/stack_packs.py": "3f02d8e0198bc2dc5252450903c4b52072230764485b9ebc25b87ea7dff416f8",
         ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
         ".migration/harness/tools/ticket_guard.py": "02230ed17760e2099e3bc6b84eb3894e16d050378bdabcc10b66399d8920facc",
         ".migration/harness/tools/understand.py": "c4f3b8f4f13b0ad744dcf530ed96f18105cf985a559de646348651e0a14c6510",
@@ -1030,7 +1031,7 @@
         ".migration/harness/schemas/capabilities.schema.json": "efe9321f5cc5183b31ac9c153be3398f19f77d94cf9ea6cfb1e9d771047e5923",
         ".migration/harness/schemas/ledger-entry.schema.json": "a7db1d30bc9cd2bfb805318a88b73cd43296ae1d0ae56604ba17bbdf99c474f6",
         ".migration/harness/schemas/plan-tickets.schema.json": "3b7b8259a0c7900120767349d536ff70c5179a0a171fadb4bf7b85fde1155e67",
-        ".migration/harness/schemas/profile.schema.json": "4617991554e6d14a3b6b20c24c317ad740edebebb8a88b1ca4eb339c57f4b00d",
+        ".migration/harness/schemas/profile.schema.json": "31015c466ab235b71a94f7938c94e4f8459c07a2f70b06de76143982de40f243",
         ".migration/harness/schemas/return.schema.json": "ff1fe532e773865fdcae5ab0f321b26376802567270d4753f5e01e22e85b7d21",
         ".migration/harness/schemas/slice.schema.json": "4697d465a8e85177184f1699af4d7a290e15922e9e92e799cc68ba96da2db706",
         ".migration/harness/schemas/spec.schema.json": "41f8d158f602e6c17e690dea7151473d481391d346543d37b5dd1f2d46306fda"

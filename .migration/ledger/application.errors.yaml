@@ -7,6 +7,10 @@ source:
 boundary: "Global MVC requests register HandleErrorAttribute while Web.config sets customErrors mode Off."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-status: pending
-verification: pending
-notes: "Exact status/body behavior for unhandled exceptions is not established by this source-only review; preserve as an explicit characterization question."
+status: dropped
+verification: review-only
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#50"
+  reason: "Operator approved not preserving exposed exception details as a security divergence."
+notes: "The approved ruling declines to preserve legacy exception-detail disclosure; the Azure Functions platform's default 500 response remains."

@@ -4,19 +4,24 @@ issue: martins-vds/ai-factory-dotnet-target#33
 scope: bookcatalog-read
 report: .migration/evidence/bookcatalog-read/report.md
 capabilities_checked: 15
-gaps:
-  - class: missing
-    ledger_id: application.errors
-    ticket: martins-vds/ai-factory-dotnet-target#50
-  - class: untested
-    ledger_id: catalog.routing
-    ticket: martins-vds/ai-factory-dotnet-target#51
-  - class: missing
-    ledger_id: catalog.sample-seed-data
-    ticket: martins-vds/ai-factory-dotnet-target#52
-  - class: missing
-    ledger_id: catalog.startup.schema-initialization
-    ticket: martins-vds/ai-factory-dotnet-target#18
+# The four former findings have approved dispositions in the current worktree:
+# application.errors: dropped, approved security divergence (#50).
+# catalog.sample-seed-data: dropped, not replaced by the test fixture (#52).
+# catalog.startup.schema-initialization: dropped for this read slice (#18);
+# production schema management is a later decision.
+# catalog.routing: function-auth metadata is configured and tested; live key
+# enforcement remains unverified and is deferred to deployment under #51.
+# The issue stays open for its deployment smoke test; other routes remain
+# in progress. This is not a claim that routing is fully migrated.
+gaps: []
 graph_inconsistencies: []
+# Run 51457112868 attempt 1 was independently verified at its exact commit,
+# ad9fed6da4c4d5d89ce48d1771d90014abf26f6b. Verification against this
+# worktree fails because the updated ledger entries are uncommitted tracked
+# execution inputs. Once committed, they also differ from the run's commit;
+# afs-acceptance verify requires a new run for those changed inputs.
+# Thus the four coverage findings are dispositioned, but a complete verdict
+# for the updated checkout is blocked pending matching acceptance evidence.
 verdict: gaps-remain
+acceptance_run: .migration/evidence/acceptance-runs/51457112868-1.json
 pr: martins-vds/ai-factory-dotnet-target#53

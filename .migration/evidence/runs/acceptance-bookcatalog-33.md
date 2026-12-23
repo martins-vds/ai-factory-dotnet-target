@@ -31,3 +31,8 @@ Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-
 | 2026-12-23T23:38:06+00:00 | final-plan-check | 0 | 0.07 | `python .migration/harness/tools/check_plan.py .migration` | `306a3d46818a12b5` |  |  |
 | 2026-12-23T23:38:21+00:00 | return-validation | 0 | 0.91 | `python .migration/harness/tools/validate.py .migration` | `2603f4f43ecc65f7` |  |  |
 | 2026-12-23T23:38:27+00:00 | preflight-after-pr | 0 | 5.6 | `python .migration/harness/tools/afs-preflight --base origin/main` | `b80f4a2ae8ebe720` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |
+| 2026-12-23T23:42:14+00:00 | setup-probe | 0 | 0.0 | `true` | `e3b0c44298fc1c14` |  |  |
+| 2026-12-23T23:42:53+00:00 | rulings-ledger-validation | 1 | 0.95 | `python .migration/harness/tools/validate.py .migration` | `a094e9cbc314c623` | 40 file(s) checked, 1 error(s) |  |
+| 2026-12-23T23:42:58+00:00 | rulings-ledger-validation-retry | 0 | 0.97 | `python .migration/harness/tools/validate.py .migration` | `2603f4f43ecc65f7` |  |  |
+| 2026-12-23T23:45:12+00:00 | rulings-final-validation | 0 | 0.91 | `python .migration/harness/tools/validate.py .migration` | `2603f4f43ecc65f7` |  |  |
+| 2026-12-23T23:45:20+00:00 | rulings-final-preflight | 0 | 8.66 | `python .migration/harness/tools/afs-preflight --base origin/main` | `b80f4a2ae8ebe720` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |

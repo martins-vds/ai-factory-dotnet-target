@@ -26,9 +26,9 @@ The prior plan's evidence-limit paragraph is stale: it says no Windows recording
 
 The source graph matches pinned SHA `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`; it reports 131 nodes, 157 edges, and 15/15 entry points reaching data. The target graph was built and gated for the acceptance commit; both slice routes reach `Book` data and are owned (2/2). No graph inconsistencies were found.
 
-The top-down review found both routes, SQL-backed query behavior, approved JSON shape, active filtering, the #24 ordering, inactive details, and 404 behavior. Runtime function-key enforcement is not demonstrated: the authorization test checks trigger metadata, while the local `func start` integration test expects an unauthenticated GET to return 200. Follow-up #51.
+The top-down review found both routes, SQL-backed query behavior, approved JSON shape, active filtering, the #24 ordering, inactive details, and 404 behavior. The authorization test checks `AuthorizationLevel.Function` metadata; live key enforcement is deferred to the deployment slice by ruling #51.
 
-The bottom-up review found SQL Server/EF Core wiring, cold-start schema safety, and fixed test fixtures exercised by the verified remote tests. The six-row test fixture does not establish a production-seeding fate; follow-up #52. The target does not reproduce source schema initialization while #18 remains open. `application.errors` has no target counterpart or decided fate; follow-up #50.
+The bottom-up review found SQL Server/EF Core wiring, cold-start schema safety, and fixed test fixtures exercised by the verified remote tests. The rulings approve dropping production sample seeding (#52), startup schema initialization from this slice (#18), and legacy exception-detail disclosure (#50); the ledger records each decision with its approval.
 
 ## Mutation
 
@@ -36,16 +36,16 @@ Full mutation passed at 1.000 against 0.8: 7 killed, 0 survived. The spec mutati
 
 ## Capability coverage (gate 7) — independent Auditor
 
-The Auditor reviewed the verified run commit independently. Verdict: **`gaps-remain`**; 15 ledger entries checked, 4 coverage gaps (3 missing, 1 untested path).
+The initial Auditor review found four gaps across 15 ledger entries. On refresh, the Auditor dispositioned all four findings under rulings #18, #50, #51 and #52 and reported `gaps: []`. The return retains `verdict: gaps-remain` because these changed ledger inputs postdate acceptance run 51457112868; that run does not verify the updated ledger state.
 
 | Ledger entry | Audit result |
 |---|---|
 | `books.list` | Covered: list spec and SQL-backed behavior tests pass, including empty-list integration coverage. |
 | `books.details` | Covered: active/inactive lookup, approved JSON shape, and missing-ID cases pass. |
 | `catalog.book-entity` | Read fields covered; write validation/defaults remain outside this read slice per #15. Not claimed fully migrated. |
-| `catalog.routing` | Routes and function-auth metadata exist, but runtime key enforcement is unproven. **Gap: untested path**, follow-up #51. |
+| `catalog.routing` | Routes and function-auth metadata are present; live key enforcement is deferred to the deployment slice by #51. Other route mapping remains in progress outside BCR-102. |
 | `catalog.request-data-chain` | Covered: endpoint → query → EF context → `Book` path is present and evidenced. |
-| `catalog.sample-seed-data` | Isolated test-fixture behavior only; production-seed fate unresolved. **Gap: missing capability/fate**, follow-up #52. |
+| `catalog.sample-seed-data` | Production sample seeding is dropped for this slice by ruling #52; the isolated spec fixture remains test data only. |
 | `catalog.localdb` | SQL Server target path exercised by the verified remote gates; no production data-migration claim. |
 | `catalog.startup-wiring` | Functions host/DI wiring and no-startup-schema behavior evidenced; legacy startup remainder not claimed complete. |
 | `books.list.user-agent` | Deferred for future UI under #15/#17; #23 excludes it from JSON. |
@@ -53,10 +53,10 @@ The Auditor reviewed the verified run commit independently. Verdict: **`gaps-rem
 | `books.details.screen` | Human-approved UI deferral under #15. |
 | `books.shared-layout` | Human-approved UI deferral under #15. |
 | `books.list.screen` | Human-approved UI deferral under #15. |
-| `application.errors` | No target counterpart or passing evidence; behavior/fate undecided. **Gap: missing capability**, follow-up #50. |
-| `catalog.startup.schema-initialization` | Target does not reproduce source initialization; decision #18 remains open. **Gap: missing capability/fate.** |
+| `application.errors` | Legacy exception-detail disclosure is dropped as an approved security divergence by ruling #50. |
+| `catalog.startup.schema-initialization` | Startup schema initialization is dropped from this read slice by ruling #18; production schema management belongs to a later slice. |
 
-Count: 15 checked; 4 gaps — 3 missing, 1 untested; 0 misplaced, 0 broken-flow, 0 missing integration. Local SQL was unavailable to the Auditor on ARM; no local tests were run. The verified remote artifact is the evidence for its acceptance gates.
+Count: 15 slice capabilities were checked in the initial audit; the four former findings now have approved dispositions and the refreshed return lists 0 coverage gaps. Its overall verdict remains `gaps-remain` because acceptance run 51457112868 predates the changed ledger inputs. Local SQL was unavailable to the Auditor on ARM; no local tests were run. The verified remote artifact is evidence for its gates at its recorded commit only.
 
 ## Ticket reconciliation
 
@@ -64,11 +64,11 @@ The epic has two closed child issues. BCR-101 is associated with PR #37 and `.mi
 
 The generated reconciliation retains `needs_review` for BCR-101 because the role return does not report its seven spec cases as passing, and the later Migrator pass did not land in the same commit as the Characterizer return. The ticket guard's stacked-spec evidence rule therefore cannot verify that completed disposition from the committed returns. This remains an acceptance/reconciliation issue for operator resolution; the epic is not closed.
 
-The Auditor also opened follow-up issues #50 (error handling), #51 (runtime function-key enforcement evidence), and #52 (production sample-seeding fate). Decision #18 remains open for schema initialization/data-loss behavior. These are not descendants currently enumerated by the epic reconciliation.
+The former audit follow-ups #50 (error handling), #51 (runtime function-key enforcement), #52 (production sample seeding), and #18 (schema initialization) have rulings recorded in their issue comments and approval-backed ledger dispositions. They are not descendants currently enumerated by the epic reconciliation.
 
 ## Assessment
 
-**Not complete.** The exact acceptance run passed its gates, but gate 7 reports four coverage gaps and reconciliation cannot verify BCR-101 under the current committed return evidence. Epic #33 remains open; no human sign-off, approval or merge is recorded.
+**Not complete.** The exact acceptance run passed its gates for its recorded commit. The refreshed Auditor return lists 0 coverage gaps after the rulings, but retains `gaps-remain` because that run does not cover the updated ledger inputs. Reconciliation still cannot verify BCR-101 under the current return evidence. Epic #33 remains open; the human side-by-side check is still requested, and no sign-off, approval or merge is recorded.
 
 ## Human check
 
@@ -81,6 +81,4 @@ Requested, not completed. Compare the recorded legacy requests with target behav
 - Empty list: confirm target returns `200 []` as ruled in #23 and exercised by the SQL integration test. There is no legacy empty-list recording.
 - Function-key authorization is a target-side decision from #15; verify the target function-key requirement, not a claimed legacy equivalence.
 
-The Auditor found that current evidence does not demonstrate runtime function-key enforcement (#51). Also review the unresolved error-handling and production seed/schema-init fates (#50, #52, #18); do not treat them as proven by the read response comparison.
-
-No human sign-off, approval or merge is recorded here.
+Live function-key enforcement remains a deployment-slice check under #51, not a legacy-equivalence claim. The other former audit findings are resolved by the approval-backed rulings recorded in the ledger. No human sign-off, approval or merge is recorded here.

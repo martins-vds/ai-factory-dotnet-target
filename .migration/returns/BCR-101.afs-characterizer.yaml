@@ -1,0 +1,19 @@
+role: afs-characterizer
+ticket: BCR-101
+issue: martins-vds/ai-factory-dotnet-target#34
+pr: martins-vds/ai-factory-dotnet-target#37
+handoff: .migration/handoffs/BCR-101.md
+tier_used: {A: 0, B: 0, C: 0}
+suite:
+  path: .migration/spec/bookcatalog-read
+  cases: null
+  passing: null
+  run_log: .migration/evidence/runs/BCR-101.md
+predicted_vs_observed: {match: null, differs: null}
+ledger_updated: []
+quirk_tickets: []
+review_only_requests: []
+spec:
+  files: []
+  cases: null
+  rules_proved: null

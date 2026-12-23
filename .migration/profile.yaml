@@ -27,7 +27,14 @@ graph:
   require: {}
 risk_map:
   exclude: ["*/packages/*", "*/Scripts/*.min.js", "*/obj/*", "*/bin/*"]
-skills: {}
+skills:
+  source:
+    read: [csharp-docs]
+  target:
+    tdd: [csharp-xunit]
+    async: [csharp-async]
+    patterns: [dotnet-best-practices]
+    upgrade: [dotnet-upgrade]
 gates:
   build: ["dotnet build --nologo"]
   idiom: ["dotnet format --verify-no-changes"]

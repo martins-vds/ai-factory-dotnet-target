@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "2680c34bf8e80496df058dd881348ace1e19418d",
-  "installed_at": "2026-12-23T00:02:53Z",
+  "harness_commit": "07d76ccea64ff383c06485c8b5b53725e24374c6",
+  "installed_at": "2026-12-23T00:28:58Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -798,6 +798,76 @@
       }
     },
     {
+      "path": ".github/skills/csharp-docs",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/csharp-docs",
+      "files": {
+        ".github/skills/csharp-docs/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/csharp-docs/PROVENANCE.md": "0b9d1f648ef1fb70441937ef2a5f96b8eea050790aff2f37d80e9ad4015a2e6c",
+        ".github/skills/csharp-docs/SKILL.md": "ddcc59c5f0320af04a59ba090b8e6490ce537aad2d8b2667fdf386686d037826"
+      }
+    },
+    {
+      "path": ".github/skills/csharp-xunit",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/csharp-xunit",
+      "files": {
+        ".github/skills/csharp-xunit/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/csharp-xunit/PROVENANCE.md": "cac4fbac28c8e759d77a084d51020d386483fa1352ef238293bb9dc8ec69d056",
+        ".github/skills/csharp-xunit/SKILL.md": "7a2d020e24a5788c4999c05c86902599bb31a5df70b2595b37c00beb802cdb49"
+      }
+    },
+    {
+      "path": ".github/skills/csharp-async",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/csharp-async",
+      "files": {
+        ".github/skills/csharp-async/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/csharp-async/PROVENANCE.md": "988ebd5be5548f26e8eabb1f72448bf65d157aed815ad3aefb327eacd1e7420f",
+        ".github/skills/csharp-async/SKILL.md": "d52c0812a3e4325ab0d89aebd074efe5e6246e722522180f8613ef3c72a72acc"
+      }
+    },
+    {
+      "path": ".github/skills/dotnet-best-practices",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/dotnet-best-practices",
+      "files": {
+        ".github/skills/dotnet-best-practices/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/dotnet-best-practices/PROVENANCE.md": "2dd71e0b0b258cecdc8f69a15660b9f1c6f2281145d630e4d488d28b11486b74",
+        ".github/skills/dotnet-best-practices/SKILL.md": "3181f44dfc866313c96cd784a7f003b4b109836a6f02648f95b3323e73e85d62"
+      }
+    },
+    {
+      "path": ".github/skills/dotnet-upgrade",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/dotnet-upgrade",
+      "files": {
+        ".github/skills/dotnet-upgrade/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/dotnet-upgrade/PROVENANCE.md": "fd9b4abd925c109a49bd0bf11b8e0da6734f22fee29d8a66881d08cf9a605971",
+        ".github/skills/dotnet-upgrade/SKILL.md": "9e3e789579cc333971b04deaa3627e4e6fadfa2ad237f60a63730c34e8554587"
+      }
+    },
+    {
       "path": ".github/hooks/rtk-rewrite.json",
       "kind": "hook",
       "files": {
@@ -828,14 +898,14 @@
         ".migration/harness/tools/afs-drill": "ed8ba2f25075cf2644facf21a73fdb14bd5c8cb2df8b0df4d2d65e5f6b12186b",
         ".migration/harness/tools/afs-finish-check": "e3129627dd26ec66aace96b475d6083dc924459f6a64817d86a73270b6f9c7fb",
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
-        ".migration/harness/tools/afs-gates": "b1e7d1f0210175732f82dd558d2ea4d422524c7ddee85e4ea636b1c8f50866c0",
+        ".migration/harness/tools/afs-gates": "4071f9130a558d405b4d67972fb88206e14e92a5c62249fd543aca4737cea86f",
         ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
-        ".migration/harness/tools/afs-mutation": "dd9287ce53fbd87c4bd57ce3a3ba3ae20c9b73311919d703cca007789c472c47",
+        ".migration/harness/tools/afs-mutation": "50103380c3f489d13bb4fb4ffc494f7791bdb02e528202bebc3c039ea1dedec1",
         ".migration/harness/tools/afs-preflight": "7f2ceeb1687d5a4575711f0a141389463a4eea16c3ee118a8667d802e018021c",
         ".migration/harness/tools/afs-refactor-ticket": "3b852894f7deb780301714044d8cae0d77c83a0eecea22c83bb66074da9a4952",
         ".migration/harness/tools/afs-run": "fdfc66e5c193949190d11d5a6065c0af73ee1e5b4babca47d41cd6fd048bbea9",
         ".migration/harness/tools/afs-services": "be035fced875606e0136fb95b3fa1e84496342bfa0538b4671cefd7c2941658c",
-        ".migration/harness/tools/afs-session-setup": "fe92f064de90ebeb4218ac10f42d6005a8f5f095c5c5a781862f24c2809eeb2a",
+        ".migration/harness/tools/afs-session-setup": "50458a1ceb4b0758a3c5b42476f9d9ab3176b348064b8b207a48fe6a954977a1",
         ".migration/harness/tools/afs-source-copy": "957e9acb198e788f0bd29131011cfc33f0711c02856057ecc71603b2f7f99938",
         ".migration/harness/tools/afs-spec": "215fa518cb259a18b0730d1d7066113d66fae94a65a0bfb39947ff117c7b1693",
         ".migration/harness/tools/afs-test-health": "cf57249cfe79ad5926c05352a4319dce2f8a32fc5d6f214258f9e07bdad2649e",
@@ -890,7 +960,7 @@
       "path": ".migration/harness/session-setup.json",
       "kind": "pins",
       "files": {
-        ".migration/harness/session-setup.json": "ce8fcc092e562acd5739ad5fe71b334ded6785990480a3c21ef28607cd5e9eb4"
+        ".migration/harness/session-setup.json": "286015fb4a9dae01f6f18cd898600bcbc6d2f0ab646d21be4bea3bbc3a82b738"
       }
     },
     {

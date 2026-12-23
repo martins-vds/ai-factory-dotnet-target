@@ -14,20 +14,18 @@ capabilities:
   status: gap
   ticket: martins-vds/ai-factory-dotnet-target#1
   stacks:
-  - net-framework-4.8
   - aspnet-mvc-5
   - ef-6
   - sql-server-localdb
-  notes: dotnet language pack (both sides) and an aspnet-mvc5 framework pack with EF6 graph rules (#329).
+  notes: aspnet-mvc5 framework pack with EF6 graph rules (#329).
 - id: stack-pack
   applies_to: target
   status: gap
   ticket: martins-vds/ai-factory-dotnet-target#2
   stacks:
-  - dotnet-11
   - azure-functions-4
   - sql-server-2022
-  notes: dotnet language pack and an azure-functions framework pack (#329).
+  notes: azure-functions framework pack (#329).
 - id: code-graph
   applies_to: both
   status: met
@@ -48,14 +46,22 @@ capabilities:
     name: lizard
 - id: crap
   applies_to: target
-  status: gap
+  status: met
   ticket: martins-vds/ai-factory-dotnet-target#4
-  notes: crap4csharp, pinned and installed by the dotnet pack (#329).
+  notes: Pinned by the dotnet stack pack; afs-session-setup's tools step installs it (martins-vds/ai-factory-swarm#340).
+  provided_by:
+  - kind: tool
+    name: crap4csharp
+    version: 1.1.0
 - id: mutation-testing
   applies_to: target
-  status: gap
+  status: met
   ticket: martins-vds/ai-factory-dotnet-target#5
-  notes: Stryker.NET through afs-mutation; pinned and installed by the dotnet pack (#329).
+  notes: Pinned by the dotnet stack pack; afs-session-setup's tools step installs it (martins-vds/ai-factory-swarm#340).
+  provided_by:
+  - kind: tool
+    name: dotnet-stryker (afs-mutation)
+    version: 5.2.0
 - id: output-filtering
   applies_to: both
   status: met

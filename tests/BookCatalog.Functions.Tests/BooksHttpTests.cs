@@ -37,7 +37,7 @@ public class BooksHttpTests
             command.CommandText = "SELECT COUNT(*) FROM sys.databases WHERE name = @name";
             command.Parameters.AddWithValue("@name", databaseName);
 
-            Assert.Equal(0, (int)await command.ExecuteScalarAsync());
+            Assert.Equal(0, Assert.IsType<int>(await command.ExecuteScalarAsync()));
         }
         finally
         {

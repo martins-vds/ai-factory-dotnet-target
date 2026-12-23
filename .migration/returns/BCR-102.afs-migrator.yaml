@@ -4,18 +4,25 @@ issue: martins-vds/ai-factory-dotnet-target#35
 pr: martins-vds/ai-factory-dotnet-target#44
 gates:
   build: 0
-  behavior: null
-  idiom: null
-  crap: null
+  behavior: 0
+  idiom: 0
+  crap: 0
   mutation_changed: null
-  regression: null
+  regression: 0
   spec: 0
-  graph: 1
+  graph: 0
+  preflight: 0
 evidence_logs:
   - .migration/evidence/runs/BCR-102.md
 ledger_updated:
   - books.list
   - books.details
+  - catalog.book-entity
+  - catalog.routing
+  - catalog.request-data-chain
+  - catalog.sample-seed-data
+  - catalog.localdb
+  - catalog.startup-wiring
 quirk_tickets: []
 new_tickets: []
 handoff: .migration/handoffs/BCR-102.md

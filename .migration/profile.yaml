@@ -66,6 +66,10 @@ spec:
   # ADR-0105: specs run against the function app as a running HTTP app, started from the azure-functions
   # pack's serve block (func start); recorded legacy exchanges replay with when.replay.as
   adapter: http
+  serve:   # merged over the azure-functions pack's serve block (ADR-0105 amendment)
+    # the per-case reset BCR-102 builds: recreate the test schema, then seed the named state (`default` is the
+    # fixed fixture); it reads ConnectionStrings__BookCatalog, the same setting the function app reads
+    reset: dotnet run --project tests/BookCatalog.SpecReset -- {state}
 services:
   compose: compose.yaml
   test: [db]

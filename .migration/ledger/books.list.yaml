@@ -13,7 +13,14 @@ quirks:
   - "martins-vds/ai-factory-dotnet-target#17"
   - "martins-vds/ai-factory-dotnet-target#19"
 status: pending
-verification: pending
+verification: spec-derived
+characterization_tier: C
+evidence:
+  - .migration/evidence/bookcatalog-read/characterization.md
+  - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Index_filters_inactive_books_sorts_titles_and_shows_user_agent"
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#17"
+  - "martins-vds/ai-factory-dotnet-target#19"
 rules:
   - id: active-only
     rule: "Exclude books whose IsActive value is false."
@@ -25,6 +32,7 @@ rules:
     rule: "When no active books match, return an empty JSON collection."
     source: shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:60-64
   - id: json-response
+    kind: interface
     rule: "The approved target representation is JSON, not the legacy HTML page."
     source: "Operator decision, martins-vds/ai-factory-dotnet-target#15"
 notes: "Characterize the exact JSON fields and empty-list response before implementation; source page includes additional display-only values recorded as separate capabilities."

@@ -1,0 +1,46 @@
+capability: books.details
+title: Book details
+cases:
+  - title: An existing active or inactive book is returned by integer id
+    rule:
+      - find-by-id
+      - json-response
+    oracle: .migration/evidence/bookcatalog-read/characterization.md
+    when:
+      http: {method: GET, path: /api/books/1}
+    then:
+      status: 200
+      json: {}
+      text:
+        - The Hitchhiker's Guide to the Galaxy
+  - title: The inactive seeded book remains addressable by details
+    rule: find-by-id
+    oracle: .source/tests/BookCatalog.Tests/BehaviorTests.cs
+    when:
+      http: {method: GET, path: /api/books/7}
+    then:
+      status: 200
+      json: {}
+      text:
+        - The Matrix
+  - title: A missing integer id returns 404
+    rule: missing-book-404
+    oracle: .source/tests/BookCatalog.Tests/BehaviorTests.cs
+    when:
+      http: {method: GET, path: /api/books/2147483647}
+    then:
+      status: 404
+      json: {}
+  - title: An id below the positive seed range is also missing
+    rule: missing-book-404
+    oracle: .source/shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs
+    examples:
+      columns: [id]
+      rows:
+        - [0]
+        - [-1]
+    when:
+      http: {method: GET, path: "/api/books/{id}"}
+    then:
+      status: 404
+      json: {}

@@ -9,7 +9,11 @@ boundary: "MVC default route maps the site root to Books/Index and dispatches co
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
 status: pending
-verification: pending
+verification: spec-derived
+characterization_tier: C
+evidence:
+  - .migration/evidence/bookcatalog-read/characterization.md
+notes: "No implementation ticket is published by this characterization ticket."
 rules:
   - id: list-route
     kind: interface

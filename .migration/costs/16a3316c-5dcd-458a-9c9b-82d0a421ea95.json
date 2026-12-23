@@ -1,0 +1,563 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-23T16:23:39.818Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-23T16:23:41.149Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-23T16:23:46.551Z",
+      "detail": "rtk bypass bash -c 'printf \"SOURCE: \"; if test -d .source; then git -C .source rev-parse HEAD; else echo MISSING; fi; pr\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:23:48.867Z",
+      "detail": "rtk git fetch --unshallow origin",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:23:54.093Z",
+      "detail": "rtk bypass bash -c 'printf \"SHALLOW: \"; git rev-parse --is-shallow-repository; python .migration/harness/tools/validate.\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:23:54.093Z",
+      "tool": "actions_list"
+    },
+    {
+      "at": "2026-12-23T16:23:54.093Z",
+      "tool": "issue_read"
+    },
+    {
+      "at": "2026-12-23T16:23:54.093Z",
+      "tool": "issue_read"
+    },
+    {
+      "at": "2026-12-23T16:23:58.981Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-23T16:24:05.219Z",
+      "tool": "get_job_logs"
+    },
+    {
+      "at": "2026-12-23T16:24:05.219Z",
+      "tool": "pull_request_read"
+    },
+    {
+      "at": "2026-12-23T16:24:05.219Z",
+      "detail": "rtk bypass bash -c 'python .migration/harness/tools/check_inputs.py <<'\\''TICKET'\\'' Fix for PR #22. See .migration/harn\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:24:10.240Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-23T16:24:15.748Z",
+      "detail": "rtk bypass bash -c 'git status --short; ls -la .migration/spec/bookcatalog-read .migration/characterization/requests .mi\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:24:15.748Z",
+      "tool": "pull_request_read"
+    },
+    {
+      "at": "2026-12-23T16:24:15.748Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/spec/bookcatalog-read/books-list.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:15.748Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/spec/bookcatalog-read/books-details.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:15.748Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/evidence/bookcatalog-read/characterizatio\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:21.666Z",
+      "tool": "get_job_logs"
+    },
+    {
+      "at": "2026-12-23T16:24:21.666Z",
+      "tool": "pull_request_read"
+    },
+    {
+      "at": "2026-12-23T16:24:21.666Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/returns/planning-bookcatalog.afs-characte\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:21.667Z",
+      "detail": "rtk bypass bash -c 'python .migration/harness/tools/check_inputs.py --ignore .migration/characterization/requests/ --tex\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:24:28.811Z",
+      "detail": "rtk bypass bash -c 'python .migration/harness/tools/afs-record --help; python .migration/harness/tools/afs-spec check --\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:24:28.811Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.github/skills/afs-migration-contract/references/spe\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:28.812Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/schemas/spec.schema.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:28.812Z",
+      "tool": "get_job_logs"
+    },
+    {
+      "at": "2026-12-23T16:24:35.792Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/ledger/books.list.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:35.792Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/ledger/books.details.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:35.792Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/handoffs/planning-bookcatalog.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:35.792Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/profile.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:35.793Z",
+      "detail": "rtk bypass bash -c 'grep -n -E \"spec.*error|oracle|error.*spec\" /tmp/1798043069544-copilot-tool-output-d7d52f07f46c49a7b\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:24:37.836Z",
+      "tool": "issue_read"
+    },
+    {
+      "at": "2026-12-23T16:24:40.992Z",
+      "tool": "issue_read"
+    },
+    {
+      "at": "2026-12-23T16:24:49.071Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-23T16:24:52.843Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/evidence/runs/BCR-101.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:24:55.556Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-23T16:24:58.812Z",
+      "detail": "rtk bypass bash -c '.migration/harness/tools/afs-run --ticket oracle-fix --name setup-probe -- true; .migration/harness/\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:25:05.894Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/schemas/return.schema.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:25:05.894Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/evidence/runs/oracle-fix.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-23T16:25:05.894Z",
+      "detail": "rtk git status --short",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:25:16.595Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-23T16:25:19.204Z",
+      "detail": "rtk bypass bash -c '.migration/harness/tools/afs-run --ticket oracle-fix --name validate-return -- python .migration/har\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-23T16:25:24.835Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-23T16:25:28.614Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-23T16:25:34.890Z",
+      "tool": "codeql_checker"
+    },
+    {
+      "at": "2026-12-23T16:25:34.890Z",
+      "detail": "rtk bypass bash -c 'git show --stat --oneline HEAD; git status --short'",
+      "tool": "bash"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": "afs-characterizer",
+  "branch": "copilot/afsbookcatalog-characterizer-15",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "requestId",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "turnId"
+      ],
+      "external_tool.completed": [
+        "requestId"
+      ],
+      "external_tool.requested": [
+        "arguments",
+        "hasHandler",
+        "requestId",
+        "sessionId",
+        "toolCallId",
+        "toolName",
+        "workingDirectory"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input"
+      ],
+      "permission.completed": [
+        "requestId",
+        "result",
+        "toolCallId"
+      ],
+      "permission.requested": [
+        "agentMode",
+        "assistedApprovalAssessment",
+        "ownerSessionId",
+        "permissionMode",
+        "permissionRequest",
+        "promptRequest",
+        "requestId"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "reasoningSummary",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "system.message": [
+        "content",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "tool.execution_complete": [
+        "fileEdits",
+        "interactionId",
+        "model",
+        "result",
+        "rte",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "mcpConfigServerName",
+        "mcpConfigSource",
+        "mcpServerName",
+        "mcpToolName",
+        "mcpTransport",
+        "model",
+        "readOnly",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "agentTaskId",
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "responsesReasoning",
+        "source",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 32,
+      "assistant.turn_end": 25,
+      "assistant.turn_start": 25,
+      "external_tool.completed": 1,
+      "external_tool.requested": 1,
+      "hook.end": 87,
+      "hook.start": 88,
+      "permission.completed": 42,
+      "permission.requested": 42,
+      "session.auto_mode_resolved": 1,
+      "session.start": 1,
+      "session.tool_baseline": 1,
+      "session.usage_record": 25,
+      "skill.context_delivered_ref": 4,
+      "skill.invoked": 4,
+      "subagent.selected": 1,
+      "system.message": 1,
+      "tool.execution_complete": 46,
+      "tool.execution_start": 46,
+      "user.message": 2
+    },
+    "events": 475,
+    "usage_fields": [
+      "apiCallIdFromUsageId",
+      "usage"
+    ]
+  },
+  "ended_at": "2026-12-23T16:25:37.450Z",
+  "event": "agentStop",
+  "harness_tools": [
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-preflight"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-record"
+    },
+    {
+      "count": 6,
+      "exit": 0,
+      "tool": "afs-run"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-services"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-spec"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_graph_fresh.py"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "check_inputs.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_installed.py"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_pr_hygiene.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "check_stack_base.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "graph_gate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "preserve_graph.py"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/16a3316c-5dcd-458a-9c9b-82d0a421ea95/events.jsonl",
+  "models": {
+    "gpt-6.1-terra": {
+      "cache_read": 1582386,
+      "cache_write": 83336,
+      "input": 1665797,
+      "output": 5777,
+      "reasoning": 1631,
+      "requests": 25
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-23T16:25:38+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "16a3316c-5dcd-458a-9c9b-82d0a421ea95",
+  "shutdown_wait_s": "skipped: the coding agent writes session.shutdown after session hooks",
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-evidence"
+    },
+    {
+      "count": 1,
+      "skill": "afs-handoff"
+    },
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    }
+  ],
+  "started_at": "2026-12-23T16:23:34.194Z",
+  "surface": "coding-agent",
+  "tool_counts": {
+    "actions_list": 1,
+    "apply_patch": 2,
+    "bash": 12,
+    "codeql_checker": 1,
+    "get_job_logs": 3,
+    "issue_read": 4,
+    "pull_request_read": 3,
+    "report_progress": 2,
+    "secret_scanning": 1,
+    "skill": 4,
+    "view": 13
+  },
+  "usage_records": {
+    "credits": 14.8575,
+    "nano_aiu": 14857451000,
+    "records": 25,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.usage_record"
+}

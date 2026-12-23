@@ -25,4 +25,76 @@ ledger_updated:
   - catalog.startup-wiring
 quirk_tickets: []
 new_tickets: []
-handoff: .migration/handoffs/BCR-102.md
+handoff: null
+rules:
+  - capability: books.list
+    rule: Exclude inactive books from the returned list.
+    use_case: BookQueries.ListAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_ExcludesInactiveBooks
+    enforced: true
+    ledger_rule: active-only
+  - capability: books.list
+    rule: Order active books by the approved SQL Server collation and Id tie-break.
+    use_case: BookQueries.ListAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_OrdersBySqlCollationThenId
+    enforced: true
+    ledger_rule: title-order
+  - capability: books.list
+    rule: Return an empty collection when no active books exist.
+    use_case: BookQueries.ListAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_NoActiveBooks_ReturnsEmpty
+    enforced: true
+    ledger_rule: empty-result
+  - capability: books.details
+    rule: Find the requested active or inactive book by ID.
+    use_case: BookQueries.FindAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::FindAsync_IncludesInactiveAndReturnsNullForMissing
+    enforced: true
+    ledger_rule: find-by-id
+  - capability: books.details
+    rule: Return not found for a missing ID.
+    use_case: BooksFunctions.GetBook
+    test: tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::GetBook_MissingId_ReturnsNotFound
+    enforced: true
+    ledger_rule: missing-book-404
+  - capability: catalog.book-entity
+    ledger_rule: title-required-max-length
+    deferred: Write validation is outside this read-only slice.
+    approval: martins-vds/ai-factory-dotnet-target#15
+  - capability: catalog.book-entity
+    ledger_rule: author-required-max-length
+    deferred: Write validation is outside this read-only slice.
+    approval: martins-vds/ai-factory-dotnet-target#15
+  - capability: catalog.book-entity
+    ledger_rule: isbn-max-length
+    deferred: Write validation is outside this read-only slice.
+    approval: martins-vds/ai-factory-dotnet-target#15
+  - capability: catalog.book-entity
+    ledger_rule: published-year-range
+    deferred: Write validation is outside this read-only slice.
+    approval: martins-vds/ai-factory-dotnet-target#15
+  - capability: catalog.book-entity
+    ledger_rule: defaults
+    deferred: Defaults for new books are outside this read-only slice.
+    approval: martins-vds/ai-factory-dotnet-target#15
+  - capability: catalog.sample-seed-data
+    rule: Seed exactly the approved six-row fixed fixture with IDs 101 through 106.
+    use_case: ResetRunner.RunAsync
+    test: tests/BookCatalog.Functions.Tests/ResetRunnerTests.cs::Reset_DefaultState_LoadsExactFixture
+    enforced: true
+    ledger_rule: fixed-spec-fixture
+  - capability: catalog.sample-seed-data
+    rule: Refuse unsafe SQL Server connections for reset.
+    use_case: ResetSafety.ValidateConnection
+    test: tests/BookCatalog.Functions.Tests/ResetSafetyTests.cs::ValidateConnection_RejectsUnsafeTargets
+    enforced: true
+    ledger_rule: isolated-reset-target
+  - capability: catalog.startup-wiring
+    rule: Functions cold start does not create, drop, or seed the SQL schema.
+    use_case: Functions host startup
+    test: tests/BookCatalog.Functions.Tests/BooksHttpTests.cs::HostStartup_DoesNotCreateSchemaOrSeed
+    enforced: true
+    ledger_rule: no-startup-schema-or-seed
+no_rules:
+  catalog.request-data-chain: Records dependency and data-flow structure; behavior is covered by the read capabilities.
+  catalog.localdb: Records provider and connection wiring; reset safety is covered by the fixture capability.

@@ -23,3 +23,37 @@
 
 ### Next step for the next session
 After the operator records the setup/checklist decision on #15, rerun setup and proceed according to that decision.
+
+## Handoff — afs-characterizer · 2026-12-23T15:30:00Z
+**State:** needs human  ·  **Branch / PR:** `afs/bookcatalog-characterizer-15` / https://github.com/martins-vds/ai-factory-dotnet-target/pull/22  ·  **Last commit:** bc28259
+### Done
+- Characterized the two scoped read capabilities from the source graph and minimum source reads.
+- Added `.migration/spec/bookcatalog-read/books-list.yaml` and `.migration/spec/bookcatalog-read/books-details.yaml`; spec check passed with 2 files and 0 problems.
+- Updated `books.list`, `books.details`, `catalog.book-entity`, and `catalog.routing` ledger entries.
+- Added tier-C characterization evidence and two quirk drafts.
+- PR #22 and characterizer return `.migration/returns/planning-bookcatalog.afs-characterizer.yaml` are committed.
+- No implementation ticket was published.
+
+### Remaining
+- [ ] Human or orchestrator opens the two quirk drafts as issues and attaches their rulings to the ledger/spec.
+- [ ] Restore/repair the harness Python environment's `yaml` module so direct `afs-preflight`, `afs-gates`, and `afs-services` checks run under the harness interpreter.
+- [ ] Use a real tier-B legacy seam or record tier-A behavior once Windows/SQL Server execution is available.
+- [ ] After quirk rulings, rerun `afs-spec check --require` and the relevant gates.
+
+### Decisions made
+- Used tier C for this session because the .NET Framework build cannot target Linux WebApplication targets and the SQL Server image cannot execute on ARM; no in-memory or mocked service substitute was used.
+- Preserved source-derived behavior for active filtering, title ordering, details lookup, 404, null fields, and seed-derived values; did not silently resolve JSON casing/date or SQL collation ambiguity.
+
+### Blockers / questions
+- The SQL Server service check fails because the x86_64 image exits with `exec format error` on this ARM host.
+- Direct harness Python commands cannot import `yaml` under the session's alternate interpreter.
+- Quirk decisions are unresolved: JSON field contract/date representation and title collation/duplicate-title behavior.
+
+### Failing commands
+- `python .migration/harness/tools/afs-preflight` → exit 1: environment import failures plus draft quirk-draft guard.
+- `python .migration/harness/tools/afs-gates --ticket planning-bookcatalog` → exit 1: `No module named 'yaml'`.
+- `python .migration/harness/tools/afs-services check` → exit 1: SQL Server container exited 255 / `exec format error`.
+- `dotnet build /tmp/bookcatalog-characterization-b5a6605/src/BookCatalog.Web/BookCatalog.Web.csproj --nologo` → exit 1: missing Windows `Microsoft.WebApplication.targets`.
+
+### Next step for the next session
+Restore the Python YAML dependency in the harness interpreter, open/rule the two quirk drafts, then run tier-B or tier-A characterization again against a real executable environment before implementation.

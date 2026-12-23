@@ -48,4 +48,20 @@ public class BooksFunctionsTests
 
         Assert.IsType<NotFoundResult>(result);
     }
+
+    [Fact]
+    public async Task GetBook_ExistingInactiveBook_ReturnsBook()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        var book = new Book { Title = "Hidden", Author = "Author", IsActive = false };
+        database.Db.Books.Add(book);
+        await database.Db.SaveChangesAsync();
+        var functions = new BooksFunctions(new BookQueries(database.Db));
+
+        var result = await functions.GetBook(new DefaultHttpContext().Request, book.Id, default);
+
+        var ok = Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(book.Id, Assert.IsType<Book>(ok.Value).Id);
+    }
 }

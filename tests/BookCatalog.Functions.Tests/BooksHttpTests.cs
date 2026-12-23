@@ -21,7 +21,8 @@ public class BooksHttpTests
         var port = ((IPEndPoint)listener.LocalEndpoint).Port;
         listener.Stop();
 
-        var start = CreateHostStartInfo(port, target.ConnectionString);
+        using var hostPackage = new HostPackage();
+        var start = CreateHostStartInfo(port, target.ConnectionString, hostPackage.Path);
         using var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
         host.BeginOutputReadLine();
         host.BeginErrorReadLine();
@@ -58,7 +59,8 @@ public class BooksHttpTests
         var port = ((IPEndPoint)listener.LocalEndpoint).Port;
         listener.Stop();
 
-        var start = CreateHostStartInfo(port, database.ConnectionString);
+        using var hostPackage = new HostPackage();
+        var start = CreateHostStartInfo(port, database.ConnectionString, hostPackage.Path);
         using var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
         host.BeginOutputReadLine();
         host.BeginErrorReadLine();
@@ -75,16 +77,17 @@ public class BooksHttpTests
         }
     }
 
-    private static ProcessStartInfo CreateHostStartInfo(int port, string connectionString)
+    private static ProcessStartInfo CreateHostStartInfo(int port, string connectionString, string workingDirectory)
     {
         var start = new ProcessStartInfo("func")
         {
-            WorkingDirectory = Path.GetFullPath("../../../../../src/BookCatalog.Functions", AppContext.BaseDirectory),
+            WorkingDirectory = workingDirectory,
             UseShellExecute = false,
             RedirectStandardOutput = true,
             RedirectStandardError = true
         };
         start.ArgumentList.Add("start");
+        start.ArgumentList.Add("--no-build");
         start.ArgumentList.Add("--port");
         start.ArgumentList.Add(port.ToString(System.Globalization.CultureInfo.InvariantCulture));
         start.Environment["ConnectionStrings__BookCatalog"] = connectionString;
@@ -128,5 +131,28 @@ public class BooksHttpTests
             host.Kill(entireProcessTree: true);
             await host.WaitForExitAsync();
         }
+    }
+
+    private sealed class HostPackage : IDisposable
+    {
+        public string Path { get; } = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"bookcatalog-host-{Guid.NewGuid():N}");
+
+        public HostPackage()
+        {
+            var source = System.IO.Path.GetFullPath(
+                "../../../../../src/BookCatalog.Functions/bin/Debug/net11.0", AppContext.BaseDirectory);
+            foreach (var directory in Directory.GetDirectories(source, "*", SearchOption.AllDirectories))
+            {
+                Directory.CreateDirectory(System.IO.Path.Combine(Path, System.IO.Path.GetRelativePath(source, directory)));
+            }
+            Directory.CreateDirectory(Path);
+            foreach (var file in Directory.GetFiles(source, "*", SearchOption.AllDirectories))
+            {
+                File.Copy(file, System.IO.Path.Combine(Path, System.IO.Path.GetRelativePath(source, file)));
+            }
+            File.Copy(typeof(Book).Assembly.Location, System.IO.Path.Combine(Path, "BookCatalog.Functions.dll"), true);
+        }
+
+        public void Dispose() => Directory.Delete(Path, true);
     }
 }

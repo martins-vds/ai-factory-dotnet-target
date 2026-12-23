@@ -1,0 +1,11 @@
+role: afs-characterizer
+ticket: "28"
+issue: martins-vds/ai-factory-dotnet-target#28
+pr: martins-vds/ai-factory-dotnet-target#29
+handoff: .migration/handoffs/28.md
+tier_used: null
+suite: null
+predicted_vs_observed: null
+ledger_updated: []
+quirk_tickets: []
+review_only_requests: []

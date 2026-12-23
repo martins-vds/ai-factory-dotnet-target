@@ -1,0 +1,11 @@
+role: afs-program-orchestrator
+ticket: acceptance-bookcatalog-33
+issue: martins-vds/ai-factory-dotnet-target#33
+phase: 6
+decisions: []
+dispatched: []
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#33: provide a compatible environment with a healthy real SQL Server service."
+next_step: "Restart setup after the SQL Server service is healthy."
+handoff: .migration/handoffs/acceptance-bookcatalog-33.md
+pr: null

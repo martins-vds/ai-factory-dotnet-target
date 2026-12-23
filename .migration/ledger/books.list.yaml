@@ -9,6 +9,9 @@ source:
 boundary: "GET /api/books returns a JSON representation of active books ordered by Title."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#17"
+  - "martins-vds/ai-factory-dotnet-target#19"
 status: pending
 verification: pending
 rules:

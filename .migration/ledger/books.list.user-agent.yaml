@@ -9,6 +9,7 @@ source:
 boundary: "The legacy list renders the request User-Agent as a visible 'YOUR BROWSER' value."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+quirks: ["martins-vds/ai-factory-dotnet-target#17"]
 status: pending
 verification: pending
-notes: "JSON representation is unresolved; quirk draft .migration/quirks/list-user-agent.md awaits conversion to a human decision issue."
+notes: "JSON representation is unresolved; preserve, omit, or otherwise transform only after human ruling."

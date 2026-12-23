@@ -9,6 +9,7 @@ source:
 boundary: "At application startup, EF6 initializes the database; a model change drops/recreates it and the app seeds seven sample records only when it is empty."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+quirks: ["martins-vds/ai-factory-dotnet-target#18"]
 status: pending
 verification: pending
 rules:
@@ -18,4 +19,4 @@ rules:
   - id: seed-only-empty
     rule: "At startup, insert the seven sample books only when the database contains no books."
     source: shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:21-25
-notes: "Potential data-loss behavior has quirk draft .migration/quirks/model-change-data-loss.md; formal issue linkage awaits a human decision-map issue."
+notes: "Potential data-loss behavior is tracked in martins-vds/ai-factory-dotnet-target#18."

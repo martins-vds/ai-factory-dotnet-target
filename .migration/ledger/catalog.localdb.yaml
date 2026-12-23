@@ -7,6 +7,7 @@ source:
 boundary: "EF6 ApplicationDbContext connects through BookCatalogContext to a SQL Server LocalDB MDF file under DataDirectory."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+quirks: ["martins-vds/ai-factory-dotnet-target#18"]
 status: pending
 verification: pending
 notes: "Target profile names SQL Server 2022 and operator approved per-case HTTP-adapter reset fixtures; the durable production data-store and data-preservation fate is not resolved by the test-fixture decision."

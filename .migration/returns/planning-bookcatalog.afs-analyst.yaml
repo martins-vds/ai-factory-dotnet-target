@@ -26,10 +26,10 @@ risk_map:
     - "BooksController.Edit(int): CRAP 6, CCN 2"
     - "BooksController.Delete(int): CRAP 6, CCN 2"
 quirk_tickets:
-  - .migration/quirks/list-user-agent.md
-  - .migration/quirks/list-last-updated.md
-  - .migration/quirks/delete-missing-id.md
-  - .migration/quirks/model-change-data-loss.md
+  - "martins-vds/ai-factory-dotnet-target#17"
+  - "martins-vds/ai-factory-dotnet-target#19"
+  - "martins-vds/ai-factory-dotnet-target#20"
+  - "martins-vds/ai-factory-dotnet-target#18"
 graph_discrepancies:
   - "The domain graph duplicates catalog and application-start flows under catalog-management/book-catalog-management and start-application/application-startup; source code confirms one BooksController and one Application_Start path, so ledger entries deduplicate those abstractions."
-  - "The graph's broad unknown-id 404 rule does not hold for POST DeleteConfirmed: source code skips the absent entity and always redirects to Index; recorded in the delete-missing-id quirk draft."
+  - "The graph's broad unknown-id 404 rule does not hold for POST DeleteConfirmed: source code skips the absent entity and always redirects to Index; recorded in martins-vds/ai-factory-dotnet-target#20."

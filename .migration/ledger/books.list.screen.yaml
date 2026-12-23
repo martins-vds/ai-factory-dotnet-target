@@ -8,6 +8,9 @@ source:
 boundary: "MVC Index screen shows active books in a table, row numbers, title/author/ISBN/year/status, view/edit/delete actions, add action, empty state, render-time 'Last updated', and request User-Agent."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#17"
+  - "martins-vds/ai-factory-dotnet-target#19"
 status: deferred
 verification: pending
 approval:

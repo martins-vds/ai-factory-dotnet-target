@@ -9,6 +9,7 @@ source:
 boundary: "Application_Start creates the data directory, initializes and checks the database, registers MVC areas, global filters, and routes."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+quirks: ["martins-vds/ai-factory-dotnet-target#18"]
 status: pending
 verification: pending
 notes: "Related wiring: Global.asax calls FilterConfig.RegisterGlobalFilters (HandleErrorAttribute) and RouteConfig.RegisterRoutes; the target is Azure Functions isolated worker, whose startup/data lifecycle must be assessed separately."

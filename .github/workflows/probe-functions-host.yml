@@ -26,18 +26,15 @@ jobs:
           set -e
           mkdir -p /tmp/fn && cd /tmp/fn
           cat > Probe.csproj <<'XML'
-          <Project Sdk="Microsoft.NET.Sdk">
+          <Project Sdk="Azure.Functions.Sdk/1.1.0">
             <PropertyGroup>
               <TargetFramework>net11.0</TargetFramework>
-              <AzureFunctionsVersion>v4</AzureFunctionsVersion>
-              <OutputType>Exe</OutputType>
               <ImplicitUsings>enable</ImplicitUsings>
               <Nullable>enable</Nullable>
             </PropertyGroup>
             <ItemGroup>
               <FrameworkReference Include="Microsoft.AspNetCore.App" />
               <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.*" />
-              <PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" Version="2.*" />
               <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore" Version="2.*" />
             </ItemGroup>
           </Project>
@@ -67,6 +64,7 @@ jobs:
           echo '{ "IsEncrypted": false, "Values": { "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated" } }' > local.settings.json
           dotnet build -c Release -nologo -v q
       - name: func start, then call it (no AzureWebJobsStorage, no key)
+        continue-on-error: true
         run: |
           cd /tmp/fn
           func start --port 7071 > func.log 2>&1 &
@@ -78,4 +76,15 @@ jobs:
           echo "GET /api/books/9999 -> $(curl -s -o /dev/null -w '%{http_code}' http://localhost:7071/api/books/9999)"
           echo "GET /api/books/abc -> $(curl -s -o /dev/null -w '%{http_code}' http://localhost:7071/api/books/abc)"
           echo "--- func.log (tail)"; tail -40 func.log
+          kill %1 || true
+          sleep 3
+      - name: dotnet run, then call it (the new SDK launches the host itself)
+        run: |
+          cd /tmp/fn
+          dotnet run -c Release --no-build -- --port 7072 > run.log 2>&1 &
+          ok=0
+          for i in $(seq 1 60); do code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:7072/api/books || true); [ "$code" != "000" ] && { ok=1; break; }; sleep 2; done
+          echo "ready=$ok after ${i} tries (port 7072)"
+          echo "GET /api/books -> $(curl -s -w ' [%{http_code}]' http://localhost:7072/api/books)"
+          echo "--- run.log (tail)"; tail -30 run.log
           kill %1 || true

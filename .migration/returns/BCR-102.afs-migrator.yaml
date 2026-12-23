@@ -1,0 +1,17 @@
+role: afs-migrator
+ticket: BCR-102
+issue: martins-vds/ai-factory-dotnet-target#35
+pr: martins-vds/ai-factory-dotnet-target#42
+gates:
+  build: null
+  behavior: null
+  idiom: null
+  crap: null
+  mutation_changed: null
+  regression: null
+evidence_logs:
+  - .migration/evidence/runs/BCR-102.md
+ledger_updated: []
+quirk_tickets: []
+new_tickets: []
+handoff: .migration/handoffs/BCR-102.md

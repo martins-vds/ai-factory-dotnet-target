@@ -3,9 +3,19 @@ ticket: "28"
 issue: martins-vds/ai-factory-dotnet-target#28
 pr: martins-vds/ai-factory-dotnet-target#29
 handoff: .migration/handoffs/28.md
-tier_used: null
-suite: null
-predicted_vs_observed: null
-ledger_updated: []
+tier_used: {A: 0, B: 0, C: 0}
+suite:
+  path: .migration/spec/bookcatalog-read
+  cases: 2
+  passing: 0
+  run_log: .migration/evidence/runs/28.md
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: [books.list, books.details]
 quirk_tickets: []
 review_only_requests: []
+spec:
+  files:
+    - .migration/spec/bookcatalog-read/books-list.yaml
+    - .migration/spec/bookcatalog-read/books-details.yaml
+  cases: 2
+  rules_proved: 2

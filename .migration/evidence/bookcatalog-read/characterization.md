@@ -22,6 +22,12 @@ Source pin: `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`
 
 Runtime observation was not available, so no match/difference count can be claimed. Predictions below come only from source reading and existing source tests.
 
+The active filter, title ordering, active and inactive details, and missing-id cases are removed from the current spec pending Windows recordings requested in `.migration/characterization/requests/bookcatalog-read.yaml`. BCR-101 will replay those recordings; seed positions are not observed identity guarantees. The current JSON-shape cases cite ruling #23, not legacy output. The details shape case uses id 1 provisionally; BCR-101 must establish its starting state.
+
+The empty active-set case also moves to BCR-101: its expected `200 []` is from ruling martins-vds/ai-factory-dotnet-target#23, and its setup is deferred to BCR-101's HTTP adapter reset fixture strategy, with reset built in BCR-102. No empty-state setup or recording is claimed here.
+
+Ruling martins-vds/ai-factory-dotnet-target#24 specifies SQL Server's `SQL_Latin1_General_CP1_CI_AS` collation (case-insensitive, accent-sensitive) and ascending Id as a tie-break; legacy tie ordering remains unrecorded.
+
 | Case | Reading prediction | Source evidence | Result |
 |---|---|---|---|
 | List | 200; active rows only | `Where(b => b.IsActive)` | source-derived |
@@ -85,5 +91,5 @@ Seed row positions are source seed order, not an observed database identity cont
 ## Undefined behavior / quirk candidates
 
 - JSON property names and serialization names were never a legacy MVC JSON contract.
-- JSON casing and `CreatedDate` JSON representation require a ruling.
-- SQL Server title ordering/collation for case, accents and duplicate titles is not fully established by source reading.
+- JSON casing and `CreatedDate` representation are decided by ruling #23, not legacy JSON.
+- SQL Server case, accent and duplicate-title ordering is governed by ruling #24; legacy outcomes still require recording.

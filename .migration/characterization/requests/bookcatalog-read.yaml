@@ -1,0 +1,13 @@
+exchanges:
+  active-books-in-title-order:
+    request: {method: GET, path: /Books}
+  active-book-details:
+    request: {method: GET, path: /Books/Details/1}
+  inactive-book-details:
+    request: {method: GET, path: /Books/Details/7}
+  missing-book-details:
+    request: {method: GET, path: /Books/Details/2147483647}
+  zero-book-details:
+    request: {method: GET, path: /Books/Details/0}
+  negative-book-details:
+    request: {method: GET, path: /Books/Details/-1}

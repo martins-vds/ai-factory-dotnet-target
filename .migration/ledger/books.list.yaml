@@ -24,14 +24,17 @@ rules:
   - id: active-only
     rule: "Exclude books whose IsActive value is false."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15
+    no_spec: "BCR-101 will replay the Windows recording."
   - id: title-order
     rule: "Order listed books by Title ascending."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15
+    no_spec: "BCR-101 will replay the Windows recording and cover the ordering ruling."
   - id: empty-result
     rule: "When no active books match, return an empty JSON collection."
-    source: shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:60-64
+    source: "Operator ruling, martins-vds/ai-factory-dotnet-target#23"
+    no_spec: "BCR-101 will establish the empty active set through the HTTP adapter reset."
   - id: json-response
     kind: interface
     rule: "The approved target representation is JSON, not the legacy HTML page."
     source: "Operator decision, martins-vds/ai-factory-dotnet-target#15"
-notes: "Characterize the exact JSON fields and empty-list response before implementation; source page includes additional display-only values recorded as separate capabilities."
+notes: "BCR-101 will establish per-case state; source page includes additional display-only values recorded as separate capabilities."

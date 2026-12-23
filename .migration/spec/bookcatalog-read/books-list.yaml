@@ -1,31 +1,24 @@
 capability: books.list
 title: Active books list
 cases:
-  - title: Active seeded books are returned once in ascending title order
-    rule:
-      - active-only
-      - title-order
-      - json-response
-    oracle: .migration/evidence/bookcatalog-read/characterization.md
+  - title: Books are represented as a JSON array
+    rule: json-response
+    ruling: martins-vds/ai-factory-dotnet-target#23
     when:
       http: {method: GET, path: /api/books}
     then:
       status: 200
-      json: {}
-      text:
-        - Clean Code
-        - Design Patterns
-        - Jurassic Park
-        - The Hitchhiker's Guide to the Galaxy
-        - The Lord of the Rings
-        - The Pragmatic Programmer
-      not_text:
-        - The Matrix
-  - title: An empty active set returns an empty JSON collection
-    rule: empty-result
-    oracle: .source/shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml
-    when:
-      http: {method: GET, path: /api/books}
-    then:
-      status: 200
-      json: []
+      schema:
+        type: array
+        items:
+          type: object
+          required: [id, title, author, isbn, publishedYear, isActive, createdDate]
+          additionalProperties: false
+          properties:
+            id: {type: integer}
+            title: {type: string}
+            author: {type: string}
+            isbn: {type: [string, "null"]}
+            publishedYear: {type: [integer, "null"]}
+            isActive: {type: boolean}
+            createdDate: {type: string}

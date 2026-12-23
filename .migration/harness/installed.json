@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "07d76ccea64ff383c06485c8b5b53725e24374c6",
-  "installed_at": "2026-12-23T00:28:58Z",
+  "harness_commit": "a89f561d376486ddc66c64dd404384c0d6ade951",
+  "installed_at": "2026-12-23T03:09:06Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -868,6 +868,63 @@
       }
     },
     {
+      "path": ".github/skills/ef-core",
+      "kind": "skill",
+      "origin": "stack:efcore",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/ef-core",
+      "files": {
+        ".github/skills/ef-core/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/ef-core/PROVENANCE.md": "cbdc009f8403875304b8f16b48caa4adb228bd938232b633d7565be7fd6f7194",
+        ".github/skills/ef-core/SKILL.md": "bd7f6824d9b7bad10b18fec05edbbba1208bd1f2a42603d820187aff5ddc3ec8"
+      }
+    },
+    {
+      "path": ".github/skills/sql-code-review",
+      "kind": "skill",
+      "origin": "stack:efcore",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/sql-code-review",
+      "files": {
+        ".github/skills/sql-code-review/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/sql-code-review/PROVENANCE.md": "2327ed39163000171940377f1ff40df4d9ce0abf200293a46f53528fdec612f8",
+        ".github/skills/sql-code-review/SKILL.md": "3f359d49372c1635176461fd6d82b4cfc799c6e0e29539c8414e67633395a984"
+      }
+    },
+    {
+      "path": ".github/skills/sql-optimization",
+      "kind": "skill",
+      "origin": "stack:efcore",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/sql-optimization",
+      "files": {
+        ".github/skills/sql-optimization/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/sql-optimization/PROVENANCE.md": "9ba153c2dc8703ba42532a6149acdffde12abda43196d88b3b4b9af12e301d82",
+        ".github/skills/sql-optimization/SKILL.md": "d87639dea8e0208e2161b78b22f6427b0fdf59e95e693b40d48b1226a0c35ccf"
+      }
+    },
+    {
+      "path": ".github/skills/sql-server-table-reconciliation",
+      "kind": "skill",
+      "origin": "stack:efcore",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/sql-server-table-reconciliation",
+      "files": {
+        ".github/skills/sql-server-table-reconciliation/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/sql-server-table-reconciliation/PROVENANCE.md": "de05681e5090fd5ef6540ddab6b96f3a5dd62fcdb6510c0a4ee00932f0720dcb",
+        ".github/skills/sql-server-table-reconciliation/SKILL.md": "f09e45ab5e9df130b9109cc7f88510680153ee6c33c14d519cc33d6dcd1fdeda",
+        ".github/skills/sql-server-table-reconciliation/scripts/reconcile.py": "da1d00ed91210f6a34e8c0dbd10458570e85032b712ea844430ba1f3d6b4156e"
+      }
+    },
+    {
       "path": ".github/hooks/rtk-rewrite.json",
       "kind": "hook",
       "files": {
@@ -938,22 +995,25 @@
         ".migration/harness/tools/data_reconcile.py": "71b7dda59b5a173834d81a5c0bfe525df6ec7d818217bf2b4921cf508f34c97d",
         ".migration/harness/tools/data_snapshot.py": "604805726b8b8d88c7bab543490b921e4e56fe5d69b86ad71af88c96318bfda2",
         ".migration/harness/tools/drills.json": "65443aa85a0ee87aa529e2fe83fe67b5256da87e985f055f00f1180e69271f0e",
-        ".migration/harness/tools/enrich_graph.py": "ffaa17546d250d9570a095581b7d52f5544eb60ac6c4dedcfe7460c421fe350b",
+        ".migration/harness/tools/enrich_graph.py": "f9c06f27e5e455113b69cafe847b76d585d5932a52b4409f0adbe0dec2237718",
         ".migration/harness/tools/extract_slice.py": "80199267a5a100fd40b2ffd383aa4977bb3a2c9ad75641ecfac66442013a3f98",
         ".migration/harness/tools/fog_rewalk.py": "338a300383b107bd3942f94989a90d9b4bd9a137c639c9b7fb4ce1d92f6ba596",
-        ".migration/harness/tools/graph_gate.py": "7c685b679e00e2905274fbb33f37e41c0f3e6223e8179af2b60e4cbd16e3510e",
-        ".migration/harness/tools/graph_rules.py": "3b8ea0445559c6b430ab0238cc5d9a54d3b17b3e506c6ca24dd25d54b7139489",
+        ".migration/harness/tools/graph_gate.py": "38fa8cf63607aacc77e46e0937e0437fd3f5de8f401df4b514b6d6cf17d859b4",
+        ".migration/harness/tools/graph_rules.py": "8d3b55e5c155f0c9d88ff8488edf3a1277f70f44fcd0bebaa1f1f71d452922c3",
         ".migration/harness/tools/harness_coverage.py": "85d89cdb78fda259af762bb8b59ad60aa3ec9f1a7ba5fffead8e7e27e67b2d8e",
         ".migration/harness/tools/java/JdbcSnapshot.java": "7b234d7904fd49627577668d817dc1e03070874dca3d647acba10906ca8cd845",
         ".migration/harness/tools/locks/graphify.lock": "b35f4b6582c646f729a61a872aed163322e44847c2320afec965416f1d4aa21a",
         ".migration/harness/tools/preserve_graph.py": "04d033c67e7fcdf56122a8016aaad99a998769d38e26dc2d9252a40dc529581f",
         ".migration/harness/tools/reconcile_epic.py": "85c9843bcb1704276ad4345220fffd883e76e5295ce1fa21780b99835a71648c",
-        ".migration/harness/tools/stack_gaps.py": "684e3c76249b71348159d0138c307ef0a99d89d3a20ec42a139caeef6da4594a",
+        ".migration/harness/tools/rules/aspnet-mvc5.yaml": "a11b06063215ad8cb3cc5974ef42059cf2d63627af21fe80255c9f1ddee91dc3",
+        ".migration/harness/tools/rules/azure-functions.yaml": "5011438f06f2d63e36f9085e0f4c834accf0077ede54c79546bc1ad2458cca1f",
+        ".migration/harness/tools/rules/efcore.yaml": "fb582ddb5077d1fc4ca5caa2b7455dbd968115eb7f07372fe9fa8f7e379be562",
+        ".migration/harness/tools/stack_gaps.py": "5e40e7493cda22ecf54bca108b9f7d66b385921eb655e524e762c15f5aa09807",
         ".migration/harness/tools/stack_packs.py": "f0a506d59c03e450e2f1bf0526ff60cd8229f317b4c88664dc30f8cfd1b58083",
         ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
         ".migration/harness/tools/ticket_guard.py": "02230ed17760e2099e3bc6b84eb3894e16d050378bdabcc10b66399d8920facc",
         ".migration/harness/tools/understand.py": "c4f3b8f4f13b0ad744dcf530ed96f18105cf985a559de646348651e0a14c6510",
-        ".migration/harness/tools/validate.py": "93fa6628a363f8134846299a9f984078cc8230b413ee60ab765c188caea3995b"
+        ".migration/harness/tools/validate.py": "8bff57e37563f222d7070815b43c03fd71be9e87023f695cd51c0ca92c31b2a9"
       }
     },
     {
@@ -970,7 +1030,7 @@
         ".migration/harness/schemas/capabilities.schema.json": "efe9321f5cc5183b31ac9c153be3398f19f77d94cf9ea6cfb1e9d771047e5923",
         ".migration/harness/schemas/ledger-entry.schema.json": "a7db1d30bc9cd2bfb805318a88b73cd43296ae1d0ae56604ba17bbdf99c474f6",
         ".migration/harness/schemas/plan-tickets.schema.json": "3b7b8259a0c7900120767349d536ff70c5179a0a171fadb4bf7b85fde1155e67",
-        ".migration/harness/schemas/profile.schema.json": "e048ce229821cc1eb16b44cdf94818ad6b9e36c36bb616613bb655c971e4df6a",
+        ".migration/harness/schemas/profile.schema.json": "4617991554e6d14a3b6b20c24c317ad740edebebb8a88b1ca4eb339c57f4b00d",
         ".migration/harness/schemas/return.schema.json": "ff1fe532e773865fdcae5ab0f321b26376802567270d4753f5e01e22e85b7d21",
         ".migration/harness/schemas/slice.schema.json": "4697d465a8e85177184f1699af4d7a290e15922e9e92e799cc68ba96da2db706",
         ".migration/harness/schemas/spec.schema.json": "41f8d158f602e6c17e690dea7151473d481391d346543d37b5dd1f2d46306fda"

@@ -11,21 +11,28 @@ characterization:
 capabilities:
 - id: stack-pack
   applies_to: source
-  status: gap
+  status: met
   ticket: martins-vds/ai-factory-dotnet-target#1
   stacks:
   - aspnet-mvc-5
   - ef-6
   - sql-server-localdb
-  notes: aspnet-mvc5 framework pack with EF6 graph rules (#329).
+  provided_by:
+  - kind: tool
+    name: stack packs aspnet-mvc5 (covers ef-6, LocalDB)
+  notes: martins-vds/ai-factory-swarm#342
 - id: stack-pack
   applies_to: target
-  status: gap
+  status: met
   ticket: martins-vds/ai-factory-dotnet-target#2
   stacks:
   - azure-functions-4
+  - ef-core-11
   - sql-server-2022
-  notes: azure-functions framework pack (#329).
+  provided_by:
+  - kind: tool
+    name: stack packs azure-functions, efcore (covers sql-server)
+  notes: martins-vds/ai-factory-swarm#344
 - id: code-graph
   applies_to: both
   status: met
@@ -35,9 +42,12 @@ capabilities:
     version: 2.9.8
 - id: graph-data-links
   applies_to: both
-  status: gap
+  status: met
   ticket: martins-vds/ai-factory-dotnet-target#3
-  notes: Rule packs for ASP.NET MVC 5 / EF6 and Azure Functions, drafted by the onboarding flow (ADR-0101).
+  notes: 'Drafted through the onboarding flow (martins-vds/ai-factory-swarm#342, #343, #344).'
+  provided_by:
+  - kind: tool
+    name: graph rule packs aspnet-mvc5, azure-functions, efcore (graph_rules.py)
 - id: complexity
   applies_to: both
   status: met

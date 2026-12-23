@@ -9,7 +9,7 @@ source:
 target:
   repo: martins-vds/ai-factory-dotnet-target
   stacks:
-    backend: [dotnet-11, azure-functions-4]
+    backend: [dotnet-11, azure-functions-4, ef-core-11]
     data: [sql-server-2022]
   architecture:
     style: clean-architecture
@@ -23,8 +23,10 @@ graph:
   tool: understand-anything
   commit: 4e6d3299017a7432da15957874992837a315c5b4
   patches: [understand-anything/argument-hint.patch]
-  enrich: {}                 # no stack pack gives graph rules yet: the onboarding flow drafts them (ADR-0101)
-  require: {}
+  enrich: {source: [aspnet-mvc5], target: [azure-functions, efcore]}   # the stack packs' graph blocks (ADR-0020)
+  require:
+    source: {nodes: [table, endpoint, page], edges: [reads_from, writes_to, routes]}
+    target: {nodes: [endpoint, table], edges: [routes, reads_from, writes_to]}
 risk_map:
   exclude: ["*/packages/*", "*/Scripts/*.min.js", "*/obj/*", "*/bin/*"]
 skills:
@@ -35,6 +37,9 @@ skills:
     async: [csharp-async]
     patterns: [dotnet-best-practices]
     upgrade: [dotnet-upgrade]
+    data_access: [ef-core]
+  specialists:
+    data: [sql-code-review, sql-optimization, sql-server-table-reconciliation]
 gates:
   build: ["dotnet build --nologo"]
   idiom: ["dotnet format --verify-no-changes"]

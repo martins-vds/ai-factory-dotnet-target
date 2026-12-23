@@ -1,0 +1,24 @@
+role: afs-characterizer
+ticket: oracle-fix
+issue: martins-vds/ai-factory-dotnet-target#15
+pr: martins-vds/ai-factory-dotnet-target#26
+handoff: .migration/handoffs/oracle-fix.md
+tier_used:
+  A: 0
+  B: 0
+  C: 0
+suite:
+  path: .migration/spec/bookcatalog-read
+  cases: 0
+  passing: 0
+  run_log: .migration/evidence/runs/oracle-fix.md
+predicted_vs_observed:
+  match: 0
+  differs: 0
+ledger_updated: []
+quirk_tickets: []
+review_only_requests: []
+spec:
+  files: []
+  cases: 0
+  rules_proved: 0

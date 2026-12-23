@@ -18,6 +18,7 @@ evidence:
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Imported_record_keeps_identity_nulls_and_full_creation_timestamp_when_edited"
 quirks:
   - "martins-vds/ai-factory-dotnet-target#17"
+  - "martins-vds/ai-factory-dotnet-target#23"
 rules:
   - id: find-by-id
     rule: "Return the book matching the requested integer id."

@@ -12,15 +12,14 @@ tickets: ["martins-vds/ai-factory-dotnet-target#15"]
 quirks:
   - "martins-vds/ai-factory-dotnet-target#17"
   - "martins-vds/ai-factory-dotnet-target#19"
+  - "martins-vds/ai-factory-dotnet-target#23"
+  - "martins-vds/ai-factory-dotnet-target#24"
 status: pending
 verification: spec-derived
 characterization_tier: C
 evidence:
   - .migration/evidence/bookcatalog-read/characterization.md
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Index_filters_inactive_books_sorts_titles_and_shows_user_agent"
-quirks:
-  - "martins-vds/ai-factory-dotnet-target#17"
-  - "martins-vds/ai-factory-dotnet-target#19"
 rules:
   - id: active-only
     rule: "Exclude books whose IsActive value is false."

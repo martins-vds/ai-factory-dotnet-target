@@ -19,8 +19,8 @@ ledger_updated:
   - catalog.book-entity
   - catalog.routing
 quirk_tickets:
-  - .migration/quirks/read-json-contract.md
-  - .migration/quirks/read-title-collation.md
+  - martins-vds/ai-factory-dotnet-target#23
+  - martins-vds/ai-factory-dotnet-target#24
 review_only_requests: []
 spec:
   files:

@@ -25,6 +25,8 @@
 After the operator records the setup/checklist decision on #15, rerun setup and proceed according to that decision.
 
 ## Handoff — afs-characterizer · 2026-12-23T15:30:00Z
+**Outbox update:** The two quirk drafts were filed and resolved as #23 and #24; affected ledger entries link those issues. The remaining environment and characterization blockers below still apply.
+
 **State:** needs human  ·  **Branch / PR:** `afs/bookcatalog-characterizer-15` / https://github.com/martins-vds/ai-factory-dotnet-target/pull/22  ·  **Last commit:** bc28259
 ### Done
 - Characterized the two scoped read capabilities from the source graph and minimum source reads.

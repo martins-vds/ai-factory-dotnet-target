@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "b7ac71c6b588a316e5c929424c0a0289ad666bbd",
-  "installed_at": "2026-12-23T12:43:51Z",
+  "harness_commit": "a8a19675ab29a526569d6a2d0c1c203e323fe73f",
+  "installed_at": "2026-12-23T13:14:25Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -865,6 +865,17 @@
         ".github/skills/dotnet-upgrade/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
         ".github/skills/dotnet-upgrade/PROVENANCE.md": "fd9b4abd925c109a49bd0bf11b8e0da6734f22fee29d8a66881d08cf9a605971",
         ".github/skills/dotnet-upgrade/SKILL.md": "9e3e789579cc333971b04deaa3627e4e6fadfa2ad237f60a63730c34e8554587"
+      }
+    },
+    {
+      "path": ".github/skills/afs-dotnet-modernization",
+      "kind": "skill",
+      "origin": "stack:aspnet-mvc5",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-dotnet-modernization/ATTRIBUTION.md": "c795a2d078d29489b47d50214207c0b6807d9818da9a4a97d66d806e43f9ace5",
+        ".github/skills/afs-dotnet-modernization/LICENSE": "646f8936b8ddcd14e13e578ff6857e368780b0d1a4f6066bee89211923a373e2",
+        ".github/skills/afs-dotnet-modernization/SKILL.md": "2d69b5bf411e5edbcfab082d33b981acf3b2c5e3035c674c500bfebe6129aa4d"
       }
     },
     {

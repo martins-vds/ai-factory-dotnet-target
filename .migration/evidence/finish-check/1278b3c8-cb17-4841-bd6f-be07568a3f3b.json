@@ -30,5 +30,46 @@
     "blocks_before": 0,
     "decision": "allow",
     "why": "clean"
+  },
+  {
+    "at": "2026-12-23T17:58:58Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 13053,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "BCR-101",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/costs/1278b3c8-cb17-4841-bd6f-be07568a3f3b.json",
+      ".migration/evidence/bookcatalog-read/characterization.md",
+      ".migration/evidence/runs/BCR-101.md",
+      ".migration/ledger/books.details.yaml",
+      ".migration/ledger/books.list.last-updated.yaml",
+      ".migration/ledger/books.list.user-agent.yaml",
+      ".migration/ledger/books.list.yaml",
+      ".migration/ledger/catalog.book-entity.yaml",
+      ".migration/ledger/catalog.routing.yaml",
+      ".migration/returns/BCR-101.afs-characterizer.yaml",
+      ".migration/spec/bookcatalog-read/books-details.yaml",
+      ".migration/spec/bookcatalog-read/books-list.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
   }
 ]

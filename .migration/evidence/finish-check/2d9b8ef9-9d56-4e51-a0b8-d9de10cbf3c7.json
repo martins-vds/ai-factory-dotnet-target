@@ -1,0 +1,37 @@
+[
+  {
+    "at": "2026-12-23T19:45:34Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 10432,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "BCR-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/2d9b8ef9-9d56-4e51-a0b8-d9de10cbf3c7.json",
+      ".migration/evidence/runs/BCR-102.md",
+      ".migration/handoffs/BCR-102.md",
+      ".migration/returns/BCR-102.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] `.migration/returns/BCR-102.afs-migrator.yaml` has no `gates.mutation_changed`. Copy the score `afs-mutation` printed for your changed files from your journal; if it truly doesn't apply, write `n/a: <reason>` (e.g. `n/a: no mutable code changed`, or `n/a: not run, handed off`). It can't be left empty."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  }
+]

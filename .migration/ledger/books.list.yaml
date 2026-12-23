@@ -15,26 +15,25 @@ quirks:
   - "martins-vds/ai-factory-dotnet-target#23"
   - "martins-vds/ai-factory-dotnet-target#24"
 status: pending
-verification: spec-derived
-characterization_tier: C
+verification: characterized
+characterization_tier: A
 evidence:
   - .migration/evidence/bookcatalog-read/characterization.md
+  - .migration/characterization/bookcatalog-read.json
   - "legacy-test: .source/tests/BookCatalog.Tests/BehaviorTests.cs::Index_filters_inactive_books_sorts_titles_and_shows_user_agent"
 rules:
   - id: active-only
     rule: "Exclude books whose IsActive value is false."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15
-    no_spec: "BCR-101 will replay the Windows recording."
   - id: title-order
-    rule: "Order listed books by Title ascending."
+    rule: "Order by Title under SQL_Latin1_General_CP1_CI_AS, then by Id ascending for titles equal under that collation."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15
-    no_spec: "BCR-101 will replay the Windows recording and cover the ordering ruling."
   - id: empty-result
     rule: "When no active books match, return an empty JSON collection."
     source: "Operator ruling, martins-vds/ai-factory-dotnet-target#23"
-    no_spec: "BCR-101 will establish the empty active set through the HTTP adapter reset."
+    no_spec: "The HTTP adapter resets one fixed dataset per case. BCR-102 must prove 200 [] in an isolated SQL Server integration test (operator decision on martins-vds/ai-factory-dotnet-target#34; acceptance criterion on #35)."
   - id: json-response
     kind: interface
     rule: "The approved target representation is JSON, not the legacy HTML page."
     source: "Operator decision, martins-vds/ai-factory-dotnet-target#15"
-notes: "BCR-101 will establish per-case state; source page includes additional display-only values recorded as separate capabilities."
+notes: "BCR-102's isolated reset loads the fixed dataset and explicit target ids documented in .migration/evidence/bookcatalog-read/characterization.md before every spec case. Empty active set is covered by BCR-102's SQL Server integration test, not the fixed-state spec."

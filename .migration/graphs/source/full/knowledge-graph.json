@@ -1,40 +1,55 @@
 {
+  "version": "1.0.0",
+  "project": {
+    "name": "BookCatalog",
+    "languages": [
+      "csharp",
+      "css",
+      "markdown",
+      "xml"
+    ],
+    "frameworks": [
+      "ASP.NET MVC",
+      "Entity Framework 6"
+    ],
+    "description": "ASP.NET MVC 5 sample app (.NET Framework 4.8, EF6, SQL Server LocalDB) for managing a book catalog; a legacy app used for modernization training.",
+    "analyzedAt": "2026-12-23T03:58:45.686Z",
+    "gitCommitHash": "b5a660551c75405a0a1e5ac7e7cdc06379b429c8",
+    "afsEnrichment": {
+      "enrichers": [
+        "graphify",
+        "aspnet-mvc5"
+      ],
+      "added": {
+        "edge:calls": 10,
+        "edge:contains": 13,
+        "edge:reads_from": 6,
+        "edge:routes": 28,
+        "edge:writes_to": 4,
+        "node:endpoint": 10,
+        "node:function": 4,
+        "node:method": 21,
+        "node:page": 5,
+        "node:table": 1
+      },
+      "graphify": {
+        "schema_version": 1,
+        "graphify_version": "0.9.101"
+      }
+    },
+    "analyzedCommit": "cc9b1a5bee2e86511cd9288624bd85d4aee8cfd3"
+  },
   "nodes": [
     {
       "id": "config:shared-legacy-app/BookCatalog.sln",
       "type": "config",
       "name": "BookCatalog.sln",
       "filePath": "shared-legacy-app/BookCatalog.sln",
-      "summary": "Visual Studio solution file that groups the BookCatalog.Web project for building and running the legacy sample.",
+      "summary": "Visual Studio solution that groups the BookCatalog.Web project.",
       "tags": [
         "solution",
-        "visual-studio",
-        "build"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:shared-legacy-app/README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "shared-legacy-app/README.md",
-      "summary": "Describes the BookCatalog ASP.NET MVC 5 / EF6 sample, its Windows quickstart, and warns about the sample-only LocalDB database.",
-      "tags": [
-        "documentation",
-        "quickstart",
-        "legacy"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "config:shared-legacy-app/global.json",
-      "type": "config",
-      "name": "global.json",
-      "filePath": "shared-legacy-app/global.json",
-      "summary": "Pins the .NET SDK version used when building the solution.",
-      "tags": [
-        "dotnet-sdk",
-        "config"
+        "build",
+        "dotnet"
       ],
       "complexity": "simple"
     },
@@ -43,11 +58,37 @@
       "type": "config",
       "name": "NuGet.Config",
       "filePath": "shared-legacy-app/NuGet.Config",
-      "summary": "NuGet configuration restoring packages into the solution-local packages directory.",
+      "summary": "NuGet package source configuration for the solution.",
       "tags": [
         "nuget",
         "packages",
         "config"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:shared-legacy-app/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "shared-legacy-app/README.md",
+      "summary": "Explains the BookCatalog sample (ASP.NET MVC 5, .NET Framework 4.8, EF6, LocalDB) and how to run it on Windows.",
+      "tags": [
+        "readme",
+        "documentation",
+        "quickstart"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:shared-legacy-app/global.json",
+      "type": "config",
+      "name": "global.json",
+      "filePath": "shared-legacy-app/global.json",
+      "summary": "Pins the .NET SDK version used by tooling.",
+      "tags": [
+        "sdk",
+        "config",
+        "dotnet"
       ],
       "complexity": "simple"
     },
@@ -60,98 +101,44 @@
       "tags": [
         "mvc",
         "filters",
-        "startup"
+        "startup",
+        "csharp"
       ],
       "complexity": "simple",
-      "languageNotes": "ASP.NET MVC 5 App_Start convention."
-    },
-    {
-      "id": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:FilterConfig",
-      "type": "class",
-      "name": "FilterConfig",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs",
       "lineRange": [
-        5,
-        11
-      ],
-      "summary": "Static-method holder for global filter registration.",
-      "tags": [
-        "mvc",
-        "filters"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:RegisterGlobalFilters",
-      "type": "function",
-      "name": "RegisterGlobalFilters",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs",
-      "lineRange": [
-        7,
-        10
-      ],
-      "summary": "Adds the global HandleError filter to the filter collection.",
-      "tags": [
-        "mvc",
-        "filters"
-      ],
-      "complexity": "simple"
+        1,
+        12
+      ]
     },
     {
       "id": "file:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
       "type": "file",
       "name": "RouteConfig.cs",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
-      "summary": "Defines MVC routing: ignores .axd resources and maps the default {controller}/{action}/{id} route to Books/Index.",
+      "summary": "Defines MVC routing; default route {controller}/{action}/{id} maps to Books/Index.",
       "tags": [
         "mvc",
         "routing",
-        "startup"
+        "startup",
+        "csharp"
       ],
-      "complexity": "simple"
-    },
-    {
-      "id": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RouteConfig",
-      "type": "class",
-      "name": "RouteConfig",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
+      "complexity": "simple",
       "lineRange": [
-        6,
-        18
-      ],
-      "summary": "Holder for route registration.",
-      "tags": [
-        "mvc",
-        "routing"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RegisterRoutes",
-      "type": "function",
-      "name": "RegisterRoutes",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
-      "lineRange": [
-        8,
-        17
-      ],
-      "summary": "Registers the default MVC route pointing to BooksController.Index.",
-      "tags": [
-        "mvc",
-        "routing"
-      ],
-      "complexity": "simple"
+        1,
+        19
+      ]
     },
     {
       "id": "config:shared-legacy-app/src/BookCatalog.Web/BookCatalog.Web.csproj",
       "type": "config",
       "name": "BookCatalog.Web.csproj",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/BookCatalog.Web.csproj",
-      "summary": "Classic-style .NET Framework 4.8 web project listing source files, views, and NuGet references.",
+      "summary": "Legacy-style MSBuild project for the web app: lists compiled files, content, and package references.",
       "tags": [
+        "project",
+        "build",
         "msbuild",
-        "dotnet-framework",
-        "build"
+        "dotnet"
       ],
       "complexity": "moderate"
     },
@@ -160,7 +147,7 @@
       "type": "file",
       "name": "Site.css",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Content/Site.css",
-      "summary": "Site-wide stylesheet for the catalog UI layout and forms.",
+      "summary": "Site-wide stylesheet with a retro table, button, header and navigation look.",
       "tags": [
         "css",
         "styling",
@@ -173,124 +160,29 @@
       "type": "file",
       "name": "BooksController.cs",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "summary": "MVC controller implementing list, details, create, edit and delete of books against the EF6 context.",
+      "summary": "MVC controller providing CRUD actions for books over ApplicationDbContext; Index lists active books sorted by title.",
       "tags": [
         "controller",
-        "crud",
         "mvc",
-        "entity-framework"
+        "crud",
+        "entity-framework",
+        "csharp"
       ],
       "complexity": "moderate",
-      "languageNotes": "Uses synchronous EF6 calls and ASP.NET MVC 5 ActionResult."
-    },
-    {
-      "id": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
-      "type": "class",
-      "name": "BooksController",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "lineRange": [
-        9,
-        118
-      ],
-      "summary": "Controller owning an ApplicationDbContext and exposing CRUD actions for books.",
-      "tags": [
-        "controller",
-        "crud"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Index",
-      "type": "function",
-      "name": "Index",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        13,
-        21
-      ],
-      "summary": "Lists active books ordered by title and stores the request user agent in ViewBag.",
-      "tags": [
-        "action",
-        "list"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Details",
-      "type": "function",
-      "name": "Details",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        23,
-        31
-      ],
-      "summary": "Shows a single book or returns 404.",
-      "tags": [
-        "action",
-        "read"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Create",
-      "type": "function",
-      "name": "Create",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        38,
-        51
-      ],
-      "summary": "POST action that validates and persists a new book with anti-forgery protection.",
-      "tags": [
-        "action",
-        "create",
-        "post"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Edit",
-      "type": "function",
-      "name": "Edit",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        63,
-        85
-      ],
-      "summary": "POST action that updates an existing book's fields and saves changes.",
-      "tags": [
-        "action",
-        "update",
-        "post"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:DeleteConfirmed",
-      "type": "function",
-      "name": "DeleteConfirmed",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        97,
-        108
-      ],
-      "summary": "POST action that removes a book and redirects to the list.",
-      "tags": [
-        "action",
-        "delete",
-        "post"
-      ],
-      "complexity": "simple"
+        1,
+        119
+      ]
     },
     {
       "id": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax",
       "type": "file",
       "name": "Global.asax",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Global.asax",
-      "summary": "ASP.NET application directive binding to the MvcApplication code-behind class.",
+      "summary": "ASP.NET application entry declaration pointing to MvcApplication.",
       "tags": [
         "entry-point",
-        "asp-net",
+        "aspnet",
         "startup"
       ],
       "complexity": "simple"
@@ -300,157 +192,83 @@
       "type": "file",
       "name": "Global.asax.cs",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
-      "summary": "Application startup: creates the data directory, seeds the database if empty, and registers areas, filters and routes.",
+      "summary": "MvcApplication startup: creates data directory, sets DB initializer, seeds data, registers areas, filters and routes.",
       "tags": [
         "entry-point",
         "startup",
-        "database-init"
+        "aspnet",
+        "csharp"
       ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "class:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication",
-      "type": "class",
-      "name": "MvcApplication",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
+      "complexity": "moderate",
       "lineRange": [
-        12,
-        33
-      ],
-      "summary": "HttpApplication subclass hosting startup logic.",
-      "tags": [
-        "startup"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:Application_Start",
-      "type": "function",
-      "name": "Application_Start",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
-      "lineRange": [
-        14,
-        32
-      ],
-      "summary": "Initializes EF, seeds sample books, and registers MVC filters and routes.",
-      "tags": [
-        "startup",
-        "initialization"
-      ],
-      "complexity": "moderate"
+        1,
+        34
+      ]
     },
     {
       "id": "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
       "type": "file",
       "name": "ApplicationDbContext.cs",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
-      "summary": "EF6 DbContext exposing Books plus a drop-create initializer that seeds sample books.",
+      "summary": "EF6 DbContext exposing Books plus a DropCreateDatabaseIfModelChanges initializer that seeds sample books.",
       "tags": [
         "entity-framework",
         "data-access",
-        "seed"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:ApplicationDbContext",
-      "type": "class",
-      "name": "ApplicationDbContext",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
-      "lineRange": [
-        7,
-        19
-      ],
-      "summary": "EF6 context using the BookCatalogContext connection string.",
-      "tags": [
-        "dbcontext",
-        "data-access"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer",
-      "type": "class",
-      "name": "BookCatalogInitializer",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
-      "lineRange": [
-        21,
-        43
-      ],
-      "summary": "DropCreateDatabaseIfModelChanges initializer that seeds sample books.",
-      "tags": [
-        "initializer",
-        "seed"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:SeedBooks",
-      "type": "function",
-      "name": "SeedBooks",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
-      "lineRange": [
-        28,
-        42
-      ],
-      "summary": "Inserts seven sample Book records and saves them.",
-      "tags": [
         "seed",
-        "data"
+        "csharp"
       ],
-      "complexity": "simple"
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        44
+      ]
     },
     {
       "id": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
       "type": "file",
       "name": "Book.cs",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
-      "summary": "Book entity with validation attributes for title, author, ISBN, year, active flag and created date.",
+      "summary": "Book entity with validation annotations (title, author, ISBN, year, active flag, created date).",
       "tags": [
         "model",
         "entity",
-        "validation"
+        "validation",
+        "csharp"
       ],
-      "complexity": "simple"
-    },
-    {
-      "id": "class:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:Book",
-      "type": "class",
-      "name": "Book",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
+      "complexity": "simple",
       "lineRange": [
-        6,
-        35
-      ],
-      "summary": "Domain entity with data annotations; defaults to active and created now.",
-      "tags": [
-        "model",
-        "entity"
-      ],
-      "complexity": "simple"
+        1,
+        36
+      ]
     },
     {
       "id": "file:shared-legacy-app/src/BookCatalog.Web/Properties/AssemblyInfo.cs",
       "type": "file",
       "name": "AssemblyInfo.cs",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Properties/AssemblyInfo.cs",
-      "summary": "Assembly metadata attributes for the web project.",
+      "summary": "Assembly metadata attributes.",
       "tags": [
         "assembly",
-        "metadata"
+        "metadata",
+        "csharp"
       ],
-      "complexity": "simple"
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        18
+      ]
     },
     {
       "id": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml",
       "type": "file",
       "name": "Create.cshtml",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml",
-      "summary": "Razor form view for adding a new book.",
+      "summary": "Razor view: form to add a book.",
       "tags": [
         "view",
         "razor",
-        "form"
+        "ui",
+        "mvc"
       ],
       "complexity": "simple"
     },
@@ -459,10 +277,12 @@
       "type": "file",
       "name": "Delete.cshtml",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml",
-      "summary": "Razor confirmation view for deleting a book.",
+      "summary": "Razor view: confirmation page for deleting a book.",
       "tags": [
         "view",
-        "razor"
+        "razor",
+        "ui",
+        "mvc"
       ],
       "complexity": "simple"
     },
@@ -471,10 +291,12 @@
       "type": "file",
       "name": "Details.cshtml",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml",
-      "summary": "Razor view showing the details of one book.",
+      "summary": "Razor view: read-only book details.",
       "tags": [
         "view",
-        "razor"
+        "razor",
+        "ui",
+        "mvc"
       ],
       "complexity": "simple"
     },
@@ -483,11 +305,12 @@
       "type": "file",
       "name": "Edit.cshtml",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml",
-      "summary": "Razor form view for editing a book.",
+      "summary": "Razor view: form to edit a book.",
       "tags": [
         "view",
         "razor",
-        "form"
+        "ui",
+        "mvc"
       ],
       "complexity": "simple"
     },
@@ -496,11 +319,12 @@
       "type": "file",
       "name": "Index.cshtml",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml",
-      "summary": "Razor list view rendering the active books table.",
+      "summary": "Razor view: table listing active books with action links.",
       "tags": [
         "view",
         "razor",
-        "list"
+        "ui",
+        "mvc"
       ],
       "complexity": "simple"
     },
@@ -509,23 +333,24 @@
       "type": "file",
       "name": "_Layout.cshtml",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Shared/_Layout.cshtml",
-      "summary": "Shared Razor layout wrapping all pages with the site chrome and stylesheet.",
+      "summary": "Shared Razor layout with header, navigation and Site.css reference.",
       "tags": [
         "layout",
         "razor",
-        "view"
+        "ui"
       ],
       "complexity": "simple"
     },
     {
       "id": "config:shared-legacy-app/src/BookCatalog.Web/Views/Web.config",
       "type": "config",
-      "name": "Web.config",
+      "name": "Views/Web.config",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Web.config",
-      "summary": "Razor view engine configuration for the Views folder.",
+      "summary": "Razor view engine configuration restricting direct access to views.",
       "tags": [
+        "config",
         "razor",
-        "config"
+        "views"
       ],
       "complexity": "simple"
     },
@@ -534,10 +359,11 @@
       "type": "file",
       "name": "_ViewStart.cshtml",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/_ViewStart.cshtml",
-      "summary": "Sets the default layout to the shared _Layout view.",
+      "summary": "Sets the default layout for all views.",
       "tags": [
         "razor",
-        "layout"
+        "layout",
+        "view"
       ],
       "complexity": "simple"
     },
@@ -546,11 +372,11 @@
       "type": "config",
       "name": "Web.config",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/Web.config",
-      "summary": "Application configuration: connection string, MVC and runtime settings.",
+      "summary": "Application configuration: BookCatalogContext LocalDB connection string, runtime and handler settings.",
       "tags": [
-        "asp-net",
         "config",
-        "connection-string"
+        "connection-string",
+        "aspnet"
       ],
       "complexity": "moderate"
     },
@@ -559,12 +385,238 @@
       "type": "config",
       "name": "packages.config",
       "filePath": "shared-legacy-app/src/BookCatalog.Web/packages.config",
-      "summary": "Lists NuGet package dependencies (MVC, EF6, etc.).",
+      "summary": "NuGet package list for the web project.",
       "tags": [
         "nuget",
-        "dependencies"
+        "dependencies",
+        "config"
       ],
       "complexity": "simple"
+    },
+    {
+      "id": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
+      "type": "class",
+      "name": "BooksController",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
+      "summary": "MVC controller with CRUD actions for books.",
+      "tags": [
+        "controller"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        9,
+        118
+      ]
+    },
+    {
+      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Index",
+      "type": "function",
+      "name": "Index",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "Lists active books ordered by title and records the user agent.",
+      "tags": [
+        "method"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        21
+      ]
+    },
+    {
+      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Details",
+      "type": "function",
+      "name": "Details",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "Shows one book or 404.",
+      "tags": [
+        "method"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        23,
+        31
+      ]
+    },
+    {
+      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Create",
+      "type": "function",
+      "name": "Create",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "Creates a book on POST after validation; GET shows the form.",
+      "tags": [
+        "method"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        33,
+        51
+      ]
+    },
+    {
+      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Edit",
+      "type": "function",
+      "name": "Edit",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "Updates an existing book from posted values.",
+      "tags": [
+        "method"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        53,
+        83
+      ]
+    },
+    {
+      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Delete",
+      "type": "function",
+      "name": "Delete",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "Shows delete confirmation.",
+      "tags": [
+        "method"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        85,
+        93
+      ]
+    },
+    {
+      "id": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:DeleteConfirmed",
+      "type": "function",
+      "name": "DeleteConfirmed",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "Removes the book and saves changes.",
+      "tags": [
+        "method"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        95,
+        106
+      ]
+    },
+    {
+      "id": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:ApplicationDbContext",
+      "type": "class",
+      "name": "ApplicationDbContext",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:ApplicationDbContext",
+      "summary": "EF6 DbContext with a Books set.",
+      "tags": [
+        "entity-framework"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        7,
+        19
+      ]
+    },
+    {
+      "id": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer",
+      "type": "class",
+      "name": "BookCatalogInitializer",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer",
+      "summary": "Database initializer that reseeds sample books when the model changes.",
+      "tags": [
+        "seed"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        21,
+        43
+      ]
+    },
+    {
+      "id": "function:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:SeedBooks",
+      "type": "function",
+      "name": "SeedBooks",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+      "summary": "Inserts seven sample books.",
+      "tags": [
+        "method"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        29,
+        42
+      ]
+    },
+    {
+      "id": "class:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:Book",
+      "type": "class",
+      "name": "Book",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:Book",
+      "summary": "Book entity.",
+      "tags": [
+        "model"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        35
+      ]
+    },
+    {
+      "id": "class:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication",
+      "type": "class",
+      "name": "MvcApplication",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication",
+      "summary": "HttpApplication subclass for startup.",
+      "tags": [
+        "class"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        33
+      ]
+    },
+    {
+      "id": "function:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:Application_Start",
+      "type": "function",
+      "name": "Application_Start",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
+      "summary": "Initializes DB, seeds, registers filters and routes.",
+      "tags": [
+        "method"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        32
+      ]
+    },
+    {
+      "id": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:FilterConfig",
+      "type": "class",
+      "name": "FilterConfig",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:FilterConfig",
+      "summary": "Global filter registration.",
+      "tags": [
+        "class"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        5,
+        11
+      ]
+    },
+    {
+      "id": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RouteConfig",
+      "type": "class",
+      "name": "RouteConfig",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RouteConfig",
+      "summary": "Route registration.",
+      "tags": [
+        "class"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        18
+      ]
     },
     {
       "id": "method:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:FilterConfig.FilterConfig.RegisterGlobalFilters",
@@ -773,169 +825,583 @@
         28,
         28
       ]
+    },
+    {
+      "id": "function:.ua/.trash-1797998331/tmp/gen.cjs:cls",
+      "type": "function",
+      "name": "cls",
+      "filePath": ".ua/.trash-1797998331/tmp/gen.cjs",
+      "summary": "function cls (added by graphify)",
+      "tags": [
+        "afs-enriched",
+        "graphify"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        33,
+        33
+      ]
+    },
+    {
+      "id": "function:.ua/.trash-1797998331/tmp/gen.cjs:n",
+      "type": "function",
+      "name": "n",
+      "filePath": ".ua/.trash-1797998331/tmp/gen.cjs",
+      "summary": "function n (added by graphify)",
+      "tags": [
+        "afs-enriched",
+        "graphify"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "function:.ua/.trash-1797998331/tmp/gen.cjs:e",
+      "type": "function",
+      "name": "e",
+      "filePath": ".ua/.trash-1797998331/tmp/gen.cjs",
+      "summary": "function e (added by graphify)",
+      "tags": [
+        "afs-enriched",
+        "graphify"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "function:.ua/.trash-1797998331/tmp/gen.cjs:fn",
+      "type": "function",
+      "name": "fn",
+      "filePath": ".ua/.trash-1797998331/tmp/gen.cjs",
+      "summary": "function fn (added by graphify)",
+      "tags": [
+        "afs-enriched",
+        "graphify"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        38,
+        38
+      ]
+    },
+    {
+      "id": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "table",
+      "name": "Book",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+      "summary": "table Book (added by aspnet-mvc5/ef6-dbset-table)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/ef6-dbset-table"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Index",
+      "type": "method",
+      "name": "BooksController.Index",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "method BooksController.Index (added by aspnet-mvc5/ef6-read)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/ef6-read"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Details",
+      "type": "method",
+      "name": "BooksController.Details",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "method BooksController.Details (added by aspnet-mvc5/ef6-read)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/ef6-read"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        23,
+        23
+      ]
+    },
+    {
+      "id": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Edit",
+      "type": "method",
+      "name": "BooksController.Edit",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "method BooksController.Edit (added by aspnet-mvc5/ef6-read)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/ef6-read"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        53,
+        53
+      ]
+    },
+    {
+      "id": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Delete",
+      "type": "method",
+      "name": "BooksController.Delete",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "method BooksController.Delete (added by aspnet-mvc5/ef6-read)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/ef6-read"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        87,
+        87
+      ]
+    },
+    {
+      "id": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.DeleteConfirmed",
+      "type": "method",
+      "name": "BooksController.DeleteConfirmed",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "method BooksController.DeleteConfirmed (added by aspnet-mvc5/ef6-read)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/ef6-read"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        97,
+        97
+      ]
+    },
+    {
+      "id": "method:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication.Application_Start",
+      "type": "method",
+      "name": "MvcApplication.Application_Start",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
+      "summary": "method MvcApplication.Application_Start (added by aspnet-mvc5/ef6-read)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/ef6-read"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        14
+      ]
+    },
+    {
+      "id": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Create",
+      "type": "method",
+      "name": "BooksController.Create",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "method BooksController.Create (added by aspnet-mvc5/ef6-write)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/ef6-write"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        38,
+        38
+      ]
+    },
+    {
+      "id": "method:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer.SeedBooks",
+      "type": "method",
+      "name": "BookCatalogInitializer.SeedBooks",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+      "summary": "method BookCatalogInitializer.SeedBooks (added by aspnet-mvc5/ef6-write)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/ef6-write"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        28,
+        28
+      ]
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Index",
+      "type": "endpoint",
+      "name": "GET /Books/Index",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "endpoint GET /Books/Index (added by aspnet-mvc5/mvc-action)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-action"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books",
+      "type": "endpoint",
+      "name": "GET /Books",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "endpoint GET /Books (added by aspnet-mvc5/mvc-action)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-action"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Create",
+      "type": "endpoint",
+      "name": "GET /Books/Create",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "endpoint GET /Books/Create (added by aspnet-mvc5/mvc-action)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-action"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        33,
+        33
+      ]
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Create",
+      "type": "endpoint",
+      "name": "POST /Books/Create",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "endpoint POST /Books/Create (added by aspnet-mvc5/mvc-action)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-action"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        40,
+        40
+      ]
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Edit",
+      "type": "endpoint",
+      "name": "POST /Books/Edit",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "endpoint POST /Books/Edit (added by aspnet-mvc5/mvc-action)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-action"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        65,
+        65
+      ]
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Details/{id}",
+      "type": "endpoint",
+      "name": "GET /Books/Details/{id}",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "endpoint GET /Books/Details/{id} (added by aspnet-mvc5/mvc-action-id)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-action-id"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        23,
+        23
+      ]
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Edit/{id}",
+      "type": "endpoint",
+      "name": "GET /Books/Edit/{id}",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "endpoint GET /Books/Edit/{id} (added by aspnet-mvc5/mvc-action-id)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-action-id"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        53,
+        53
+      ]
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Delete/{id}",
+      "type": "endpoint",
+      "name": "GET /Books/Delete/{id}",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "endpoint GET /Books/Delete/{id} (added by aspnet-mvc5/mvc-action-id)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-action-id"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        87,
+        87
+      ]
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Delete/{id}",
+      "type": "endpoint",
+      "name": "POST /Books/Delete/{id}",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "summary": "endpoint POST /Books/Delete/{id} (added by aspnet-mvc5/mvc-action-name-id)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-action-name-id"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        99,
+        99
+      ]
+    },
+    {
+      "id": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:Views/Books/Index.cshtml",
+      "type": "page",
+      "name": "Views/Books/Index.cshtml",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml",
+      "summary": "page Views/Books/Index.cshtml (added by aspnet-mvc5/mvc-view)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-view"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml:Views/Books/Details.cshtml",
+      "type": "page",
+      "name": "Views/Books/Details.cshtml",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml",
+      "summary": "page Views/Books/Details.cshtml (added by aspnet-mvc5/mvc-view)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-view"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml:Views/Books/Create.cshtml",
+      "type": "page",
+      "name": "Views/Books/Create.cshtml",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml",
+      "summary": "page Views/Books/Create.cshtml (added by aspnet-mvc5/mvc-view)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-view"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml:Views/Books/Edit.cshtml",
+      "type": "page",
+      "name": "Views/Books/Edit.cshtml",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml",
+      "summary": "page Views/Books/Edit.cshtml (added by aspnet-mvc5/mvc-view)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-view"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml:Views/Books/Delete.cshtml",
+      "type": "page",
+      "name": "Views/Books/Delete.cshtml",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml",
+      "summary": "page Views/Books/Delete.cshtml (added by aspnet-mvc5/mvc-view)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-view"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:GET /",
+      "type": "endpoint",
+      "name": "GET /",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
+      "summary": "endpoint GET / (added by aspnet-mvc5/mvc-root)",
+      "tags": [
+        "afs-enriched",
+        "aspnet-mvc5/mvc-root"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        14
+      ]
     }
   ],
   "edges": [
-    {
-      "source": "config:shared-legacy-app/BookCatalog.sln",
-      "target": "config:shared-legacy-app/src/BookCatalog.Web/BookCatalog.Web.csproj",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "document:shared-legacy-app/README.md",
-      "target": "config:shared-legacy-app/BookCatalog.sln",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:shared-legacy-app/README.md",
-      "target": "config:shared-legacy-app/NuGet.Config",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:shared-legacy-app/global.json",
-      "target": "config:shared-legacy-app/BookCatalog.sln",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs",
-      "target": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:FilterConfig",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:FilterConfig",
-      "target": "function:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:RegisterGlobalFilters",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
-      "target": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RouteConfig",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RouteConfig",
-      "target": "function:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RegisterRoutes",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "target": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "target": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Index",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "target": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Details",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "target": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Create",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "target": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Edit",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "target": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "target": "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:DeleteConfirmed",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
-      "target": "class:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication",
-      "target": "function:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:Application_Start",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
       "target": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:ApplicationDbContext",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
       "target": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer",
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
       "target": "function:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:SeedBooks",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
       "target": "class:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:Book",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
+      "target": "class:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
+      "target": "function:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:Application_Start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs",
+      "target": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:FilterConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
+      "target": "class:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RouteConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
-      "type": "imports",
+      "type": "depends_on",
       "direction": "forward",
-      "weight": 0.7
+      "weight": 0.8
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
-      "type": "imports",
+      "type": "depends_on",
       "direction": "forward",
-      "weight": 0.7
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.8
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
       "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
-      "type": "imports",
+      "type": "depends_on",
       "direction": "forward",
-      "weight": 0.7
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax",
@@ -945,67 +1411,11 @@
       "weight": 0.6
     },
     {
-      "source": "function:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:Application_Start",
-      "target": "function:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:RegisterGlobalFilters",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:Application_Start",
-      "target": "function:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RegisterRoutes",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:Application_Start",
-      "target": "function:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:SeedBooks",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
-      "target": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:ApplicationDbContext",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
-      "target": "class:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:Book",
-      "type": "reads_from",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:ApplicationDbContext",
-      "target": "class:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:Book",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "function:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:SeedBooks",
-      "target": "class:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:Book",
-      "type": "writes_to",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
-      "target": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml",
       "type": "routes",
       "direction": "forward",
       "weight": 0.5
-    },
-    {
-      "source": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml",
-      "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml",
@@ -1015,18 +1425,11 @@
       "weight": 0.6
     },
     {
-      "source": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml",
-      "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
-      "type": "depends_on",
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml",
+      "type": "routes",
       "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml",
-      "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
+      "weight": 0.5
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml",
@@ -1037,10 +1440,45 @@
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "target": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml",
-      "type": "serves",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml",
+      "type": "routes",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Views/_ViewStart.cshtml",
@@ -1057,22 +1495,36 @@
       "weight": 0.6
     },
     {
-      "source": "config:shared-legacy-app/src/BookCatalog.Web/BookCatalog.Web.csproj",
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+      "target": "config:shared-legacy-app/src/BookCatalog.Web/Web.config",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:shared-legacy-app/src/BookCatalog.Web/Web.config",
       "target": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax",
       "type": "configures",
       "direction": "forward",
       "weight": 0.6
     },
     {
-      "source": "config:shared-legacy-app/src/BookCatalog.Web/Web.config",
-      "target": "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+      "source": "config:shared-legacy-app/src/BookCatalog.Web/Views/Web.config",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Views/Shared/_Layout.cshtml",
       "type": "configures",
       "direction": "forward",
       "weight": 0.6
     },
     {
-      "source": "config:shared-legacy-app/src/BookCatalog.Web/Views/Web.config",
-      "target": "file:shared-legacy-app/src/BookCatalog.Web/Views/_ViewStart.cshtml",
+      "source": "config:shared-legacy-app/src/BookCatalog.Web/BookCatalog.Web.csproj",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
       "type": "configures",
       "direction": "forward",
       "weight": 0.6
@@ -1085,11 +1537,39 @@
       "weight": 0.6
     },
     {
+      "source": "config:shared-legacy-app/BookCatalog.sln",
+      "target": "config:shared-legacy-app/src/BookCatalog.Web/BookCatalog.Web.csproj",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
       "source": "config:shared-legacy-app/NuGet.Config",
       "target": "config:shared-legacy-app/src/BookCatalog.Web/packages.config",
       "type": "configures",
       "direction": "forward",
       "weight": 0.6
+    },
+    {
+      "source": "config:shared-legacy-app/global.json",
+      "target": "config:shared-legacy-app/BookCatalog.sln",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:shared-legacy-app/README.md",
+      "target": "config:shared-legacy-app/BookCatalog.sln",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:shared-legacy-app/README.md",
+      "target": "file:shared-legacy-app/src/BookCatalog.Web/Global.asax",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
     },
     {
       "source": "file:shared-legacy-app/src/BookCatalog.Web/Properties/AssemblyInfo.cs",
@@ -1235,6 +1715,30 @@
       "description": "afs-enriched:graphify \u2014 calls EXTRACTED shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:L25"
     },
     {
+      "source": "function:.ua/.trash-1797998331/tmp/gen.cjs:cls",
+      "target": "function:.ua/.trash-1797998331/tmp/gen.cjs:n",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:graphify \u2014 calls EXTRACTED .ua/.trash-1797998331/tmp/gen.cjs:L34"
+    },
+    {
+      "source": "function:.ua/.trash-1797998331/tmp/gen.cjs:cls",
+      "target": "function:.ua/.trash-1797998331/tmp/gen.cjs:e",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:graphify \u2014 calls EXTRACTED .ua/.trash-1797998331/tmp/gen.cjs:L36"
+    },
+    {
+      "source": "function:.ua/.trash-1797998331/tmp/gen.cjs:fn",
+      "target": "function:.ua/.trash-1797998331/tmp/gen.cjs:e",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:graphify \u2014 calls EXTRACTED .ua/.trash-1797998331/tmp/gen.cjs:L40"
+    },
+    {
       "source": "method:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication.MvcApplication.Application_Start",
       "target": "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer",
       "type": "calls",
@@ -1257,45 +1761,317 @@
       "direction": "forward",
       "weight": 0.8,
       "description": "afs-enriched:graphify \u2014 calls INFERRED shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:L32"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Index",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-read"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Details",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-read"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Edit",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-read"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Delete",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-read"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.DeleteConfirmed",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-read"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication.Application_Start",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-read"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Create",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-write"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.DeleteConfirmed",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-write"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer.SeedBooks",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-write"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Edit",
+      "target": "table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/ef6-tracked-write"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Index",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Index",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-action"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Index",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-action"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Create",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Create",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-action"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Create",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Create",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-action"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Edit",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Edit",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-action"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Details/{id}",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Details",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-action-id"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Edit/{id}",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Edit",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-action-id"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Delete/{id}",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Delete",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-action-id"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Delete/{id}",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.DeleteConfirmed",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-action-name-id"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Index",
+      "target": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:Views/Books/Index.cshtml",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-view"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Details",
+      "target": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml:Views/Books/Details.cshtml",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-view"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Create",
+      "target": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml:Views/Books/Create.cshtml",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-view"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Edit",
+      "target": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml:Views/Books/Edit.cshtml",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-view"
+    },
+    {
+      "source": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Delete",
+      "target": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml:Views/Books/Delete.cshtml",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-view"
+    },
+    {
+      "source": "endpoint:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:GET /",
+      "target": "method:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController.Index",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:aspnet-mvc5/mvc-root"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:Views/Books/Index.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Details/{id}",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/action-link"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:Views/Books/Index.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Edit/{id}",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/action-link"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:Views/Books/Index.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Delete/{id}",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/action-link"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:Views/Books/Index.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Create",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/url-action"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml:Views/Books/Details.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Edit/{id}",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/url-action"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml:Views/Books/Details.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Delete/{id}",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/url-action"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml:Views/Books/Details.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Index",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/url-action"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml:Views/Books/Create.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Create",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/form"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml:Views/Books/Create.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Index",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/url-action"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml:Views/Books/Edit.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Edit",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/form"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml:Views/Books/Edit.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Index",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/url-action"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml:Views/Books/Delete.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Delete/{id}",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/form"
+    },
+    {
+      "source": "page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml:Views/Books/Delete.cshtml",
+      "target": "endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Index",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "afs-enriched:razor/url-action"
     }
   ],
-  "version": "1.0.0",
-  "project": {
-    "name": "BookCatalog",
-    "languages": [
-      "csharp",
-      "css",
-      "razor",
-      "markdown"
-    ],
-    "frameworks": [
-      "ASP.NET MVC 5",
-      "Entity Framework 6"
-    ],
-    "description": "Legacy ASP.NET MVC 5 (.NET Framework 4.8, EF6, SQL Server LocalDB) book catalog sample app.",
-    "analyzedAt": "2026-12-23T00:33:35Z",
-    "gitCommitHash": "b5a660551c75405a0a1e5ac7e7cdc06379b429c8",
-    "afsEnrichment": {
-      "enrichers": [
-        "graphify"
-      ],
-      "added": {
-        "edge:calls": 7,
-        "edge:contains": 13,
-        "node:method": 13
-      },
-      "graphify": {
-        "schema_version": 1,
-        "graphify_version": "0.9.101"
-      }
-    },
-    "analyzedCommit": "6cde560bff390f5f0fbce0292c995475c7578a79"
-  },
   "layers": [
     {
       "id": "layer:presentation",
       "name": "Presentation (Views & Styles)",
-      "description": "Razor views, layout and CSS that render the book catalog UI.",
+      "description": "Razor views, layout and CSS rendering the UI.",
       "nodeIds": [
         "file:shared-legacy-app/src/BookCatalog.Web/Content/Site.css",
         "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml",
@@ -1308,56 +2084,54 @@
       ]
     },
     {
-      "id": "layer:web-layer",
-      "name": "Web / Controllers & Startup",
-      "description": "MVC controller, routing, filters and application startup.",
+      "id": "layer:controllers",
+      "name": "Controllers & Routing",
+      "description": "MVC controller handling requests and route/filter registration.",
       "nodeIds": [
         "file:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs",
         "file:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
-        "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-        "file:shared-legacy-app/src/BookCatalog.Web/Global.asax",
-        "file:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
-        "class:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:FilterConfig",
-        "function:shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:RegisterGlobalFilters",
-        "class:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RouteConfig",
-        "function:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RegisterRoutes",
-        "class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController",
-        "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Index",
-        "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Details",
-        "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Create",
-        "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Edit",
-        "function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:DeleteConfirmed",
-        "class:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:MvcApplication",
-        "function:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:Application_Start"
+        "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs"
       ]
     },
     {
-      "id": "layer:data-model",
-      "name": "Data & Domain Model",
-      "description": "EF6 DbContext, initializer/seed and the Book entity.",
+      "id": "layer:data",
+      "name": "Models & Data Access",
+      "description": "Book entity, EF6 DbContext and seeding.",
       "nodeIds": [
         "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
-        "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
-        "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:ApplicationDbContext",
-        "class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer",
-        "function:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:SeedBooks",
-        "class:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:Book"
+        "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs"
       ]
     },
     {
-      "id": "layer:build-config",
-      "name": "Build, Config & Docs",
-      "description": "Solution, project, NuGet, web configuration and documentation.",
+      "id": "layer:startup",
+      "name": "Application Startup",
+      "description": "Global.asax entry and assembly metadata.",
+      "nodeIds": [
+        "file:shared-legacy-app/src/BookCatalog.Web/Global.asax",
+        "file:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
+        "file:shared-legacy-app/src/BookCatalog.Web/Properties/AssemblyInfo.cs"
+      ]
+    },
+    {
+      "id": "layer:config",
+      "name": "Configuration & Build",
+      "description": "Solution, project, NuGet and web configuration files.",
       "nodeIds": [
         "config:shared-legacy-app/BookCatalog.sln",
-        "document:shared-legacy-app/README.md",
-        "config:shared-legacy-app/global.json",
         "config:shared-legacy-app/NuGet.Config",
+        "config:shared-legacy-app/global.json",
         "config:shared-legacy-app/src/BookCatalog.Web/BookCatalog.Web.csproj",
-        "file:shared-legacy-app/src/BookCatalog.Web/Properties/AssemblyInfo.cs",
         "config:shared-legacy-app/src/BookCatalog.Web/Views/Web.config",
         "config:shared-legacy-app/src/BookCatalog.Web/Web.config",
         "config:shared-legacy-app/src/BookCatalog.Web/packages.config"
+      ]
+    },
+    {
+      "id": "layer:docs",
+      "name": "Documentation",
+      "description": "Project README.",
+      "nodeIds": [
+        "document:shared-legacy-app/README.md"
       ]
     }
   ],
@@ -1365,7 +2139,7 @@
     {
       "order": 1,
       "title": "Project Overview",
-      "description": "The README explains that BookCatalog is an ASP.NET MVC 5 / .NET Framework 4.8 / EF6 sample on SQL Server LocalDB used as a legacy modernization starting point.",
+      "description": "BookCatalog is a legacy ASP.NET MVC 5 / EF6 sample used for modernization training. Start with the README.",
       "nodeIds": [
         "document:shared-legacy-app/README.md",
         "config:shared-legacy-app/BookCatalog.sln"
@@ -1374,7 +2148,7 @@
     {
       "order": 2,
       "title": "Application Startup",
-      "description": "Global.asax binds to MvcApplication, whose Application_Start seeds the database and registers filters and routes.",
+      "description": "Global.asax boots MvcApplication, which initializes the database, seeds data and registers filters and routes.",
       "nodeIds": [
         "file:shared-legacy-app/src/BookCatalog.Web/Global.asax",
         "file:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
@@ -1385,16 +2159,17 @@
     {
       "order": 3,
       "title": "Domain Model & Data Access",
-      "description": "The Book entity with validation attributes, and the EF6 ApplicationDbContext with a drop-create initializer that seeds sample books.",
+      "description": "The Book entity and ApplicationDbContext define persistence with EF6 and a seeding initializer.",
       "nodeIds": [
         "file:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
-        "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs"
+        "file:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+        "config:shared-legacy-app/src/BookCatalog.Web/Web.config"
       ]
     },
     {
       "order": 4,
-      "title": "Controller Logic",
-      "description": "BooksController implements list, details, create, edit and delete actions directly against the DbContext.",
+      "title": "Request Handling",
+      "description": "BooksController implements list, details, create, edit and delete actions.",
       "nodeIds": [
         "file:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs"
       ]
@@ -1402,24 +2177,22 @@
     {
       "order": 5,
       "title": "Views & Styling",
-      "description": "Razor views per action share a layout set by _ViewStart and styled by Site.css.",
+      "description": "Razor views under Views/Books render the UI inside the shared layout styled by Site.css.",
       "nodeIds": [
         "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml",
-        "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml",
+        "file:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml",
         "file:shared-legacy-app/src/BookCatalog.Web/Views/Shared/_Layout.cshtml",
-        "file:shared-legacy-app/src/BookCatalog.Web/Views/_ViewStart.cshtml",
         "file:shared-legacy-app/src/BookCatalog.Web/Content/Site.css"
       ]
     },
     {
       "order": 6,
-      "title": "Build & Configuration",
-      "description": "The csproj, packages.config, NuGet.Config and Web.config define dependencies, build and runtime settings such as the connection string.",
+      "title": "Build & Dependencies",
+      "description": "The csproj, packages.config and NuGet.Config define the build and legacy package restore.",
       "nodeIds": [
         "config:shared-legacy-app/src/BookCatalog.Web/BookCatalog.Web.csproj",
         "config:shared-legacy-app/src/BookCatalog.Web/packages.config",
-        "config:shared-legacy-app/NuGet.Config",
-        "config:shared-legacy-app/src/BookCatalog.Web/Web.config"
+        "config:shared-legacy-app/NuGet.Config"
       ]
     }
   ]

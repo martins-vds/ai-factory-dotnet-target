@@ -5,19 +5,513 @@
     "languages": [
       "csharp",
       "css",
-      "razor",
-      "markdown"
+      "markdown",
+      "xml"
     ],
     "frameworks": [
-      "ASP.NET MVC 5",
+      "ASP.NET MVC",
       "Entity Framework 6"
     ],
-    "description": "Legacy book catalog sample that lets users browse and maintain a list of books stored in SQL Server LocalDB.",
-    "analyzedAt": "2026-12-23T00:40:00Z",
+    "description": "Book catalog management web app: browse, add, edit and remove books.",
+    "analyzedAt": "2026-12-23T03:58:45.686Z",
     "gitCommitHash": "b5a660551c75405a0a1e5ac7e7cdc06379b429c8",
-    "analyzedCommit": "6cde560bff390f5f0fbce0292c995475c7578a79"
+    "analyzedCommit": "cc9b1a5bee2e86511cd9288624bd85d4aee8cfd3"
   },
   "nodes": [
+    {
+      "id": "domain:catalog-management",
+      "type": "domain",
+      "name": "Book Catalog Management",
+      "summary": "Maintains the catalog of books: browsing active titles, viewing details, and adding, editing and removing books.",
+      "tags": [
+        "catalog",
+        "crud"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entities": [
+          "Book",
+          "ApplicationDbContext"
+        ],
+        "businessRules": [
+          "Only active books (IsActive) are listed, sorted by title",
+          "Title, author, ISBN and year are validated via annotations",
+          "CreatedDate is set server-side on creation",
+          "State-changing POSTs require anti-forgery tokens",
+          "Unknown book ids return 404"
+        ],
+        "crossDomainInteractions": [
+          "Relies on Application Bootstrap for database and seed data"
+        ]
+      }
+    },
+    {
+      "id": "domain:application-bootstrap",
+      "type": "domain",
+      "name": "Application Bootstrap",
+      "summary": "Starts the web app: prepares the data directory and database, seeds sample books, and registers filters and routes.",
+      "tags": [
+        "startup",
+        "infrastructure"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entities": [
+          "MvcApplication",
+          "BookCatalogInitializer"
+        ],
+        "businessRules": [
+          "Database is dropped and recreated when the model changes",
+          "Seven sample books are seeded",
+          "Default route maps to Books/Index"
+        ],
+        "crossDomainInteractions": [
+          "Provides the database and routing the Catalog domain depends on"
+        ]
+      }
+    },
+    {
+      "id": "flow:browse-catalog",
+      "type": "flow",
+      "name": "Browse Catalog",
+      "summary": "Lists active books ordered by title.",
+      "tags": [
+        "catalog-management",
+        "flow"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /Books",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "step:browse-catalog:route-request-to-index",
+      "type": "step",
+      "name": "Route request to Index",
+      "summary": "Default route resolves to Books/Index.",
+      "tags": [
+        "browse-catalog"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
+      "lineRange": [
+        6,
+        18
+      ]
+    },
+    {
+      "id": "step:browse-catalog:query-active-books",
+      "type": "step",
+      "name": "Query active books",
+      "summary": "Filters IsActive books and orders by title.",
+      "tags": [
+        "browse-catalog"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        13,
+        16
+      ]
+    },
+    {
+      "id": "step:browse-catalog:capture-user-agent",
+      "type": "step",
+      "name": "Capture user agent",
+      "summary": "Stores request user agent in ViewBag.",
+      "tags": [
+        "browse-catalog"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "step:browse-catalog:render-book-list",
+      "type": "step",
+      "name": "Render book list",
+      "summary": "Razor table of books with action links.",
+      "tags": [
+        "browse-catalog"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml"
+    },
+    {
+      "id": "flow:view-book-details",
+      "type": "flow",
+      "name": "View Book Details",
+      "summary": "Shows a single book or returns 404.",
+      "tags": [
+        "catalog-management",
+        "flow"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /Books/Details/{id}",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "step:view-book-details:find-book-by-id",
+      "type": "step",
+      "name": "Find book by id",
+      "summary": "Looks up the book by primary key.",
+      "tags": [
+        "view-book-details"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        23,
+        26
+      ]
+    },
+    {
+      "id": "step:view-book-details:return-404-if-missing",
+      "type": "step",
+      "name": "Return 404 if missing",
+      "summary": "Returns HttpNotFound for unknown ids.",
+      "tags": [
+        "view-book-details"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        26,
+        29
+      ]
+    },
+    {
+      "id": "step:view-book-details:render-details",
+      "type": "step",
+      "name": "Render details",
+      "summary": "Read-only details view.",
+      "tags": [
+        "view-book-details"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml"
+    },
+    {
+      "id": "flow:add-book",
+      "type": "flow",
+      "name": "Add Book",
+      "summary": "Creates a new book from a validated form submission.",
+      "tags": [
+        "catalog-management",
+        "flow"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "POST /Books/Create",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "step:add-book:show-create-form",
+      "type": "step",
+      "name": "Show create form",
+      "summary": "GET renders empty form.",
+      "tags": [
+        "add-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        33,
+        36
+      ]
+    },
+    {
+      "id": "step:add-book:validate-anti-forgery-token-and-model",
+      "type": "step",
+      "name": "Validate anti-forgery token and model",
+      "summary": "Rejects invalid posts via model annotations.",
+      "tags": [
+        "add-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        38,
+        42
+      ]
+    },
+    {
+      "id": "step:add-book:stamp-created-date",
+      "type": "step",
+      "name": "Stamp created date",
+      "summary": "Sets CreatedDate to now.",
+      "tags": [
+        "add-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        43,
+        44
+      ]
+    },
+    {
+      "id": "step:add-book:persist-book",
+      "type": "step",
+      "name": "Persist book",
+      "summary": "Adds to Books and saves changes.",
+      "tags": [
+        "add-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        45,
+        46
+      ]
+    },
+    {
+      "id": "step:add-book:redirect-to-catalog",
+      "type": "step",
+      "name": "Redirect to catalog",
+      "summary": "Redirects to Index; invalid input redisplays form.",
+      "tags": [
+        "add-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        47,
+        47
+      ]
+    },
+    {
+      "id": "flow:edit-book",
+      "type": "flow",
+      "name": "Edit Book",
+      "summary": "Updates an existing book's fields.",
+      "tags": [
+        "catalog-management",
+        "flow"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "POST /Books/Edit",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "step:edit-book:load-book-for-editing",
+      "type": "step",
+      "name": "Load book for editing",
+      "summary": "Finds book or returns 404, shows form.",
+      "tags": [
+        "edit-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        53,
+        60
+      ]
+    },
+    {
+      "id": "step:edit-book:validate-submission",
+      "type": "step",
+      "name": "Validate submission",
+      "summary": "Checks anti-forgery token and ModelState.",
+      "tags": [
+        "edit-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        62,
+        66
+      ]
+    },
+    {
+      "id": "step:edit-book:copy-changed-fields",
+      "type": "step",
+      "name": "Copy changed fields",
+      "summary": "Updates title, author, ISBN, year and active flag.",
+      "tags": [
+        "edit-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        67,
+        77
+      ]
+    },
+    {
+      "id": "step:edit-book:save-and-redirect",
+      "type": "step",
+      "name": "Save and redirect",
+      "summary": "Persists changes and redirects to Index.",
+      "tags": [
+        "edit-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        78,
+        79
+      ]
+    },
+    {
+      "id": "flow:remove-book",
+      "type": "flow",
+      "name": "Remove Book",
+      "summary": "Confirms and deletes a book from the catalog.",
+      "tags": [
+        "catalog-management",
+        "flow"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "POST /Books/Delete/{id}",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "step:remove-book:show-delete-confirmation",
+      "type": "step",
+      "name": "Show delete confirmation",
+      "summary": "Finds book or returns 404 and shows confirmation.",
+      "tags": [
+        "remove-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        85,
+        93
+      ]
+    },
+    {
+      "id": "step:remove-book:delete-book",
+      "type": "step",
+      "name": "Delete book",
+      "summary": "Removes the entity from the context.",
+      "tags": [
+        "remove-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        95,
+        102
+      ]
+    },
+    {
+      "id": "step:remove-book:save-and-redirect",
+      "type": "step",
+      "name": "Save and redirect",
+      "summary": "Saves changes and redirects to Index.",
+      "tags": [
+        "remove-book"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        103,
+        105
+      ]
+    },
+    {
+      "id": "flow:start-application",
+      "type": "flow",
+      "name": "Start Application",
+      "summary": "Initializes the database, seeds data and registers MVC configuration on app start.",
+      "tags": [
+        "application-bootstrap",
+        "flow"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "Application_Start",
+        "entryType": "event"
+      }
+    },
+    {
+      "id": "step:start-application:create-data-directory",
+      "type": "step",
+      "name": "Create data directory",
+      "summary": "Ensures the App_Data directory exists.",
+      "tags": [
+        "start-application"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Global.asax.cs",
+      "lineRange": [
+        13,
+        32
+      ]
+    },
+    {
+      "id": "step:start-application:set-database-initializer",
+      "type": "step",
+      "name": "Set database initializer",
+      "summary": "Configures DropCreateDatabaseIfModelChanges initializer.",
+      "tags": [
+        "start-application"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+      "lineRange": [
+        21,
+        28
+      ]
+    },
+    {
+      "id": "step:start-application:seed-sample-books",
+      "type": "step",
+      "name": "Seed sample books",
+      "summary": "Inserts seven sample books.",
+      "tags": [
+        "start-application"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+      "lineRange": [
+        29,
+        42
+      ]
+    },
+    {
+      "id": "step:start-application:register-filters",
+      "type": "step",
+      "name": "Register filters",
+      "summary": "Adds global HandleErrorAttribute.",
+      "tags": [
+        "start-application"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs",
+      "lineRange": [
+        5,
+        11
+      ]
+    },
+    {
+      "id": "step:start-application:register-routes",
+      "type": "step",
+      "name": "Register routes",
+      "summary": "Maps {controller}/{action}/{id} to Books/Index.",
+      "tags": [
+        "start-application"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
+      "lineRange": [
+        6,
+        18
+      ]
+    },
     {
       "id": "domain:book-catalog-management",
       "type": "domain",
@@ -73,6 +567,22 @@
       }
     },
     {
+      "id": "flow:application-startup",
+      "type": "flow",
+      "name": "Application Startup",
+      "summary": "Bootstraps the web app: prepares the data directory, seeds sample books if the database is empty, and registers filters and routes.",
+      "tags": [
+        "startup",
+        "seed",
+        "routing"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "MvcApplication.Application_Start",
+        "entryType": "event"
+      }
+    },
+    {
       "id": "flow:browse-books",
       "type": "flow",
       "name": "Browse Books",
@@ -104,21 +614,6 @@
       }
     },
     {
-      "id": "flow:edit-book",
-      "type": "flow",
-      "name": "Edit Book",
-      "summary": "Updates the fields of an existing book and saves the changes.",
-      "tags": [
-        "update",
-        "post"
-      ],
-      "complexity": "simple",
-      "domainMeta": {
-        "entryPoint": "POST /Books/Edit/{id}",
-        "entryType": "http"
-      }
-    },
-    {
       "id": "flow:delete-book",
       "type": "flow",
       "name": "Delete Book",
@@ -134,181 +629,6 @@
       }
     },
     {
-      "id": "flow:application-startup",
-      "type": "flow",
-      "name": "Application Startup",
-      "summary": "Bootstraps the web app: prepares the data directory, seeds sample books if the database is empty, and registers filters and routes.",
-      "tags": [
-        "startup",
-        "seed",
-        "routing"
-      ],
-      "complexity": "simple",
-      "domainMeta": {
-        "entryPoint": "MvcApplication.Application_Start",
-        "entryType": "event"
-      }
-    },
-    {
-      "id": "step:browse-books:route-request",
-      "type": "step",
-      "name": "Route Request to Books Index",
-      "summary": "Default route {controller}/{action}/{id} maps the site root to BooksController.Index.",
-      "tags": [
-        "routing"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
-      "lineRange": [
-        8,
-        17
-      ]
-    },
-    {
-      "id": "step:browse-books:query-active-books",
-      "type": "step",
-      "name": "Query Active Books",
-      "summary": "Loads active books ordered by title and records the request user agent in ViewBag.",
-      "tags": [
-        "query",
-        "list"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        13,
-        21
-      ]
-    },
-    {
-      "id": "step:browse-books:render-list",
-      "type": "step",
-      "name": "Render Book List",
-      "summary": "Razor Index view renders the active books table inside the shared layout.",
-      "tags": [
-        "view",
-        "razor"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml"
-    },
-    {
-      "id": "step:browse-books:show-details",
-      "type": "step",
-      "name": "Show Book Details",
-      "summary": "Looks up a single book by id, returning 404 if it does not exist, and renders the details view.",
-      "tags": [
-        "read",
-        "not-found"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        23,
-        31
-      ]
-    },
-    {
-      "id": "step:create-book:show-form",
-      "type": "step",
-      "name": "Show Create Form",
-      "summary": "Razor form view collects title, author, ISBN, year and active flag.",
-      "tags": [
-        "view",
-        "form"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml"
-    },
-    {
-      "id": "step:create-book:validate-book",
-      "type": "step",
-      "name": "Validate Book",
-      "summary": "Data annotations on the Book entity and the anti-forgery token are checked via ModelState.",
-      "tags": [
-        "validation",
-        "security"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
-      "lineRange": [
-        6,
-        35
-      ]
-    },
-    {
-      "id": "step:create-book:persist-book",
-      "type": "step",
-      "name": "Persist New Book",
-      "summary": "Adds the book to the EF6 context, saves changes and redirects to the list.",
-      "tags": [
-        "persist",
-        "create"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        38,
-        51
-      ]
-    },
-    {
-      "id": "step:edit-book:show-edit-form",
-      "type": "step",
-      "name": "Show Edit Form",
-      "summary": "Razor form view presents the existing book values for editing.",
-      "tags": [
-        "view",
-        "form"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml"
-    },
-    {
-      "id": "step:edit-book:update-book",
-      "type": "step",
-      "name": "Update Book Fields",
-      "summary": "Validates the posted book, copies its fields onto the stored entity and saves changes.",
-      "tags": [
-        "update",
-        "persist"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        63,
-        85
-      ]
-    },
-    {
-      "id": "step:delete-book:confirm-delete",
-      "type": "step",
-      "name": "Confirm Deletion",
-      "summary": "Razor confirmation view asks the user to confirm removing the book.",
-      "tags": [
-        "view",
-        "confirmation"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml"
-    },
-    {
-      "id": "step:delete-book:remove-book",
-      "type": "step",
-      "name": "Remove Book",
-      "summary": "DeleteConfirmed removes the book from the context, saves changes and redirects to the list.",
-      "tags": [
-        "delete",
-        "persist"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
-      "lineRange": [
-        97,
-        108
-      ]
-    },
-    {
       "id": "step:application-startup:prepare-data-directory",
       "type": "step",
       "name": "Prepare Data Directory",
@@ -322,22 +642,6 @@
       "lineRange": [
         14,
         32
-      ]
-    },
-    {
-      "id": "step:application-startup:seed-sample-books",
-      "type": "step",
-      "name": "Seed Sample Books",
-      "summary": "Inserts seven sample Book records when the database is empty.",
-      "tags": [
-        "seed",
-        "data"
-      ],
-      "complexity": "simple",
-      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
-      "lineRange": [
-        28,
-        42
       ]
     },
     {
@@ -370,9 +674,374 @@
         8,
         17
       ]
+    },
+    {
+      "id": "step:application-startup:seed-sample-books",
+      "type": "step",
+      "name": "Seed Sample Books",
+      "summary": "Inserts seven sample Book records when the database is empty.",
+      "tags": [
+        "seed",
+        "data"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs",
+      "lineRange": [
+        28,
+        42
+      ]
+    },
+    {
+      "id": "step:browse-books:query-active-books",
+      "type": "step",
+      "name": "Query Active Books",
+      "summary": "Loads active books ordered by title and records the request user agent in ViewBag.",
+      "tags": [
+        "query",
+        "list"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        13,
+        21
+      ]
+    },
+    {
+      "id": "step:browse-books:render-list",
+      "type": "step",
+      "name": "Render Book List",
+      "summary": "Razor Index view renders the active books table inside the shared layout.",
+      "tags": [
+        "view",
+        "razor"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml"
+    },
+    {
+      "id": "step:browse-books:route-request",
+      "type": "step",
+      "name": "Route Request to Books Index",
+      "summary": "Default route {controller}/{action}/{id} maps the site root to BooksController.Index.",
+      "tags": [
+        "routing"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs",
+      "lineRange": [
+        8,
+        17
+      ]
+    },
+    {
+      "id": "step:browse-books:show-details",
+      "type": "step",
+      "name": "Show Book Details",
+      "summary": "Looks up a single book by id, returning 404 if it does not exist, and renders the details view.",
+      "tags": [
+        "read",
+        "not-found"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        23,
+        31
+      ]
+    },
+    {
+      "id": "step:create-book:persist-book",
+      "type": "step",
+      "name": "Persist New Book",
+      "summary": "Adds the book to the EF6 context, saves changes and redirects to the list.",
+      "tags": [
+        "persist",
+        "create"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        38,
+        51
+      ]
+    },
+    {
+      "id": "step:create-book:show-form",
+      "type": "step",
+      "name": "Show Create Form",
+      "summary": "Razor form view collects title, author, ISBN, year and active flag.",
+      "tags": [
+        "view",
+        "form"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml"
+    },
+    {
+      "id": "step:create-book:validate-book",
+      "type": "step",
+      "name": "Validate Book",
+      "summary": "Data annotations on the Book entity and the anti-forgery token are checked via ModelState.",
+      "tags": [
+        "validation",
+        "security"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs",
+      "lineRange": [
+        6,
+        35
+      ]
+    },
+    {
+      "id": "step:delete-book:confirm-delete",
+      "type": "step",
+      "name": "Confirm Deletion",
+      "summary": "Razor confirmation view asks the user to confirm removing the book.",
+      "tags": [
+        "view",
+        "confirmation"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml"
+    },
+    {
+      "id": "step:delete-book:remove-book",
+      "type": "step",
+      "name": "Remove Book",
+      "summary": "DeleteConfirmed removes the book from the context, saves changes and redirects to the list.",
+      "tags": [
+        "delete",
+        "persist"
+      ],
+      "complexity": "simple",
+      "filePath": "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs",
+      "lineRange": [
+        97,
+        108
+      ]
     }
   ],
   "edges": [
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:browse-catalog",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:browse-catalog",
+      "target": "step:browse-catalog:route-request-to-index",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:browse-catalog",
+      "target": "step:browse-catalog:query-active-books",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:browse-catalog",
+      "target": "step:browse-catalog:capture-user-agent",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "flow:browse-catalog",
+      "target": "step:browse-catalog:render-book-list",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:view-book-details",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:view-book-details",
+      "target": "step:view-book-details:find-book-by-id",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:view-book-details",
+      "target": "step:view-book-details:return-404-if-missing",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "flow:view-book-details",
+      "target": "step:view-book-details:render-details",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:add-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:add-book",
+      "target": "step:add-book:show-create-form",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:add-book",
+      "target": "step:add-book:validate-anti-forgery-token-and-model",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:add-book",
+      "target": "step:add-book:stamp-created-date",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:add-book",
+      "target": "step:add-book:persist-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "flow:add-book",
+      "target": "step:add-book:redirect-to-catalog",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:edit-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:edit-book",
+      "target": "step:edit-book:load-book-for-editing",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:edit-book",
+      "target": "step:edit-book:validate-submission",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:edit-book",
+      "target": "step:edit-book:copy-changed-fields",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "flow:edit-book",
+      "target": "step:edit-book:save-and-redirect",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:remove-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:remove-book",
+      "target": "step:remove-book:show-delete-confirmation",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:remove-book",
+      "target": "step:remove-book:delete-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "flow:remove-book",
+      "target": "step:remove-book:save-and-redirect",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:application-bootstrap",
+      "target": "flow:start-application",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:start-application",
+      "target": "step:start-application:create-data-directory",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:start-application",
+      "target": "step:start-application:set-database-initializer",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:start-application",
+      "target": "step:start-application:seed-sample-books",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:start-application",
+      "target": "step:start-application:register-filters",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "flow:start-application",
+      "target": "step:start-application:register-routes",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:application-bootstrap",
+      "target": "domain:catalog-management",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Provides seeded database and routing for catalog requests",
+      "weight": 0.6
+    },
     {
       "source": "domain:book-catalog-management",
       "target": "flow:browse-books",
@@ -456,20 +1125,6 @@
       "type": "flow_step",
       "direction": "forward",
       "weight": 0.9
-    },
-    {
-      "source": "flow:edit-book",
-      "target": "step:edit-book:show-edit-form",
-      "type": "flow_step",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "flow:edit-book",
-      "target": "step:edit-book:update-book",
-      "type": "flow_step",
-      "direction": "forward",
-      "weight": 1.0
     },
     {
       "source": "flow:delete-book",

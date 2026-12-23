@@ -9,7 +9,7 @@ source:
 boundary: "GET /api/books/{id:int} returns JSON for the matching book or 404 when no book exists."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-status: pending
+status: in-progress
 verification: characterized
 characterization_tier: A
 evidence:

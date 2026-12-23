@@ -10,4 +10,7 @@ public sealed class BookQueries(BookCatalogDbContext db)
             .OrderBy(book => EF.Functions.Collate(book.Title, "SQL_Latin1_General_CP1_CI_AS"))
             .ThenBy(book => book.Id)
             .ToListAsync(cancellationToken);
+
+    public Task<Book?> FindAsync(int id, CancellationToken cancellationToken = default) =>
+        db.Books.AsNoTracking().SingleOrDefaultAsync(book => book.Id == id, cancellationToken);
 }

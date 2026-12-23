@@ -14,7 +14,7 @@ quirks:
   - "martins-vds/ai-factory-dotnet-target#19"
   - "martins-vds/ai-factory-dotnet-target#23"
   - "martins-vds/ai-factory-dotnet-target#24"
-status: pending
+status: in-progress
 verification: characterized
 characterization_tier: A
 evidence:

@@ -1,0 +1,81 @@
+name: Probe Functions host (temporary)
+on:
+  push:
+    branches: [probe/functions-host]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install Core Tools 4.17.0 from the checksummed release asset
+        run: |
+          set -e
+          a=Azure.Functions.Cli.linux-x64.4.17.0.zip
+          curl -sSL -o /tmp/$a https://github.com/Azure/azure-functions-core-tools/releases/download/4.17.0/$a
+          echo "39a83314502804bcfb70b5a9f280ae9a1afe7fe6a6c33386a05087a2c424ecd3  /tmp/$a" | sha256sum -c -
+          mkdir -p "$HOME/func" && unzip -q /tmp/$a -d "$HOME/func"
+          chmod +x "$HOME/func/func"
+          [ -f "$HOME/func/gozip" ] && chmod +x "$HOME/func/gozip" || true
+          echo "$HOME/func" >> "$GITHUB_PATH"
+      - name: Versions
+        run: |
+          func --version
+          dotnet --list-sdks
+      - name: A minimal isolated-worker .NET 11 HTTP function
+        run: |
+          set -e
+          mkdir -p /tmp/fn && cd /tmp/fn
+          cat > Probe.csproj <<'XML'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <TargetFramework>net11.0</TargetFramework>
+              <AzureFunctionsVersion>v4</AzureFunctionsVersion>
+              <OutputType>Exe</OutputType>
+              <ImplicitUsings>enable</ImplicitUsings>
+              <Nullable>enable</Nullable>
+            </PropertyGroup>
+            <ItemGroup>
+              <FrameworkReference Include="Microsoft.AspNetCore.App" />
+              <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.*" />
+              <PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" Version="2.*" />
+              <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore" Version="2.*" />
+            </ItemGroup>
+          </Project>
+          XML
+          cat > Program.cs <<'CS'
+          using Microsoft.Azure.Functions.Worker.Builder;
+          using Microsoft.Extensions.Hosting;
+          var builder = FunctionsApplication.CreateBuilder(args);
+          builder.ConfigureFunctionsWebApplication();
+          builder.Build().Run();
+          CS
+          cat > Books.cs <<'CS'
+          using Microsoft.AspNetCore.Http;
+          using Microsoft.AspNetCore.Mvc;
+          using Microsoft.Azure.Functions.Worker;
+          public class Books
+          {
+              [Function("ListBooks")]
+              public IActionResult List([HttpTrigger(AuthorizationLevel.Function, "get", Route = "books")] HttpRequest req)
+                  => new OkObjectResult(new[] { new { id = 101, title = "Alpha" } });
+              [Function("GetBook")]
+              public IActionResult Get([HttpTrigger(AuthorizationLevel.Function, "get", Route = "books/{id:int}")] HttpRequest req, int id)
+                  => id == 101 ? new OkObjectResult(new { id, title = "Alpha" }) : new NotFoundResult();
+          }
+          CS
+          echo '{ "version": "2.0" }' > host.json
+          echo '{ "IsEncrypted": false, "Values": { "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated" } }' > local.settings.json
+          dotnet build -c Release -nologo -v q
+      - name: func start, then call it (no AzureWebJobsStorage, no key)
+        run: |
+          cd /tmp/fn
+          func start --port 7071 > func.log 2>&1 &
+          ok=0
+          for i in $(seq 1 60); do code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:7071/api/books || true); [ "$code" != "000" ] && { ok=1; break; }; sleep 2; done
+          echo "ready=$ok after ${i} tries"
+          echo "GET /api/books -> $(curl -s -w ' [%{http_code}]' http://localhost:7071/api/books)"
+          echo "GET /api/books/101 -> $(curl -s -w ' [%{http_code}]' http://localhost:7071/api/books/101)"
+          echo "GET /api/books/9999 -> $(curl -s -o /dev/null -w '%{http_code}' http://localhost:7071/api/books/9999)"
+          echo "GET /api/books/abc -> $(curl -s -o /dev/null -w '%{http_code}' http://localhost:7071/api/books/abc)"
+          echo "--- func.log (tail)"; tail -40 func.log
+          kill %1 || true

@@ -1,0 +1,30 @@
+id: books.create
+kind: behavioral
+title: Create a book
+source:
+  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Create
+  flow: Add Book
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:33-51
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "The legacy GET form and POST create flow validates, stamps CreatedDate, persists a book, and redirects; invalid input redisplays the form."
+slice: bookcatalog-write
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: deferred
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved create as out of scope for the initial read slice."
+rules:
+  - id: model-validation
+    rule: "Reject input that fails Book data-annotation validation; redisplay the form with validation errors."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:42-50
+  - id: anti-forgery
+    rule: "Require a valid MVC anti-forgery token on the state-changing POST."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:38-39
+  - id: server-created-date
+    rule: "Stamp CreatedDate with DateTime.Now when a valid book is created."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:44
+  - id: persist-created-book
+    rule: "Persist a valid book and redirect to Index."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:45-48

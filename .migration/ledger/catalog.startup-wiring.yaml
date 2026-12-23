@@ -1,0 +1,14 @@
+id: catalog.startup-wiring
+kind: structural
+title: Bootstrap MVC routes, filters, and catalog data
+source:
+  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:Application_Start
+  flow: Application Startup
+  location: shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:14-32
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "Application_Start creates the data directory, initializes and checks the database, registers MVC areas, global filters, and routes."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: pending
+verification: pending
+notes: "Related wiring: Global.asax calls FilterConfig.RegisterGlobalFilters (HandleErrorAttribute) and RouteConfig.RegisterRoutes; the target is Azure Functions isolated worker, whose startup/data lifecycle must be assessed separately."

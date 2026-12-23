@@ -1,0 +1,17 @@
+id: books.list.screen
+kind: ui
+title: Book catalog list screen
+source:
+  graph_node: page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:Views/Books/Index.cshtml
+  flow: Browse Catalog
+  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:7-70
+boundary: "MVC Index screen shows active books in a table, row numbers, title/author/ISBN/year/status, view/edit/delete actions, add action, empty state, render-time 'Last updated', and request User-Agent."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: deferred
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved UI as out of scope; the target read endpoints return JSON."
+notes: "The view's two dynamic values are separately tracked in books.list.user-agent and books.list.last-updated."

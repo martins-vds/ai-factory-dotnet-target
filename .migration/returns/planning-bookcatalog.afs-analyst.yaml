@@ -1,0 +1,35 @@
+role: afs-analyst
+ticket: planning-bookcatalog
+issue: martins-vds/ai-factory-dotnet-target#15
+graphs:
+  knowledge: .migration/graphs/source/full/knowledge-graph.json
+  domain: .migration/graphs/source/full/domain-graph.json
+  nodes: 131
+  edges: 157
+  flows: 10
+ledger:
+  entries: 21
+  by_kind:
+    structural: 3
+    behavioral: 8
+    ui: 6
+    integration: 1
+    data: 3
+risk_map:
+  path: .migration/risk-map/source.md
+  methods: 17
+  above_threshold: 0
+  hot_spots:
+    - "BooksController.Edit(Book): CRAP 12, CCN 3"
+    - "BooksController.Details(int): CRAP 6, CCN 2"
+    - "BooksController.Create(Book): CRAP 6, CCN 2"
+    - "BooksController.Edit(int): CRAP 6, CCN 2"
+    - "BooksController.Delete(int): CRAP 6, CCN 2"
+quirk_tickets:
+  - .migration/quirks/list-user-agent.md
+  - .migration/quirks/list-last-updated.md
+  - .migration/quirks/delete-missing-id.md
+  - .migration/quirks/model-change-data-loss.md
+graph_discrepancies:
+  - "The domain graph duplicates catalog and application-start flows under catalog-management/book-catalog-management and start-application/application-startup; source code confirms one BooksController and one Application_Start path, so ledger entries deduplicate those abstractions."
+  - "The graph's broad unknown-id 404 rule does not hold for POST DeleteConfirmed: source code skips the absent entity and always redirects to Index; recorded in the delete-missing-id quirk draft."

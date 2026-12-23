@@ -1,0 +1,13 @@
+id: books.list.last-updated
+kind: behavioral
+title: Show request-time list timestamp
+source:
+  graph_node: page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:Views/Books/Index.cshtml
+  flow: Browse Catalog
+  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:57
+boundary: "The list labels DateTime.Now formatted as MM/dd/yyyy HH:mm:ss as 'Last updated'."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: pending
+verification: pending
+notes: "Whether this UI-only timestamp belongs in JSON is unresolved; quirk draft .migration/quirks/list-last-updated.md awaits conversion to a human decision issue."

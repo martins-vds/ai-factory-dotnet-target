@@ -1,0 +1,15 @@
+id: books.shared-layout
+kind: ui
+title: Shared MVC layout
+source:
+  graph_node: file:shared-legacy-app/src/BookCatalog.Web/Views/Shared/_Layout.cshtml
+  location: shared-legacy-app/src/BookCatalog.Web/Views/Shared/_Layout.cshtml:1
+boundary: "Shared Razor layout and stylesheet wrap the five Books views."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: deferred
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved UI as out of scope; the target read endpoints return JSON."

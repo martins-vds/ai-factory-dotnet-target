@@ -1,0 +1,31 @@
+id: books.delete
+kind: behavioral
+title: Delete a book
+source:
+  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:DeleteConfirmed
+  flow: Remove Book
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:87-108
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "The legacy delete GET confirms the book or returns 404; the anti-forgery POST deletes a present record and redirects to Index."
+slice: bookcatalog-write
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: deferred
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved delete as out of scope for the initial read slice."
+rules:
+  - id: delete-get-missing-404
+    rule: "Return 404 when the delete-confirmation GET requests an absent book."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:90-94
+  - id: anti-forgery
+    rule: "Require a valid MVC anti-forgery token on the state-changing POST."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:97-98
+  - id: delete-if-present
+    rule: "Remove and save a book when the POST id exists."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-105
+  - id: redirect-after-delete
+    rule: "Redirect to Index after the POST whether or not a matching book existed."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-108
+notes: "Missing-id POST redirect conflicts with the broad domain-graph 404 statement; source code is authoritative. Quirk draft .migration/quirks/delete-missing-id.md awaits conversion to a human decision issue."

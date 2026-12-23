@@ -29,4 +29,4 @@ acceptance:
   human_check_issues: []
   quirk_tickets:
     - martins-vds/ai-factory-dotnet-target#18
-pr: null
+pr: martins-vds/ai-factory-dotnet-target#53

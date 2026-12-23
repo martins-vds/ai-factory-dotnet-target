@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "5998d28636ec7dd0f08a034dd0a54fe9d5aa68db",
-  "installed_at": "2026-12-23T22:02:41Z",
+  "harness_commit": "2c97b10cf0e16070993472821fa565e5e27fa370",
+  "installed_at": "2026-12-23T22:28:30Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -65,7 +65,7 @@
         ".github/skills/afs-migration-contract/references/gates.md": "1ed9d073b20353bc88160062e598ba866096befe27e5ab17e053eea3a6dc6f01",
         ".github/skills/afs-migration-contract/references/lifecycle.md": "0ade5f4d93757c3f9de0e175c55f4d024d6e8be0098cef302e5fcbbdfb9b378f",
         ".github/skills/afs-migration-contract/references/spec.md": "5f1b9f17eb1adff5350d9c835b0555b720d105c2b9f25c8dc7677f1097115787",
-        ".github/skills/afs-migration-contract/references/verification.md": "afdc2152809c34327d4b2c4365b80e4a826f9c6728842005ca38d5269ef97105"
+        ".github/skills/afs-migration-contract/references/verification.md": "c076c9b421bac53abc21e338c7693c8086ba8bab8ec58ad16841f7c9118d54e6"
       }
     },
     {
@@ -1039,7 +1039,7 @@
         ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
         ".migration/harness/tools/ticket_guard.py": "02230ed17760e2099e3bc6b84eb3894e16d050378bdabcc10b66399d8920facc",
         ".migration/harness/tools/understand.py": "c4f3b8f4f13b0ad744dcf530ed96f18105cf985a559de646348651e0a14c6510",
-        ".migration/harness/tools/validate.py": "8bff57e37563f222d7070815b43c03fd71be9e87023f695cd51c0ca92c31b2a9"
+        ".migration/harness/tools/validate.py": "9225b39923d86613d9dea5f0e1bed7db0adf920e132cbcb748dbcc73d9890ba7"
       }
     },
     {

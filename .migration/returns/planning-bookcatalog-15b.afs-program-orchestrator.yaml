@@ -1,0 +1,12 @@
+role: afs-program-orchestrator
+ticket: planning-bookcatalog-15b
+issue: martins-vds/ai-factory-dotnet-target#15
+phase: 4
+decisions:
+  - "martins-vds/ai-factory-dotnet-target#23: JSON representation ruling."
+  - "martins-vds/ai-factory-dotnet-target#24: SQL collation and tie-break ruling."
+dispatched: []
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#15: review the rebuilt slice plan."
+next_step: "Obtain plan approval before publishing worker tickets."
+pr: null

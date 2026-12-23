@@ -1,0 +1,9 @@
+data_paths:
+  source:
+    - "endpoint=GET /Books/Index"
+    - "endpoint=GET /Books/Details/{id}"
+  target:
+    - "endpoint=GET /api/books"
+    - "endpoint=GET /api/books/{id}"
+entry_points:
+  target: []

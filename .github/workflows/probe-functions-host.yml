@@ -81,6 +81,8 @@ jobs:
       - name: dotnet run, then call it (the new SDK launches the host itself)
         run: |
           cd /tmp/fn
+          export PATH=$(echo "$PATH" | tr ':' '\n' | grep -v "$HOME/func" | paste -sd:)
+          echo "func on PATH: $(command -v func || echo none)"
           dotnet run -c Release --no-build -- --port 7072 > run.log 2>&1 &
           ok=0
           for i in $(seq 1 60); do code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:7072/api/books || true); [ "$code" != "000" ] && { ok=1; break; }; sleep 2; done

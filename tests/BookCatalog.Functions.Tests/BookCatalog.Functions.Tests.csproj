@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BookCatalog.SpecReset\BookCatalog.SpecReset.csproj" />
+    <ProjectReference Include="..\..\src\BookCatalog.Functions\BookCatalog.Functions.csproj" />
   </ItemGroup>
 
 </Project>

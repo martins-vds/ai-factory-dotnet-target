@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "a8a19675ab29a526569d6a2d0c1c203e323fe73f",
-  "installed_at": "2026-12-23T13:14:25Z",
+  "harness_commit": "1ba594457cf7a4b660cb3f672fa06276cb1ed604",
+  "installed_at": "2026-12-23T13:31:18Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -933,6 +933,15 @@
         ".github/skills/sql-server-table-reconciliation/PROVENANCE.md": "de05681e5090fd5ef6540ddab6b96f3a5dd62fcdb6510c0a4ee00932f0720dcb",
         ".github/skills/sql-server-table-reconciliation/SKILL.md": "f09e45ab5e9df130b9109cc7f88510680153ee6c33c14d519cc33d6dcd1fdeda",
         ".github/skills/sql-server-table-reconciliation/scripts/reconcile.py": "da1d00ed91210f6a34e8c0dbd10458570e85032b712ea844430ba1f3d6b4156e"
+      }
+    },
+    {
+      "path": ".github/skills/afs-mvc5-to-functions",
+      "kind": "skill",
+      "origin": "stack:mvc5-to-functions",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-mvc5-to-functions/SKILL.md": "2e749064d82f2c6ced60a56b4851434c848180100c0395b6a82b3de296be1b4e"
       }
     },
     {

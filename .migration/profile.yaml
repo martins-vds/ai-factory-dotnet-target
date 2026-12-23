@@ -45,6 +45,7 @@ gates:
   idiom: ["dotnet format --verify-no-changes"]
   tests: ["dotnet test --nologo"]
   crap: ["crap4csharp --changed --crap-threshold 30"]
+  spec: ["python .migration/harness/tools/afs-spec run"]   # the customer spec, through the HTTP adapter (ADR-0061, ADR-0105)
   mutation_changed: ["python .migration/harness/tools/afs-mutation"]
   mutation_full: ["python .migration/harness/tools/afs-mutation --all"]
 thresholds:
@@ -73,6 +74,11 @@ spec:
 services:
   compose: compose.yaml
   test: [db]
+  env:
+    # Exported by afs-services to every step that starts the services: the function app, the spec reset and the
+    # integration tests read the same setting. compose.yaml's test-only SA password; a database of its own, so the
+    # reset can refuse anything that isn't it (loopback host, a name ending in `Spec`).
+    ConnectionStrings__BookCatalog: "Server=127.0.0.1,1433;Database=BookCatalogSpec;User Id=sa;Password=Afs-Test-Only-1!;TrustServerCertificate=True;Encrypt=False"
 signoff:
   approvers: [martins-vds]
 self_heal:

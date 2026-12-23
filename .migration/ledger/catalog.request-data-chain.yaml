@@ -1,0 +1,13 @@
+id: catalog.request-data-chain
+kind: structural
+title: Resolve MVC requests through EF6 to Book data
+source:
+  graph_node: class:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:BooksController
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:11-12, 113-117
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "BooksController directly constructs ApplicationDbContext; its actions query DbSet<Book>, and Dispose releases the context."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: pending
+verification: pending
+notes: "Graph/import/config enrichment chain: MVC route → BooksController → ApplicationDbContext (BookCatalogContext from Web.config) → Books DbSet/table → Book. The source has no separate service or repository node."

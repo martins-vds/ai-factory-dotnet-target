@@ -1,0 +1,28 @@
+id: catalog.book-entity
+kind: data
+title: Book entity and validation rules
+source:
+  graph_node: class:shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:Book
+  location: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:6-35
+  risk: { crap: 2, complexity: 1, coverage: 0 }
+boundary: "Book persistence and the validation/default values exposed through catalog reads and writes."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: pending
+verification: pending
+rules:
+  - id: title-required-max-length
+    rule: "Title is required and is limited to 200 characters."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-11
+  - id: author-required-max-length
+    rule: "Author is required and is limited to 100 characters."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:14-15
+  - id: isbn-max-length
+    rule: "ISBN is optional and is limited to 13 characters."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:18
+  - id: published-year-range
+    rule: "PublishedYear is nullable and, when provided, must be between 1800 and 2100 inclusive."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:21-22
+  - id: defaults
+    rule: "A new Book defaults IsActive to true and CreatedDate to DateTime.Now."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:30-34

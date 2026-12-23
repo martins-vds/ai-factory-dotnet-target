@@ -1,0 +1,22 @@
+id: catalog.startup.schema-initialization
+kind: data
+title: Initialize schema and seed empty database
+source:
+  graph_node: class:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:BookCatalogInitializer
+  flow: Application Startup
+  location: shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:21-29
+  risk: { crap: 2, complexity: 1, coverage: 0 }
+boundary: "At application startup, EF6 initializes the database; a model change drops/recreates it and the app seeds seven sample records only when it is empty."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+quirks: ["martins-vds/ai-factory-dotnet-target#18"]
+status: pending
+verification: pending
+rules:
+  - id: model-change-recreate
+    rule: "The source initializer drops and recreates the database if the model changes."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:21
+  - id: seed-only-empty
+    rule: "At startup, insert the seven sample books only when the database contains no books."
+    source: shared-legacy-app/src/BookCatalog.Web/Global.asax.cs:21-25
+notes: "Potential data-loss behavior is tracked in martins-vds/ai-factory-dotnet-target#18."

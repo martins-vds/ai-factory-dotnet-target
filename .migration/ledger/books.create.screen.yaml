@@ -1,0 +1,16 @@
+id: books.create.screen
+kind: ui
+title: Create book form
+source:
+  graph_node: page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml:Views/Books/Create.cshtml
+  flow: Add Book
+  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml:7-50
+boundary: "MVC create form collects Title, Author, ISBN, Published Year and IsActive; displays field validation and submits a state-changing form."
+slice: bookcatalog-write
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: deferred
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved UI and create as out of scope for the initial read slice."

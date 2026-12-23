@@ -1,0 +1,25 @@
+id: catalog.routing
+kind: structural
+title: Route MVC book actions
+source:
+  graph_node: class:shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:RouteConfig
+  location: shared-legacy-app/src/BookCatalog.Web/App_Start/RouteConfig.cs:8-17
+  risk: { crap: 2, complexity: 1, coverage: 0 }
+boundary: "MVC default route maps the site root to Books/Index and dispatches controller/action/id URLs, including book list and details."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: pending
+verification: pending
+rules:
+  - id: list-route
+    kind: interface
+    rule: "Expose the approved GET /api/books endpoint."
+    source: "Operator decision, martins-vds/ai-factory-dotnet-target#15"
+  - id: details-route
+    kind: interface
+    rule: "Expose the approved GET /api/books/{id:int} endpoint."
+    source: "Operator decision, martins-vds/ai-factory-dotnet-target#15"
+  - id: function-auth
+    kind: interface
+    rule: "Protect the target HTTP functions at AuthorizationLevel.Function."
+    source: "Operator decision, martins-vds/ai-factory-dotnet-target#15"

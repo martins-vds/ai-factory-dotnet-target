@@ -1,0 +1,15 @@
+id: books.list.user-agent
+kind: behavioral
+title: Expose request User-Agent on list
+source:
+  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Index
+  flow: Browse Catalog
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:17-18
+  risk: { crap: 2, complexity: 1, coverage: 0 }
+boundary: "The legacy list renders the request User-Agent as a visible 'YOUR BROWSER' value."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+quirks: ["martins-vds/ai-factory-dotnet-target#17"]
+status: pending
+verification: pending
+notes: "JSON representation is unresolved; preserve, omit, or otherwise transform only after human ruling."

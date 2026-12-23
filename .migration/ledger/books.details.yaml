@@ -1,0 +1,23 @@
+id: books.details
+kind: behavioral
+title: Retrieve one book
+source:
+  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Details
+  flow: View Book Details
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:23-31
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "GET /api/books/{id:int} returns JSON for the matching book or 404 when no book exists."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: pending
+verification: pending
+rules:
+  - id: find-by-id
+    rule: "Return the book matching the requested integer id."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:25
+  - id: missing-book-404
+    rule: "Return 404 when the requested id does not identify a book."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:26-29
+  - id: json-response
+    rule: "The approved target representation is JSON, not the legacy HTML page."
+    source: "Operator decision, martins-vds/ai-factory-dotnet-target#15"

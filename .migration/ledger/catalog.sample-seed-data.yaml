@@ -1,0 +1,14 @@
+id: catalog.sample-seed-data
+kind: data
+title: Seven sample book records
+source:
+  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:SeedBooks
+  flow: Application Startup
+  location: shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:28-42
+  risk: { crap: 2, complexity: 1, coverage: 0 }
+boundary: "The legacy initializer seeds seven named sample books: six active and one inactive."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: pending
+verification: pending
+notes: "Operator approved test records to be seeded per case through the HTTP adapter reset; exact production-data fate is not decided by that test-fixture decision."

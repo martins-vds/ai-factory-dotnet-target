@@ -1,0 +1,30 @@
+id: books.list
+kind: behavioral
+title: List active books
+source:
+  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Index
+  flow: Browse Catalog
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:13-21
+  risk: { crap: 2, complexity: 1, coverage: 0 }
+boundary: "GET /api/books returns a JSON representation of active books ordered by Title."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#17"
+  - "martins-vds/ai-factory-dotnet-target#19"
+status: pending
+verification: pending
+rules:
+  - id: active-only
+    rule: "Exclude books whose IsActive value is false."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15
+  - id: title-order
+    rule: "Order listed books by Title ascending."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15
+  - id: empty-result
+    rule: "When no active books match, return an empty JSON collection."
+    source: shared-legacy-app/src/BookCatalog.Web/Views/Books/Index.cshtml:60-64
+  - id: json-response
+    rule: "The approved target representation is JSON, not the legacy HTML page."
+    source: "Operator decision, martins-vds/ai-factory-dotnet-target#15"
+notes: "Characterize the exact JSON fields and empty-list response before implementation; source page includes additional display-only values recorded as separate capabilities."

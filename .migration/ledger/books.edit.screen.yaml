@@ -1,0 +1,16 @@
+id: books.edit.screen
+kind: ui
+title: Edit book form
+source:
+  graph_node: page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml:Views/Books/Edit.cshtml
+  flow: Edit Book
+  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml:7-51
+boundary: "MVC edit form exposes Title, Author, ISBN, Published Year and IsActive with client/server validation and a state-changing form."
+slice: bookcatalog-write
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: deferred
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved UI and edit as out of scope for the initial read slice."

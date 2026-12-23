@@ -1,0 +1,16 @@
+id: books.delete.screen
+kind: ui
+title: Delete confirmation screen
+source:
+  graph_node: page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml:Views/Books/Delete.cshtml
+  flow: Remove Book
+  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Delete.cshtml:7-50
+boundary: "MVC delete screen shows the book's Title, Author, ISBN, Published Year and Status and asks for confirmation through a state-changing form."
+slice: bookcatalog-write
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: deferred
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved UI and delete as out of scope for the initial read slice."

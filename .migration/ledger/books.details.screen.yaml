@@ -1,0 +1,16 @@
+id: books.details.screen
+kind: ui
+title: Book details screen
+source:
+  graph_node: page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml:Views/Books/Details.cshtml
+  flow: View Book Details
+  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Details.cshtml:7-40
+boundary: "MVC details screen displays Title, Author, ISBN, Published Year, Status and Date Added, with catalog/edit/delete navigation."
+slice: bookcatalog-read
+tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+status: deferred
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved UI as out of scope; the target read endpoints return JSON."

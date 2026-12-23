@@ -1,0 +1,11 @@
+role: afs-program-orchestrator
+ticket: planning-bookcatalog
+issue: martins-vds/ai-factory-dotnet-target#15
+phase: 1
+decisions: []
+dispatched: []
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#15: review the setup PR and current capability checklist."
+next_step: "After recorded setup approval, dispatch Analyst, then Characterizer before planning."
+handoff: .migration/handoffs/planning-bookcatalog.md
+pr: null

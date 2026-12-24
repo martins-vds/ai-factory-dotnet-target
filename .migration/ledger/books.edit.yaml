@@ -31,3 +31,5 @@ rules:
   - id: persist-edit
     rule: "Save a valid edit and redirect to Index."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:82-83
+quirks:
+  - martins-vds/ai-factory-dotnet-target#75

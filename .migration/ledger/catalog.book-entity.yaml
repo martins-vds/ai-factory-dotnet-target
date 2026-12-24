@@ -18,6 +18,7 @@ evidence:
   - .migration/evidence/runs/BCR-102.md
 quirks:
   - "martins-vds/ai-factory-dotnet-target#23"
+  - martins-vds/ai-factory-dotnet-target#75
 target:
   components:
     - src/BookCatalog.Functions/Book.cs::Book

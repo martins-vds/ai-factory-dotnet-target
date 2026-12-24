@@ -1,0 +1,12 @@
+role: afs-program-orchestrator
+ticket: post-acceptance-bookcatalog-33
+issue: martins-vds/ai-factory-dotnet-target#33
+phase: 6
+decisions:
+  - "Linked completed acceptance fix #57 beneath slice epic #33 so reconciliation includes all related work."
+dispatched: []
+awaiting_human:
+  - "Review and merge the updated epic #33 reconciliation PR before closing the epic."
+next_step: "After merge, run the reconciliation guard on main and close epic #33 only if it passes."
+handoff: .migration/handoffs/post-acceptance-bookcatalog-33.md
+pr: null

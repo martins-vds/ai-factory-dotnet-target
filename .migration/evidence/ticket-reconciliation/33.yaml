@@ -16,3 +16,9 @@ issues:
   - 44
   returns:
   - .migration/returns/BCR-102.afs-migrator.yaml
+- number: 57
+  disposition: completed
+  pull_requests:
+  - 59
+  returns:
+  - .migration/returns/BCR-103.afs-migrator.yaml

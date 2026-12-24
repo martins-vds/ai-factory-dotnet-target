@@ -1,0 +1,15 @@
+role: afs-analyst
+ticket: "70"
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+handoff: .migration/handoffs/70.md
+graphs:
+  knowledge: .migration/graphs/source/full/knowledge-graph.json
+  domain: .migration/graphs/source/full/domain-graph.json
+  nodes: 131
+  edges: 157
+  flows: 10
+ledger: null
+risk_map: null
+quirk_tickets: null
+graph_discrepancies: null

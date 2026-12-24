@@ -60,7 +60,7 @@ Count: 15 capabilities checked; 0 coverage gaps. Issue #58 remains a known non-b
 
 ## Ticket reconciliation
 
-The reconciled epic has two closed child issues. BCR-101 is associated with PR #37 and `.migration/returns/BCR-101.afs-characterizer.yaml`; BCR-102 is associated with PR #44 and `.migration/returns/BCR-102.afs-migrator.yaml`. BCR-103 (#57) landed via PR #59 and supplies additional boundary evidence. BCR-102 attempts #38, #40 and #42 were closed unmerged and superseded by #44. Oracle-fix issues #26, #28 and #29 relate to the earlier PR #22 characterization correction; they are outside epic #33's work-issue descendants.
+The reconciled epic has three closed child issues. BCR-101 is associated with PR #37 and `.migration/returns/BCR-101.afs-characterizer.yaml`; BCR-102 is associated with PR #44 and `.migration/returns/BCR-102.afs-migrator.yaml`. BCR-103 (#57) landed via PR #59 and supplies additional boundary evidence. BCR-102 attempts #38, #40 and #42 were closed unmerged and superseded by #44. Oracle-fix issues #26, #28 and #29 relate to the earlier PR #22 characterization correction; they are outside epic #33's work-issue descendants.
 
 The generator marked BCR-101 `needs_review`. The reviewed sequential-spec disposition cites the Characterizer return in PR #37 and the later passing Migrator spec return in PR #44. After committing that disposition, the ticket guard passed for both issues.
 
@@ -68,7 +68,7 @@ The former audit follow-ups #50 (error handling), #51 (runtime function-key enfo
 
 ## Assessment
 
-**Human check passed.** The acceptance run and reconciliation passed; the refreshed Auditor reports zero coverage gaps. Known harness issue #58 does not block the slice under the operator ruling. Epic #33 remains open; the approver's PR review is still required for final sign-off.
+**Human check passed.** The acceptance run passed; the refreshed Auditor reports zero coverage gaps. Known harness issue #58 does not block the slice under the operator ruling. Acceptance PR #64 received the approver's review on its head and merged. Epic #33 remains open pending merge of the updated reconciliation that includes BCR-103.
 
 ## Human check
 
@@ -76,4 +76,4 @@ Passed by the operator on PR #53: [side-by-side human check](https://github.com/
 
 The check compared the six legacy recordings with the target run on the same book data, including active filtering, CI_AS title order and Id tie-breaks, active/inactive details, and 404 responses (including the ruled empty body) for IDs `2147483647`, `0`, and `-1`. It checked the #23 JSON fields, nulls and ISO dates; the target-only `200 []` and generic 500 without exception details; and confirmed function-key enforcement remains a deployment requirement under #51. The #58 graph-label issue is acknowledged as non-blocking under its ruling. No unapproved behavior difference was found.
 
-The human side-by-side check is complete. Final AFS sign-off still requires an approver's review of the current PR head; no approval, merge or epic closure is recorded here.
+The human side-by-side check is complete. The approver reviewed PR #64's head and the PR merged; epic #33 remains open pending the updated reconciliation.

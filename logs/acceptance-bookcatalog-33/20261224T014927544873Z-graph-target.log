@@ -1,0 +1,38 @@
+::error::graph gate (target): endpoint=GET /books (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+::error::graph gate (target): endpoint=GET /books/{id} (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+AFS-TOOL graph_gate.py exit=1
+# Graph gate: target
+
+- 40 nodes, 45 edges
+- Edges added by harness enrichers: 12
+
+## Required types (profile graph.require)
+
+- node `endpoint`: 4
+- node `table`: 1
+- edge `routes`: 4
+- edge `reads_from`: 2
+
+## Data paths (slice specs data_paths)
+
+- `bookcatalog-read` **endpoint=GET /api/books**: `GET /api/books` →routes `BooksFunctions.ListBooks` →calls `BookQueries.ListAsync` →reads_from `Book`
+- `bookcatalog-read` **endpoint=GET /api/books/{id}**: `GET /api/books/{id}` →routes `BooksFunctions.GetBook` →calls `BookQueries.FindAsync` →reads_from `Book`
+
+## Entry points owned by a slice (ADR-0026)
+
+- 2 owned, 2 not owned
+  - endpoint=GET /books (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+  - endpoint=GET /books/{id} (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+
+## Entry points reaching data (for review)
+
+- 2 of 4 pages/endpoints
+  - no path: endpoint `GET /books`
+  - no path: endpoint `GET /books/{id}`
+
+## Gate
+
+- FAIL: endpoint=GET /books (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+- FAIL: endpoint=GET /books/{id} (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+
+AFS-RESULT gate=graph side=target verdict=fail failures=2 entry_points=4 reaching_data=2 enriched_edges=12

@@ -1,0 +1,248 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "BookCatalog.Functions",
+    "languages": [
+      "csharp",
+      "csproj",
+      "json"
+    ],
+    "frameworks": [
+      "Azure Functions",
+      "Entity Framework Core"
+    ],
+    "description": "Azure Functions (.NET isolated worker) app exposing a book catalog API backed by an Entity Framework Core DbContext.",
+    "analyzedAt": "2026-12-24T01:46:52.673Z",
+    "gitCommitHash": "33154412fdea495f0d48c8ad5a334eca421f011c",
+    "analyzedCommit": "0e322a1ea0cb9955942fcb6430e0aa1f46deaf05"
+  },
+  "nodes": [
+    {
+      "id": "domain:book-catalog",
+      "type": "domain",
+      "name": "Book Catalog",
+      "summary": "Read-only catalog of books exposed over HTTP. Lists active books and looks up individual books by id.",
+      "tags": [
+        "catalog",
+        "books",
+        "read-only"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entities": [
+          "Book"
+        ],
+        "businessRules": [
+          "Only active books (IsActive) are listed",
+          "List is ordered by title case-insensitively, then id",
+          "Unknown book id yields 404"
+        ],
+        "crossDomainInteractions": []
+      }
+    },
+    {
+      "id": "flow:list-books",
+      "type": "flow",
+      "name": "List Books",
+      "summary": "Returns all active books ordered by title.",
+      "tags": [
+        "http",
+        "query"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /books",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:get-book",
+      "type": "flow",
+      "name": "Get Book By Id",
+      "summary": "Returns one book by id or 404 when not found.",
+      "tags": [
+        "http",
+        "query"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /books/{id}",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "step:list-books:receive-request",
+      "type": "step",
+      "name": "Receive list request",
+      "summary": "HTTP-triggered function handles GET /books.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        9,
+        13
+      ]
+    },
+    {
+      "id": "step:list-books:filter-active",
+      "type": "step",
+      "name": "Filter active books",
+      "summary": "Queries the Books set with no tracking, keeping only active books.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
+      "lineRange": [
+        7,
+        12
+      ]
+    },
+    {
+      "id": "step:list-books:order-by-title",
+      "type": "step",
+      "name": "Order by title",
+      "summary": "Orders case-insensitively by title, then id.",
+      "tags": [
+        "query",
+        "ordering"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
+      "lineRange": [
+        7,
+        12
+      ]
+    },
+    {
+      "id": "step:list-books:return-ok",
+      "type": "step",
+      "name": "Return 200 OK",
+      "summary": "Responds with the book list.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        9,
+        13
+      ]
+    },
+    {
+      "id": "step:get-book:receive-request",
+      "type": "step",
+      "name": "Receive get request",
+      "summary": "HTTP-triggered function handles GET /books/{id}.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        15,
+        23
+      ]
+    },
+    {
+      "id": "step:get-book:find-book",
+      "type": "step",
+      "name": "Find book by id",
+      "summary": "Looks up the book by integer id via BookQueries.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
+      "lineRange": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "step:get-book:return-result",
+      "type": "step",
+      "name": "Return book or 404",
+      "summary": "Returns 200 with the book, or 404 when missing.",
+      "tags": [
+        "http",
+        "not-found"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        15,
+        23
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "domain:book-catalog",
+      "target": "flow:list-books",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:receive-request",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:filter-active",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:order-by-title",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:return-ok",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:book-catalog",
+      "target": "flow:get-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:get-book",
+      "target": "step:get-book:receive-request",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:get-book",
+      "target": "step:get-book:find-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "flow:get-book",
+      "target": "step:get-book:return-result",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    }
+  ],
+  "layers": [],
+  "tour": []
+}

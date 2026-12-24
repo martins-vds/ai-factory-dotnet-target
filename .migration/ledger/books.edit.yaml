@@ -36,3 +36,4 @@ rules:
 notes: "The former #15 read-slice deferral and its approval are retained as history. Recorded cases and untested boundaries are listed in the evidence report; ISBN validation remains unresolved in #75."
 quirks:
   - martins-vds/ai-factory-dotnet-target#75
+  - martins-vds/ai-factory-dotnet-target#91

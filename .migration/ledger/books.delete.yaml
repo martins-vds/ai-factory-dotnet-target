@@ -9,7 +9,9 @@ source:
 boundary: "POST /Books/Delete requires the MVC anti-forgery token. It removes and saves a matching book; an absent Id is a no-op. Both paths redirect to Index."
 slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
-quirks: ["martins-vds/ai-factory-dotnet-target#20"]
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#20"
+  - martins-vds/ai-factory-dotnet-target#91
 status: pending
 verification: characterized
 characterization_tier: A

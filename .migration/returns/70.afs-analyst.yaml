@@ -11,5 +11,7 @@ graphs:
   flows: 10
 ledger: null
 risk_map: null
-quirk_tickets: null
-graph_discrepancies: null
+quirk_tickets:
+  - .migration/quirks/book-isbn-validation.md
+graph_discrepancies:
+  - "step:create-book:validate-book says the anti-forgery token is checked via ModelState; BooksController.cs:38-42 uses a separate ValidateAntiForgeryToken attribute and checks ModelState in the action."

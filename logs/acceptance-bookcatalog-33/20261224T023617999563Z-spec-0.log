@@ -1,0 +1,18 @@
+afs-spec http: start: p=$(git ls-files '*.csproj' | xargs grep -l -E 'Azure\.Functions\.Sdk|Microsoft\.Azure\.Functions\.Worker' | grep -v -i test | head -1); [ -n "$p" ] || { echo 'no Azure Functions project in the repository' >&2; exit 1; }; cd "$(dirname "$p")" && exec func start --port 7071
+afs-spec http: ready: GET / -> 200
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+AFS-TOOL afs-spec exit=0
+PASS .migration/spec/bookcatalog-read/books-details.yaml#1: Details return the active book with its approved JSON fields and date
+PASS .migration/spec/bookcatalog-read/books-details.yaml#2: Details return an inactive book and include its null fields and date
+PASS .migration/spec/bookcatalog-read/books-details.yaml#3: A missing id returns not found
+PASS .migration/spec/bookcatalog-read/books-details.yaml#4: Id zero returns not found
+PASS .migration/spec/bookcatalog-read/books-details.yaml#5: A negative id returns not found
+PASS .migration/spec/bookcatalog-read/books-list.yaml#1: Active books are returned in SQL Server title order
+PASS .migration/spec/bookcatalog-read/books-list.yaml#2: The list uses only the approved JSON fields and preserves nulls and dates
+AFS-RESULT gate=spec cases=7 failed=0 pending=0

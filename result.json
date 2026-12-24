@@ -1,0 +1,492 @@
+{
+  "format": 1,
+  "ticket": "acceptance-bookcatalog-33",
+  "status": "passed",
+  "started_at": "2026-12-24T02:35:34+00:00",
+  "commit": "88920da8526a665a00fe15b74bc73b042d291607",
+  "input_tree_sha256": "0011280f4b85c68cc7cde50fa123c02eea7e771fc54955134c8939fa64a5db03",
+  "harness_commit": "369a07150253db42bc1b699f4ef416a1dc1fd758",
+  "inputs": {
+    ".migration/profile.yaml": "77398421b7df69e771178763a054b902097d65b933e819d75f671288ebc6c35e",
+    ".migration/source.lock": "12afbe4103e465ee4560f9b677538cb65151b3b201d835542e215026efa86ac0",
+    ".migration/harness/installed.json": "5642a7678ba33e73a3c18d9f8064503c47f3385b66d1e622f1fbb5400ff1e812"
+  },
+  "workflow": {
+    "GITHUB_SERVER_URL": "https://github.com",
+    "GITHUB_REPOSITORY": "martins-vds/ai-factory-dotnet-target",
+    "GITHUB_RUN_ID": "51492242555",
+    "GITHUB_RUN_ATTEMPT": "1"
+  },
+  "plan": [
+    {
+      "name": "runtime",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_runtime.py"
+      ]
+    },
+    {
+      "name": "harness-integrity",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_installed.py"
+      ]
+    },
+    {
+      "name": "services",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-services",
+        "check"
+      ]
+    },
+    {
+      "name": "graph-freshness",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_graph_fresh.py",
+        "--require",
+        "source,target"
+      ]
+    },
+    {
+      "name": "graph-source",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "source",
+        "--require-graph"
+      ]
+    },
+    {
+      "name": "graph-target",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "target",
+        "--require-graph",
+        "--enforce-ownership"
+      ]
+    },
+    {
+      "name": "build-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet build --nologo"
+      ]
+    },
+    {
+      "name": "idiom-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet format --verify-no-changes"
+      ]
+    },
+    {
+      "name": "tests-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet test --nologo"
+      ]
+    },
+    {
+      "name": "spec-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-spec run"
+      ]
+    },
+    {
+      "name": "crap-0",
+      "command": [
+        "bash",
+        "-c",
+        "crap4csharp --changed --crap-threshold 30"
+      ]
+    },
+    {
+      "name": "mutation_full-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-mutation --all"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "runtime",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_runtime.py"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:35:34+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:35:34+00:00",
+      "record": {
+        "ts": "2026-12-24T02:35:34+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "runtime",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_runtime.py",
+        "exit": 0,
+        "seconds": 0.06,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023534142665Z-runtime.log",
+        "lines": 2,
+        "bytes": 62
+      },
+      "result": {},
+      "log": "logs/acceptance-bookcatalog-33/20261224T023534142665Z-runtime.log"
+    },
+    {
+      "name": "harness-integrity",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_installed.py"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:35:34+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:35:34+00:00",
+      "record": {
+        "ts": "2026-12-24T02:35:34+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "harness-integrity",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_installed.py",
+        "exit": 0,
+        "seconds": 0.07,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023534283771Z-harness-integrity.log",
+        "lines": 2,
+        "bytes": 96
+      },
+      "result": {},
+      "log": "logs/acceptance-bookcatalog-33/20261224T023534283771Z-harness-integrity.log"
+    },
+    {
+      "name": "services",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-services",
+        "check"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:35:34+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:35:34+00:00",
+      "record": {
+        "ts": "2026-12-24T02:35:34+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "services",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-services check",
+        "exit": 0,
+        "seconds": 0.12,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023534426865Z-services.log",
+        "lines": 2,
+        "bytes": 45
+      },
+      "result": {},
+      "log": "logs/acceptance-bookcatalog-33/20261224T023534426865Z-services.log"
+    },
+    {
+      "name": "graph-freshness",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_graph_fresh.py",
+        "--require",
+        "source,target"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:35:34+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:35:34+00:00",
+      "record": {
+        "ts": "2026-12-24T02:35:34+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "graph-freshness",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_graph_fresh.py --require source,target",
+        "exit": 0,
+        "seconds": 0.07,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023534624021Z-graph-freshness.log",
+        "lines": 2,
+        "bytes": 214
+      },
+      "result": {},
+      "log": "logs/acceptance-bookcatalog-33/20261224T023534624021Z-graph-freshness.log"
+    },
+    {
+      "name": "graph-source",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "source",
+        "--require-graph"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:35:34+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:35:34+00:00",
+      "record": {
+        "ts": "2026-12-24T02:35:34+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "graph-source",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py --side source --require-graph",
+        "exit": 0,
+        "seconds": 0.15,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023534770565Z-graph-source.log",
+        "lines": 29,
+        "bytes": 788
+      },
+      "result": {
+        "gate": "graph",
+        "side": "source",
+        "verdict": "pass",
+        "failures": "0",
+        "entry_points": "15",
+        "reaching_data": "15",
+        "enriched_edges": "61"
+      },
+      "log": "logs/acceptance-bookcatalog-33/20261224T023534770565Z-graph-source.log"
+    },
+    {
+      "name": "graph-target",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "target",
+        "--require-graph",
+        "--enforce-ownership"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:35:34+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:35:35+00:00",
+      "record": {
+        "ts": "2026-12-24T02:35:35+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "graph-target",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py --side target --require-graph --enforce-ownership",
+        "exit": 0,
+        "seconds": 0.15,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023534999130Z-graph-target.log",
+        "lines": 31,
+        "bytes": 866
+      },
+      "result": {
+        "gate": "graph",
+        "side": "target",
+        "verdict": "pass",
+        "failures": "0",
+        "entry_points": "2",
+        "reaching_data": "2",
+        "enriched_edges": "12"
+      },
+      "log": "logs/acceptance-bookcatalog-33/20261224T023534999130Z-graph-target.log"
+    },
+    {
+      "name": "build-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet build --nologo"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:35:35+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:35:44+00:00",
+      "record": {
+        "ts": "2026-12-24T02:35:44+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "build-0",
+        "command": "bash -c 'dotnet build --nologo'",
+        "exit": 0,
+        "seconds": 9.62,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023535228358Z-build-0.log",
+        "lines": 18,
+        "bytes": 2202
+      },
+      "result": {},
+      "log": "logs/acceptance-bookcatalog-33/20261224T023535228358Z-build-0.log"
+    },
+    {
+      "name": "idiom-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet format --verify-no-changes"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:35:44+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:35:54+00:00",
+      "record": {
+        "ts": "2026-12-24T02:35:54+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "idiom-0",
+        "command": "bash -c 'dotnet format --verify-no-changes'",
+        "exit": 0,
+        "seconds": 10.02,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023544933524Z-idiom-0.log",
+        "lines": 0,
+        "bytes": 0
+      },
+      "result": {},
+      "log": "logs/acceptance-bookcatalog-33/20261224T023544933524Z-idiom-0.log"
+    },
+    {
+      "name": "tests-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet test --nologo"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:35:54+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:36:17+00:00",
+      "record": {
+        "ts": "2026-12-24T02:36:17+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "tests-0",
+        "command": "bash -c 'dotnet test --nologo'",
+        "exit": 0,
+        "seconds": 22.89,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023555031782Z-tests-0.log",
+        "lines": 9,
+        "bytes": 976
+      },
+      "result": {},
+      "log": "logs/acceptance-bookcatalog-33/20261224T023555031782Z-tests-0.log"
+    },
+    {
+      "name": "spec-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-spec run"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:36:17+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:36:58+00:00",
+      "record": {
+        "ts": "2026-12-24T02:36:58+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "spec-0",
+        "command": "bash -c 'python .migration/harness/tools/afs-spec run'",
+        "exit": 0,
+        "seconds": 40.12,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023617999563Z-spec-0.log",
+        "lines": 18,
+        "bytes": 1816
+      },
+      "result": {
+        "gate": "spec",
+        "cases": "7",
+        "failed": "0",
+        "pending": "0"
+      },
+      "log": "logs/acceptance-bookcatalog-33/20261224T023617999563Z-spec-0.log"
+    },
+    {
+      "name": "crap-0",
+      "command": [
+        "bash",
+        "-c",
+        "crap4csharp --changed --crap-threshold 30"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:36:58+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:36:59+00:00",
+      "record": {
+        "ts": "2026-12-24T02:36:59+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "crap-0",
+        "command": "bash -c 'crap4csharp --changed --crap-threshold 30'",
+        "exit": 0,
+        "seconds": 1.3,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023658198563Z-crap-0.log",
+        "lines": 1,
+        "bytes": 24
+      },
+      "result": {},
+      "log": "logs/acceptance-bookcatalog-33/20261224T023658198563Z-crap-0.log"
+    },
+    {
+      "name": "mutation_full-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-mutation --all"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-24T02:36:59+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-24T02:38:55+00:00",
+      "record": {
+        "ts": "2026-12-24T02:38:55+00:00",
+        "ticket": "acceptance-bookcatalog-33",
+        "name": "mutation_full-0",
+        "command": "bash -c 'python .migration/harness/tools/afs-mutation --all'",
+        "exit": 0,
+        "seconds": 115.93,
+        "log": ".migration/runs/acceptance-51492242555-1/logs/acceptance-bookcatalog-33/20261224T023659574425Z-mutation_full-0.log",
+        "lines": 4,
+        "bytes": 332
+      },
+      "result": {
+        "gate": "mutation",
+        "score": "1.000",
+        "threshold": "0.8",
+        "killed": "7",
+        "survived": "0",
+        "files": "4",
+        "base": "all"
+      },
+      "log": "logs/acceptance-bookcatalog-33/20261224T023659574425Z-mutation_full-0.log"
+    }
+  ],
+  "target_graph": {
+    "dir": "graph/target/full",
+    "commit": "88920da8526a665a00fe15b74bc73b042d291607",
+    "trees": {
+      "src": "75554947da430947f0ea76f7213379876a03d80f"
+    },
+    "run": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51492242555"
+  },
+  "files": {
+    "graph/target/full/SNAPSHOT.txt": "a5df80c96ee6a5a53b8bf594bac388dd334729b00915441ae1574cb14fc1f3c7",
+    "graph/target/full/domain-graph.json": "c530bbd0203d385d6c5e03c893e972c83ec65d22dc42524f1a020b406c1f0cb3",
+    "graph/target/full/graph-check.md": "83665c3641b8a6336bbb80892d71ef494fc09d112f8d7de9fd60d993efe268d6",
+    "graph/target/full/knowledge-graph.json": "d7ac0616dd87ff052f6d87104f468d7cd0965d0c874d081326a4bd8c85459910",
+    "graph/target/full/run.md": "3bc058bd58ba0f2be7a57c71290800dcdab9e912da6c4851b5aa5e8fcf7a9f6a",
+    "inputs/installed.json": "5642a7678ba33e73a3c18d9f8064503c47f3385b66d1e622f1fbb5400ff1e812",
+    "inputs/profile.yaml": "77398421b7df69e771178763a054b902097d65b933e819d75f671288ebc6c35e",
+    "inputs/source.lock": "12afbe4103e465ee4560f9b677538cb65151b3b201d835542e215026efa86ac0",
+    "journals/acceptance-bookcatalog-33.md": "3f3109793c9126af04d0c53535e55474732d9e528e506e91420404d4396448d5",
+    "logs/acceptance-bookcatalog-33/20261224T023534142665Z-runtime.log": "9e45ca0e75a45eb8461087509f40083b4d26e3bada0a818a3feb57bcf8b42f21",
+    "logs/acceptance-bookcatalog-33/20261224T023534283771Z-harness-integrity.log": "d12c0d5fa511bd0059b6f21ecdb9a4d10bf1da0f3a40659a4a8f93b46c701ef6",
+    "logs/acceptance-bookcatalog-33/20261224T023534426865Z-services.log": "274667623a15642621d774e6e3ee9ac622ab1d605fb23f90cff77d18f467b64a",
+    "logs/acceptance-bookcatalog-33/20261224T023534624021Z-graph-freshness.log": "ae5eb896915aebe1cb0bb9b0a32b5a39c5d3cc8404dad308ef7f06c73fa5ba8b",
+    "logs/acceptance-bookcatalog-33/20261224T023534770565Z-graph-source.log": "604625df037e530262ade8631f602cc84cd38662870907443255a815bc9c24e6",
+    "logs/acceptance-bookcatalog-33/20261224T023534999130Z-graph-target.log": "2a4be336da9cfb3245df33c0ca3619f81ccc8a39e4fa92ec14967f779b0c04e8",
+    "logs/acceptance-bookcatalog-33/20261224T023535228358Z-build-0.log": "c6bfd683d3df54986729661375c917bbf4921e3c5e3de3d8bcac02ff31094318",
+    "logs/acceptance-bookcatalog-33/20261224T023544933524Z-idiom-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/acceptance-bookcatalog-33/20261224T023555031782Z-tests-0.log": "eaa216c1dd45b25d3af864452a102319b8ee6bc023620e6cdcf62c4ce7a5bd25",
+    "logs/acceptance-bookcatalog-33/20261224T023617999563Z-spec-0.log": "8fb21f6b52d69e458fec1b82e3be9af2d910a434b71c6d8c076aed15a585c6a2",
+    "logs/acceptance-bookcatalog-33/20261224T023658198563Z-crap-0.log": "1b7260a076008322897c69b779092260cf7d83dee67f675495033975fe09ffe2",
+    "logs/acceptance-bookcatalog-33/20261224T023659574425Z-mutation_full-0.log": "261365bc4c051635aba2fb9f18883e7b0234809d5e2f2d85c4b12ebe25e42238",
+    "logs/acceptance-bookcatalog-33/runs.jsonl": "aeaca02c310e3530d355b101335d74321648f76278210dc60149568a3455744e",
+    "mutants.md": "f896a41a8f0bdaf163ab9770db6bbfabcf4f4c067cd070940066184282006a6a"
+  },
+  "finished_at": "2026-12-24T02:38:55+00:00",
+  "exit": 0
+}

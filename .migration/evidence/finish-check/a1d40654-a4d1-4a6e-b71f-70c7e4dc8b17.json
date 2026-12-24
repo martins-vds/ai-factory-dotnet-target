@@ -1,0 +1,41 @@
+[
+  {
+    "at": "2026-12-24T16:12:54Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 37156,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "70",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/70.md",
+      ".migration/handoffs/70.md",
+      ".migration/returns/70.afs-analyst.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/70.afs-auditor.yaml` with `role: afs-auditor`, `ticket: 70`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/70.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/70.afs-analyst.yaml`. A session writes only its own return (`.migration/returns/70.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  }
+]

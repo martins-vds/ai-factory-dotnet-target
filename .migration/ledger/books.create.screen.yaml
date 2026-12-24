@@ -4,13 +4,16 @@ title: Create book form
 source:
   graph_node: page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml:Views/Books/Create.cshtml
   flow: Add Book
-  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml:7-50
-boundary: "MVC create form collects Title, Author, ISBN, Published Year and IsActive; displays field validation and submits a state-changing form."
+  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Create.cshtml:7-59
+  risk: { crap: 2, complexity: 1, coverage: 0 }
+boundary: "Create screen has Title (required, max 200), Author (required, max 100), optional ISBN (max 13), optional Published Year (number 1800–2100), and IsActive checkbox; it shows validation summary/field messages, anti-forgery token, Save Book and Index Cancel controls. The form posts to Create."
 slice: bookcatalog-write
-tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-status: deferred
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
+quirks: ["martins-vds/ai-factory-dotnet-target#75"]
+status: pending
 verification: pending
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved UI and create as out of scope for the initial read slice."
+notes: "The #15 approval is retained as historical read-slice scope; screen inventory is pending under #70. ISBN format/checksum behavior is unresolved in #75."

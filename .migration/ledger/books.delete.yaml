@@ -1,25 +1,22 @@
 id: books.delete
 kind: behavioral
-title: Delete a book
+title: Delete a book (POST)
 source:
-  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:DeleteConfirmed
-  flow: Remove Book
-  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:87-108
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Delete/{id}
+  flow: Delete Book
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:97-108
   risk: { crap: 6, complexity: 2, coverage: 0 }
-boundary: "The legacy delete GET confirms the book or returns 404; the anti-forgery POST deletes a present record and redirects to Index."
+boundary: "POST /Books/Delete requires the MVC anti-forgery token. It removes and saves a matching book; an absent Id is a no-op. Both paths redirect to Index."
 slice: bookcatalog-write
-tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
 quirks: ["martins-vds/ai-factory-dotnet-target#20"]
-status: deferred
+status: pending
 verification: pending
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved delete as out of scope for the initial read slice."
 rules:
-  - id: delete-get-missing-404
-    rule: "Return 404 when the delete-confirmation GET requests an absent book."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:90-94
   - id: anti-forgery
     rule: "Require a valid MVC anti-forgery token on the state-changing POST."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:97-98
@@ -29,4 +26,4 @@ rules:
   - id: redirect-after-delete
     rule: "Redirect to Index after the POST whether or not a matching book existed."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-108
-notes: "Missing-id POST redirect conflicts with the broad domain-graph 404 statement; source code is authoritative pending the ruling in martins-vds/ai-factory-dotnet-target#20."
+notes: "The former #15 read-slice deferral and its approval are retained as history; this write-slice inventory is pending. The missing-id redirect is tracked by #20. The view posts a hidden Id; the graph models a route Id."

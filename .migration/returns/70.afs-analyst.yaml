@@ -1,0 +1,33 @@
+role: afs-analyst
+ticket: "70"
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/71
+handoff: .migration/handoffs/70.md
+graphs:
+  knowledge: .migration/graphs/source/full/knowledge-graph.json
+  domain: .migration/graphs/source/full/domain-graph.json
+  nodes: 131
+  edges: 157
+  flows: 10
+ledger:
+  entries: 12
+  by_kind: { structural: 0, behavioral: 6, ui: 3, integration: 1, data: 2 }
+risk_map:
+  path: .migration/risk-map/bookcatalog-write-70.md
+  methods: 17
+  above_threshold: 0
+  hot_spots:
+    - "BooksController.Edit(Book) (CRAP 12, CCN 3)"
+    - "BooksController.Details(int) (CRAP 6, CCN 2)"
+    - "BooksController.Create(Book) (CRAP 6, CCN 2)"
+    - "BooksController.Edit(int) (CRAP 6, CCN 2)"
+    - "BooksController.Delete(int) (CRAP 6, CCN 2)"
+quirk_tickets:
+  - https://github.com/martins-vds/ai-factory-dotnet-target/issues/75
+  - https://github.com/martins-vds/ai-factory-dotnet-target/issues/20
+  - https://github.com/martins-vds/ai-factory-dotnet-target/issues/18
+graph_discrepancies:
+  - "step:create-book:validate-book says the anti-forgery token is checked via ModelState; BooksController.cs:38-42 uses a separate ValidateAntiForgeryToken attribute and checks ModelState in the action."
+  - "The remove-book graph describes delete/save/redirect as a single flow; BooksController.cs:101-108 skips remove and SaveChanges for an absent id but still redirects, tracked by issue #20."
+  - "The knowledge graph models POST /Books/Delete/{id}; the Delete view supplies Id as a hidden field and does not specify route values, while RouteConfig makes id optional. Generated URL details remain a framework-level question."
+  - "The domain graph has overlapping Add Book/Create Book and Remove Book/Delete Book flows for the same source action pairs; the controller has one GET/POST pair per operation."

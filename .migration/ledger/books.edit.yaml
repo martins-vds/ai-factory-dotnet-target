@@ -1,33 +1,36 @@
 id: books.edit
 kind: behavioral
-title: Edit a book
+title: Edit a book (POST)
 source:
-  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Edit
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Edit
   flow: Edit Book
-  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:53-85
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:63-85
   risk: { crap: 12, complexity: 3, coverage: 0 }
-boundary: "The legacy edit GET/POST loads a book, returns 404 when absent, validates and copies editable fields before saving and redirecting."
+boundary: "POST /Books/Edit requires the MVC anti-forgery token. Invalid model state redisplays the submitted model; valid state reloads the entity by posted Id, returns 404 if absent, copies editable fields, saves, and redirects to Index."
 slice: bookcatalog-write
-tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-status: deferred
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
+status: pending
 verification: pending
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved edit as out of scope for the initial read slice."
 rules:
-  - id: missing-book-404
-    rule: "Return 404 when the requested book is absent on edit GET or after a valid edit POST."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:56-60, 70-73
-  - id: model-validation
-    rule: "Reject invalid model input and redisplay the edit form with validation errors."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:67-85
   - id: anti-forgery
     rule: "Require a valid MVC anti-forgery token on the state-changing POST."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:63-64
+  - id: model-validation
+    rule: "Only update when ModelState is valid; otherwise return the submitted model to the Edit view with its validation state."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:67-85
+  - id: missing-book-404
+    rule: "After valid model state, return 404 if the posted Id no longer identifies a stored book."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:69-73
   - id: editable-fields-only
     rule: "Copy Title, Author, ISBN, PublishedYear, and IsActive onto the stored entity; do not overwrite CreatedDate."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:75-80
   - id: persist-edit
     rule: "Save a valid edit and redirect to Index."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:82-83
+notes: "The former #15 read-slice deferral and its approval are retained as history; this write-slice inventory is pending. ISBN validation is unresolved in #75."
+quirks:
+  - martins-vds/ai-factory-dotnet-target#75

@@ -1,0 +1,25 @@
+id: books.edit.get
+kind: behavioral
+title: Load a book for editing (GET)
+source:
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Edit/{id}
+  flow: Edit Book
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:53-61
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "GET /Books/Edit/{id} looks up the book; an absent id returns 404 and a present book is supplied to the Edit view."
+slice: bookcatalog-write
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
+status: pending
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved edit as out of scope for the initial read slice."
+rules:
+  - id: find-book
+    rule: "Load the requested book by id before rendering the Edit view."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:55
+  - id: missing-book-404
+    rule: "Return 404 when the requested book is absent."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:56-60
+notes: "The #15 approval is retained as historical read-slice scope; this write-slice inventory is pending under #70."

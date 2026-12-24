@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "9d4f587b119b5ee7033720888fb7ab42a6529257",
-  "installed_at": "2026-12-23T23:23:59Z",
+  "harness_commit": "de620053901d31e411e08e5687b476b460f40391",
+  "installed_at": "2026-12-24T00:09:01Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -138,7 +138,7 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-slice-acceptance/SKILL.md": "eb574de5716344dc9f17f1ae8919405032c597b0e2b3cbedc83517d059d36d16"
+        ".github/skills/afs-slice-acceptance/SKILL.md": "02735dbafa457ea5ed059cba62583358d364879f55fe20c25007560e23a98228"
       }
     },
     {
@@ -1037,7 +1037,7 @@
         ".migration/harness/tools/stack_gaps.py": "5e40e7493cda22ecf54bca108b9f7d66b385921eb655e524e762c15f5aa09807",
         ".migration/harness/tools/stack_packs.py": "0b14fda48412ca0a49bfe8bf0964637ff57269edf85773a95c6d6ece0f525086",
         ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
-        ".migration/harness/tools/ticket_guard.py": "02230ed17760e2099e3bc6b84eb3894e16d050378bdabcc10b66399d8920facc",
+        ".migration/harness/tools/ticket_guard.py": "fda92719d18c307a898c1fd69597740a8b3997b0f17dbd3971c716139b424851",
         ".migration/harness/tools/understand.py": "c4f3b8f4f13b0ad744dcf530ed96f18105cf985a559de646348651e0a14c6510",
         ".migration/harness/tools/validate.py": "9225b39923d86613d9dea5f0e1bed7db0adf920e132cbcb748dbcc73d9890ba7"
       }

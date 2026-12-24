@@ -1,0 +1,14 @@
+role: afs-program-orchestrator
+ticket: write-slice-70-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: martins-vds/ai-factory-dotnet-target#71
+phase: 2
+decisions: []
+dispatched:
+  - agent: afs-analyst
+    ticket: martins-vds/ai-factory-dotnet-target#70
+    status: blocked
+awaiting_human:
+  - "Restore test services and required configuration before rerunning the failed gates."
+next_step: "Restart setup and rerun the failed gates with services available."
+handoff: .migration/handoffs/write-slice-70-orchestrator.md

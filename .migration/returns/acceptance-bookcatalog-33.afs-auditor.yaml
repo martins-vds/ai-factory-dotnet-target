@@ -2,18 +2,56 @@ role: afs-auditor
 ticket: acceptance-bookcatalog-33
 issue: martins-vds/ai-factory-dotnet-target#33
 scope: bookcatalog-read
-report: null
-capabilities_checked: 0
-# Audit stopped before capability review. The requested scope has 15 entries;
-# none was independently checked during this retry.
-gaps: []
-graph_inconsistencies: []
-# Source graph freshness and gate passed using Python with PyYAML 6.0.5.
-# Local target graph build failed: Graphify is not installed.
-# afs-acceptance verify for 51471381486 attempt 1 exited 2:
-# untracked execution inputs are present. Untracked finish-check JSON files
-# were present in the shared worktree and were not altered.
-# GitHub reports the run successful at 30d4a980fd096fec000ad56b8c614dd2e84fc904,
-# but its artifact was not independently verified in this retry.
+# This existing report predates this refresh and is not updated by this audit.
+report: .migration/evidence/bookcatalog-read/report.md
+capabilities_checked: 15
+gaps:
+  - class: untested
+    ledger_id: books.details
+    ticket: martins-vds/ai-factory-dotnet-target#57
+  - class: untested
+    ledger_id: catalog.routing
+    ticket: martins-vds/ai-factory-dotnet-target#57
+  - class: untested
+    ledger_id: application.errors
+    ticket: martins-vds/ai-factory-dotnet-target#57
+graph_inconsistencies:
+  - "The execution-commit target domain graph names GET /books and GET /books/{id}, omitting the public /api prefix; the details route also has an int constraint. See martins-vds/ai-factory-dotnet-target#58."
 verdict: gaps-remain
+acceptance_run: .migration/evidence/acceptance-runs/51471381486-1.json
 pr: martins-vds/ai-factory-dotnet-target#53
+
+# Independent refresh: source pin b5a660551c75405a0a1e5ac7e7cdc06379b429c8;
+# source freshness and graph gate passed. The verified acceptance artifact's
+# target graph is for 30d4a980fd096fec000ad56b8c614dd2e84fc904. Each of the
+# two source and two target anchors reaches exactly one data node: Book.
+# The current working-tree graph check passed; it is not acceptance evidence.
+# `afs-acceptance verify` passed for run 51471381486 attempt 1 and commit
+# 30d4a980fd096fec000ad56b8c614dd2e84fc904; its result matches acceptance_run.
+# GitHub identifies the workflow as successful for that SHA and attempt.
+# Its verified logs report 22 tests, seven spec cases, and full mutation 1.000
+# (seven killed, zero survived, threshold 0.8). Local SQL was unavailable.
+#
+# Coverage reviewed against the execution inputs, source and target code,
+# graphs, decisions, tests, recordings and the verified acceptance logs:
+# - books.list: active-only SQL ordering, JSON and empty list are covered.
+# - books.details: active/inactive lookup and 404 status are covered; the
+#   required empty 404 response body is not asserted at the HTTP boundary.
+# - catalog.book-entity: read shape is covered; write rules remain outside #15.
+# - catalog.routing: route and Function authorization metadata are tested;
+#   live keys are deferred by #51, while non-integer HTTP routing is untested.
+# - catalog.request-data-chain: both endpoint/query/EF/Book paths are covered.
+# - catalog.localdb: SQL Server read path is exercised; production data fate
+#   and migration are not established by this read slice.
+# - catalog.startup-wiring: host/DI and no cold-start database creation are
+#   covered; legacy startup remainder is outside the read slice.
+# - catalog.sample-seed-data: production seeding dropped by #52.
+# - catalog.startup.schema-initialization: dropped for this slice by #18.
+# - application.errors: legacy disclosure dropped by #50; its specified
+#   default 500 without exception details has no HTTP failure-path evidence.
+# - books.list.screen, books.details.screen, books.shared-layout: UI excluded
+#   by #15. books.list.user-agent and books.list.last-updated are outside JSON
+#   by #23 and remain open for future UI under #17 and #19 respectively.
+# The spec checks missing-ID statuses with replay body ignored; unit tests
+# check NotFoundResult, not the HTTP body. See #57 for all three test gaps.
+# This audit does not claim human sign-off or production deployment readiness.

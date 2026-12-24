@@ -24,7 +24,7 @@ The prior plan's evidence-limit paragraph is stale: it says no Windows recording
 
 ## Independent audit — graph and flow review
 
-The source graph matches pinned SHA `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`; it reports 131 nodes, 157 edges, and 15/15 entry points reaching data. The target graph was built and gated for the acceptance commit; both slice routes reach `Book` data and are owned (2/2). No graph inconsistencies were found.
+The source graph matches pinned SHA `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`; it reports 131 nodes, 157 edges, and 15/15 entry points reaching data. The target graph was built and gated for the acceptance commit; both slice routes reach `Book` data and are owned (2/2). The Auditor found that the target domain graph omits the public `/api` prefix and the details route's integer constraint; #58 tracks the description discrepancy.
 
 The top-down review found both routes, SQL-backed query behavior, approved JSON shape, active filtering, the #24 ordering, inactive details, and 404 behavior. The authorization test checks `AuthorizationLevel.Function` metadata; live key enforcement is deferred to the deployment slice by ruling #51.
 
@@ -36,14 +36,14 @@ Full mutation passed at 1.000 against 0.8: 7 killed, 0 survived. The spec mutati
 
 ## Capability coverage (gate 7) — independent Auditor
 
-The initial Auditor review found four gaps across 15 ledger entries. The four findings have operator-approved dispositions under rulings #18, #50, #51 and #52. Acceptance run 51471381486 verifies the updated ledger inputs. The requested independent Auditor retry stopped before capability review: its local target graph build lacked Graphify, and artifact verification found untracked finish-check JSON files. Its return remains `gaps-remain` and records 0 capabilities checked in that retry.
+The initial Auditor review found four gaps across 15 ledger entries; rulings #18, #50, #51 and #52 dispositioned those findings. The refreshed independent audit verified run 51471381486, checked 15 entries, and found three untested HTTP boundary paths (#57) and a domain-graph description discrepancy (#58). Its verdict is `gaps-remain`.
 
 | Ledger entry | Audit result |
 |---|---|
 | `books.list` | Covered: list spec and SQL-backed behavior tests pass, including empty-list integration coverage. |
-| `books.details` | Covered: active/inactive lookup, approved JSON shape, and missing-ID cases pass. |
+| `books.details` | Active/inactive lookup and missing-ID status are covered; the required empty 404 response body lacks HTTP-boundary evidence (#57). |
 | `catalog.book-entity` | Read fields covered; write validation/defaults remain outside this read slice per #15. Not claimed fully migrated. |
-| `catalog.routing` | Routes and function-auth metadata are present; live key enforcement is deferred to the deployment slice by #51. Other route mapping remains in progress outside BCR-102. |
+| `catalog.routing` | Routes and function-auth metadata are present; live key enforcement is deferred to deployment by #51. Non-integer HTTP routing is untested (#57); other route mapping remains outside BCR-102. |
 | `catalog.request-data-chain` | Covered: endpoint → query → EF context → `Book` path is present and evidenced. |
 | `catalog.sample-seed-data` | Production sample seeding is dropped for this slice by ruling #52; the isolated spec fixture remains test data only. |
 | `catalog.localdb` | SQL Server target path exercised by the verified remote gates; no production data-migration claim. |
@@ -53,10 +53,10 @@ The initial Auditor review found four gaps across 15 ledger entries. The four fi
 | `books.details.screen` | Human-approved UI deferral under #15. |
 | `books.shared-layout` | Human-approved UI deferral under #15. |
 | `books.list.screen` | Human-approved UI deferral under #15. |
-| `application.errors` | Legacy exception-detail disclosure is dropped as an approved security divergence by ruling #50. |
+| `application.errors` | Legacy exception-detail disclosure is dropped as an approved security divergence by ruling #50; the specified default 500 without exception details lacks HTTP failure-path evidence (#57). |
 | `catalog.startup.schema-initialization` | Startup schema initialization is dropped from this read slice by ruling #18; production schema management belongs to a later slice. |
 
-Count: 15 slice capabilities were checked in the initial audit; the four former findings have approved dispositions, and the previous refresh listed 0 coverage gaps. The latest retry checked 0 capabilities, so its empty gaps list is not a completed audit. Local SQL is unavailable to the Auditor on ARM; the verified remote artifact is evidence for its gates at its recorded commit only.
+Count: 15 capabilities checked; 3 untested paths and 1 domain-graph discrepancy. Local SQL was unavailable to the Auditor on ARM; the verified remote artifact is evidence for its gates at its recorded commit only.
 
 ## Ticket reconciliation
 
@@ -68,7 +68,7 @@ The former audit follow-ups #50 (error handling), #51 (runtime function-key enfo
 
 ## Assessment
 
-**Not complete.** The acceptance run passed for the recorded commit and the committed reconciliation passed its guard. The independent Auditor retry is blocked by its missing local Graphify and untracked finish-check files; the human side-by-side check is still requested. Epic #33 remains open; no sign-off, approval or merge is recorded.
+**Not complete.** The acceptance run and reconciliation passed, but the refreshed Auditor reports three coverage gaps (#57) and a domain-graph discrepancy (#58). The human side-by-side check is still requested. Epic #33 remains open; no sign-off, approval or merge is recorded.
 
 ## Human check
 

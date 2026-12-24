@@ -55,3 +55,5 @@ Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-
 | 2026-12-24T00:30:17+00:00 | acceptance-refresh-preflight | 0 | 7.37 | `python .migration/harness/tools/afs-preflight --base origin/main` | `9499f481f599fc70` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |
 | 2026-12-24T00:30:49+00:00 | auditor-retry-state-validation | 0 | 1.03 | `python .migration/harness/tools/validate.py .migration` | `2603f4f43ecc65f7` |  |  |
 | 2026-12-24T00:30:55+00:00 | auditor-retry-preflight | 0 | 6.58 | `python .migration/harness/tools/afs-preflight --base origin/main` | `9499f481f599fc70` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |
+| 2026-12-24T01:21:34+00:00 | audit-refresh-validation | 0 | 1.01 | `python .migration/harness/tools/validate.py .migration` | `2603f4f43ecc65f7` |  |  |
+| 2026-12-24T01:21:40+00:00 | audit-refresh-preflight | 0 | 6.12 | `python .migration/harness/tools/afs-preflight --base origin/main` | `3e89a1c09deaa2f5` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |

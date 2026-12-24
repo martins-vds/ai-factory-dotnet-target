@@ -8,21 +8,24 @@ decisions:
 dispatched:
   - agent: afs-auditor
     ticket: acceptance-bookcatalog-33
-    status: blocked
+    status: returned
 awaiting_human:
   - "martins-vds/ai-factory-dotnet-target#33: compare the six recorded legacy exchanges with target read behavior as detailed in .migration/evidence/bookcatalog-read/report.md."
-next_step: "Resolve the Auditor's Graphify and untracked finish-check blockers, refresh the independent audit, and complete the requested side-by-side check."
+  - "martins-vds/ai-factory-dotnet-target#57 and martins-vds/ai-factory-dotnet-target#58: review the Auditor's boundary-evidence and graph findings."
+next_step: "Resolve the independent Auditor's findings and complete the requested side-by-side check."
 acceptance:
   slice: bookcatalog-read
   tickets:
     total: 2
     merged: 2
     open: 0
-    blocked: []
+    blocked:
+      - "martins-vds/ai-factory-dotnet-target#57: three HTTP boundary paths need evidence."
+      - "martins-vds/ai-factory-dotnet-target#58: target domain-graph route descriptions need correction or clarification."
   report: .migration/evidence/bookcatalog-read/report.md
-  gates: "acceptance run and ticket reconciliation passed; independent Auditor retry blocked by missing Graphify and untracked finish-check files"
+  gates: "acceptance run and ticket reconciliation passed; capability coverage has three untested paths and a target domain-graph discrepancy"
   mutation_score: 1.0
-  coverage_gaps: 0
+  coverage_gaps: 3
   human_check: requested
   human_check_issues: []
   quirk_tickets: []

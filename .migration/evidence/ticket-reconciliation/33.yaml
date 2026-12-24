@@ -1,0 +1,18 @@
+epic: 33
+scope: slice-epic-descendants
+generated_by: reconcile_epic.py (ADR-0049)
+issues:
+- number: 34
+  disposition: completed
+  pull_requests:
+  - 37
+  - 44
+  returns:
+  - .migration/returns/BCR-101.afs-characterizer.yaml
+  - .migration/returns/BCR-102.afs-migrator.yaml
+- number: 35
+  disposition: completed
+  pull_requests:
+  - 44
+  returns:
+  - .migration/returns/BCR-102.afs-migrator.yaml

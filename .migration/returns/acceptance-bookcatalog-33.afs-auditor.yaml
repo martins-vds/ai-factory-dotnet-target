@@ -1,0 +1,66 @@
+role: afs-auditor
+ticket: acceptance-bookcatalog-33
+issue: martins-vds/ai-factory-dotnet-target#33
+scope: bookcatalog-read
+# The pre-existing report is intentionally unchanged per the audit scope; this return records the refresh.
+report: .migration/evidence/bookcatalog-read/report.md
+capabilities_checked: 15
+gaps: []
+graph_inconsistencies:
+  - "Known, non-blocking #58 graph-description discrepancy: domain-flow entryPointLabel values omit /api, and the accepted target graph uses generic {id} while the actual trigger route is /api/books/{id:int}. The operator ruled that deterministic knowledge-graph endpoints, not domain-flow labels, are authoritative for route existence; code and BCR-103's real-host abc -> 404 test confirm the integer constraint at runtime."
+verdict: complete
+acceptance_run: .migration/evidence/acceptance-runs/51492242555-1.json
+pr: martins-vds/ai-factory-dotnet-target#53
+
+# Independent verification on current HEAD 39759de86e6f60c38885b0303cce0ea20b95e1d0:
+# - check_graph_fresh.py --require source and graph_gate.py --side source passed
+#   against pinned source b5a660551c75405a0a1e5ac7e7cdc06379b429c8 (15/15 source
+#   entry points reach data).
+# - afs-acceptance verify passed for run 51492242555 attempt 1, executed at
+#   88920da8526a665a00fe15b74bc73b042d291607. GitHub reports the AFS acceptance
+#   workflow successful on the expected repository/branch/SHA. Verification at
+#   the run's own commit proves the artifact complete and intact and that only
+#   harness/workflow/session-record paths changed through current HEAD.
+# - The accepted target graph is built and gated for that run commit; its source
+#   tree hash matches current HEAD. Target graph gate: 2/2 owned endpoints reach
+#   Book; source graph gate: 15/15 entry points reach data.
+# - Acceptance gates passed: build, idiom, tests, spec (7/7), CRAP, full mutation
+#   (1.000; 7 killed, 0 survived; threshold 0.8). The verified artifact contains
+#   the complete raw logs and afs-run records.
+# - BCR-103 / PR #59 is merged and in current HEAD. The real-host tests assert:
+#   missing id -> 404 empty body; non-integer id -> 404; unavailable SQL host ->
+#   500 with no exception details. Its journal records the final HTTP-boundary
+#   run passing (5 tests) and full tests passing (25 tests); the accepted
+#   acceptance run also includes these merged tests.
+#
+# Capability coverage (15 ledger entries; #57's three untested paths are
+# resolved by merged BCR-103):
+# - books.list: ListBooks -> ListAsync; active-only SQL ordering, JSON and empty
+#   list have passing target tests/spec and acceptance evidence.
+# - books.details: GetBook -> FindAsync; lookup behavior and BCR-103's real-host
+#   404/empty-body case are present and passing.
+# - catalog.book-entity: Book/DbContext read shape and fixture evidence present;
+#   write rules remain outside the approved read slice.
+# - catalog.routing: approved list/details routes and Function authorization
+#   metadata are present; non-integer routing is covered by BCR-103. Live key
+#   enforcement remains explicitly deferred to deployment by #51.
+# - catalog.request-data-chain: both endpoints connect through Functions,
+#   BookQueries and EF Core to Book; the accepted target graph and tests cover
+#   the end-to-end read paths.
+# - catalog.localdb: SQL Server/EF Core integration is exercised by the read
+#   tests; durable production data preservation is outside this read slice.
+# - catalog.startup-wiring: host/DI wiring and no schema creation/seeding at
+#   startup are tested.
+# - application.errors: the #50 approved drop of exception-detail disclosure is
+#   reflected in the ledger and verified by BCR-103's real-host generic 500 test.
+# - catalog.sample-seed-data and catalog.startup.schema-initialization: approved
+#   dropped dispositions are recorded under #52 and #18, respectively.
+# - books.list.screen, books.details.screen and books.shared-layout: deferred
+#   by the #15 UI-out-of-scope decision.
+# - books.list.user-agent and books.list.last-updated: #17/#19 explicitly leave
+#   these UI-only behaviors for a future UI slice; #23 confirms they are not
+#   fields in the approved read JSON contract.
+#
+# #58 remains an open harness issue by operator ruling, not a slice gap. The
+# requested side-by-side human check remains separate and is not claimed here;
+# this return does not assert production deployment readiness.

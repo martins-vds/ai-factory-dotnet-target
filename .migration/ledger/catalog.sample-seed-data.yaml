@@ -9,25 +9,13 @@ source:
 boundary: "The legacy initializer seeds seven named sample books: six active and one inactive."
 slice: bookcatalog-read
 tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-quirks:
-  - "martins-vds/ai-factory-dotnet-target#18"
-target:
-  components:
-    - tests/BookCatalog.SpecReset/ResetRunner.cs::ResetRunner
-status: in-progress
-verification: spec-derived
-characterization_tier: C
-evidence:
-  - .migration/evidence/bookcatalog-read/characterization.md
-  - tests/BookCatalog.Functions.Tests/ResetRunnerTests.cs::Reset_DefaultState_LoadsExactFixture
-  - tests/BookCatalog.Functions.Tests/ResetRunnerTests.cs::Reset_UnknownState_LeavesDatabaseUntouched
-  - tests/BookCatalog.Functions.Tests/ResetSafetyTests.cs::ValidateConnection_RejectsUnsafeTargets
-  - .migration/evidence/runs/BCR-102.md
 rules:
-  - id: fixed-spec-fixture
-    rule: "The default isolated reset seeds exactly the six approved target fixture rows with ids 101 through 106."
-    source: .migration/evidence/bookcatalog-read/characterization.md
-  - id: isolated-reset-target
-    rule: "Reset refuses connections unless the SQL Server host is loopback and the database name ends in Spec."
-    source: "Operator acceptance criterion, martins-vds/ai-factory-dotnet-target#35"
-notes: "The default test reset uses the fixed BCR-101 fixture. This entry remains in progress: production seeding and data fate are not decided by test fixture approval."
+  - id: seed-only-empty
+    rule: "At startup, insert the seven named sample books only when the database contains no books."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:28-42
+status: dropped
+verification: review-only
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#52"
+  reason: "Operator approved dropping development-only production sample seeding; the isolated spec fixture is test data, not a replacement."

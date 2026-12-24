@@ -1,0 +1,30 @@
+role: afs-program-orchestrator
+ticket: acceptance-bookcatalog-33
+issue: martins-vds/ai-factory-dotnet-target#33
+phase: 6
+decisions:
+  - "Acceptance evidence is tied to successful Actions run 51492242555 attempt 1 at 88920da8526a665a00fe15b74bc73b042d291607."
+  - "Rulings #18, #50, #51 and #52 disposition the four former Auditor findings."
+  - "PR #59 addresses #57; #58 is a known non-blocking harness issue under the operator ruling."
+dispatched:
+  - agent: afs-auditor
+    ticket: acceptance-bookcatalog-33
+    status: returned
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#53: approver review of the current PR head is required for final sign-off."
+next_step: "Wait for an approver to review the current PR head; do not approve or merge."
+acceptance:
+  slice: bookcatalog-read
+  tickets:
+    total: 2
+    merged: 2
+    open: 0
+    blocked: []
+  report: .migration/evidence/bookcatalog-read/report.md
+  gates: "acceptance run and ticket reconciliation passed; independent Auditor reports zero coverage gaps; #58 is a known non-blocking harness issue"
+  mutation_score: 1.0
+  coverage_gaps: 0
+  human_check: passed
+  human_check_issues: []
+  quirk_tickets: []
+pr: martins-vds/ai-factory-dotnet-target#53

@@ -15,13 +15,17 @@ target:
 status: in-progress
 verification: spec-derived
 characterization_tier: C
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#51"
+  reason: "Operator deferred live function-key enforcement to the deployment slice; endpoint route mapping remains in progress separately."
 evidence:
   - .migration/evidence/bookcatalog-read/characterization.md
   - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::ReadFunctions_RequireFunctionAuthorization
   - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs::GetBook_NonIntegerId_DoesNotMatchRoute
   - .migration/evidence/runs/BCR-102.md
   - .migration/evidence/runs/BCR-103.md
-notes: "The approved target routes are GET /api/books and GET /api/books/{id:int} (#15); the six recorded legacy requests are replayed to these routes with when.replay.as. This entry remains in progress because the legacy default route and the remaining write routes are outside BCR-102."
+notes: "The approved target routes are GET /api/books and GET /api/books/{id:int} (#15); the six recorded legacy requests are replayed to these routes with when.replay.as. This entry remains in progress because the legacy default route and remaining write routes are outside BCR-102. AuthorizationLevel.Function metadata is configured and tested; live key enforcement is deferred to deployment by #51 and remains its smoke-test requirement. The non-integer route mismatch is exercised by BCR-103."
 rules:
   - id: list-route
     kind: interface

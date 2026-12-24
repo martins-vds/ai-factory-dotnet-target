@@ -3,29 +3,27 @@ ticket: acceptance-bookcatalog-33
 issue: martins-vds/ai-factory-dotnet-target#33
 phase: 6
 decisions:
-  - "Acceptance evidence is tied to successful Actions run 51471381486 attempt 1 at 30d4a980fd096fec000ad56b8c614dd2e84fc904."
+  - "Acceptance evidence is tied to successful Actions run 51492242555 attempt 1 at 88920da8526a665a00fe15b74bc73b042d291607."
   - "Rulings #18, #50, #51 and #52 disposition the four former Auditor findings."
+  - "PR #59 addresses #57; #58 is a known non-blocking harness issue under the operator ruling."
 dispatched:
   - agent: afs-auditor
     ticket: acceptance-bookcatalog-33
     status: returned
 awaiting_human:
   - "martins-vds/ai-factory-dotnet-target#33: compare the six recorded legacy exchanges with target read behavior as detailed in .migration/evidence/bookcatalog-read/report.md."
-  - "martins-vds/ai-factory-dotnet-target#57 and martins-vds/ai-factory-dotnet-target#58: review the Auditor's boundary-evidence and graph findings."
-next_step: "Resolve the independent Auditor's findings and complete the requested side-by-side check."
+next_step: "Complete the requested side-by-side human check."
 acceptance:
   slice: bookcatalog-read
   tickets:
     total: 2
     merged: 2
     open: 0
-    blocked:
-      - "martins-vds/ai-factory-dotnet-target#57: three HTTP boundary paths need evidence."
-      - "martins-vds/ai-factory-dotnet-target#58: target domain-graph route descriptions need correction or clarification."
+    blocked: []
   report: .migration/evidence/bookcatalog-read/report.md
-  gates: "acceptance run and ticket reconciliation passed; capability coverage has three untested paths and a target domain-graph discrepancy"
+  gates: "acceptance run and ticket reconciliation passed; independent Auditor reports zero coverage gaps; #58 is a known non-blocking harness issue"
   mutation_score: 1.0
-  coverage_gaps: 3
+  coverage_gaps: 0
   human_check: requested
   human_check_issues: []
   quirk_tickets: []

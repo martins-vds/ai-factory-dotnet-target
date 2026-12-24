@@ -1,0 +1,26 @@
+id: catalog.book-mutations
+kind: data
+title: Persist Book catalog create, update and delete operations
+source:
+  graph_node: table:shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:Book
+  flow: Book Catalog Management
+  location: shared-legacy-app/src/BookCatalog.Web/Models/ApplicationDbContext.cs:13; shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:45-46,81-82,101-105
+  risk: { crap: 12, complexity: 3, coverage: 0 }
+boundary: "The EF6 Books DbSet persists new books, updates an existing book's editable columns, or removes a matching book; SaveChanges is called for successful create/update and present-book delete."
+slice: bookcatalog-write
+tickets: ["martins-vds/ai-factory-dotnet-target#70"]
+quirks:
+  - martins-vds/ai-factory-dotnet-target#18
+  - martins-vds/ai-factory-dotnet-target#20
+  - martins-vds/ai-factory-dotnet-target#75
+rules:
+  - id: create-row
+    rule: "Add and save a new Book only when the Create model is valid; assign CreatedDate from DateTime.Now before persistence."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:42-46
+  - id: update-existing-row
+    rule: "For a valid edit, update only Title, Author, ISBN, PublishedYear and IsActive on the row found by Id; do not overwrite CreatedDate."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:67-82
+  - id: delete-existing-row
+    rule: "Remove and save a row only when the delete POST finds the requested Id."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-105
+notes: "The connection is the existing catalog.localdb integration; startup model-change drop/recreate and empty-database seed behavior remain tracked by #18/#52 and are not characterized here. Missing-id deletion is unresolved in #20; ISBN constraints are unresolved in #75."

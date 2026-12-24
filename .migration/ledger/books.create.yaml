@@ -1,32 +1,33 @@
 id: books.create
 kind: behavioral
-title: Create a book
+title: Create a book (POST)
 source:
-  graph_node: function:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:Create
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Create
   flow: Add Book
-  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:33-51
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:38-51
   risk: { crap: 6, complexity: 2, coverage: 0 }
-boundary: "The legacy GET form and POST create flow validates, stamps CreatedDate, persists a book, and redirects; invalid input redisplays the form."
+boundary: "POST /Books/Create requires the MVC anti-forgery token. Valid model state stamps CreatedDate, adds the book to EF6, saves, and redirects to Index; invalid model state redisplays the submitted book and validation state."
 slice: bookcatalog-write
-tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-status: deferred
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
+status: pending
 verification: pending
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved create as out of scope for the initial read slice."
 rules:
-  - id: model-validation
-    rule: "Reject input that fails Book data-annotation validation; redisplay the form with validation errors."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:42-50
   - id: anti-forgery
     rule: "Require a valid MVC anti-forgery token on the state-changing POST."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:38-39
+  - id: model-validation
+    rule: "Only create when ModelState is valid; otherwise return the submitted model to the Create view with its validation state."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:42-50
   - id: server-created-date
-    rule: "Stamp CreatedDate with DateTime.Now when a valid book is created."
+    rule: "Overwrite CreatedDate with DateTime.Now when a valid book is created."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:44
   - id: persist-created-book
-    rule: "Persist a valid book and redirect to Index."
+    rule: "Add the valid book to Books, save changes, and redirect to Index."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:45-48
+notes: "The former #15 read-slice deferral and its approval are retained as history; this write-slice inventory is pending. ISBN validation is unresolved in #75."
 quirks:
   - martins-vds/ai-factory-dotnet-target#75

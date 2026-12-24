@@ -7,7 +7,7 @@ source:
   risk: { crap: 2, complexity: 1, coverage: 0 }
 boundary: "Book persistence and the validation/default values exposed through catalog reads and writes."
 slice: bookcatalog-read
-tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
 status: pending
 verification: spec-derived
 characterization_tier: C
@@ -23,7 +23,7 @@ target:
   components:
     - src/BookCatalog.Functions/Book.cs::Book
     - src/BookCatalog.Functions/BookCatalogDbContext.cs::BookCatalogDbContext
-notes: "Read JSON field names, explicit nulls, and CreatedDate representation are decided in #23. The deterministic target read fixture and its explicit ids are documented in .migration/evidence/bookcatalog-read/characterization.md; they are not legacy identity guarantees. This entry remains in progress: BCR-102 carries the read entity shape only, not the legacy write validation/default rules below; writable capabilities are outside this ticket."
+notes: "Read JSON field names, explicit nulls, and CreatedDate representation are decided in #23. The deterministic target read fixture and its explicit ids are documented in .migration/evidence/bookcatalog-read/characterization.md; they are not legacy identity guarantees. The entity's write validation/default rules remain source-derived and are linked to #70; action-level GET/POST and table mutations are separately inventoried. ISBN format/checksum remains unresolved in #75."
 rules:
   - id: title-required-max-length
     rule: "Title is required and is limited to 200 characters."

@@ -4,13 +4,16 @@ title: Edit book form
 source:
   graph_node: page:shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml:Views/Books/Edit.cshtml
   flow: Edit Book
-  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml:7-51
-boundary: "MVC edit form exposes Title, Author, ISBN, Published Year and IsActive with client/server validation and a state-changing form."
+  location: shared-legacy-app/src/BookCatalog.Web/Views/Books/Edit.cshtml:7-60
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "Edit screen has hidden Id, Title (required, max 200), Author (required, max 100), optional ISBN (max 13), optional Published Year (number 1800–2100), and IsActive checkbox; it shows validation summary/field messages, anti-forgery token, Save Changes and Index Cancel controls. The form posts to Edit."
 slice: bookcatalog-write
-tickets: ["martins-vds/ai-factory-dotnet-target#15"]
-status: deferred
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
+quirks: ["martins-vds/ai-factory-dotnet-target#75"]
+status: pending
 verification: pending
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved UI and edit as out of scope for the initial read slice."
+notes: "The #15 approval is retained as historical read-slice scope; screen inventory is pending under #70. ISBN format/checksum behavior is unresolved in #75."

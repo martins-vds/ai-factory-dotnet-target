@@ -1,0 +1,25 @@
+id: books.delete.get
+kind: behavioral
+title: Load delete confirmation (GET)
+source:
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Delete/{id}
+  flow: Delete Book
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:87-95
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "GET /Books/Delete/{id} looks up the book; an absent id returns 404 and a present book is supplied to the delete-confirmation view."
+slice: bookcatalog-write
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
+status: pending
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved delete as out of scope for the initial read slice."
+rules:
+  - id: find-book
+    rule: "Load the requested book by id before rendering the delete-confirmation view."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:89
+  - id: missing-book-404
+    rule: "Return 404 when the requested book is absent."
+    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:90-95
+notes: "The #15 approval is retained as historical read-slice scope; this write-slice inventory is pending under #70. Missing-id POST behavior is tracked separately in #20."

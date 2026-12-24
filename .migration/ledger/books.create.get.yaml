@@ -1,0 +1,19 @@
+id: books.create.get
+kind: behavioral
+title: Display the create-book form (GET)
+source:
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Create
+  flow: Add Book
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:33-36
+  risk: { crap: 2, complexity: 1, coverage: 0 }
+boundary: "GET /Books/Create returns the Create view without loading or changing catalog data."
+slice: bookcatalog-write
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
+status: pending
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved create as out of scope for the initial read slice."
+no_rules: "The GET action only renders the create form; its fields and submit flow are inventoried in books.create.screen."
+notes: "The #15 approval is retained as historical read-slice scope; this write-slice inventory is pending under #70."

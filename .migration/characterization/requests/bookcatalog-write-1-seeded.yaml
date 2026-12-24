@@ -1,0 +1,158 @@
+exchanges:
+  create-without-antiforgery:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: Token check, Author: Recorder, ISBN: "123", PublishedYear: "2000", IsActive: "true"}
+  edit-without-antiforgery:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: Token check, Author: Recorder, ISBN: "123", PublishedYear: "2000", IsActive: "true"}
+  delete-without-antiforgery:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "1"}
+  create-form-seeded:
+    request: {method: GET, path: /Books/Create}
+  create-missing-title:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "", Author: Recorder, ISBN: "123", PublishedYear: "2000", IsActive: "true"}
+    form_from: /Books/Create
+  create-missing-author:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: Title, Author: "", ISBN: "123", PublishedYear: "2000", IsActive: "true"}
+    form_from: /Books/Create
+  create-year-below-range:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: Year below, Author: Recorder, ISBN: "123", PublishedYear: "1799", IsActive: "true"}
+    form_from: /Books/Create
+  create-year-above-range:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: Year above, Author: Recorder, ISBN: "123", PublishedYear: "2101", IsActive: "true"}
+    form_from: /Books/Create
+  create-isbn-over-limit:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: ISBN over limit, Author: Recorder, ISBN: "12345678901234", PublishedYear: "2000", IsActive: "true"}
+    form_from: /Books/Create
+  edit-form-seeded:
+    request: {method: GET, path: /Books/Edit/1}
+  edit-lower-year-and-short-isbn:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: "Edited + & = % café", Author: "Writer & Co", ISBN: "X-1", PublishedYear: "1800", IsActive: "true", CreatedDate: "1900-01-01"}
+    form_from: /Books/Edit/1
+  edited-seeded-book:
+    request: {method: GET, path: /Books/Details/1}
+  edit-missing-title:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: "", Author: Recorder, ISBN: "123", PublishedYear: "2000", IsActive: "true"}
+    form_from: /Books/Edit/1
+  edit-missing-author:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: Title, Author: "", ISBN: "123", PublishedYear: "2000", IsActive: "true"}
+    form_from: /Books/Edit/1
+  edit-year-below-range:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: Title, Author: Recorder, ISBN: "123", PublishedYear: "1799", IsActive: "true"}
+    form_from: /Books/Edit/1
+  edit-year-above-range:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: Title, Author: Recorder, ISBN: "123", PublishedYear: "2101", IsActive: "true"}
+    form_from: /Books/Edit/1
+  edit-isbn-over-limit:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: Title, Author: Recorder, ISBN: "12345678901234", PublishedYear: "2000", IsActive: "true"}
+    form_from: /Books/Edit/1
+  edit-upper-year-and-maximum-isbn:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: Upper boundary, Author: Recorder, ISBN: "1234567890123", PublishedYear: "2100", IsActive: "true"}
+    form_from: /Books/Edit/1
+  edit-missing-book:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "2147483647", Title: Missing, Author: Recorder, ISBN: "123", PublishedYear: "2000", IsActive: "true"}
+    form_from: /Books/Edit/1
+  edit-form-missing-book:
+    request: {method: GET, path: /Books/Edit/2147483647}
+  delete-form-seeded:
+    request: {method: GET, path: /Books/Delete/1}
+  delete-seeded-book:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "1"}
+    form_from: /Books/Delete/1
+  deleted-seeded-book:
+    request: {method: GET, path: /Books/Details/1}
+  delete-missing-book:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "2147483647"}
+    form_from: /Books/Delete/2
+  delete-form-missing-book:
+    request: {method: GET, path: /Books/Delete/2147483647}
+  delete-seed-2:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "2"}
+    form_from: /Books/Delete/2
+  delete-seed-3:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "3"}
+    form_from: /Books/Delete/3
+  delete-seed-4:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "4"}
+    form_from: /Books/Delete/4
+  delete-seed-5:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "5"}
+    form_from: /Books/Delete/5
+  delete-seed-6:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "6"}
+    form_from: /Books/Delete/6
+  delete-seed-7:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "7"}
+    form_from: /Books/Delete/7
+  catalog-empty-after-seeded-deletes:
+    request: {method: GET, path: /Books}

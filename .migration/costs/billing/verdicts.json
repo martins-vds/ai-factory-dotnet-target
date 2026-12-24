@@ -1,0 +1,41 @@
+{
+  "days": {},
+  "schema": "afs-cost-verdicts/1",
+  "sessions": {
+    "1278b3c8-cb17-4841-bd6f-be07568a3f3b": {
+      "credits": 12.6194,
+      "cross_checked": null,
+      "day": "2026-12-23",
+      "source": "usage_checkpoint",
+      "usd": 0.1262
+    },
+    "4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9": {
+      "credits": 7.9074,
+      "cross_checked": null,
+      "day": "2026-12-23",
+      "source": "usage_records",
+      "usd": 0.0791
+    },
+    "859e2d5d-518b-41e9-85e0-180100275853": {
+      "credits": 4.3276,
+      "cross_checked": null,
+      "day": "2026-12-24",
+      "source": "usage_records",
+      "usd": 0.0433
+    },
+    "9222a87c-09bc-411d-b261-29db2078cbaf": {
+      "credits": 105.8645,
+      "cross_checked": null,
+      "day": "2026-12-23",
+      "source": "usage_checkpoint",
+      "usd": 1.0586
+    },
+    "cc528278-e421-4632-9900-e7968e9900fd": {
+      "credits": 17.0277,
+      "cross_checked": null,
+      "day": "2026-12-23",
+      "source": "usage_checkpoint",
+      "usd": 0.1703
+    }
+  }
+}

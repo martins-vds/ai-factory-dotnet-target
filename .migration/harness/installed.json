@@ -1,13 +1,13 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "9eeab2d3c2c21f54af5e2240720d4819aed13e87",
-  "installed_at": "2026-12-24T17:56:33Z",
+  "harness_commit": "bc2bbca59131f463c257e1de740ce39c78b57fe8",
+  "installed_at": "2026-12-24T18:40:04Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
       "kind": "agent",
       "files": {
-        ".github/agents/afs-analyst.agent.md": "f5b8009590fc680da149e7d2e47630f4f6cf20ac843828066c2f66ba777ae4cc"
+        ".github/agents/afs-analyst.agent.md": "cdd3d3ea20255805b1d48542e1e550ece213962b01944fd492599d46c690e88b"
       }
     },
     {
@@ -28,7 +28,7 @@
       "path": ".github/agents/afs-migrator.agent.md",
       "kind": "agent",
       "files": {
-        ".github/agents/afs-migrator.agent.md": "d63b8ba64dd547cbaadf2521b5376deb0bff6d0c4e07869a7bf4315c91bf98b4"
+        ".github/agents/afs-migrator.agent.md": "34683435697dfde8fd09f95cf39173341f9476ff599656664db277b9e2a0be18"
       }
     },
     {
@@ -147,7 +147,7 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-graph-query/SKILL.md": "5fdc8dc121919ca062c423ae8d6d160c628d81a76380215131151620c9866815"
+        ".github/skills/afs-graph-query/SKILL.md": "ff26e1b90434d1c6ce9dbdc2f72c345e00b4a8e3ce230367715964f94509d159"
       }
     },
     {
@@ -992,6 +992,7 @@
         ".migration/harness/tools/afs-orchestrate": "0ac2a74ef8dc2bf0123a8a46b055976cb562c782ad0cb5d95af80fda3ca04bb1",
         ".migration/harness/tools/afs-preflight": "7f2ceeb1687d5a4575711f0a141389463a4eea16c3ee118a8667d802e018021c",
         ".migration/harness/tools/afs-quirk-open": "6b2912b7cd707bc8951713af4868eed1a158c49224ce1d9b84b65154056153fb",
+        ".migration/harness/tools/afs-read": "da6d9d2ebe35e7cfe2ad56a297ba543564359174f6870ddd1d71d8f1f7f8f051",
         ".migration/harness/tools/afs-record": "26280af0eec00e177f951ce7e9ee9923f10d64e95bfbe549e19116972082d6b8",
         ".migration/harness/tools/afs-refactor-ticket": "4cbddaf1d429e11a261cbe95dc24d47b1a81aa9e1f3eb23117a7d219e0b85c44",
         ".migration/harness/tools/afs-run": "fdfc66e5c193949190d11d5a6065c0af73ee1e5b4babca47d41cd6fd048bbea9",

@@ -1,0 +1,30 @@
+role: afs-migrator
+ticket: BCR-103
+issue: martins-vds/ai-factory-dotnet-target#57
+pr: martins-vds/ai-factory-dotnet-target#59
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  crap: 0
+  mutation_changed: "n/a: no mutable code changed"
+  regression: 0
+evidence_logs:
+  - .migration/evidence/runs/BCR-103.md
+ledger_updated:
+  - books.details
+  - catalog.routing
+  - application.errors
+quirk_tickets: []
+new_tickets: []
+handoff: null
+rules:
+  - capability: books.details
+    rule: Return not found for a missing ID.
+    use_case: BooksFunctions.GetBook
+    test: tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::GetBook_MissingId_ReturnsNotFound
+    enforced: true
+    ledger_rule: missing-book-404
+no_rules:
+  catalog.routing: Routing is an HTTP interface contract verified through the Functions host.
+  application.errors: The legacy error-detail behavior is approved dropped; the generic host response is interface evidence.

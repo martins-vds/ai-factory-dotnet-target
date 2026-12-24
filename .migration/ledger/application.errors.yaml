@@ -6,11 +6,14 @@ source:
   location: shared-legacy-app/src/BookCatalog.Web/App_Start/FilterConfig.cs:7-10
 boundary: "Global MVC requests register HandleErrorAttribute while Web.config sets customErrors mode Off."
 slice: bookcatalog-read
-tickets: ["martins-vds/ai-factory-dotnet-target#15"]
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#57"]
 status: dropped
 verification: review-only
+evidence:
+  - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs::GetBook_UnhandledDatabaseFailure_Returns500WithoutExceptionDetails
+  - .migration/evidence/runs/BCR-103.md
 approval:
   by: martins-vds
-  ref: "martins-vds/ai-factory-dotnet-target#50"
-  reason: "Operator approved not preserving exposed exception details as a security divergence."
-notes: "The approved ruling declines to preserve legacy exception-detail disclosure; the Azure Functions platform's default 500 response remains."
+  ref: martins-vds/ai-factory-dotnet-target#50
+  reason: "Approved divergence: drop legacy exception-detail exposure; the Functions host returns its default 500 without exception details."
+notes: "The HTTP host test verifies the approved Functions default 500 response; legacy exception-detail exposure is dropped on security grounds per #50."

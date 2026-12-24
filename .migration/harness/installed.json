@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "de620053901d31e411e08e5687b476b460f40391",
-  "installed_at": "2026-12-24T00:09:01Z",
+  "harness_commit": "869f1d61ed947ada0795db1ebb7b18303faace02",
+  "installed_at": "2026-12-24T00:48:33Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -969,7 +969,7 @@
       "path": ".migration/harness/tools",
       "kind": "tools",
       "files": {
-        ".migration/harness/tools/afs-acceptance": "e3f9fddb73e20f2e4a08d5626b61d9377e4c55d0c927972337d5498e5d299310",
+        ".migration/harness/tools/afs-acceptance": "860f528dba3af4b2126778d86b6489f575586029046d2d6758d845422e9c25f8",
         ".migration/harness/tools/afs-cost-hook": "a4ecc3979140148476bd6849c74a86516e3f941362d4ecd697d670e59aa213f2",
         ".migration/harness/tools/afs-costs": "2ad9042961269370605e645ea726ff684efa3cc73a4a5d4b3e17a85a734d30f0",
         ".migration/harness/tools/afs-drill": "ed8ba2f25075cf2644facf21a73fdb14bd5c8cb2df8b0df4d2d65e5f6b12186b",
@@ -978,7 +978,7 @@
         ".migration/harness/tools/afs-gates": "4071f9130a558d405b4d67972fb88206e14e92a5c62249fd543aca4737cea86f",
         ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
         ".migration/harness/tools/afs-mutation": "06edd826f68d97ee48c750f0c2d884e5675fc00d4080d00eb8a2aba1a2f40e39",
-        ".migration/harness/tools/afs-orchestrate": "54dae956a8bec819d98ad90cd686e5dc1184262a39a26e21f6e2791657cb33bd",
+        ".migration/harness/tools/afs-orchestrate": "09d94f6ea8c9382573bab9f9a7f12afee194c28ef6d85f23a7645bf82e2d412a",
         ".migration/harness/tools/afs-preflight": "7f2ceeb1687d5a4575711f0a141389463a4eea16c3ee118a8667d802e018021c",
         ".migration/harness/tools/afs-quirk-open": "cf40ce1bbed5d9e8f13aef05e24d65bb9364f3407582c7fa935937a39bf57d9d",
         ".migration/harness/tools/afs-record": "c5ed1e49b54cc730855ab5ad36fcb4718b6fae6158c5caaf9543afedbd677568",
@@ -1030,7 +1030,7 @@
         ".migration/harness/tools/java/JdbcSnapshot.java": "7b234d7904fd49627577668d817dc1e03070874dca3d647acba10906ca8cd845",
         ".migration/harness/tools/locks/graphify.lock": "b35f4b6582c646f729a61a872aed163322e44847c2320afec965416f1d4aa21a",
         ".migration/harness/tools/preserve_graph.py": "04d033c67e7fcdf56122a8016aaad99a998769d38e26dc2d9252a40dc529581f",
-        ".migration/harness/tools/reconcile_epic.py": "85c9843bcb1704276ad4345220fffd883e76e5295ce1fa21780b99835a71648c",
+        ".migration/harness/tools/reconcile_epic.py": "0d609bb9ee858088db4fbac3e29591fe5374ce186148a27127c43eb891394c10",
         ".migration/harness/tools/rules/aspnet-mvc5.yaml": "a11b06063215ad8cb3cc5974ef42059cf2d63627af21fe80255c9f1ddee91dc3",
         ".migration/harness/tools/rules/azure-functions.yaml": "5011438f06f2d63e36f9085e0f4c834accf0077ede54c79546bc1ad2458cca1f",
         ".migration/harness/tools/rules/efcore.yaml": "fb582ddb5077d1fc4ca5caa2b7455dbd968115eb7f07372fe9fa8f7e379be562",

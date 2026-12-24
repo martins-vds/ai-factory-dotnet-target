@@ -1,0 +1,12 @@
+role: afs-program-orchestrator
+ticket: write-merge-handoff-70
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+phase: 3
+decisions:
+  - "Operator rulings #89, #20, #75, #90 and #91 are confirmed closed."
+dispatched: []
+awaiting_human:
+  - "Resolve the afs-merge work HTTP 403 and land PR #83 through the harness."
+next_step: "Use a harness-supported async merge path for #83, then write the write spec and draft the slice plan."
+handoff: .migration/handoffs/write-merge-handoff-70.md

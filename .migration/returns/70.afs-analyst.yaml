@@ -31,4 +31,3 @@ graph_discrepancies:
   - "The remove-book graph describes delete/save/redirect as a single flow; BooksController.cs:101-108 skips remove and SaveChanges for an absent id but still redirects, tracked by issue #20."
   - "The knowledge graph models POST /Books/Delete/{id}; the Delete view supplies Id as a hidden field and does not specify route values, while RouteConfig makes id optional. Generated URL details remain a framework-level question."
   - "The domain graph has overlapping Add Book/Create Book and Remove Book/Delete Book flows for the same source action pairs; the controller has one GET/POST pair per operation."
-notes: "Blocked: the inventory and risk map are present but validation failed on catalog.book-mutations.yaml; see the linked handoff. Do not treat this return as validated."

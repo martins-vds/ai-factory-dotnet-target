@@ -9,6 +9,12 @@ source:
 boundary: "The EF6 Books DbSet persists new books, updates an existing book's editable columns, or removes a matching book; SaveChanges is called for successful create/update and present-book delete."
 slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#70"]
+status: pending
+verification: pending
+approval:
+  by: martins-vds
+  ref: "martins-vds/ai-factory-dotnet-target#15"
+  reason: "Operator approved catalog write mutations as out of scope for the initial read slice."
 quirks:
   - martins-vds/ai-factory-dotnet-target#18
   - martins-vds/ai-factory-dotnet-target#20

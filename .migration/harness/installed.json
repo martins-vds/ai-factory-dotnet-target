@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "96e8c07a5fd30725812b67e1acfa18c88b3db7b6",
-  "installed_at": "2026-12-24T01:12:19Z",
+  "harness_commit": "369a07150253db42bc1b699f4ef416a1dc1fd758",
+  "installed_at": "2026-12-24T02:27:39Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -989,7 +989,7 @@
         ".migration/harness/tools/afs-source-copy": "957e9acb198e788f0bd29131011cfc33f0711c02856057ecc71603b2f7f99938",
         ".migration/harness/tools/afs-spec": "b8fc1ff140eb1461034fe22ce43d852f5c29d11202536e40a6123be629a2736f",
         ".migration/harness/tools/afs-test-health": "5e5972ab6174d3b4a07f2328e54e4ba9133d98c8a2fbb70efd804f09abdcaf34",
-        ".migration/harness/tools/afs-understand": "f07523f93d915d19657f1654176c4c4e27e2f4b5d2716dec222819410ca8b541",
+        ".migration/harness/tools/afs-understand": "9b8428bffd6c99a719aeb5387404e4945ac30992bf5d61a9eb639d4f43c767ef",
         ".migration/harness/tools/afs-worker": "d99cb5040b1eaa03033ac0a6b5489497d076f97a8a324b1ce7b337136f940f7c",
         ".migration/harness/tools/afs_python.py": "365e011e3d99ff51ec313d687b5e023921ae7e9abff66838cd5d3731914cdd4c",
         ".migration/harness/tools/afs_serve.py": "17f8914e7163198fa2edc18eeb1431d688253acb2e561d6f9b2c8b33be0ebe55",
@@ -998,6 +998,7 @@
         ".migration/harness/tools/afs_spec_http.py": "1d1fcf5ededc4fde0cc794db16259f524ecd7aa944f06df88c9b32872369e8db",
         ".migration/harness/tools/afs_spec_stub.py": "b9e788ef150c73c67df897f7145bbc63c2210fb4e9244db4b0a5574d7afced10",
         ".migration/harness/tools/afs_trace.py": "68e27fa4ffc01cd1f423f0120935c342d91479db3ccfd7b6f0cc4da4276110bf",
+        ".migration/harness/tools/align_domain.py": "2e520cd4fc3ce2728fbd98b9e08d1ab1ef2555a33103a9be119f697b7b646198",
         ".migration/harness/tools/check_dispatch_paths.py": "6f4a5dd6dc5727fc5dc9c4844932f709a1892b2ea2b01ae6aaf475a0fbd15199",
         ".migration/harness/tools/check_domain_coverage.py": "728fc0b3cf3c74ee3a05a1deb6b8261416ddd4496ca4eecb8ca882ac66f11188",
         ".migration/harness/tools/check_entry_points.py": "e607311542064b9b6a4c2c8755836d4177ec30a82bdeaa6757cc28c5a0a98aa2",

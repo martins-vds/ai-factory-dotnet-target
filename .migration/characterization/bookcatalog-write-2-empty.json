@@ -1,0 +1,87 @@
+{
+  "empty-catalog-at-start": {
+    "request": {
+      "method": "GET",
+      "path": "/Books"
+    },
+    "response": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-type": "text/html; charset=utf-8"
+      },
+      "body": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<head>\r\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n    <meta name=\"description\" content=\"Book Catalog - Your Online Book Management Solution\" />\r\n    <meta name=\"keywords\" content=\"books, catalog, library, reading\" />\r\n    <title>Books - Book Catalog</title>\r\n    <link href=\"/Content/Site.css?v=2\" rel=\"stylesheet\" type=\"text/css\" />\r\n</head>\r\n<body>\r\n\r\n    <!-- *** HEADER *** -->\r\n    <div class=\"site-header\">\r\n        <a href=\"/\" class=\"site-title\">&#9733; Book Catalog &#9733;</a>\r\n        <span class=\"site-subtitle\">:: Your Online Book Management Solution ::</span>\r\n    </div>\r\n\r\n    <!-- *** NAVIGATION *** -->\r\n    <div class=\"nav-bar\">\r\n        <a href=\"/\">[Home]</a>\r\n        <a href=\"/\">[Books]</a>\r\n        <a href=\"/Books/Create\">[Add New Book]</a>\r\n        <span class=\"nav-hint\">Best viewed at 800x600 &bull; Internet Explorer 6.0+</span>\r\n    </div>\r\n\r\n    <!-- *** MAIN CONTENT *** -->\r\n    <div class=\"main-content\">\r\n        \r\n\r\n\r\n<h2>&#128218; Book Catalog</h2>\r\n\r\n<p>\r\n    <a href=\"/Books/Create\" class=\"btn-classic btn-classic-blue\">[+] Add New Book</a>\r\n</p>\r\n\r\n    <div class=\"info-box\">\r\n        <strong>No books found.</strong> Click &quot;Add New Book&quot; to get started.\r\n    </div>\r\n\r\n    <div class=\"user-agent-box\">\r\n        <span class=\"user-agent-label\">YOUR BROWSER:</span> Python-urllib/3.12\r\n    </div>\r\n\r\n        <hr />\r\n    </div>\r\n\r\n    <!-- *** FOOTER *** -->\r\n    <div class=\"site-footer\">\r\n        <div>\r\n            &copy; 2026 Book Catalog Application &bull;\r\n            Powered by ASP.NET MVC 5 &amp; Entity Framework 6 &bull; .NET Framework 4.8\r\n        </div>\r\n        <div style=\"margin-top: 4px;\">\r\n            You are visitor #&nbsp;<span class=\"hit-counter\">001337</span>\r\n            &nbsp;&bull;&nbsp;\r\n            <span style=\"font-size:9px; color:#888888; font-style:italic;\">Page generated in 0.042 seconds</span>\r\n        </div>\r\n    </div>\r\n\r\n    \r\n</body>\r\n</html>\r\n"
+    },
+    "recorded": {
+      "at": "2026-12-24T22:47:06Z",
+      "runner": "Windows",
+      "source_sha": "b5a660551c75405a0a1e5ac7e7cdc06379b429c8"
+    }
+  },
+  "create-form-empty": {
+    "request": {
+      "method": "GET",
+      "path": "/Books/Create"
+    },
+    "response": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-type": "text/html; charset=utf-8"
+      },
+      "body": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<head>\r\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n    <meta name=\"description\" content=\"Book Catalog - Your Online Book Management Solution\" />\r\n    <meta name=\"keywords\" content=\"books, catalog, library, reading\" />\r\n    <title>Add New Book - Book Catalog</title>\r\n    <link href=\"/Content/Site.css?v=2\" rel=\"stylesheet\" type=\"text/css\" />\r\n</head>\r\n<body>\r\n\r\n    <!-- *** HEADER *** -->\r\n    <div class=\"site-header\">\r\n        <a href=\"/\" class=\"site-title\">&#9733; Book Catalog &#9733;</a>\r\n        <span class=\"site-subtitle\">:: Your Online Book Management Solution ::</span>\r\n    </div>\r\n\r\n    <!-- *** NAVIGATION *** -->\r\n    <div class=\"nav-bar\">\r\n        <a href=\"/\">[Home]</a>\r\n        <a href=\"/\">[Books]</a>\r\n        <a href=\"/Books/Create\">[Add New Book]</a>\r\n        <span class=\"nav-hint\">Best viewed at 800x600 &bull; Internet Explorer 6.0+</span>\r\n    </div>\r\n\r\n    <!-- *** MAIN CONTENT *** -->\r\n    <div class=\"main-content\">\r\n        \r\n\r\n\r\n<h2>&#10010; Add New Book</h2>\r\n\r\n<form action=\"/Books/Create\" method=\"post\"><input name=\"__RequestVerificationToken\" type=\"hidden\" value=\"KcwdlAPlHfodekquUL7t-KfMeNQlJmsZ-64kF6FKm-mqW6sCNRMIzB8EzrmYVBDo10cwPNYYlznZKzicnDyceRiKNLSaecWa3DbtWPtswdw1\" />    <div class=\"error-box\" style=\"display:none\">\r\n        \r\n    </div>\r\n    <div class=\"classic-form\">\r\n        <table cellspacing=\"4\" cellpadding=\"2\">\r\n            <tr>\r\n                <td class=\"label-cell\"><label for=\"Title\">Title</label>:</td>\r\n                <td class=\"field-cell\">\r\n                    <input data-val=\"true\" data-val-length=\"The field Title must be a string with a maximum length of 200.\" data-val-length-max=\"200\" data-val-required=\"The Title field is required.\" id=\"Title\" maxlength=\"200\" name=\"Title\" required=\"required\" type=\"text\" value=\"\" />\r\n                    <span class=\"field-validation-valid\" data-valmsg-for=\"Title\" data-valmsg-replace=\"true\" style=\"color:#cc0000; font-size:10px;\"></span>\r\n                </td>\r\n            </tr>\r\n            <tr>\r\n                <td class=\"label-cell\"><label for=\"Author\">Author</label>:</td>\r\n                <td class=\"field-cell\">\r\n                    <input data-val=\"true\" data-val-length=\"The field Author must be a string with a maximum length of 100.\" data-val-length-max=\"100\" data-val-required=\"The Author field is required.\" id=\"Author\" maxlength=\"100\" name=\"Author\" required=\"required\" type=\"text\" value=\"\" />\r\n                    <span class=\"field-validation-valid\" data-valmsg-for=\"Author\" data-valmsg-replace=\"true\" style=\"color:#cc0000; font-size:10px;\"></span>\r\n                </td>\r\n            </tr>\r\n            <tr>\r\n                <td class=\"label-cell\"><label for=\"ISBN\">ISBN</label>:</td>\r\n                <td class=\"field-cell\">\r\n                    <input data-val=\"true\" data-val-length=\"The field ISBN must be a string with a maximum length of 13.\" data-val-length-max=\"13\" id=\"ISBN\" maxlength=\"13\" name=\"ISBN\" type=\"text\" value=\"\" />\r\n                    <span class=\"field-validation-valid\" data-valmsg-for=\"ISBN\" data-valmsg-replace=\"true\" style=\"color:#cc0000; font-size:10px;\"></span>\r\n                </td>\r\n            </tr>\r\n            <tr>\r\n                <td class=\"label-cell\"><label for=\"PublishedYear\">Published Year</label>:</td>\r\n                <td class=\"field-cell\">\r\n                    <input data-val=\"true\" data-val-number=\"The field Published Year must be a number.\" data-val-range=\"The field Published Year must be between 1800 and 2100.\" data-val-range-max=\"2100\" data-val-range-min=\"1800\" id=\"PublishedYear\" max=\"2100\" min=\"1800\" name=\"PublishedYear\" style=\"width:80px;\" type=\"number\" value=\"\" />\r\n                    <span class=\"field-validation-valid\" data-valmsg-for=\"PublishedYear\" data-valmsg-replace=\"true\" style=\"color:#cc0000; font-size:10px;\"></span>\r\n                </td>\r\n            </tr>\r\n            <tr>\r\n                <td class=\"label-cell\"><label for=\"IsActive\">Active</label>:</td>\r\n                <td class=\"field-cell\">\r\n                    <input data-val=\"true\" data-val-required=\"The Active field is required.\" id=\"IsActive\" name=\"IsActive\" type=\"checkbox\" value=\"true\" /><input name=\"IsActive\" type=\"hidden\" value=\"false\" />\r\n                    <span style=\"font-size:10px; color:#666666;\">(check if book is available)</span>\r\n                </td>\r\n            </tr>\r\n            <tr>\r\n                <td class=\"label-cell\">&nbsp;</td>\r\n                <td class=\"field-cell\" style=\"padding-top:6px;\">\r\n                    <input type=\"submit\" value=\"[ Save Book ]\" />\r\n                    &nbsp;\r\n                    <a href=\"/\" class=\"btn-classic\">[ Cancel ]</a>\r\n                </td>\r\n            </tr>\r\n        </table>\r\n    </div>\r\n</form>\r\n        <hr />\r\n    </div>\r\n\r\n    <!-- *** FOOTER *** -->\r\n    <div class=\"site-footer\">\r\n        <div>\r\n            &copy; 2026 Book Catalog Application &bull;\r\n            Powered by ASP.NET MVC 5 &amp; Entity Framework 6 &bull; .NET Framework 4.8\r\n        </div>\r\n        <div style=\"margin-top: 4px;\">\r\n            You are visitor #&nbsp;<span class=\"hit-counter\">001337</span>\r\n            &nbsp;&bull;&nbsp;\r\n            <span style=\"font-size:9px; color:#888888; font-style:italic;\">Page generated in 0.042 seconds</span>\r\n        </div>\r\n    </div>\r\n\r\n    \r\n</body>\r\n</html>\r\n"
+    },
+    "recorded": {
+      "at": "2026-12-24T22:47:06Z",
+      "runner": "Windows",
+      "source_sha": "b5a660551c75405a0a1e5ac7e7cdc06379b429c8"
+    }
+  },
+  "create-encoded-short-isbn": {
+    "request": {
+      "method": "POST",
+      "path": "/Books/Create",
+      "form": {
+        "Title": "AFS + & = % Café",
+        "Author": "Writer & Co",
+        "ISBN": "X",
+        "PublishedYear": "1800",
+        "IsActive": "true"
+      }
+    },
+    "response": {
+      "status": 302,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "location": "/"
+      },
+      "body": "<html><head><title>Object moved</title></head><body>\r\n<h2>Object moved to <a href=\"/\">here</a>.</h2>\r\n</body></html>\r\n"
+    },
+    "recorded": {
+      "at": "2026-12-24T22:47:06Z",
+      "runner": "Windows",
+      "source_sha": "b5a660551c75405a0a1e5ac7e7cdc06379b429c8"
+    },
+    "form_from": "/Books/Create"
+  },
+  "created-book-in-catalog": {
+    "request": {
+      "method": "GET",
+      "path": "/Books"
+    },
+    "response": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-type": "text/html; charset=utf-8"
+      },
+      "body": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<head>\r\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n    <meta name=\"description\" content=\"Book Catalog - Your Online Book Management Solution\" />\r\n    <meta name=\"keywords\" content=\"books, catalog, library, reading\" />\r\n    <title>Books - Book Catalog</title>\r\n    <link href=\"/Content/Site.css?v=2\" rel=\"stylesheet\" type=\"text/css\" />\r\n</head>\r\n<body>\r\n\r\n    <!-- *** HEADER *** -->\r\n    <div class=\"site-header\">\r\n        <a href=\"/\" class=\"site-title\">&#9733; Book Catalog &#9733;</a>\r\n        <span class=\"site-subtitle\">:: Your Online Book Management Solution ::</span>\r\n    </div>\r\n\r\n    <!-- *** NAVIGATION *** -->\r\n    <div class=\"nav-bar\">\r\n        <a href=\"/\">[Home]</a>\r\n        <a href=\"/\">[Books]</a>\r\n        <a href=\"/Books/Create\">[Add New Book]</a>\r\n        <span class=\"nav-hint\">Best viewed at 800x600 &bull; Internet Explorer 6.0+</span>\r\n    </div>\r\n\r\n    <!-- *** MAIN CONTENT *** -->\r\n    <div class=\"main-content\">\r\n        \r\n\r\n\r\n<h2>&#128218; Book Catalog</h2>\r\n\r\n<p>\r\n    <a href=\"/Books/Create\" class=\"btn-classic btn-classic-blue\">[+] Add New Book</a>\r\n</p>\r\n\r\n    <table class=\"classic-table\" cellspacing=\"0\" cellpadding=\"0\">\r\n        <thead>\r\n            <tr>\r\n                <th>#</th>\r\n                <th>Title</th>\r\n                <th>Author</th>\r\n                <th>ISBN</th>\r\n                <th>Year</th>\r\n                <th>Status</th>\r\n                <th>Actions</th>\r\n            </tr>\r\n        </thead>\r\n        <tbody>\r\n\r\n                <tr>\r\n                    <td style=\"color:#808080; text-align:center;\">1</td>\r\n                    <td><strong>AFS + &amp; = % Caf&#233;</strong></td>\r\n                    <td>Writer &amp; Co</td>\r\n                    <td style=\"font-family:'Courier New',monospace; font-size:10px;\">X</td>\r\n                    <td style=\"text-align:center;\">1800</td>\r\n                    <td style=\"text-align:center;\">\r\n                            <span class=\"badge-active\">ACTIVE</span>\r\n                    </td>\r\n                    <td style=\"white-space:nowrap;\">\r\n                        <a class=\"btn-classic\" href=\"/Books/Details/8\">[View]</a>\r\n                        <a class=\"btn-classic btn-classic-yellow\" href=\"/Books/Edit/8\">[Edit]</a>\r\n                        <a class=\"btn-classic btn-classic-red\" href=\"/Books/Delete/8\">[Del]</a>\r\n                    </td>\r\n                </tr>\r\n        </tbody>\r\n    </table>\r\n    <p style=\"font-size:10px; color:#808080; margin-top:4px;\">\r\n        Showing 1 record(s). Last updated: 12/24/2026 22:47:59\r\n    </p>\r\n\r\n    <div class=\"user-agent-box\">\r\n        <span class=\"user-agent-label\">YOUR BROWSER:</span> Python-urllib/3.12\r\n    </div>\r\n\r\n        <hr />\r\n    </div>\r\n\r\n    <!-- *** FOOTER *** -->\r\n    <div class=\"site-footer\">\r\n        <div>\r\n            &copy; 2026 Book Catalog Application &bull;\r\n            Powered by ASP.NET MVC 5 &amp; Entity Framework 6 &bull; .NET Framework 4.8\r\n        </div>\r\n        <div style=\"margin-top: 4px;\">\r\n            You are visitor #&nbsp;<span class=\"hit-counter\">001337</span>\r\n            &nbsp;&bull;&nbsp;\r\n            <span style=\"font-size:9px; color:#888888; font-style:italic;\">Page generated in 0.042 seconds</span>\r\n        </div>\r\n    </div>\r\n\r\n    \r\n</body>\r\n</html>\r\n"
+    },
+    "recorded": {
+      "at": "2026-12-24T22:47:06Z",
+      "runner": "Windows",
+      "source_sha": "b5a660551c75405a0a1e5ac7e7cdc06379b429c8"
+    }
+  }
+}

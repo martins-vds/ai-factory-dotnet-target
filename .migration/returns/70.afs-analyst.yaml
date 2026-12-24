@@ -1,7 +1,7 @@
 role: afs-analyst
 ticket: "70"
 issue: martins-vds/ai-factory-dotnet-target#70
-pr: null
+pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/71
 handoff: .migration/handoffs/70.md
 graphs:
   knowledge: .migration/graphs/source/full/knowledge-graph.json

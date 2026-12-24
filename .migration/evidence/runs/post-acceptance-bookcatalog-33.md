@@ -9,3 +9,5 @@ Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-
 | 2026-12-24T15:07:05+00:00 | validation | 0 | 1.38 | `python .migration/harness/tools/validate.py .migration` | `e7a125a5375e1ef0` |  |  |
 | 2026-12-24T15:07:12+00:00 | preflight | 0 | 7.18 | `python .migration/harness/tools/afs-preflight --base origin/main` | `6eb43bd6ddb1afd1` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |
 | 2026-12-24T15:07:38+00:00 | reconciliation-updated | 0 | 20.27 | `python .migration/harness/tools/ticket_guard.py --repo martins-vds/ai-factory-dotnet-target --reconcile-epic 33` | `7614a91610a65575` |  | gate=ticket-reconciliation epic=33 verdict=pass tickets=3 failures=0 |
+| 2026-12-24T15:08:00+00:00 | final-validation | 0 | 1.4 | `python .migration/harness/tools/validate.py .migration` | `e7a125a5375e1ef0` |  |  |
+| 2026-12-24T15:08:07+00:00 | final-preflight | 0 | 6.82 | `python .migration/harness/tools/afs-preflight --base origin/main` | `6eb43bd6ddb1afd1` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |

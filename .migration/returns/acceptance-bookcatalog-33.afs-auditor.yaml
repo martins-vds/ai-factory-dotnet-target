@@ -2,26 +2,18 @@ role: afs-auditor
 ticket: acceptance-bookcatalog-33
 issue: martins-vds/ai-factory-dotnet-target#33
 scope: bookcatalog-read
-report: .migration/evidence/bookcatalog-read/report.md
-capabilities_checked: 15
-# The four former findings have approved dispositions in the current worktree:
-# application.errors: dropped, approved security divergence (#50).
-# catalog.sample-seed-data: dropped, not replaced by the test fixture (#52).
-# catalog.startup.schema-initialization: dropped for this read slice (#18);
-# production schema management is a later decision.
-# catalog.routing: function-auth metadata is configured and tested; live key
-# enforcement remains unverified and is deferred to deployment under #51.
-# The issue stays open for its deployment smoke test; other routes remain
-# in progress. This is not a claim that routing is fully migrated.
+report: null
+capabilities_checked: 0
+# Audit stopped before capability review. The requested scope has 15 entries;
+# none was independently checked during this retry.
 gaps: []
 graph_inconsistencies: []
-# Run 51457112868 attempt 1 was independently verified at its exact commit,
-# ad9fed6da4c4d5d89ce48d1771d90014abf26f6b. Verification against this
-# worktree fails because the updated ledger entries are uncommitted tracked
-# execution inputs. Once committed, they also differ from the run's commit;
-# afs-acceptance verify requires a new run for those changed inputs.
-# Thus the four coverage findings are dispositioned, but a complete verdict
-# for the updated checkout is blocked pending matching acceptance evidence.
+# Source graph freshness and gate passed using Python with PyYAML 6.0.5.
+# Local target graph build failed: Graphify is not installed.
+# afs-acceptance verify for 51471381486 attempt 1 exited 2:
+# untracked execution inputs are present. Untracked finish-check JSON files
+# were present in the shared worktree and were not altered.
+# GitHub reports the run successful at 30d4a980fd096fec000ad56b8c614dd2e84fc904,
+# but its artifact was not independently verified in this retry.
 verdict: gaps-remain
-acceptance_run: .migration/evidence/acceptance-runs/51457112868-1.json
 pr: martins-vds/ai-factory-dotnet-target#53

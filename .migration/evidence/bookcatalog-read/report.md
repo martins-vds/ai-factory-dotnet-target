@@ -1,18 +1,18 @@
 # Slice bookcatalog-read — acceptance evidence
-- Tickets: #34 (BCR-101), #35 (BCR-102) · Commit: `ad9fed6da4c4d5d89ce48d1771d90014abf26f6b` · Date: 2026-12-23
+- Tickets: #34 (BCR-101), #35 (BCR-102) · Commit: `30d4a980fd096fec000ad56b8c614dd2e84fc904` · Date: 2026-12-24 UTC
 
 ## Gates
 
 | Gate | Command / evidence | Exit | Notes |
 |---|---|---:|---|
-| Acceptance artifact | [Actions run 51457112868, attempt 1](https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51457112868); `afs-acceptance verify` against the artifact, commit and attempt | 0 | Run conclusion `success`; artifact verified for this exact commit. Artifact `afs-acceptance-ad9fed6da4c4d5d89ce48d1771d90014abf26f6b-51457112868-1`; retained through 2027-01-22. Machine result: `.migration/evidence/acceptance-runs/51457112868-1.json`. |
+| Acceptance artifact | [Actions run 51471381486, attempt 1](https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51471381486); `afs-acceptance verify` against the artifact, commit and attempt | 0 | Run conclusion `success`; artifact verified for this exact commit. Artifact `afs-acceptance-30d4a980fd096fec000ad56b8c614dd2e84fc904-51471381486-1`; expires 2027-01-23 00:23:54 UTC. Machine result: `.migration/evidence/acceptance-runs/51471381486-1.json`. |
 | Runtime, harness integrity, services, source and target graphs | Acceptance run | 0 | All passed. Target graph ownership: 2 entry points, 2 reaching data. |
 | Build, idiom, tests | Acceptance run | 0 | 22 tests passed, 0 failed, 0 skipped. |
 | Customer spec | Acceptance run | 0 | 7 cases, 0 failed, 0 pending. |
 | CRAP | Acceptance run | 0 | Profile threshold 30. |
 | Full mutation | Acceptance run | 0 | Score 1.000, threshold 0.8; 7 killed, 0 survived, 4 files. Full mutation artifact: `.migration/evidence/mutants/acceptance-bookcatalog-33.md`. |
 | Spec mutation report | `afs-mutation --all --spec` through afs-run | 0 | `spec_mutation_score: n/a: no C# runner for spec mutation`; tool reported 4 C# files left out. This is report-only, not a gate or numeric score. See `.migration/evidence/runs/acceptance-bookcatalog-33.md`. |
-| Ticket reconciliation | `reconcile_epic.py --repo martins-vds/ai-factory-dotnet-target --epic 33`; `ticket_guard.py --repo martins-vds/ai-factory-dotnet-target --reconcile-epic 33` | 1 / 1 | Generated and reviewed `.migration/evidence/ticket-reconciliation/33.yaml`. The committed guard verifies BCR-102 and fails only BCR-101: its Characterizer return records seven cases with `passing: n/a`; the later 7/7 spec pass is in PR #44, a different commit, so the stacked-spec same-commit proof is unavailable. Operator review required. |
+| Ticket reconciliation | `reconcile_epic.py --repo martins-vds/ai-factory-dotnet-target --epic 33`; `ticket_guard.py --repo martins-vds/ai-factory-dotnet-target --reconcile-epic 33` | 1 / 0 | The generator marked BCR-101 for review; the reviewed sequential-spec disposition cites PRs #37 and #44 and both returns. The guard passed once the reviewed reconciliation was committed. See `.migration/evidence/ticket-reconciliation/33.yaml`. |
 
 ## Characterization (tier A)
 
@@ -36,7 +36,7 @@ Full mutation passed at 1.000 against 0.8: 7 killed, 0 survived. The spec mutati
 
 ## Capability coverage (gate 7) — independent Auditor
 
-The initial Auditor review found four gaps across 15 ledger entries. On refresh, the Auditor dispositioned all four findings under rulings #18, #50, #51 and #52 and reported `gaps: []`. The return retains `verdict: gaps-remain` because these changed ledger inputs postdate acceptance run 51457112868; that run does not verify the updated ledger state.
+The initial Auditor review found four gaps across 15 ledger entries. The four findings have operator-approved dispositions under rulings #18, #50, #51 and #52. Acceptance run 51471381486 verifies the updated ledger inputs. The requested independent Auditor retry stopped before capability review: its local target graph build lacked Graphify, and artifact verification found untracked finish-check JSON files. Its return remains `gaps-remain` and records 0 capabilities checked in that retry.
 
 | Ledger entry | Audit result |
 |---|---|
@@ -56,19 +56,19 @@ The initial Auditor review found four gaps across 15 ledger entries. On refresh,
 | `application.errors` | Legacy exception-detail disclosure is dropped as an approved security divergence by ruling #50. |
 | `catalog.startup.schema-initialization` | Startup schema initialization is dropped from this read slice by ruling #18; production schema management belongs to a later slice. |
 
-Count: 15 slice capabilities were checked in the initial audit; the four former findings now have approved dispositions and the refreshed return lists 0 coverage gaps. Its overall verdict remains `gaps-remain` because acceptance run 51457112868 predates the changed ledger inputs. Local SQL was unavailable to the Auditor on ARM; no local tests were run. The verified remote artifact is evidence for its gates at its recorded commit only.
+Count: 15 slice capabilities were checked in the initial audit; the four former findings have approved dispositions, and the previous refresh listed 0 coverage gaps. The latest retry checked 0 capabilities, so its empty gaps list is not a completed audit. Local SQL is unavailable to the Auditor on ARM; the verified remote artifact is evidence for its gates at its recorded commit only.
 
 ## Ticket reconciliation
 
 The epic has two closed child issues. BCR-101 is associated with PR #37 and `.migration/returns/BCR-101.afs-characterizer.yaml`; BCR-102 is associated with PR #44 and `.migration/returns/BCR-102.afs-migrator.yaml`. BCR-102 attempts #38, #40 and #42 were closed unmerged and superseded by #44. Oracle-fix issues #26, #28 and #29 relate to the earlier PR #22 characterization correction; they are outside epic #33's work-issue descendants.
 
-The generated reconciliation retains `needs_review` for BCR-101 because the role return does not report its seven spec cases as passing, and the later Migrator pass did not land in the same commit as the Characterizer return. The ticket guard's stacked-spec evidence rule therefore cannot verify that completed disposition from the committed returns. This remains an acceptance/reconciliation issue for operator resolution; the epic is not closed.
+The generator marked BCR-101 `needs_review`. The reviewed sequential-spec disposition cites the Characterizer return in PR #37 and the later passing Migrator spec return in PR #44. After committing that disposition, the ticket guard passed for both issues.
 
 The former audit follow-ups #50 (error handling), #51 (runtime function-key enforcement), #52 (production sample seeding), and #18 (schema initialization) have rulings recorded in their issue comments and approval-backed ledger dispositions. They are not descendants currently enumerated by the epic reconciliation.
 
 ## Assessment
 
-**Not complete.** The exact acceptance run passed its gates for its recorded commit. The refreshed Auditor return lists 0 coverage gaps after the rulings, but retains `gaps-remain` because that run does not cover the updated ledger inputs. Reconciliation still cannot verify BCR-101 under the current return evidence. Epic #33 remains open; the human side-by-side check is still requested, and no sign-off, approval or merge is recorded.
+**Not complete.** The acceptance run passed for the recorded commit and the committed reconciliation passed its guard. The independent Auditor retry is blocked by its missing local Graphify and untracked finish-check files; the human side-by-side check is still requested. Epic #33 remains open; no sign-off, approval or merge is recorded.
 
 ## Human check
 

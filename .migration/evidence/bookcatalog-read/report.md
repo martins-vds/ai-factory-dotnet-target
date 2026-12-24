@@ -68,17 +68,12 @@ The former audit follow-ups #50 (error handling), #51 (runtime function-key enfo
 
 ## Assessment
 
-**Human check requested.** The acceptance run and reconciliation passed; the refreshed Auditor reports zero coverage gaps. Known harness issue #58 does not block the slice under the operator ruling. Epic #33 remains open; no human sign-off, approval or merge is recorded.
+**Human check passed.** The acceptance run and reconciliation passed; the refreshed Auditor reports zero coverage gaps. Known harness issue #58 does not block the slice under the operator ruling. Epic #33 remains open; the approver's PR review is still required for final sign-off.
 
 ## Human check
 
-Requested, not completed. Compare the recorded legacy requests with target behavior:
+Passed by the operator on PR #53: [side-by-side human check](https://github.com/martins-vds/ai-factory-dotnet-target/pull/53#issuecomment-8019394856).
 
-- List: legacy `GET /Books` returned 200 HTML with six active rows in title order and omitted the inactive Matrix row. Compare those behaviors to target `GET /api/books`: 200 JSON array, active-only filtering, and the ruling's collation plus ID tie-break. The target's fixed fixture and IDs are not asserted to be legacy database values.
-- Existing details: legacy active id 1 and inactive id 7 each returned 200. Compare active and inactive lookup behavior to target details for fixture IDs 101 and 106, respectively; do not equate the target fixture IDs with legacy identities.
-- Missing details: recorded legacy IDs 2147483647, 0 and -1 each returned 404 HTML. Compare the target's 404 status for the mapped cases; target's empty response body is the explicit #23 ruling, not a legacy-body match.
-- JSON contract: inspect target fields exactly (`id`, `title`, `author`, `isbn`, `publishedYear`, `isActive`, `createdDate`), explicit nulls, ISO 8601 date serialization with `DateTime` kind retained, and no extra fields. These target requirements come from #23; the legacy application returned HTML, not this JSON contract.
-- Empty list: confirm target returns `200 []` as ruled in #23 and exercised by the SQL integration test. There is no legacy empty-list recording.
-- Function-key authorization is a target-side decision from #15; verify the target function-key requirement, not a claimed legacy equivalence.
+The check compared the six legacy recordings with the target run on the same book data, including active filtering, CI_AS title order and Id tie-breaks, active/inactive details, and 404 responses (including the ruled empty body) for IDs `2147483647`, `0`, and `-1`. It checked the #23 JSON fields, nulls and ISO dates; the target-only `200 []` and generic 500 without exception details; and confirmed function-key enforcement remains a deployment requirement under #51. The #58 graph-label issue is acknowledged as non-blocking under its ruling. No unapproved behavior difference was found.
 
-Live function-key enforcement remains a deployment-slice check under #51, not a legacy-equivalence claim. The other former audit findings are resolved by the approval-backed rulings recorded in the ledger. No human sign-off, approval or merge is recorded here.
+The human side-by-side check is complete. Final AFS sign-off still requires an approver's review of the current PR head; no approval, merge or epic closure is recorded here.

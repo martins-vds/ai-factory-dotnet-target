@@ -11,8 +11,8 @@ dispatched:
     ticket: acceptance-bookcatalog-33
     status: returned
 awaiting_human:
-  - "martins-vds/ai-factory-dotnet-target#33: compare the six recorded legacy exchanges with target read behavior as detailed in .migration/evidence/bookcatalog-read/report.md."
-next_step: "Complete the requested side-by-side human check."
+  - "martins-vds/ai-factory-dotnet-target#53: approver review of the current PR head is required for final sign-off."
+next_step: "Wait for an approver to review the current PR head; do not approve or merge."
 acceptance:
   slice: bookcatalog-read
   tickets:
@@ -24,7 +24,7 @@ acceptance:
   gates: "acceptance run and ticket reconciliation passed; independent Auditor reports zero coverage gaps; #58 is a known non-blocking harness issue"
   mutation_score: 1.0
   coverage_gaps: 0
-  human_check: requested
+  human_check: passed
   human_check_issues: []
   quirk_tickets: []
 pr: martins-vds/ai-factory-dotnet-target#53

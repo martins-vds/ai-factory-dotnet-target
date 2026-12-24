@@ -73,3 +73,5 @@ Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-
 | 2026-12-24T02:38:55+00:00 | mutation_full-0 | 0 | 115.93 | `bash -c 'python .migration/harness/tools/afs-mutation --all'` | `261365bc4c051635` |  | gate=mutation score=1.000 threshold=0.8 killed=7 survived=0 files=4 base=all |
 | 2026-12-24T03:33:40+00:00 | audit-final-validation | 0 | 1.16 | `python .migration/harness/tools/validate.py .migration` | `7134e79acd520561` |  |  |
 | 2026-12-24T03:33:47+00:00 | audit-final-preflight | 0 | 6.54 | `python .migration/harness/tools/afs-preflight --base origin/main` | `d56d5fec59a3aeb3` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |
+| 2026-12-24T03:42:11+00:00 | human-check-validation | 0 | 1.12 | `python .migration/harness/tools/validate.py .migration` | `7134e79acd520561` |  |  |
+| 2026-12-24T03:42:18+00:00 | human-check-preflight | 0 | 6.55 | `python .migration/harness/tools/afs-preflight --base origin/main` | `d56d5fec59a3aeb3` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |

@@ -4,6 +4,8 @@
 exchanges:
   seeded-state:
     request: {method: GET, path: /Books}
+  create-get-form:
+    request: {method: GET, path: /Books/Create}
   create-no-antiforgery:
     request:
       method: POST
@@ -35,6 +37,8 @@ exchanges:
     form_from: /Books/Create
   edit-get-seeded-book:
     request: {method: GET, path: /Books/Edit/1}
+  edit-get-missing-id:
+    request: {method: GET, path: /Books/Edit/2147483647}
   edit-no-antiforgery:
     request:
       method: POST

@@ -1,0 +1,1080 @@
+{
+  "harness_version": "0.2.0",
+  "harness_commit": "de620053901d31e411e08e5687b476b460f40391",
+  "installed_at": "2026-12-24T00:09:01Z",
+  "entries": [
+    {
+      "path": ".github/agents/afs-analyst.agent.md",
+      "kind": "agent",
+      "files": {
+        ".github/agents/afs-analyst.agent.md": "b1bac1ddf562e70fc7edaa4d2ed95cf5eecfb41dc31cd449674c10736f40d305"
+      }
+    },
+    {
+      "path": ".github/agents/afs-auditor.agent.md",
+      "kind": "agent",
+      "files": {
+        ".github/agents/afs-auditor.agent.md": "a985edd5b4c120c326a96ed1823c907d0c584955ff3a875d1389f2354f66a017"
+      }
+    },
+    {
+      "path": ".github/agents/afs-characterizer.agent.md",
+      "kind": "agent",
+      "files": {
+        ".github/agents/afs-characterizer.agent.md": "aa021917167ff3eff6fa8875aa11d785b06b5f4dd099b2085daed74116b44ce8"
+      }
+    },
+    {
+      "path": ".github/agents/afs-migrator.agent.md",
+      "kind": "agent",
+      "files": {
+        ".github/agents/afs-migrator.agent.md": "d63b8ba64dd547cbaadf2521b5376deb0bff6d0c4e07869a7bf4315c91bf98b4"
+      }
+    },
+    {
+      "path": ".github/agents/afs-planner.agent.md",
+      "kind": "agent",
+      "files": {
+        ".github/agents/afs-planner.agent.md": "743527a04211fa23723848f7a0cc1645a1df6677315638ec34cf65b41a056a1b"
+      }
+    },
+    {
+      "path": ".github/agents/afs-program-orchestrator.agent.md",
+      "kind": "agent",
+      "files": {
+        ".github/agents/afs-program-orchestrator.agent.md": "53d49155960e8f647920e3810d74b60116f9a867263a91690947c50e7748135d"
+      }
+    },
+    {
+      "path": ".github/agents/afs-verifier.agent.md",
+      "kind": "agent",
+      "files": {
+        ".github/agents/afs-verifier.agent.md": "64c466d808a6a779e035c799b03d9f19fcdc3f64b820d094c723b362f623940c"
+      }
+    },
+    {
+      "path": ".github/skills/afs-migration-contract",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-migration-contract/SKILL.md": "02a4056a75ae46a10b71a0ed5c882a5ffc0bdca789bb99a700b3838740ab5bb3",
+        ".github/skills/afs-migration-contract/references/capability-coverage.md": "a0b43baddc3a0e2be7396e68361704d9db49761698c10c3753545038c8782ffd",
+        ".github/skills/afs-migration-contract/references/characterization.md": "238698007d354348905231cbfbb0d2b8ea08a1cea273a2451520e5861cf6d41d",
+        ".github/skills/afs-migration-contract/references/final-verification.md": "847e361034d3f5a7f0ddcf26a0602183588b752cb91206c298c55c4c3cfcb12b",
+        ".github/skills/afs-migration-contract/references/gates.md": "1ed9d073b20353bc88160062e598ba866096befe27e5ab17e053eea3a6dc6f01",
+        ".github/skills/afs-migration-contract/references/lifecycle.md": "0ade5f4d93757c3f9de0e175c55f4d024d6e8be0098cef302e5fcbbdfb9b378f",
+        ".github/skills/afs-migration-contract/references/spec.md": "5f1b9f17eb1adff5350d9c835b0555b720d105c2b9f25c8dc7677f1097115787",
+        ".github/skills/afs-migration-contract/references/verification.md": "c076c9b421bac53abc21e338c7693c8086ba8bab8ec58ad16841f7c9118d54e6"
+      }
+    },
+    {
+      "path": ".github/skills/afs-setup-check",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-setup-check/SKILL.md": "a16cf216ef129cf0e78395052fa5c454796133b2fe712784e98d7a78e0c4057a"
+      }
+    },
+    {
+      "path": ".github/skills/afs-handoff",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-handoff/SKILL.md": "0fceaf018dadb20655aa312758fb1fa746500b261f01b8faeffe6e0f985d1a56"
+      }
+    },
+    {
+      "path": ".github/skills/afs-ledger",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-ledger/SKILL.md": "4726999475ec941cbce287fb9f36d312914864a0e8eb192fc0e206db06d8f05f"
+      }
+    },
+    {
+      "path": ".github/skills/afs-data-pipeline",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-data-pipeline/SKILL.md": "5f0874a7e126766cc2b9d01c4e572462dd90ea5ac27afe071ca761ddf29495c9",
+        ".github/skills/afs-data-pipeline/references/export-recipes.md": "133deb2fe191e587acf4bdbbd4105ac8cd7d190be3c234bd4173029cf329765a"
+      }
+    },
+    {
+      "path": ".github/skills/afs-specialty",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-specialty/SKILL.md": "912b8a6832a5c56a6115b1376811e8cdec0c89499ad31f81e3e13c1987eaf43b"
+      }
+    },
+    {
+      "path": ".github/skills/afs-bootstrap",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-bootstrap/SKILL.md": "4a3de3587644fefbd18c1142f6d8e6f629371c371d8ed21bab7117c23d049b6d"
+      }
+    },
+    {
+      "path": ".github/skills/afs-stack-onboarding",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-stack-onboarding/SKILL.md": "8a5747c514295021b1cc0ccfe0366b0ddee9d0eaaab4ea402185780ad8a3a02c"
+      }
+    },
+    {
+      "path": ".github/skills/afs-slice-acceptance",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-slice-acceptance/SKILL.md": "02735dbafa457ea5ed059cba62583358d364879f55fe20c25007560e23a98228"
+      }
+    },
+    {
+      "path": ".github/skills/afs-evidence",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-evidence/SKILL.md": "c097238f03f6f7ff41abab1424cf74977252bd396ca21019b11282cf7ad5acf5"
+      }
+    },
+    {
+      "path": ".github/skills/afs-quirk-ticket",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-quirk-ticket/SKILL.md": "55c9e9a7ad9cfd54aed23fb19f600d57d0420d39c32f7bdab3a695a0ce39bc83"
+      }
+    },
+    {
+      "path": ".github/skills/wayfinder",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/wayfinder",
+      "files": {
+        ".github/skills/wayfinder/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/wayfinder/PROVENANCE.md": "8eed9ca6b66a0bc042f8e76a3da568af91da6f783bfe01147301558f2b7e5ef3",
+        ".github/skills/wayfinder/SKILL.md": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f",
+        ".github/skills/wayfinder/agents/openai.yaml": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073"
+      }
+    },
+    {
+      "path": ".github/skills/afs-wayfinder",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "vendored",
+      "files": {
+        ".github/skills/afs-wayfinder/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/afs-wayfinder/PROVENANCE.md": "6626c73f544da4632c2d47d041b2f4c0f73028218a271a6635ce78df265d34d7",
+        ".github/skills/afs-wayfinder/SKILL.md": "bbe706766b9bae179c76e2c2808e7e0c24213c2b98bbe67f407a3bf09ed6190b",
+        ".github/skills/afs-wayfinder/agents/openai.yaml": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073"
+      }
+    },
+    {
+      "path": ".github/skills/to-tickets",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/to-tickets",
+      "files": {
+        ".github/skills/to-tickets/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/to-tickets/PROVENANCE.md": "12dc2966650db20bfb7dca678d6211df2a6bbc20a125bb0f7408f67b583bde6c",
+        ".github/skills/to-tickets/SKILL.md": "56ec23c5b2782785d4e65bff9e315b6d3aeb4ef977c174a219e99489fada1995",
+        ".github/skills/to-tickets/agents/openai.yaml": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090"
+      }
+    },
+    {
+      "path": ".github/skills/afs-to-tickets",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "vendored",
+      "files": {
+        ".github/skills/afs-to-tickets/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/afs-to-tickets/PROVENANCE.md": "b485a2be767840f804c0df563f68b7924dc389ac31452806cdbc6d73e875d550",
+        ".github/skills/afs-to-tickets/SKILL.md": "bde448b5218ef4472facb529146b12ea11b737510a9206181a40ff36fe5fe600",
+        ".github/skills/afs-to-tickets/agents/openai.yaml": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090"
+      }
+    },
+    {
+      "path": ".github/skills/to-spec",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/to-spec",
+      "files": {
+        ".github/skills/to-spec/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/to-spec/PROVENANCE.md": "78f975e260ece05458232c39d2748cbcbb6bd60c9ea440864c50cf6845651ac2",
+        ".github/skills/to-spec/SKILL.md": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+        ".github/skills/to-spec/agents/openai.yaml": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb"
+      }
+    },
+    {
+      "path": ".github/skills/grilling",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/productivity/grilling",
+      "files": {
+        ".github/skills/grilling/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/grilling/PROVENANCE.md": "71846c1b8e629f45f75bed99e303cac8e43f38520417dc35d393eb4f6778ba76",
+        ".github/skills/grilling/SKILL.md": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+        ".github/skills/grilling/agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+      }
+    },
+    {
+      "path": ".github/skills/setup-matt-pocock-skills",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/setup-matt-pocock-skills",
+      "files": {
+        ".github/skills/setup-matt-pocock-skills/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/setup-matt-pocock-skills/PROVENANCE.md": "5e2f9af2b6ccb346d1876d57cb5037d3e4a702659d1b3469929303ab9624c0ff",
+        ".github/skills/setup-matt-pocock-skills/SKILL.md": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed",
+        ".github/skills/setup-matt-pocock-skills/agents/openai.yaml": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
+        ".github/skills/setup-matt-pocock-skills/domain.md": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
+        ".github/skills/setup-matt-pocock-skills/issue-tracker-github.md": "6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692",
+        ".github/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md": "947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0",
+        ".github/skills/setup-matt-pocock-skills/issue-tracker-local.md": "7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e",
+        ".github/skills/setup-matt-pocock-skills/triage-labels.md": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa"
+      }
+    },
+    {
+      "path": ".github/skills/domain-modeling",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/domain-modeling",
+      "files": {
+        ".github/skills/domain-modeling/ADR-FORMAT.md": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
+        ".github/skills/domain-modeling/GLOSSARY-FORMAT.md": "21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801",
+        ".github/skills/domain-modeling/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/domain-modeling/PROVENANCE.md": "faa871135db046004669c451fc75306fded9f7ecf20baa37627f30b95b07c110",
+        ".github/skills/domain-modeling/SKILL.md": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
+        ".github/skills/domain-modeling/agents/openai.yaml": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+      }
+    },
+    {
+      "path": ".github/skills/codebase-design",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/codebase-design",
+      "files": {
+        ".github/skills/codebase-design/DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+        ".github/skills/codebase-design/DESIGN-IT-TWICE.md": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+        ".github/skills/codebase-design/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/codebase-design/PROVENANCE.md": "0cd5878fea2a7b07f70e62eb5f962f54620a89ea8190bf82c9613c2931fcbb76",
+        ".github/skills/codebase-design/SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+        ".github/skills/codebase-design/agents/openai.yaml": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+      }
+    },
+    {
+      "path": ".github/skills/improve-codebase-architecture",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/improve-codebase-architecture",
+      "files": {
+        ".github/skills/improve-codebase-architecture/HTML-REPORT.md": "581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528",
+        ".github/skills/improve-codebase-architecture/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/improve-codebase-architecture/PROVENANCE.md": "756cd0ad17b3b3ef31d780ca5b4f6f026498653383b943a8e56998edccc64361",
+        ".github/skills/improve-codebase-architecture/SKILL.md": "35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6",
+        ".github/skills/improve-codebase-architecture/agents/openai.yaml": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1"
+      }
+    },
+    {
+      "path": ".github/skills/architecture-patterns",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "wshobson/agents",
+      "commit": "7e2fb559cf4b824b27f1fec49fe88f7511066d26",
+      "upstream_path": "plugins/backend-development/skills/architecture-patterns",
+      "files": {
+        ".github/skills/architecture-patterns/LICENSE": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+        ".github/skills/architecture-patterns/PROVENANCE.md": "138faf04d05ef62ce8f059803b4e7fe2a2ae51159917d25af650bd5a625729fa",
+        ".github/skills/architecture-patterns/SKILL.md": "350caf22b856b7d2908a10a69a8cc13e743c757ba9838716051b4e29fc1d7595",
+        ".github/skills/architecture-patterns/references/advanced-patterns.md": "a3513435c141f177ae6603697e1fbbaeec404943ea89dab14c6b76a0b51b03e3",
+        ".github/skills/architecture-patterns/references/details.md": "a53411600b253b343247db9d86140f3136ee7bd26a67aa8411962bcc1f5ff981"
+      }
+    },
+    {
+      "path": ".github/skills/architecture-blueprint-generator",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/architecture-blueprint-generator",
+      "files": {
+        ".github/skills/architecture-blueprint-generator/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/architecture-blueprint-generator/PROVENANCE.md": "556ab2f42a7c8614afb567794e06eabcf571ca809cd597dd3901de01af053724",
+        ".github/skills/architecture-blueprint-generator/SKILL.md": "a6a6f7a3b7a8210a9a391f2da3f3945bf86505341fd677eb2eb62e599520f512"
+      }
+    },
+    {
+      "path": ".github/skills/clean-architecture",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "ciembor/agent-rules-books",
+      "commit": "893a88a6fce3a80c565bf39ac65021b43a8b2990",
+      "upstream_path": "clean-architecture",
+      "files": {
+        ".github/skills/clean-architecture/LICENSE": "c21def7bbce1900717a361a06af67399903d31bd3a695757fff534d6698d1bdb",
+        ".github/skills/clean-architecture/PROVENANCE.md": "4c855e6cf26a6cb645ad513ff4e73ea44920be4fc54912d2451ecacad94c1f5f",
+        ".github/skills/clean-architecture/SKILL.md": "74578ca50e06263d314d20f349e451634ee48587bb43ad2561c7a900614b26cd",
+        ".github/skills/clean-architecture/clean-architecture.md": "1f0366be1720989c63df6da8f15f12e78f8786f6e712eeb16cf3690b4dab6cc4",
+        ".github/skills/clean-architecture/clean-architecture.mini.md": "fbead04fa4479bc0d23b8df92e1d04f555e85b9e27994a60209eb311bf342e63",
+        ".github/skills/clean-architecture/clean-architecture.nano.md": "75170a4ed69ff9f251d7c55bcd801de5ff092389cb7bc1e63975c0ea2780604f"
+      }
+    },
+    {
+      "path": ".github/skills/domain-driven-design",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "ciembor/agent-rules-books",
+      "commit": "893a88a6fce3a80c565bf39ac65021b43a8b2990",
+      "upstream_path": "domain-driven-design",
+      "files": {
+        ".github/skills/domain-driven-design/LICENSE": "c21def7bbce1900717a361a06af67399903d31bd3a695757fff534d6698d1bdb",
+        ".github/skills/domain-driven-design/PROVENANCE.md": "3e9f4c2c550cabb0c68cc32abd37f12cb3a602b40ceb04b21d63134f80f6b67f",
+        ".github/skills/domain-driven-design/SKILL.md": "2e50a4156197de93b5a8cda0eddb159cccb4f05833bc725ea38369e57c3f104b",
+        ".github/skills/domain-driven-design/domain-driven-design.md": "de806ceb828df4408e452361ab587d81f213443ad057017b1f6bed2334d5aaa6",
+        ".github/skills/domain-driven-design/domain-driven-design.mini.md": "ed6febaa19d3b8c59a67ce61ee6e950e472743f0aa6655a6fed5d6d1d1e8691a",
+        ".github/skills/domain-driven-design/domain-driven-design.nano.md": "ad703ce23f4cbb4715bd48d3142fe0bf1137e1bdb154c67cd3c3d5be1d7ab3ac"
+      }
+    },
+    {
+      "path": ".github/skills/patterns-of-enterprise-application-architecture",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "ciembor/agent-rules-books",
+      "commit": "893a88a6fce3a80c565bf39ac65021b43a8b2990",
+      "upstream_path": "patterns-of-enterprise-application-architecture",
+      "files": {
+        ".github/skills/patterns-of-enterprise-application-architecture/LICENSE": "c21def7bbce1900717a361a06af67399903d31bd3a695757fff534d6698d1bdb",
+        ".github/skills/patterns-of-enterprise-application-architecture/PROVENANCE.md": "ecf5f4b5b7055a8533dce19ba00dda18a78a8e11b879d18d2c1608c1552fb459",
+        ".github/skills/patterns-of-enterprise-application-architecture/SKILL.md": "fa705698efa8ef9d02296c853a3fcdc026b87d67417fbbc243adc6d7cf56339a",
+        ".github/skills/patterns-of-enterprise-application-architecture/patterns-of-enterprise-application-architecture.md": "e7f30e7d65005924ec29cc0c6f032aedd0b1bffa22223d5386c5a3140cd76af0",
+        ".github/skills/patterns-of-enterprise-application-architecture/patterns-of-enterprise-application-architecture.mini.md": "f4ffcc47f78c524195ea687a7030d5629cc2761bd86cfb9948533e4212a01f4d",
+        ".github/skills/patterns-of-enterprise-application-architecture/patterns-of-enterprise-application-architecture.nano.md": "0bca8dc3c5a3b9af6d0d5f93d8439d3ea1f41716ced0bee9e13190774f0e8aea"
+      }
+    },
+    {
+      "path": ".github/skills/clean-code",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "ciembor/agent-rules-books",
+      "commit": "893a88a6fce3a80c565bf39ac65021b43a8b2990",
+      "upstream_path": "clean-code",
+      "files": {
+        ".github/skills/clean-code/LICENSE": "c21def7bbce1900717a361a06af67399903d31bd3a695757fff534d6698d1bdb",
+        ".github/skills/clean-code/PROVENANCE.md": "a0fd5b046be07078cfb13add7602884d6a6a2a28de55409d92c8f273c412dbcd",
+        ".github/skills/clean-code/SKILL.md": "9723272b5f87735b736abde08edaef220b194ec698968192405d70baf4518a0d",
+        ".github/skills/clean-code/clean-code.md": "0ec945c383144e2eeb52bdd18cc87668bff73c13421e17cc6e4ba3fc5905965e",
+        ".github/skills/clean-code/clean-code.mini.md": "a2cd7e30a03376037e441056a5615e7a15c396642daf16f7875a0f5139b65e67",
+        ".github/skills/clean-code/clean-code.nano.md": "67dfb781498c7c32a52ddeedc31b4bd971f04089cd65cbd57d15b0ec4535b018"
+      }
+    },
+    {
+      "path": ".github/skills/working-effectively-with-legacy-code",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "ciembor/agent-rules-books",
+      "commit": "893a88a6fce3a80c565bf39ac65021b43a8b2990",
+      "upstream_path": "working-effectively-with-legacy-code",
+      "files": {
+        ".github/skills/working-effectively-with-legacy-code/LICENSE": "c21def7bbce1900717a361a06af67399903d31bd3a695757fff534d6698d1bdb",
+        ".github/skills/working-effectively-with-legacy-code/PROVENANCE.md": "4fedea43f5f51152f88831b2833553b8d73a7876b4bcc25702a15ca7b60b1895",
+        ".github/skills/working-effectively-with-legacy-code/SKILL.md": "02bdaf78eb4c8eb28eda674d8d31e31d7ec3c272bd928935daeb6c0869038daa",
+        ".github/skills/working-effectively-with-legacy-code/working-effectively-with-legacy-code.md": "8b22bfc3d2851509d4cd8e05fbb9aca9e934f4b6915cb65fe8d6d9d241393fce",
+        ".github/skills/working-effectively-with-legacy-code/working-effectively-with-legacy-code.mini.md": "44eb9d44b7fd51cac342348c65f099deb806729d40edacd43b96fb435fa31051",
+        ".github/skills/working-effectively-with-legacy-code/working-effectively-with-legacy-code.nano.md": "79aa642e76188755df1972f972800f3d0e2713daa0e6fc2bf763edaaf5a88128"
+      }
+    },
+    {
+      "path": ".github/skills/tdd",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/tdd",
+      "files": {
+        ".github/skills/tdd/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/tdd/PROVENANCE.md": "c5501ed58773df81ac8a49d2c11981513a9eb65d0f060a139152a899d694ea59",
+        ".github/skills/tdd/SKILL.md": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
+        ".github/skills/tdd/agents/openai.yaml": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+        ".github/skills/tdd/mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+        ".github/skills/tdd/tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+      }
+    },
+    {
+      "path": ".github/skills/afs-implement",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "vendored",
+      "files": {
+        ".github/skills/afs-implement/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/afs-implement/PROVENANCE.md": "e4e1d46a71ae316079de98db7027ce0b8ed44f73a8828abb2aad3a638c98e40d",
+        ".github/skills/afs-implement/SKILL.md": "29c26b528fcdb5bbcc25e77d6519eba3abafa48f9e8345157bbb2482a71a31ec",
+        ".github/skills/afs-implement/agents/openai.yaml": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc"
+      }
+    },
+    {
+      "path": ".github/skills/code-review",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/code-review",
+      "files": {
+        ".github/skills/code-review/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/code-review/PROVENANCE.md": "69ea09257aabd5da248d89351a8e01cb24e1439fd71d1c094f9eefd46bf983ee",
+        ".github/skills/code-review/SKILL.md": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd",
+        ".github/skills/code-review/agents/openai.yaml": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352"
+      }
+    },
+    {
+      "path": ".github/skills/diagnosing-bugs",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/diagnosing-bugs",
+      "files": {
+        ".github/skills/diagnosing-bugs/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/diagnosing-bugs/PROVENANCE.md": "f9312808fc967adcc74164b42dc3c29dc8882dcd0f0cd1afb653ba80899ce84a",
+        ".github/skills/diagnosing-bugs/SKILL.md": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+        ".github/skills/diagnosing-bugs/agents/openai.yaml": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+        ".github/skills/diagnosing-bugs/scripts/hitl-loop.template.sh": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+      }
+    },
+    {
+      "path": ".github/skills/dispatching-parallel-agents",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "obra/superpowers",
+      "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "upstream_path": "skills/dispatching-parallel-agents",
+      "files": {
+        ".github/skills/dispatching-parallel-agents/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        ".github/skills/dispatching-parallel-agents/PROVENANCE.md": "91d6096d8795da84aa5317672b93d5c218a042f0e1f55b2acccd7017c9fc9178",
+        ".github/skills/dispatching-parallel-agents/SKILL.md": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c"
+      }
+    },
+    {
+      "path": ".github/skills/using-git-worktrees",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "obra/superpowers",
+      "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "upstream_path": "skills/using-git-worktrees",
+      "files": {
+        ".github/skills/using-git-worktrees/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        ".github/skills/using-git-worktrees/PROVENANCE.md": "25d9672b8dd78b18b76708121649c63ac42d4679809f5f80eabce04111c6842e",
+        ".github/skills/using-git-worktrees/SKILL.md": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd"
+      }
+    },
+    {
+      "path": ".github/skills/docker-expert",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "sickn33/antigravity-awesome-skills",
+      "commit": "6844ad2b0e3724caad0c50fa974fbaf475cf80a3",
+      "upstream_path": "skills/docker-expert",
+      "files": {
+        ".github/skills/docker-expert/LICENSE": "af98370a7edc0f00ec46979d049517833c9a7fa2ba74e3cf8cc42f7db557299d",
+        ".github/skills/docker-expert/PROVENANCE.md": "2b46074252568e9c6e2a2201526c5d44ec7d100af180a9232191816e610cbbd8",
+        ".github/skills/docker-expert/SKILL.md": "b207e304eb6772c5bb2f890086d3b7712b958699bddf7f198cabefbc91c16301"
+      }
+    },
+    {
+      "path": ".github/skills/multi-stage-dockerfile",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/multi-stage-dockerfile",
+      "files": {
+        ".github/skills/multi-stage-dockerfile/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/multi-stage-dockerfile/PROVENANCE.md": "437664424a91b0790946628494448c2686fd6f618eeb89320460e4b1a0b4a949",
+        ".github/skills/multi-stage-dockerfile/SKILL.md": "7dfea7d31f3744930cb07869e15a79f90dbd47d2ddc56d165715fbd257db9ba7"
+      }
+    },
+    {
+      "path": ".github/skills/docker-compose-orchestration",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "manutej/luxor-claude-marketplace",
+      "commit": "1861cc9720d5656410415e5c19b06bef3e4609e8",
+      "upstream_path": "plugins/luxor-devops-suite/skills/docker-compose-orchestration",
+      "files": {
+        ".github/skills/docker-compose-orchestration/.skill-info.txt": "be6716d9c9c95517ca04330b73e7d1adb7a655e50e92aae4ab4b78ce0ef06331",
+        ".github/skills/docker-compose-orchestration/EXAMPLES.md": "b20bb36f7a249243ff84d0c8204febd0feb85bc80e87029eb0864c2afbea3c51",
+        ".github/skills/docker-compose-orchestration/PROVENANCE.md": "788fdde491cc87025dbbf6afe54b22657432c920d0abd2e690bf589d294f86eb",
+        ".github/skills/docker-compose-orchestration/README.md": "0e4bb5616ad29b3f8152063039c98cd91b24eba9b98cd436072abe7e1c79c50d",
+        ".github/skills/docker-compose-orchestration/SKILL.md": "4a82fa60618d56b3da046454630757db994b278393ffcdcaffc8483c35dcf6b5"
+      }
+    },
+    {
+      "path": ".github/skills/ui-ux-pro-max",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "9a3f14f7423037ccb8feeb4fee7482291b9c820e",
+      "upstream_path": ".claude/skills/ui-ux-pro-max",
+      "files": {
+        ".github/skills/ui-ux-pro-max/LICENSE": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+        ".github/skills/ui-ux-pro-max/PROVENANCE.md": "4a13f0fe1247150fab63e3a2c88f4533f5be37eb6ee53e19a66d308b4f1cb161",
+        ".github/skills/ui-ux-pro-max/SKILL.md": "ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9",
+        ".github/skills/ui-ux-pro-max/data/app-interface.csv": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08",
+        ".github/skills/ui-ux-pro-max/data/catalog-summary.json": "6638da97231c07fb5cef3cd9d3ce483ca7b2f9748980f8c27490eb03968d8894",
+        ".github/skills/ui-ux-pro-max/data/charts.csv": "4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a",
+        ".github/skills/ui-ux-pro-max/data/colors.csv": "8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c",
+        ".github/skills/ui-ux-pro-max/data/data-provenance.json": "e82fb33ed49375a300e93d9c11ccd1c1493c999e84ee7ee295e527634786e2e0",
+        ".github/skills/ui-ux-pro-max/data/google-font-licenses.json": "35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a",
+        ".github/skills/ui-ux-pro-max/data/google-fonts.csv": "1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03",
+        ".github/skills/ui-ux-pro-max/data/icons.csv": "50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc",
+        ".github/skills/ui-ux-pro-max/data/landing.csv": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0",
+        ".github/skills/ui-ux-pro-max/data/motion.csv": "381affe8df8ea1f66fbbda2598827f9f54299107bbe6a1b4e9b68f6b62091ceb",
+        ".github/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json": "2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236",
+        ".github/skills/ui-ux-pro-max/data/products.csv": "42473f75e8dde5987bdf89ce55d8c168091b80a356cae691dd60247d80720b70",
+        ".github/skills/ui-ux-pro-max/data/react-performance.csv": "3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734",
+        ".github/skills/ui-ux-pro-max/data/stacks/angular.csv": "704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553",
+        ".github/skills/ui-ux-pro-max/data/stacks/astro.csv": "2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6",
+        ".github/skills/ui-ux-pro-max/data/stacks/avalonia.csv": "442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258",
+        ".github/skills/ui-ux-pro-max/data/stacks/flutter.csv": "64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0",
+        ".github/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv": "d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee",
+        ".github/skills/ui-ux-pro-max/data/stacks/javafx.csv": "2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869",
+        ".github/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv": "699de218b286948eaec7d15767b6e1350ee299167e49bf476d82e3ff58724e0a",
+        ".github/skills/ui-ux-pro-max/data/stacks/laravel.csv": "854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9",
+        ".github/skills/ui-ux-pro-max/data/stacks/nextjs.csv": "ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4",
+        ".github/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv": "fce682a338cfcdbf35d318d20e5befbe7b5d81b05abc37f87677a6d9cde84dc6",
+        ".github/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv": "3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176",
+        ".github/skills/ui-ux-pro-max/data/stacks/react-native.csv": "ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5",
+        ".github/skills/ui-ux-pro-max/data/stacks/react.csv": "4dd176a9787e5c6306b5df94158d75955adcdc6edab41ce5286641a5842303c1",
+        ".github/skills/ui-ux-pro-max/data/stacks/shadcn.csv": "e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51",
+        ".github/skills/ui-ux-pro-max/data/stacks/svelte.csv": "f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db",
+        ".github/skills/ui-ux-pro-max/data/stacks/swiftui.csv": "bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623",
+        ".github/skills/ui-ux-pro-max/data/stacks/threejs.csv": "155d583b9c64da0df4b6c6cb060c02eab222505e0734d6353da02c9e2b5d982b",
+        ".github/skills/ui-ux-pro-max/data/stacks/uno.csv": "a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48",
+        ".github/skills/ui-ux-pro-max/data/stacks/uwp.csv": "c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c",
+        ".github/skills/ui-ux-pro-max/data/stacks/vue.csv": "b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95",
+        ".github/skills/ui-ux-pro-max/data/stacks/winui.csv": "e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85",
+        ".github/skills/ui-ux-pro-max/data/stacks/wpf.csv": "9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7",
+        ".github/skills/ui-ux-pro-max/data/styles.csv": "a93a4d9d7025856575d7b7583bda020be9043013432c5af7c58af9dbdfb206b7",
+        ".github/skills/ui-ux-pro-max/data/typography.csv": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8",
+        ".github/skills/ui-ux-pro-max/data/ui-reasoning.csv": "f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a",
+        ".github/skills/ui-ux-pro-max/data/ux-guidelines.csv": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5",
+        ".github/skills/ui-ux-pro-max/references/pro-rules.md": "d28442d61c310b49c054a4ea736f89fb3008beebdbbc38c4b3a540b8f7fadf23",
+        ".github/skills/ui-ux-pro-max/references/quick-reference.md": "0609bc7c89dacb40472465d8fc14257b56b2c43439660fc8d6fa3b8c022e1876",
+        ".github/skills/ui-ux-pro-max/scripts/core.py": "dfb34cbca66a704a5bfae48c1ab5f82d2a6573b9509c5accceb3d248715a18f6",
+        ".github/skills/ui-ux-pro-max/scripts/design_system.py": "e7d1c94c4b2eada17c5551157668362659ccf9626d34dbd58e68142410f90103",
+        ".github/skills/ui-ux-pro-max/scripts/reasoning_contract.py": "b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913",
+        ".github/skills/ui-ux-pro-max/scripts/search.py": "d6aeb52ed42b158cb0c1bb47c9ef931f3bb4daf413bcf2390320b13f887e69fd",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json": "22d8dc81a7d6827b7e8b64b53e7d184210fb9759e8e294e0d5133c81cc460176",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json": "c608ad5c4084ebc50a4bbbfb69ea2456c01fd5519c457e18410fffd250ae948f",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv": "4e0761b839dc6b2187a370e82eddc0aed8a7ff10c09e28dd814bb3656dac595b",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json": "30bffc29ae348416a2de2f9c6c418e768e4578f136b0f4bac5d2f70124f2e9ba",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json": "6243a48a4619986768c4628e2d0c98ff195beba71ba9be5df8f0c52fc6d90c0b",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv": "68362c9a700c13b96f000784a0198c1c7e117a7088a01c85744e44233038fe9d",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json": "ae4d0bb076240824e1b643c2270d1f8cc0952a69502ec1e622b7dedd85b930bb",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json": "500588c757d6de03e3d7e69b27a8b8b1f88ccf6bb0333e4c1e9b0d6a4f112475",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json": "d79f2ee0afdbc2f87776733e145df3538a16a25d7c2fba0056bb48295dad0ded",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json": "1c57a1d76bcc0cdd3632d4c18b9c0e79576b4591df39831c9607e5d0eb4f2cec",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json": "0df200fc54c1cb97a52d6775e7f501509163cea8f8b73fd7268429bc1f835afe",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json": "e77d36eebbf6ddc2860946a02cdb659351da6c09f2688f1ed30939a418099646",
+        ".github/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json": "1fbe8623fe3e49c8d828139bca9df69043746e488e8bf09d93dfb9cbc31f5cef",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py": "3e2ca5d12702318f641ae62d0c14f22a3bcc84d84e79b863c0e947d475604adb",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py": "fa6ff09f0ec2c99013588c77397f5082dddebe8f467e94c5f8378ec9595f4989",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_core.py": "3527fe2f4b852f69f07c17ddc0d615d9a6e025c924e45a33985579a94a8d2118",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py": "3ffc6b4905c9ea26d7ac4527ab154d153584231aee71b2ae4bd017977fa09cc5",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py": "0360d6e10080c0bca214f2b0bbad582ba50702a542ce21013351aca54938df3a",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py": "95ad2c154349f7021f55a558f8dcdd71df1a24fcf531a4364a8e49526a0865ef",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py": "83d09ffe8cfbf7b265f362129f061dfe8e5e167ce5db43adaead197cabc9ca38",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py": "3942845712b9a829323cd3568511483135f2a8c7cd79ccf61679da4b0f624dbb",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py": "2fe56a4d6fe5fff15ff592274b0eeaba925146cefea6c0fa29d8f1b77c9aca1f",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py": "7cec24b94be771bc60bc84f8993e614bb16d4047930e1dd3d3bed91628311d44",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py": "cd14d0092e8a454d213aa104b53e4e70ba698491fa00fde9fdec5ca8a3d70011",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py": "b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4",
+        ".github/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py": "cba3dd79b3bd7ed9479e8cd0e7efb0594d998160bc712f9865fb0ab6e29dda5a",
+        ".github/skills/ui-ux-pro-max/scripts/validate_data.py": "a599aa256049cf30954d1f164721b99e453eb7e4cb8241bcab2d5573e6cf58b8"
+      }
+    },
+    {
+      "path": ".github/skills/agent-browser",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "vercel-labs/agent-browser",
+      "commit": "28898e4cc2d3ee47c7080ab653b4ad29340cef57",
+      "upstream_path": "skills/agent-browser",
+      "files": {
+        ".github/skills/agent-browser/LICENSE": "014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff",
+        ".github/skills/agent-browser/PROVENANCE.md": "cbabbc5cf2d71caa978b3e2b7d374be6952c1b9ead89ded3d370702b85a78a95",
+        ".github/skills/agent-browser/SKILL.md": "fd4ddd37ddb69f37ebc62e086566fcf606bbd09a5b4e4e7d7a6c4f0f94fdee47"
+      }
+    },
+    {
+      "path": ".github/skills/documentation-writer",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/documentation-writer",
+      "files": {
+        ".github/skills/documentation-writer/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/documentation-writer/PROVENANCE.md": "ac133ec95c7e8705a3a4aafaac8ff9b57f8e0cb428023f2237f458d2ca7553fd",
+        ".github/skills/documentation-writer/SKILL.md": "7e8244988c9f4eb63bf8c0edf160578544621eb96e5e51e2d848f1401c5de8f1"
+      }
+    },
+    {
+      "path": ".github/skills/research",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/research",
+      "files": {
+        ".github/skills/research/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/research/PROVENANCE.md": "cd7ac9d6cf71cf8cf311447c3a04be77f27d830af577ac03493c9d29732b861d",
+        ".github/skills/research/SKILL.md": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+        ".github/skills/research/agents/openai.yaml": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d"
+      }
+    },
+    {
+      "path": ".github/skills/prototype",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "mattpocock/skills",
+      "commit": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "upstream_path": "skills/engineering/prototype",
+      "files": {
+        ".github/skills/prototype/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        ".github/skills/prototype/LOGIC.md": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+        ".github/skills/prototype/PROVENANCE.md": "31f503821c86ed23bda4cf26b7dc67829ffc3857d8a20fde96357476d0d89280",
+        ".github/skills/prototype/SKILL.md": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3",
+        ".github/skills/prototype/UI.md": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+        ".github/skills/prototype/agents/openai.yaml": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc"
+      }
+    },
+    {
+      "path": ".github/skills/find-skills",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "vercel-labs/skills",
+      "commit": "92a9a34ac3bf88e695e468b90c7bf32f163d32c8",
+      "upstream_path": "skills/find-skills",
+      "files": {
+        ".github/skills/find-skills/LICENSE": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
+        ".github/skills/find-skills/PROVENANCE.md": "aff644ec1bb2333e70b1881822417419ad0cbd94a490cd39ef5f0390b1947481",
+        ".github/skills/find-skills/SKILL.md": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
+      }
+    },
+    {
+      "path": ".github/skills/skill-creator",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "anthropics/skills",
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+      "upstream_path": "skills/skill-creator",
+      "files": {
+        ".github/skills/skill-creator/LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        ".github/skills/skill-creator/PROVENANCE.md": "1fe1bb64e8d356f989ded82862c9c1a5192f4a65fb3181ad28205479b2f7817a",
+        ".github/skills/skill-creator/SKILL.md": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+        ".github/skills/skill-creator/agents/analyzer.md": "bf68f4cac5a56c673a928c2e6d619586c5b93ea364026ab37547772cb45a663a",
+        ".github/skills/skill-creator/agents/comparator.md": "fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e",
+        ".github/skills/skill-creator/agents/grader.md": "57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a",
+        ".github/skills/skill-creator/assets/eval_review.html": "ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452",
+        ".github/skills/skill-creator/eval-viewer/generate_review.py": "fc9d1b9243fe5ab6012ebd579bd76d0035de1b79fd3b969de114defab26478fb",
+        ".github/skills/skill-creator/eval-viewer/viewer.html": "a53213426ee1100441d701a3a0d49cda7a842f992d2c36463f4d3cc0258575fa",
+        ".github/skills/skill-creator/references/schemas.md": "8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f",
+        ".github/skills/skill-creator/scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".github/skills/skill-creator/scripts/aggregate_benchmark.py": "123ef128ea5ccc01a4b1ac212ef5567f21e9c13d3d240609780beeb3200c49aa",
+        ".github/skills/skill-creator/scripts/generate_report.py": "13df7118a3c50c83c4c3250a606d5f2b20b25a3d44cbc392b3d669ec75281453",
+        ".github/skills/skill-creator/scripts/improve_description.py": "87d864570220b699fac52da309d2d6efdb060647bfebc74f768128e646accf80",
+        ".github/skills/skill-creator/scripts/package_skill.py": "1a33059b0db1ef73375d46d513e5ea81369d2e8838c970597b0d52ddef8d1c0f",
+        ".github/skills/skill-creator/scripts/quick_validate.py": "67cf5703402013936c8fb75ad6a1afecd8841d45cc5e606b634eb05825fde365",
+        ".github/skills/skill-creator/scripts/run_eval.py": "43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f",
+        ".github/skills/skill-creator/scripts/run_loop.py": "7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21",
+        ".github/skills/skill-creator/scripts/utils.py": "3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1"
+      }
+    },
+    {
+      "path": ".github/skills/lessons-learned",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "martins-vds/code-migration-hackathon",
+      "commit": "4de661a9a830aaef70ff55e879c0cc540599cad8",
+      "upstream_path": ".agents/skills/lessons-learned",
+      "files": {
+        ".github/skills/lessons-learned/LICENSE": "43f4182004e8468d2e64d6fc04f8f38def151cbef704d9f42af6715e09f98423",
+        ".github/skills/lessons-learned/PROVENANCE.md": "902d8a9692408ad20e13f3fab3a0be1c42576c679193d80f140c9e6c648cde41",
+        ".github/skills/lessons-learned/SKILL.md": "09e3cd61414b6e9409d05d253e26e720d83d3e487a2fb5bfa83de0794566edbf",
+        ".github/skills/lessons-learned/references/card-template.md": "263cccc962b1f616bce188b6021a7bfda178c39ae033fda75f8413f344cb319c",
+        ".github/skills/lessons-learned/references/linking-heuristics.md": "9403f15faf7f001e3ab69d70b6b45b03ef68545e920861fafbb2a1a47a4aa8cc"
+      }
+    },
+    {
+      "path": ".github/skills/self-learning",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "martins-vds/code-migration-hackathon",
+      "commit": "4de661a9a830aaef70ff55e879c0cc540599cad8",
+      "upstream_path": ".agents/skills/self-learning",
+      "files": {
+        ".github/skills/self-learning/LICENSE": "43f4182004e8468d2e64d6fc04f8f38def151cbef704d9f42af6715e09f98423",
+        ".github/skills/self-learning/PROVENANCE.md": "898094d83c0160de7f77aa6e11eef5474b9a83bc22fb6a330b76431bb124c12e",
+        ".github/skills/self-learning/SKILL.md": "68be505b00cb6cc05a78c589b6ce72cff46abe39865003f818123a4faa959392"
+      }
+    },
+    {
+      "path": ".github/skills/db-seed",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "upstream",
+      "repo": "martins-vds/code-migration-hackathon",
+      "commit": "4de661a9a830aaef70ff55e879c0cc540599cad8",
+      "upstream_path": ".agents/skills/db-seed",
+      "files": {
+        ".github/skills/db-seed/LICENSE": "43f4182004e8468d2e64d6fc04f8f38def151cbef704d9f42af6715e09f98423",
+        ".github/skills/db-seed/PROVENANCE.md": "b5c60824e51b14273a24352d7b6259e9ac4e2670c889e45e1dce4ce51a2d4e3c",
+        ".github/skills/db-seed/SKILL.md": "689abc50d49eb642d1966b6352f470b827887b4b52c1ac6ee76353c891ebdc5c",
+        ".github/skills/db-seed/references/mssql.md": "8adbd52c2d5c726d7f0b726dd7c470d9e8b3ba75fbd3b48e6fb97c3364817cb7",
+        ".github/skills/db-seed/references/oracle.md": "89813ea5c10e9e32b04224a30dadcc695f4f3cabc8f26f1a342d402c8f32d797",
+        ".github/skills/db-seed/references/python-faker.md": "398d6ed4173142c7f99ef995ad8b910e3b72be8bd11d3d0cf16f1a8ae0d5f302"
+      }
+    },
+    {
+      "path": ".github/skills/csharp-docs",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/csharp-docs",
+      "files": {
+        ".github/skills/csharp-docs/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/csharp-docs/PROVENANCE.md": "0b9d1f648ef1fb70441937ef2a5f96b8eea050790aff2f37d80e9ad4015a2e6c",
+        ".github/skills/csharp-docs/SKILL.md": "ddcc59c5f0320af04a59ba090b8e6490ce537aad2d8b2667fdf386686d037826"
+      }
+    },
+    {
+      "path": ".github/skills/csharp-xunit",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/csharp-xunit",
+      "files": {
+        ".github/skills/csharp-xunit/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/csharp-xunit/PROVENANCE.md": "cac4fbac28c8e759d77a084d51020d386483fa1352ef238293bb9dc8ec69d056",
+        ".github/skills/csharp-xunit/SKILL.md": "7a2d020e24a5788c4999c05c86902599bb31a5df70b2595b37c00beb802cdb49"
+      }
+    },
+    {
+      "path": ".github/skills/csharp-async",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/csharp-async",
+      "files": {
+        ".github/skills/csharp-async/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/csharp-async/PROVENANCE.md": "988ebd5be5548f26e8eabb1f72448bf65d157aed815ad3aefb327eacd1e7420f",
+        ".github/skills/csharp-async/SKILL.md": "d52c0812a3e4325ab0d89aebd074efe5e6246e722522180f8613ef3c72a72acc"
+      }
+    },
+    {
+      "path": ".github/skills/dotnet-best-practices",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/dotnet-best-practices",
+      "files": {
+        ".github/skills/dotnet-best-practices/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/dotnet-best-practices/PROVENANCE.md": "2dd71e0b0b258cecdc8f69a15660b9f1c6f2281145d630e4d488d28b11486b74",
+        ".github/skills/dotnet-best-practices/SKILL.md": "3181f44dfc866313c96cd784a7f003b4b109836a6f02648f95b3323e73e85d62"
+      }
+    },
+    {
+      "path": ".github/skills/dotnet-upgrade",
+      "kind": "skill",
+      "origin": "stack:dotnet",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/dotnet-upgrade",
+      "files": {
+        ".github/skills/dotnet-upgrade/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/dotnet-upgrade/PROVENANCE.md": "fd9b4abd925c109a49bd0bf11b8e0da6734f22fee29d8a66881d08cf9a605971",
+        ".github/skills/dotnet-upgrade/SKILL.md": "9e3e789579cc333971b04deaa3627e4e6fadfa2ad237f60a63730c34e8554587"
+      }
+    },
+    {
+      "path": ".github/skills/afs-dotnet-modernization",
+      "kind": "skill",
+      "origin": "stack:aspnet-mvc5",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-dotnet-modernization/ATTRIBUTION.md": "c795a2d078d29489b47d50214207c0b6807d9818da9a4a97d66d806e43f9ace5",
+        ".github/skills/afs-dotnet-modernization/LICENSE": "646f8936b8ddcd14e13e578ff6857e368780b0d1a4f6066bee89211923a373e2",
+        ".github/skills/afs-dotnet-modernization/SKILL.md": "2d69b5bf411e5edbcfab082d33b981acf3b2c5e3035c674c500bfebe6129aa4d"
+      }
+    },
+    {
+      "path": ".github/skills/ef-core",
+      "kind": "skill",
+      "origin": "stack:efcore",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/ef-core",
+      "files": {
+        ".github/skills/ef-core/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/ef-core/PROVENANCE.md": "cbdc009f8403875304b8f16b48caa4adb228bd938232b633d7565be7fd6f7194",
+        ".github/skills/ef-core/SKILL.md": "bd7f6824d9b7bad10b18fec05edbbba1208bd1f2a42603d820187aff5ddc3ec8"
+      }
+    },
+    {
+      "path": ".github/skills/sql-code-review",
+      "kind": "skill",
+      "origin": "stack:efcore",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/sql-code-review",
+      "files": {
+        ".github/skills/sql-code-review/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/sql-code-review/PROVENANCE.md": "2327ed39163000171940377f1ff40df4d9ce0abf200293a46f53528fdec612f8",
+        ".github/skills/sql-code-review/SKILL.md": "3f359d49372c1635176461fd6d82b4cfc799c6e0e29539c8414e67633395a984"
+      }
+    },
+    {
+      "path": ".github/skills/sql-optimization",
+      "kind": "skill",
+      "origin": "stack:efcore",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/sql-optimization",
+      "files": {
+        ".github/skills/sql-optimization/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/sql-optimization/PROVENANCE.md": "9ba153c2dc8703ba42532a6149acdffde12abda43196d88b3b4b9af12e301d82",
+        ".github/skills/sql-optimization/SKILL.md": "d87639dea8e0208e2161b78b22f6427b0fdf59e95e693b40d48b1226a0c35ccf"
+      }
+    },
+    {
+      "path": ".github/skills/sql-server-table-reconciliation",
+      "kind": "skill",
+      "origin": "stack:efcore",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/sql-server-table-reconciliation",
+      "files": {
+        ".github/skills/sql-server-table-reconciliation/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/sql-server-table-reconciliation/PROVENANCE.md": "de05681e5090fd5ef6540ddab6b96f3a5dd62fcdb6510c0a4ee00932f0720dcb",
+        ".github/skills/sql-server-table-reconciliation/SKILL.md": "f09e45ab5e9df130b9109cc7f88510680153ee6c33c14d519cc33d6dcd1fdeda",
+        ".github/skills/sql-server-table-reconciliation/scripts/reconcile.py": "da1d00ed91210f6a34e8c0dbd10458570e85032b712ea844430ba1f3d6b4156e"
+      }
+    },
+    {
+      "path": ".github/skills/afs-mvc5-to-functions",
+      "kind": "skill",
+      "origin": "stack:mvc5-to-functions",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-mvc5-to-functions/SKILL.md": "d0071cce2fcf30667544cd1a60fd8c5e5d769b342d954726de1826f36ab134a3"
+      }
+    },
+    {
+      "path": ".github/hooks/rtk-rewrite.json",
+      "kind": "hook",
+      "files": {
+        ".github/hooks/rtk-rewrite.json": "b78094233bcd1a1c422a393cad98943474a7ee06fd69945905b7769fb3080c9a"
+      }
+    },
+    {
+      "path": ".github/hooks/afs-cost.json",
+      "kind": "hook",
+      "files": {
+        ".github/hooks/afs-cost.json": "3d62650421a11b0e1a6d38cccc7b52556aa87e20404557f95ac41564c6f32aef"
+      }
+    },
+    {
+      "path": ".github/hooks/afs-finish.json",
+      "kind": "hook",
+      "files": {
+        ".github/hooks/afs-finish.json": "3207deaa5bb03722f2844a2fba1a7c0b8975f1e7bdfbdb55ed3c3726fe6f30d3"
+      }
+    },
+    {
+      "path": ".migration/harness/tools",
+      "kind": "tools",
+      "files": {
+        ".migration/harness/tools/afs-acceptance": "e3f9fddb73e20f2e4a08d5626b61d9377e4c55d0c927972337d5498e5d299310",
+        ".migration/harness/tools/afs-cost-hook": "a4ecc3979140148476bd6849c74a86516e3f941362d4ecd697d670e59aa213f2",
+        ".migration/harness/tools/afs-costs": "2ad9042961269370605e645ea726ff684efa3cc73a4a5d4b3e17a85a734d30f0",
+        ".migration/harness/tools/afs-drill": "ed8ba2f25075cf2644facf21a73fdb14bd5c8cb2df8b0df4d2d65e5f6b12186b",
+        ".migration/harness/tools/afs-finish-check": "e3129627dd26ec66aace96b475d6083dc924459f6a64817d86a73270b6f9c7fb",
+        ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
+        ".migration/harness/tools/afs-gates": "4071f9130a558d405b4d67972fb88206e14e92a5c62249fd543aca4737cea86f",
+        ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
+        ".migration/harness/tools/afs-mutation": "06edd826f68d97ee48c750f0c2d884e5675fc00d4080d00eb8a2aba1a2f40e39",
+        ".migration/harness/tools/afs-orchestrate": "54dae956a8bec819d98ad90cd686e5dc1184262a39a26e21f6e2791657cb33bd",
+        ".migration/harness/tools/afs-preflight": "7f2ceeb1687d5a4575711f0a141389463a4eea16c3ee118a8667d802e018021c",
+        ".migration/harness/tools/afs-quirk-open": "cf40ce1bbed5d9e8f13aef05e24d65bb9364f3407582c7fa935937a39bf57d9d",
+        ".migration/harness/tools/afs-record": "c5ed1e49b54cc730855ab5ad36fcb4718b6fae6158c5caaf9543afedbd677568",
+        ".migration/harness/tools/afs-refactor-ticket": "3b852894f7deb780301714044d8cae0d77c83a0eecea22c83bb66074da9a4952",
+        ".migration/harness/tools/afs-run": "fdfc66e5c193949190d11d5a6065c0af73ee1e5b4babca47d41cd6fd048bbea9",
+        ".migration/harness/tools/afs-services": "8b86407ebf0edfdecaf062499435166fd97f5924cfe57d7ccdf0e26167908b2a",
+        ".migration/harness/tools/afs-session-setup": "b28766893ee4e394ab2171b700086e27c9171e5e7138a1a0586248099ffa7e3f",
+        ".migration/harness/tools/afs-source-copy": "957e9acb198e788f0bd29131011cfc33f0711c02856057ecc71603b2f7f99938",
+        ".migration/harness/tools/afs-spec": "31ece2fd70d0619d5660c2c4aa0a1258838c207fe5e9198b9c2d151064a2176d",
+        ".migration/harness/tools/afs-test-health": "cf57249cfe79ad5926c05352a4319dce2f8a32fc5d6f214258f9e07bdad2649e",
+        ".migration/harness/tools/afs-understand": "0853997b4438b1d11b90b4096905f5d178e3918c034721241ef9d24579368020",
+        ".migration/harness/tools/afs-worker": "c990dbe36e1f86fc798ead9f1e43d83065d47831fb8499de1edc546358f371d2",
+        ".migration/harness/tools/afs_serve.py": "17f8914e7163198fa2edc18eeb1431d688253acb2e561d6f9b2c8b33be0ebe55",
+        ".migration/harness/tools/afs_sockets.py": "d9f8a91654e9cb3634e07f435451466a6489322ece837a2113f574f6a5182044",
+        ".migration/harness/tools/afs_spec_django.py": "29972361059692ad2c51ac4fba8d60f1ada550883f435020dd24f604b837e85f",
+        ".migration/harness/tools/afs_spec_http.py": "ddbe4166f28a43f0871479f05a510a9222ecb21c329039572611c4b6dd556930",
+        ".migration/harness/tools/afs_spec_stub.py": "b9e788ef150c73c67df897f7145bbc63c2210fb4e9244db4b0a5574d7afced10",
+        ".migration/harness/tools/afs_trace.py": "68e27fa4ffc01cd1f423f0120935c342d91479db3ccfd7b6f0cc4da4276110bf",
+        ".migration/harness/tools/check_dispatch_paths.py": "6bcd83a896825f9f81c9418577050b03f0a083466b82e8b81c59f8848822b43f",
+        ".migration/harness/tools/check_domain_coverage.py": "728fc0b3cf3c74ee3a05a1deb6b8261416ddd4496ca4eecb8ca882ac66f11188",
+        ".migration/harness/tools/check_entry_points.py": "14ddc910ed791111362fafa1b0c01cc1f7e1486ce73fbfef6fe086c2f38813a6",
+        ".migration/harness/tools/check_graph.py": "7f50c51db2306797b2d11739938b37373fa8b41815175e8dabd14cd6bc048343",
+        ".migration/harness/tools/check_graph_fresh.py": "2e1e08815f7685c3b726046be2c050b84be025aff26f7ea64fcf20b01b7d33a5",
+        ".migration/harness/tools/check_inputs.py": "259980ead972d51fa2dbc8946e6079a5391e461f0060be4ee056747fecf77540",
+        ".migration/harness/tools/check_installed.py": "6f95e854ed5513ab5e7c0596898a9ae27f77a7413ba525faf8152e372bfe6c42",
+        ".migration/harness/tools/check_layers.py": "d32bebb2a541cc0e833ed98d214721cc40b6174b0eb6f11f3d1e88b36e9e615b",
+        ".migration/harness/tools/check_plan.py": "f6ab7b2ec290f601787ae898fe225688c72b1580660c384cf5a399c15720c2b7",
+        ".migration/harness/tools/check_pr_hygiene.py": "24fd58e08ecd341cf93ba61364b1c35636af21fd4c4b97098c69c8f2573c5040",
+        ".migration/harness/tools/check_recordings.py": "580fd546d2907e7186c3bd19eea35b21f9af3491c5b6c4a03d02c88fc113c53e",
+        ".migration/harness/tools/check_return_contract.py": "303dfe8c312b5488854d30b0df14d79f9e40d00b17c496e77fb983b411307a50",
+        ".migration/harness/tools/check_runtime.py": "d65135688efeb308f97dd4a14ee9fc681d477ea4b110d62e1e9020a2afe71513",
+        ".migration/harness/tools/check_signoff.py": "56300288e119c384a1b47a7bb021ed76f3c13039d1376c614d0f66235130f55a",
+        ".migration/harness/tools/check_slice_returns.py": "008236856d6aa2501fbc07f16bbab5e3b672338cb10f296076c18b8f455a360a",
+        ".migration/harness/tools/check_stack_base.py": "8b7430f4241b0409581d82cca1ccc3505d1e998bff0b8d09ffe3ccb6bf92b66d",
+        ".migration/harness/tools/check_ui.py": "371a52d1074550d4107d6ed793a01eaf2d58b4d895dccd02534b528de5fdf2aa",
+        ".migration/harness/tools/check_verified_merge.py": "59f416fe1c24f5c4546417f5cb9a37cf3b1267cc7e675ce3ff41f273e0b713b0",
+        ".migration/harness/tools/close_gap_issues.py": "87ab330838f4acc01175c5ea2caf8901b82007b097029a3d733a979269832e47",
+        ".migration/harness/tools/crap.py": "78f19ab57dcdeca3bb7f024ba731f00d8a31671ed670aff6ab292d0c3f3f2797",
+        ".migration/harness/tools/csharp_di.py": "633bca20a2672ade6d211427e9a258161ff2fb58d08e18d1bb62e6e4b4781bdb",
+        ".migration/harness/tools/data_reconcile.py": "71b7dda59b5a173834d81a5c0bfe525df6ec7d818217bf2b4921cf508f34c97d",
+        ".migration/harness/tools/data_snapshot.py": "604805726b8b8d88c7bab543490b921e4e56fe5d69b86ad71af88c96318bfda2",
+        ".migration/harness/tools/drills.json": "65443aa85a0ee87aa529e2fe83fe67b5256da87e985f055f00f1180e69271f0e",
+        ".migration/harness/tools/enrich_graph.py": "6b1621a5bef03a4246b70c4c5d8df4dadd85397e06004b7699e5f0b36d6a5977",
+        ".migration/harness/tools/extract_slice.py": "80199267a5a100fd40b2ffd383aa4977bb3a2c9ad75641ecfac66442013a3f98",
+        ".migration/harness/tools/fog_rewalk.py": "338a300383b107bd3942f94989a90d9b4bd9a137c639c9b7fb4ce1d92f6ba596",
+        ".migration/harness/tools/graph_gate.py": "ae9a1c37b933e15a8fe08de90a5f57a6bd6bcd44c8d8a87be81aa8b78b20f9a9",
+        ".migration/harness/tools/graph_rules.py": "8d3b55e5c155f0c9d88ff8488edf3a1277f70f44fcd0bebaa1f1f71d452922c3",
+        ".migration/harness/tools/harness_coverage.py": "85d89cdb78fda259af762bb8b59ad60aa3ec9f1a7ba5fffead8e7e27e67b2d8e",
+        ".migration/harness/tools/java/JdbcSnapshot.java": "7b234d7904fd49627577668d817dc1e03070874dca3d647acba10906ca8cd845",
+        ".migration/harness/tools/locks/graphify.lock": "b35f4b6582c646f729a61a872aed163322e44847c2320afec965416f1d4aa21a",
+        ".migration/harness/tools/preserve_graph.py": "04d033c67e7fcdf56122a8016aaad99a998769d38e26dc2d9252a40dc529581f",
+        ".migration/harness/tools/reconcile_epic.py": "85c9843bcb1704276ad4345220fffd883e76e5295ce1fa21780b99835a71648c",
+        ".migration/harness/tools/rules/aspnet-mvc5.yaml": "a11b06063215ad8cb3cc5974ef42059cf2d63627af21fe80255c9f1ddee91dc3",
+        ".migration/harness/tools/rules/azure-functions.yaml": "5011438f06f2d63e36f9085e0f4c834accf0077ede54c79546bc1ad2458cca1f",
+        ".migration/harness/tools/rules/efcore.yaml": "fb582ddb5077d1fc4ca5caa2b7455dbd968115eb7f07372fe9fa8f7e379be562",
+        ".migration/harness/tools/stack_gaps.py": "5e40e7493cda22ecf54bca108b9f7d66b385921eb655e524e762c15f5aa09807",
+        ".migration/harness/tools/stack_packs.py": "0b14fda48412ca0a49bfe8bf0964637ff57269edf85773a95c6d6ece0f525086",
+        ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
+        ".migration/harness/tools/ticket_guard.py": "fda92719d18c307a898c1fd69597740a8b3997b0f17dbd3971c716139b424851",
+        ".migration/harness/tools/understand.py": "c4f3b8f4f13b0ad744dcf530ed96f18105cf985a559de646348651e0a14c6510",
+        ".migration/harness/tools/validate.py": "9225b39923d86613d9dea5f0e1bed7db0adf920e132cbcb748dbcc73d9890ba7"
+      }
+    },
+    {
+      "path": ".migration/harness/session-setup.json",
+      "kind": "pins",
+      "files": {
+        ".migration/harness/session-setup.json": "63824bfd5eba12ef27088174f22d9c4c6280347f1e985e7a4e4f35b5923b5728"
+      }
+    },
+    {
+      "path": ".migration/harness/schemas",
+      "kind": "schemas",
+      "files": {
+        ".migration/harness/schemas/capabilities.schema.json": "efe9321f5cc5183b31ac9c153be3398f19f77d94cf9ea6cfb1e9d771047e5923",
+        ".migration/harness/schemas/ledger-entry.schema.json": "a7db1d30bc9cd2bfb805318a88b73cd43296ae1d0ae56604ba17bbdf99c474f6",
+        ".migration/harness/schemas/plan-tickets.schema.json": "3b7b8259a0c7900120767349d536ff70c5179a0a171fadb4bf7b85fde1155e67",
+        ".migration/harness/schemas/profile.schema.json": "3879e6e6fe24fba542df1bd91bd97661aab5bc0b92754873b6bbffcd2137b023",
+        ".migration/harness/schemas/return.schema.json": "ff1fe532e773865fdcae5ab0f321b26376802567270d4753f5e01e22e85b7d21",
+        ".migration/harness/schemas/slice.schema.json": "4697d465a8e85177184f1699af4d7a290e15922e9e92e799cc68ba96da2db706",
+        ".migration/harness/schemas/spec.schema.json": "b00de0f040146733f44dbefc24fff1d1bb7dd30eb6c235e75ffcbd8d35c6826e"
+      }
+    },
+    {
+      "path": ".migration/harness/legacy-returns.json",
+      "kind": "legacy",
+      "files": {
+        ".migration/harness/legacy-returns.json": "2e374b1a6089264a97ffae6770cbcb5150a680f80743d98aad49a7e162a40e99"
+      }
+    },
+    {
+      "path": ".migration/harness/patches",
+      "kind": "patches",
+      "files": {
+        ".migration/harness/patches/understand-anything/argument-hint.patch": "244d7cff77725a1cde603a684046d6d0e3728062cda8972c5d90d7b2d1aa8eaa"
+      }
+    }
+  ]
+}

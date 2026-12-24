@@ -1,0 +1,31 @@
+AFS-TOOL graph_gate.py exit=0
+# Graph gate: target
+
+- 37 nodes, 42 edges
+- Edges added by harness enrichers: 12
+
+## Required types (profile graph.require)
+
+- node `endpoint`: 2
+- node `table`: 1
+- edge `routes`: 2
+- edge `reads_from`: 3
+
+## Data paths (slice specs data_paths)
+
+- `bookcatalog-read` **endpoint=GET /api/books**: `GET /api/books` →routes `BooksFunctions.ListBooks` →calls `BookQueries.ListAsync` →reads_from `Book`
+- `bookcatalog-read` **endpoint=GET /api/books/{id}**: `GET /api/books/{id}` →routes `BooksFunctions.GetBook` →calls `BookQueries.FindAsync` →reads_from `Book`
+
+## Entry points owned by a slice (ADR-0026)
+
+- 2 owned, 0 not owned
+
+## Entry points reaching data (for review)
+
+- 2 of 2 pages/endpoints
+
+## Gate
+
+- PASS
+
+AFS-RESULT gate=graph side=target verdict=pass failures=0 entry_points=2 reaching_data=2 enriched_edges=12

@@ -1,0 +1,7 @@
+side: target
+scope: full
+target_commit: 30d4a980fd096fec000ad56b8c614dd2e84fc904
+tree.src: 75554947da430947f0ea76f7213379876a03d80f
+understand_anything: 4e6d3299017a7432da15957874992837a315c5b4
+depth: full
+run: https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51471381486

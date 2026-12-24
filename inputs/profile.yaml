@@ -1,0 +1,86 @@
+# M7 stand-in (martins-vds/ai-factory-swarm#329): BookCatalog endpoints, ASP.NET MVC 5 -> Azure Functions on .NET 11.
+harness_version: 0.2.0
+source:
+  repo: microsoft/dotnet-modernization-for-beginners
+  sha: b5a660551c75405a0a1e5ac7e7cdc06379b429c8
+  path: shared-legacy-app
+  # Windows-only: IIS Express, SQL Server LocalDB, .NET Framework 4.8
+  stacks: [net-framework-4.8, aspnet-mvc-5, ef-6, sql-server-localdb]
+target:
+  repo: martins-vds/ai-factory-dotnet-target
+  stacks:
+    backend: [dotnet-11, azure-functions-4, ef-core-11]
+    data: [sql-server-2022]
+  architecture:
+    style: clean-architecture
+    adrs: []
+characterization:
+  tier: B
+  reason: >-
+    The legacy app runs only on Windows (IIS Express, LocalDB, .NET Framework 4.8). Linux sessions build and test at
+    seams (tier B); recording on GitHub's windows-latest runner is planned (#329), which would make it tier A.
+graph:
+  tool: understand-anything
+  commit: 4e6d3299017a7432da15957874992837a315c5b4
+  patches: [understand-anything/argument-hint.patch]
+  enrich: {source: [aspnet-mvc5], target: [azure-functions, efcore, csharp-di]}   # the stack packs' graph blocks (ADR-0020)
+  require:
+    source: {nodes: [table, endpoint, page], edges: [reads_from, writes_to, routes]}
+    target: {nodes: [endpoint, table], edges: [routes, reads_from]}   # a read-only first slice; each slice's data_paths hold its own
+risk_map:
+  exclude: ["*/packages/*", "*/Scripts/*.min.js", "*/obj/*", "*/bin/*"]
+skills:
+  source:
+    read: [csharp-docs]
+  target:
+    tdd: [csharp-xunit]
+    async: [csharp-async]
+    patterns: [dotnet-best-practices]
+    upgrade: [dotnet-upgrade]
+    data_access: [ef-core]
+  specialists:
+    data: [sql-code-review, sql-optimization, sql-server-table-reconciliation]
+gates:
+  build: ["dotnet build --nologo"]
+  idiom: ["dotnet format --verify-no-changes"]
+  tests: ["dotnet test --nologo"]
+  crap: ["crap4csharp --changed --crap-threshold 30"]
+  spec: ["python .migration/harness/tools/afs-spec run"]   # the customer spec, through the HTTP adapter (ADR-0061, ADR-0105)
+  mutation_changed: ["python .migration/harness/tools/afs-mutation"]
+  mutation_full: ["python .migration/harness/tools/afs-mutation --all"]
+thresholds:
+  crap_max_per_method: 30
+  mutation_score_min: 0.8
+concurrency:
+  max_parallel_workers: 2
+  remote_workers: true
+context:
+  working_budget: 0.45
+  soft_limit: 0.6
+rtk:
+  edition: oss
+  version: 1.1.0
+data:
+  masking: false
+  snapshot_owner: martins-vds
+spec:
+  # ADR-0105: specs run against the function app as a running HTTP app, started from the azure-functions
+  # pack's serve block (func start); recorded legacy exchanges replay with when.replay.as
+  adapter: http
+  serve:   # merged over the azure-functions pack's serve block (ADR-0105 amendment)
+    # the per-case reset BCR-102 builds: recreate the test schema, then seed the named state (`default` is the
+    # fixed fixture); it reads ConnectionStrings__BookCatalog, the same setting the function app reads
+    reset: dotnet run --project tests/BookCatalog.SpecReset -- {state}
+services:
+  compose: compose.yaml
+  test: [db]
+  env:
+    # Exported by afs-services to every step that starts the services: the function app, the spec reset and the
+    # integration tests read the same setting. compose.yaml's test-only SA password; a database of its own, so the
+    # reset can refuse anything that isn't it (loopback host, a name ending in `Spec`).
+    ConnectionStrings__BookCatalog: "Server=127.0.0.1,1433;Database=BookCatalogSpec;User Id=sa;Password=Afs-Test-Only-1!;TrustServerCertificate=True;Encrypt=False"
+signoff:
+  approvers: [martins-vds]
+self_heal:
+  enabled: false
+  max_blocks: 2

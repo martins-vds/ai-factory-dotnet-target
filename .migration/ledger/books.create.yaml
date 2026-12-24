@@ -10,7 +10,9 @@ boundary: "POST /Books/Create requires the MVC anti-forgery token. Valid model s
 slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
 status: pending
-verification: pending
+verification: characterized
+characterization_tier: A
+evidence: [.migration/evidence/bookcatalog-write/characterization.md]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
@@ -28,6 +30,6 @@ rules:
   - id: persist-created-book
     rule: "Add the valid book to Books, save changes, and redirect to Index."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:45-48
-notes: "The former #15 read-slice deferral and its approval are retained as history; this write-slice inventory is pending. ISBN validation is unresolved in #75."
+notes: "The former #15 read-slice deferral and its approval are retained as history. Recorded cases and untested boundaries are listed in the evidence report; ISBN validation remains unresolved in #75."
 quirks:
   - martins-vds/ai-factory-dotnet-target#75

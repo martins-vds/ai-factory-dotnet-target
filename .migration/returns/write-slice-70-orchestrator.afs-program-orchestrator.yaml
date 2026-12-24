@@ -2,13 +2,16 @@ role: afs-program-orchestrator
 ticket: write-slice-70-orchestrator
 issue: martins-vds/ai-factory-dotnet-target#70
 pr: martins-vds/ai-factory-dotnet-target#71
-phase: 2
-decisions: []
+phase: 3
+decisions:
+  - "Analyst inventory and risk map are complete on PR #71; issue #70 still needs a Characterizer scope authorization and a write JSON-contract ruling after recordings."
 dispatched:
   - agent: afs-analyst
     ticket: martins-vds/ai-factory-dotnet-target#70
-    status: blocked
+    status: returned
 awaiting_human:
-  - "Restore test services and required configuration before rerunning the failed gates."
-next_step: "Restart setup and rerun the failed gates with services available."
+  - "Review and merge PR #71."
+  - "Authorize Characterizer output paths on #70 and route the Characterizer to cloud."
+  - "Rule on the write JSON contract after characterization."
+next_step: "After #71 merges and Characterizer scope is authorized, dispatch the Characterizer in cloud."
 handoff: .migration/handoffs/write-slice-70-orchestrator.md

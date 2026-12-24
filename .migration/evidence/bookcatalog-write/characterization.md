@@ -1,36 +1,54 @@
-# BookCatalog write characterization — Windows recording pending
+# BookCatalog write characterization — recorded observations
 
-Source pin: `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`
-
-## Prepared Windows requests
-
-- `.migration/characterization/requests/bookcatalog-write-1-seeded.yaml` contains 32 ordered exchanges. It starts with the seeded catalog, records anti-forgery failures, invalid Create/Edit forms, Edit boundaries, and Delete behavior, then deletes seeded IDs 1–7 and requests the resulting catalog.
-- `.migration/characterization/requests/bookcatalog-write-2-empty.yaml` contains 4 exchanges. It follows the first file in the same recorder run, starts after the seeded rows have been deleted, submits an encoded Create form with an arbitrary short ISBN and the 1800 year boundary, then requests the catalog again.
-- The AFS recorder processes request files in sorted order and keeps one running application and cookie-aware client across exchanges. `form_from` is used for normal form submissions so the recorder fetches the form, hidden anti-forgery inputs, and cookies; its HTTP client records redirects without following them.
-
-These are requests only. No HTTP response in this file is an observation until a new Windows run records it.
-
-## Existing test inventory
-
-The pinned `shared-legacy-app` has no test attributes or test project for its MVC application. The source repository's `tests/BookCatalog.Tests/BehaviorTests.cs` is for the modernized application, not the legacy MVC runtime. It covers:
-
-- invalid Create title/author and years 1799/2101, and a 201-character title (`BehaviorTests.cs:43-68`);
-- anti-forgery failure on Create, Edit, and Delete (`BehaviorTests.cs:70-80`);
-- Create/Edit/Delete persistence, creation-date preservation, and active/inactive visibility (`BehaviorTests.cs:82-121`);
-- missing Details/Edit/Delete GETs (`BehaviorTests.cs:123-132`);
-- preservation of identity, nullable fields, and creation time when editing an imported record (`BehaviorTests.cs:134-167`).
-
-Those assertions are useful test-inventory context, not legacy-runtime observations.
+Source pin: `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`. [Windows recording run 51680854183](https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51680854183) recorded the two write files merged in PR #84. The recorder ran the request files in order in one running app; the second starts after the deletions in the first. The JSON files are the observations, not the source-based predictions below. The requests specify `form_from` for token-bearing posts; redirects were not followed.
 
 ## Predicted versus observed
 
-No new Windows recording exists yet, so there are no observed outcomes and no predicted/observed comparisons. Source-based predictions from the pinned controller and model were used only to prepare the requests; they are not recording oracles.
+Predictions here are limited to the action/model behavior inventoried in the write ledger; an HTTP status or message not predicted there is an observation, not a confirmed prediction. Each exchange below is in `.migration/characterization/bookcatalog-write-1-seeded.json` unless marked **empty**, meaning `.migration/characterization/bookcatalog-write-2-empty.json`.
 
-The read workflow's existing AFS recording run is #30, and the repository's Actions history has no newer AFS record run for this write slice. The configured workflow is `.github/workflows/afs-record.yml`, with `workflow_dispatch` on `windows-latest`. This session cannot dispatch it through the available Actions tools. Do not write spec cases, mark ledger entries characterized, or report response statuses/messages until the dispatcher runs the workflow and the recordings PR is merged into this branch.
+| Exchanges | Prediction | Recorded outcome and comparison |
+|---|---|---|
+| `create-without-antiforgery`, `edit-without-antiforgery`, `delete-without-antiforgery` | Token required; reject the POST. | Each returned 500, reporting the required anti-forgery cookie absent. Rejection matches; the status and exception page were not predicted. See the anti-forgery quirk draft. |
+| `create-form-seeded`, **empty** `create-form-empty` | Render Create form without loading catalog data. | Both 200 with Create form and hidden token. Rendering matches; absence of a database read is not established by HTTP. |
+| `create-missing-title`, `create-missing-author` | Invalid model redisplays Create. | 200 with respective “The Title field is required.” / “The Author field is required.” messages. Matches. |
+| `create-year-below-range`, `create-year-above-range` | 1799 and 2101 invalid; redisplay Create. | Both 200 with “The field Published Year must be between 1800 and 2100.” Matches. |
+| `create-isbn-over-limit` | 14 characters invalid; redisplay Create. | 200 with “The field ISBN must be a string with a maximum length of 13.” Matches. |
+| `edit-form-seeded` | Render the requested existing book. | 200 with Edit form for ID 1, populated fields and hidden token and ID. Matches. |
+| `edit-lower-year-and-short-isbn` | Valid edit saves editable fields, not posted CreatedDate, and redirects. | 302 `Location: /`; the subsequent details exchange below establishes the observed state. Matches. |
+| `edited-seeded-book` | Details reflect the edit and preserve the original date. | 200 displays `Edited + & = % café`, `Writer & Co`, `X-1`, 1800, ACTIVE and March 15, 2001, not the posted 1900-01-01. Matches. The special characters survived the form submission and HTML rendering. |
+| `edit-missing-title`, `edit-missing-author` | Invalid model redisplays Edit. | 200 with the respective required-field messages above. Matches. |
+| `edit-year-below-range`, `edit-year-above-range` | 1799 and 2101 invalid; redisplay Edit. | Both 200 with the range message above. Matches. |
+| `edit-isbn-over-limit` | 14 characters invalid; redisplay Edit. | 200 with the maximum-length message above. Matches. |
+| `edit-upper-year-and-maximum-isbn` | 2100 and 13-character ISBN are valid; save and redirect. | 302 `Location: /`. The response confirms the redirect, not a subsequent read of those values. Matches the predicted response. |
+| `edit-missing-book`, `edit-form-missing-book` | Valid edit POST and form GET for an absent book return 404. | Each 404. Matches. |
+| `delete-form-seeded` | Render confirmation for the existing book. | 200 with Delete form, hidden token and ID. Matches. |
+| `delete-seeded-book` | Delete existing book and redirect. | 302 `Location: /`; the following details exchange establishes absence. Matches. |
+| `deleted-seeded-book` | A details lookup for the deleted ID returns 404. | 404. Matches. |
+| `delete-missing-book` | Missing ID is a no-op followed by redirect (#20). | 302 `Location: /`. Redirect matches; no-op is not independently established by this response. |
+| `delete-form-missing-book` | Missing book confirmation GET returns 404. | 404. Matches. |
+| `delete-seed-2`, `delete-seed-3`, `delete-seed-4`, `delete-seed-5`, `delete-seed-6`, `delete-seed-7` | Each existing ID is deleted and redirects. | Each 302 `Location: /`; the following list is empty. Response matches. |
+| `catalog-empty-after-seeded-deletes`, **empty** `empty-catalog-at-start` | Catalog has no active books after the deletions and remains so at the next file. | Both 200 with “No books found.” Matches the active-list prediction; it does not by itself prove the database has no inactive rows. |
+| **empty** `create-encoded-short-isbn` | Valid 1800 and short ISBN create a book and redirect (#75). | 302 `Location: /`; the next exchange establishes the visible state. Matches. |
+| **empty** `created-book-in-catalog` | Active list contains the created values. | 200 displays `AFS + & = % Café`, `Writer & Co`, `X`, 1800 and ACTIVE. Matches, including special characters. |
 
-## Decisions and open questions
+These are 36 exchanges. “Matches” compares only the specific prediction stated in the table; it does not assert that every source rule or database side effect was observed. No recorded comparison establishes a contradiction to those predictions. The new response to the old `bookcatalog-read.json#active-books-in-title-order` was not retained: the Windows job warned of drift (`drift=1`). Its cause and changed fields are unknown; see the read-drift quirk draft. The read spec and recording remain unchanged.
 
-- Existing quirk #75 remains open; the short arbitrary ISBN submissions are intended to record behavior, not to settle the decision.
-- Existing quirk #20 remains open; the missing-ID Delete POST is included for a recorded oracle.
-- Ruling #18 rejects migrating the schema-drop behavior for the read slice. These CRUD exchanges can show state changes across requests but do not change the model or trigger application restart, so they cannot establish what happens after a model change.
-- The target write JSON request/response contract and status codes remain for an operator ruling. No write spec was created without recorded outputs or that ruling.
+## Scope and gaps
+
+- The existing test inventory remains as in the previous handoff: the pinned legacy MVC application has no legacy test project; the modernized application's `tests/BookCatalog.Tests/BehaviorTests.cs` is context, not a legacy oracle.
+- Tokens in forms and the missing-cookie failure were recorded. Expired, mismatched and missing form-token cases were not separately recorded. The request documents form values, not the actual encoded bytes on the wire.
+- Successful lower year 1800 and upper year 2100 were recorded, as were 1799 and 2101; 13- and 14-character ISBN and short non-ISBN strings were exercised. No POST was recorded at title/author maximum and one beyond, with null/missing optional values, invalid numeric input, or inactive state. No read after the upper-bound edit confirms persisted values. Create's server-generated date was not observed directly. Request more Windows exchanges before claiming complete boundary or state coverage.
+- #20 (missing Delete POST) and #75 (short ISBN) remain open; the recordings add runtime evidence but do not decide them. #18 concerns model changes and restart; these exchanges establish neither schema recreation nor its absence.
+- Coverage was not collected by the Windows recorder; do not infer coverage or refresh the risk map from these recordings.
+
+## Operator decisions required
+
+The read JSON ruling #23 covers list and details only. Before authoring write-target expectations, please rule on:
+
+1. What are the Create, Edit and Delete routes, methods, JSON input fields (including ID placement, nullable fields, `isActive` defaults and whether client-supplied `createdDate` is ignored), and handling of unknown fields?
+2. For each success, which status, headers (including `Location` if any), and body/schema are returned? What value identifies a newly created book?
+3. For each validation failure, missing/invalid ID, malformed JSON and absent/null/over-limit value, which status and body/error shape are required? The legacy evidence above supplies form HTML, 302, 404 and 500, not JSON.
+4. Are anti-forgery tokens retained for JSON requests, replaced by another protection, or omitted? Decide the 500 exception-page quirk separately.
+5. How should the unresolved missing-delete (#20) and ISBN (#75) quirks translate to this contract? Should Create/Edit/Delete GET form capabilities be replaced by JSON endpoints or handled as a separate UI?
+
+No write JSON spec case is asserted here. A ruling and an approved write spec ticket are needed before cases can honestly describe the target contract.

@@ -10,7 +10,9 @@ boundary: "GET /Books/Edit/{id} looks up the book; an absent id returns 404 and 
 slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
 status: pending
-verification: pending
+verification: characterized
+characterization_tier: A
+evidence: [.migration/evidence/bookcatalog-write/characterization.md]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
@@ -22,4 +24,4 @@ rules:
   - id: missing-book-404
     rule: "Return 404 when the requested book is absent."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:56-60
-notes: "The #15 approval is retained as historical read-slice scope; this write-slice inventory is pending under #70."
+notes: "The #15 approval is retained as historical read-slice scope. Present and missing IDs were recorded; see the evidence report."

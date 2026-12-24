@@ -11,9 +11,11 @@ slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
 quirks: ["martins-vds/ai-factory-dotnet-target#20"]
 status: pending
-verification: pending
+verification: characterized
+characterization_tier: A
+evidence: [.migration/evidence/bookcatalog-write/characterization.md]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved UI and delete as out of scope for the initial read slice."
-notes: "The #15 approval is retained as historical read-slice scope; screen inventory is pending under #70. Missing-id POST behavior remains unresolved in #20."
+notes: "The #15 approval is retained as historical read-slice scope. The recorded form is documented in the evidence report. Missing-id POST behavior remains unresolved in #20."

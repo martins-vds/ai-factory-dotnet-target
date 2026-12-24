@@ -1,0 +1,13 @@
+role: afs-program-orchestrator
+ticket: write-continuation-86-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#86
+pr: martins-vds/ai-factory-dotnet-target#87
+phase: 3
+decisions:
+  - "Write contract #89 fixed; missing delete #20 fixed; ISBN #75 preserved."
+dispatched: []
+awaiting_human:
+  - "Review PR #83, then retargeted PR #87."
+  - "Rule on read recording drift #90 and anti-forgery error #91."
+next_step: "Merge reviewed #83 through afs-merge, then review and merge retargeted #87."
+handoff: .migration/handoffs/write-continuation-86-orchestrator.md

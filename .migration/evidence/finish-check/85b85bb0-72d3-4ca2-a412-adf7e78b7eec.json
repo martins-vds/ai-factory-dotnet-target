@@ -1,0 +1,52 @@
+[
+  {
+    "at": "2026-12-24T23:19:14Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4432,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/ledger/",
+      ".migration/quirks/",
+      ".migration/characterization/",
+      ".migration/spec/bookcatalog-write/",
+      ".migration/evidence/bookcatalog-write/"
+    ],
+    "enabled": false,
+    "ticket": "86",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/bookcatalog-write/characterization.md",
+      ".migration/evidence/runs/86.md",
+      ".migration/handoffs/86.md",
+      ".migration/ledger/books.create.get.yaml",
+      ".migration/ledger/books.create.screen.yaml",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.delete.get.yaml",
+      ".migration/ledger/books.delete.screen.yaml",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.edit.get.yaml",
+      ".migration/ledger/books.edit.screen.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/quirks/read-recording-drift.md",
+      ".migration/quirks/write-antiforgery-error.md",
+      ".migration/returns/86.afs-characterizer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
+  }
+]

@@ -1,0 +1,18 @@
+role: afs-characterizer
+ticket: "70"
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: martins-vds/ai-factory-dotnet-target#80
+handoff: .migration/handoffs/70.md
+tier_used: {A: 0, B: 0, C: 0}
+suite:
+  path: null
+  cases: 0
+  passing: "n/a: Windows recording not yet run"
+  run_log: null
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: []
+quirk_tickets:
+  - martins-vds/ai-factory-dotnet-target#18
+  - martins-vds/ai-factory-dotnet-target#20
+  - martins-vds/ai-factory-dotnet-target#75
+review_only_requests: []

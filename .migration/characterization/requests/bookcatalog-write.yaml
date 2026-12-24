@@ -1,0 +1,165 @@
+# One ordered run: start from the freshly seeded catalog, remove its seed rows to reach empty,
+# then create rows at the year and ISBN boundaries. All POSTs except the anti-forgery probes
+# obtain hidden fields and cookies from the corresponding legacy form.
+exchanges:
+  seeded-state:
+    request: {method: GET, path: /Books}
+  create-no-antiforgery:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "No token create", Author: Characterizer, ISBN: "12345", PublishedYear: "2000"}
+  create-required-empty:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "", Author: "", ISBN: "", PublishedYear: ""}
+    form_from: /Books/Create
+  create-isbn-over-limit:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "ISBN boundary", Author: Characterizer, ISBN: "12345678901234", PublishedYear: "2000"}
+    form_from: /Books/Create
+  create-year-below-range:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "Year below range", Author: Characterizer, ISBN: "", PublishedYear: "1799"}
+    form_from: /Books/Create
+  create-year-above-range:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "Year above range", Author: Characterizer, ISBN: "", PublishedYear: "2101"}
+    form_from: /Books/Create
+  edit-get-seeded-book:
+    request: {method: GET, path: /Books/Edit/1}
+  edit-no-antiforgery:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: "No token edit", Author: Characterizer, ISBN: "12345", PublishedYear: "2000"}
+  edit-valid-upper-bound:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: "Edited boundary book", Author: Characterizer, ISBN: "1234567890123", PublishedYear: "2100", IsActive: "true"}
+    form_from: /Books/Edit/1
+  edit-after-valid:
+    request: {method: GET, path: /Books/Edit/1}
+  edit-required-empty:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: "", Author: "", ISBN: "", PublishedYear: ""}
+    form_from: /Books/Edit/1
+  edit-isbn-over-limit:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: "ISBN boundary", Author: Characterizer, ISBN: "12345678901234", PublishedYear: "2000"}
+    form_from: /Books/Edit/1
+  edit-year-below-range:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: "Year below range", Author: Characterizer, ISBN: "", PublishedYear: "1799"}
+    form_from: /Books/Edit/1
+  edit-year-above-range:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "1", Title: "Year above range", Author: Characterizer, ISBN: "", PublishedYear: "2101"}
+    form_from: /Books/Edit/1
+  edit-valid-missing-id:
+    request:
+      method: POST
+      path: /Books/Edit
+      form: {Id: "2147483647", Title: "Missing book", Author: Characterizer, ISBN: "", PublishedYear: "2000"}
+    form_from: /Books/Edit/1
+  delete-get-seeded-book:
+    request: {method: GET, path: /Books/Delete/1}
+  delete-no-antiforgery:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "1"}
+  delete-valid-missing-id:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "2147483647"}
+    form_from: /Books/Delete/1
+  state-after-missing-delete:
+    request: {method: GET, path: /Books}
+  delete-get-missing-id:
+    request: {method: GET, path: /Books/Delete/2147483647}
+  delete-seed-1:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "1"}
+    form_from: /Books/Delete/1
+  delete-seed-2:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "2"}
+    form_from: /Books/Delete/2
+  delete-seed-3:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "3"}
+    form_from: /Books/Delete/3
+  delete-seed-4:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "4"}
+    form_from: /Books/Delete/4
+  delete-seed-5:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "5"}
+    form_from: /Books/Delete/5
+  delete-seed-6:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "6"}
+    form_from: /Books/Delete/6
+  delete-seed-7:
+    request:
+      method: POST
+      path: /Books/Delete
+      form: {Id: "7"}
+    form_from: /Books/Delete/7
+  empty-state:
+    request: {method: GET, path: /Books}
+  create-valid-lower-bound-short-isbn:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "Boundary Book 1800", Author: Characterizer, ISBN: not-an-isbn, PublishedYear: "1800", IsActive: "true"}
+    form_from: /Books/Create
+  state-after-create-lower-bound:
+    request: {method: GET, path: /Books}
+  create-valid-upper-bound-isbn-13:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "Boundary Book 2100", Author: Characterizer, ISBN: "1234567890123", PublishedYear: "2100", IsActive: "true"}
+    form_from: /Books/Create
+  state-after-create-upper-bound:
+    request: {method: GET, path: /Books}
+  create-valid-empty-year:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "Unpublished Year Book", Author: Characterizer, ISBN: "12345", PublishedYear: "", IsActive: "true"}
+    form_from: /Books/Create
+  state-after-create-empty-year:
+    request: {method: GET, path: /Books}

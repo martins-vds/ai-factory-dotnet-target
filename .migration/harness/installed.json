@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "d04d5c7987f0260c0b5ae370f5400b24831dcb36",
-  "installed_at": "2026-12-24T22:31:48Z",
+  "harness_commit": "4b3c4c9956f651737a59d47fe1f8e05666359c5a",
+  "installed_at": "2026-12-24T23:03:32Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -988,13 +988,13 @@
         ".migration/harness/tools/afs-gates": "9cbbe985ea4dfaeeeabea6c261f58cc2c178d5dc9daa763ae337d5f94cbfc9fb",
         ".migration/harness/tools/afs-gh": "7df2883f68fb9d28835fcf3d35499e4115f7df3748d6197a263dc1233485ce55",
         ".migration/harness/tools/afs-graph-query": "a736754967062081c3878f54e72cc4dd43e9a9d0d931bfe1570d63240db56305",
-        ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
+        ".migration/harness/tools/afs-merge": "4b064905a272806794dd6a5cb7c25eb46e0e0812b3b14ad49493c45e52fb8351",
         ".migration/harness/tools/afs-mutation": "2d91e73e187beb92f3b0da5fa5a00bc1234aad9826f4073726a76cb1bc70e141",
         ".migration/harness/tools/afs-orchestrate": "4361a741a7636db41b303d5019a9c732e164a3ea5cdb42bc7e71eb7e2f284608",
         ".migration/harness/tools/afs-preflight": "26dfbb45036810d5e2f0c8ebe038c3b93717dec6ac63d7a0c41003de947ef95b",
         ".migration/harness/tools/afs-quirk-open": "6b2912b7cd707bc8951713af4868eed1a158c49224ce1d9b84b65154056153fb",
         ".migration/harness/tools/afs-read": "da6d9d2ebe35e7cfe2ad56a297ba543564359174f6870ddd1d71d8f1f7f8f051",
-        ".migration/harness/tools/afs-record": "26280af0eec00e177f951ce7e9ee9923f10d64e95bfbe549e19116972082d6b8",
+        ".migration/harness/tools/afs-record": "ff41ec11bc8170b0ac8c2d6e5a04f76688e8acc1d6afd75e1e035295214f3484",
         ".migration/harness/tools/afs-refactor-ticket": "4cbddaf1d429e11a261cbe95dc24d47b1a81aa9e1f3eb23117a7d219e0b85c44",
         ".migration/harness/tools/afs-run": "ed68996be9b2c9525ea2679ab42ea202f8b50e8ea499a91ccbfc21356686af8b",
         ".migration/harness/tools/afs-services": "4c1bc278620554a6642168caa2ed969bde268fb01425991b8069045e9431fba0",

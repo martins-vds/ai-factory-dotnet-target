@@ -77,6 +77,108 @@ public class BooksHttpTests
         }
     }
 
+    [Fact]
+    public async Task GetBook_MissingId_Returns404WithEmptyBody()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+
+        var port = GetAvailablePort();
+        using var hostPackage = new HostPackage();
+        using var host = Process.Start(
+            CreateHostStartInfo(port, database.ConnectionString, hostPackage.Path))
+            ?? throw new InvalidOperationException("Could not start Functions host.");
+        host.BeginOutputReadLine();
+        host.BeginErrorReadLine();
+        try
+        {
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
+            using var ready = await WaitForHostAsync(host, client, port);
+            using var response = await client.GetAsync($"http://127.0.0.1:{port}/api/books/2147483647");
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.Equal(string.Empty, await response.Content.ReadAsStringAsync());
+        }
+        finally
+        {
+            await StopHostAsync(host);
+        }
+    }
+
+    [Fact]
+    public async Task GetBook_NonIntegerId_DoesNotMatchRoute()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+
+        var port = GetAvailablePort();
+        using var hostPackage = new HostPackage();
+        using var host = Process.Start(
+            CreateHostStartInfo(port, database.ConnectionString, hostPackage.Path))
+            ?? throw new InvalidOperationException("Could not start Functions host.");
+        host.BeginOutputReadLine();
+        host.BeginErrorReadLine();
+        try
+        {
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
+            using var ready = await WaitForHostAsync(host, client, port);
+            using var response = await client.GetAsync($"http://127.0.0.1:{port}/api/books/abc");
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
+        finally
+        {
+            await StopHostAsync(host);
+        }
+    }
+
+    [Fact]
+    public async Task GetBook_UnhandledDatabaseFailure_Returns500WithoutExceptionDetails()
+    {
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__BookCatalog")
+            ?? throw new InvalidOperationException("ConnectionStrings__BookCatalog is required.");
+        var port = GetAvailablePort();
+        var unavailableDatabase = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(connectionString)
+        {
+            DataSource = $"127.0.0.1,{port}",
+            ConnectTimeout = 1
+        };
+
+        var hostPort = GetAvailablePort();
+        using var hostPackage = new HostPackage();
+        using var host = Process.Start(
+            CreateHostStartInfo(hostPort, unavailableDatabase.ConnectionString, hostPackage.Path))
+            ?? throw new InvalidOperationException("Could not start Functions host.");
+        host.BeginOutputReadLine();
+        host.BeginErrorReadLine();
+        try
+        {
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+            using var ready = await WaitForHostAsync(host, client, hostPort);
+            using var response = await client.GetAsync($"http://127.0.0.1:{hostPort}/api/books/2147483647");
+            var body = await response.Content.ReadAsStringAsync();
+
+            Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
+            Assert.DoesNotContain("SqlException", body, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("Exception", body, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain($"127.0.0.1,{port}", body, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain(" at ", body, StringComparison.Ordinal);
+        }
+        finally
+        {
+            await StopHostAsync(host);
+        }
+    }
+
+    private static int GetAvailablePort()
+    {
+        var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+        return port;
+    }
+
     private static ProcessStartInfo CreateHostStartInfo(int port, string connectionString, string workingDirectory)
     {
         var start = new ProcessStartInfo("func")

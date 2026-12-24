@@ -1,0 +1,45 @@
+[
+  {
+    "at": "2026-12-24T01:36:23Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5313,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "tests/BookCatalog.Functions.Tests/",
+      "src/BookCatalog.Functions/",
+      ".migration/ledger/books.details.yaml",
+      ".migration/ledger/catalog.routing.yaml",
+      ".migration/ledger/application.errors.yaml</issue_description>"
+    ],
+    "enabled": false,
+    "ticket": "BCR-103",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/runs/BCR-103.md",
+      ".migration/ledger/application.errors.yaml",
+      ".migration/ledger/books.details.yaml",
+      ".migration/ledger/catalog.routing.yaml",
+      ".migration/returns/BCR-103.afs-migrator.yaml",
+      "tests/BookCatalog.Functions.Tests/BooksHttpTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] You changed `tests/BookCatalog.Functions.Tests/BooksHttpTests.cs` after your last run of `build`, `idiom`, `crap`, so those results don't describe the code CI will check. Re-run each through afs-run, with the gate's name as a word of the run's name (`--name build`, `--name final-build`), and copy the new results into your return."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  }
+]

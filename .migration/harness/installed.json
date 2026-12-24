@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "369a07150253db42bc1b699f4ef416a1dc1fd758",
-  "installed_at": "2026-12-24T02:27:39Z",
+  "harness_commit": "f42ad5c05cbaac84167017787844ad47bf408f38",
+  "installed_at": "2026-12-24T03:23:33Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -991,7 +991,7 @@
         ".migration/harness/tools/afs-test-health": "5e5972ab6174d3b4a07f2328e54e4ba9133d98c8a2fbb70efd804f09abdcaf34",
         ".migration/harness/tools/afs-understand": "9b8428bffd6c99a719aeb5387404e4945ac30992bf5d61a9eb639d4f43c767ef",
         ".migration/harness/tools/afs-worker": "d99cb5040b1eaa03033ac0a6b5489497d076f97a8a324b1ce7b337136f940f7c",
-        ".migration/harness/tools/afs_python.py": "365e011e3d99ff51ec313d687b5e023921ae7e9abff66838cd5d3731914cdd4c",
+        ".migration/harness/tools/afs_python.py": "1d2a638694747038d6bfb0f95ee2d638b1ac474b8dd8460d27fc32de2d870956",
         ".migration/harness/tools/afs_serve.py": "17f8914e7163198fa2edc18eeb1431d688253acb2e561d6f9b2c8b33be0ebe55",
         ".migration/harness/tools/afs_sockets.py": "d9f8a91654e9cb3634e07f435451466a6489322ece837a2113f574f6a5182044",
         ".migration/harness/tools/afs_spec_django.py": "29972361059692ad2c51ac4fba8d60f1ada550883f435020dd24f604b837e85f",

@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "63f710fdcae03592c00a55ed2a3f55d6db237d68",
-  "installed_at": "2026-12-24T20:00:44Z",
+  "harness_commit": "66edf42cf00cefe39cf9ad9dd1fcc75c34beb145",
+  "installed_at": "2026-12-24T20:30:37Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -42,7 +42,7 @@
       "path": ".github/agents/afs-program-orchestrator.agent.md",
       "kind": "agent",
       "files": {
-        ".github/agents/afs-program-orchestrator.agent.md": "53d49155960e8f647920e3810d74b60116f9a867263a91690947c50e7748135d"
+        ".github/agents/afs-program-orchestrator.agent.md": "7cb0d8586f4aef1aff87f9455fe9d4eaaf510bb87cd0246fb337817b7c21831f"
       }
     },
     {
@@ -58,7 +58,7 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-migration-contract/SKILL.md": "02a4056a75ae46a10b71a0ed5c882a5ffc0bdca789bb99a700b3838740ab5bb3",
+        ".github/skills/afs-migration-contract/SKILL.md": "55197a532282520bf58f92d041032af4c8f31b6ad5e11fe0276377beb7ad8672",
         ".github/skills/afs-migration-contract/references/capability-coverage.md": "a0b43baddc3a0e2be7396e68361704d9db49761698c10c3753545038c8782ffd",
         ".github/skills/afs-migration-contract/references/characterization.md": "238698007d354348905231cbfbb0d2b8ea08a1cea273a2451520e5861cf6d41d",
         ".github/skills/afs-migration-contract/references/final-verification.md": "847e361034d3f5a7f0ddcf26a0602183588b752cb91206c298c55c4c3cfcb12b",
@@ -985,7 +985,7 @@
         ".migration/harness/tools/afs-finish-check": "96b6f4926012e1436b81c6d5d4227f77d6c8373746c2e8e3c84499025c8bf0c7",
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
         ".migration/harness/tools/afs-gates": "ec4fa910b497f8d8190e75efb199ee59ffddfcabddc902a6ad8a06a4a82fa5fc",
-        ".migration/harness/tools/afs-gh": "771a9b255c08192ae59660a1ad23f866cbbba9b1734544d6788ace2d0a2bdac5",
+        ".migration/harness/tools/afs-gh": "7df2883f68fb9d28835fcf3d35499e4115f7df3748d6197a263dc1233485ce55",
         ".migration/harness/tools/afs-graph-query": "a736754967062081c3878f54e72cc4dd43e9a9d0d931bfe1570d63240db56305",
         ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
         ".migration/harness/tools/afs-mutation": "2d91e73e187beb92f3b0da5fa5a00bc1234aad9826f4073726a76cb1bc70e141",

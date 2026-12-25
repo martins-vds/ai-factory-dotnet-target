@@ -12,7 +12,4 @@ slices:
 design_tickets: []
 data_slices: []
 unmapped_capabilities: []
-open_questions:
-  - "Resolve write anti-forgery quirk/ruling #91 for legacy 500 behavior outside the ruled JSON contract."
-  - "Resolve model-change drop/recreate quirk/ruling #18 before implementation claims startup or data lifecycle equivalence."
-  - "Create the deferred 30-day acceptance human-check issue with exact comparison points and martins-vds approval."
+open_questions: []

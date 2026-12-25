@@ -20,7 +20,7 @@ tickets:
   - id: BWC-102
     title: Add the shared EF Core write foundation
     role: afs-migrator
-    specialty: data
+    specialty: null
     files:
       - src/BookCatalog.Functions/Book.cs
       - src/BookCatalog.Functions/BookCatalogDbContext.cs

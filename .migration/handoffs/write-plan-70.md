@@ -65,11 +65,12 @@ Keep PR #128, rerun `check_dispatch_paths.py --tickets BWC-103,BWC-104`, run pre
 - `check_dispatch_paths.py --tickets BWC-103,BWC-104` passed: work=2 conflicts=0.
 - `afs-preflight` passed: all 14 checked sections, failed=0.
 - `afs-finish-check` was rerun after the push and found no scope or validation issue for the committed work; it stopped only because pre-existing untracked `.migration/evidence/runs/write-merge-handoff-70.md` remains dirty. The file was explicitly preserved and not committed.
+- After checking the closed rulings, corrected the plan and return to reflect that #91 is ruled Fix and #18 is ruled not migrated; neither is an open decision. BWC-102 is not tagged `specialty: data` because no legacy data migration is planned.
 ### Remaining
 - [ ] Human approval of `.migration/plan/bookcatalog-write.md` and the ticket breakdown.
 - [ ] Publish and dispatch only after approval.
 ### Decisions made
-- No architecture, mappings or ledger status decisions were invented. Existing rulings and open quirk references are preserved.
+- No architecture, mappings or ledger status decisions were invented. Closed rulings #91 and #18 are stated accurately; the deferred human check remains an acceptance follow-up.
 ### Blockers / questions
 - Pre-existing unrelated dirty journal blocks a clean finish-check result. It must remain untouched per operator instructions.
 - Human approval remains the only gate to publish and dispatch.

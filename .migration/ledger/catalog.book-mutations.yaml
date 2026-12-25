@@ -8,9 +8,11 @@ source:
   risk: { crap: 12, complexity: 3, coverage: 0 }
 boundary: "The EF6 Books DbSet persists new books, updates an existing book's editable columns, or removes a matching book; SaveChanges is called for successful create/update and present-book delete."
 slice: bookcatalog-write
-tickets: ["martins-vds/ai-factory-dotnet-target#70"]
+tickets: ["martins-vds/ai-factory-dotnet-target#70", "martins-vds/ai-factory-dotnet-target#130", "martins-vds/ai-factory-dotnet-target#131"]
 status: pending
-verification: pending
+verification: characterized
+characterization_tier: A
+evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/characterization/bookcatalog-write-2-empty.json]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
@@ -29,4 +31,4 @@ rules:
   - id: delete-existing-row
     rule: "Remove and save a row only when the delete POST finds the requested Id."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-105
-notes: "The connection is the existing catalog.localdb integration; startup model-change drop/recreate and empty-database seed behavior remain tracked by #18/#52 and are not characterized here. Missing-id deletion is unresolved in #20; ISBN constraints are unresolved in #75."
+notes: "The recordings observe create, edit and delete through subsequent HTTP reads, not direct EF or database inspection. The connection is the existing catalog.localdb integration; startup model-change drop/recreate and empty-database seed behavior remain tracked by #18/#52 and are not characterized here. #20 rules a missing delete returns an empty 404 in the target; #75 preserves optional ISBN with at most 13 characters and no format check. Implementation remains pending in #131."

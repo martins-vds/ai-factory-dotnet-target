@@ -8,7 +8,7 @@ Predictions here are limited to the action/model behavior inventoried in the wri
 
 | Exchanges | Prediction | Recorded outcome and comparison |
 |---|---|---|
-| `create-without-antiforgery`, `edit-without-antiforgery`, `delete-without-antiforgery` | Token required; reject the POST. | Each returned 500, reporting the required anti-forgery cookie absent. Rejection matches; the status and exception page were not predicted. See the anti-forgery quirk draft. |
+| `create-without-antiforgery`, `edit-without-antiforgery`, `delete-without-antiforgery` | Token required; reject the POST. | Each returned 500, reporting the required anti-forgery cookie absent. Rejection matches; the status and exception page were not predicted. See the closed anti-forgery ruling #91. |
 | `create-form-seeded`, **empty** `create-form-empty` | Render Create form without loading catalog data. | Both 200 with Create form and hidden token. Rendering matches; absence of a database read is not established by HTTP. |
 | `create-missing-title`, `create-missing-author` | Invalid model redisplays Create. | 200 with respective “The Title field is required.” / “The Author field is required.” messages. Matches. |
 | `create-year-below-range`, `create-year-above-range` | 1799 and 2101 invalid; redisplay Create. | Both 200 with “The field Published Year must be between 1800 and 2100.” Matches. |
@@ -31,17 +31,17 @@ Predictions here are limited to the action/model behavior inventoried in the wri
 | **empty** `create-encoded-short-isbn` | Valid 1800 and short ISBN create a book and redirect (#75). | 302 `Location: /`; the next exchange establishes the visible state. Matches. |
 | **empty** `created-book-in-catalog` | Active list contains the created values. | 200 displays `AFS + & = % Café`, `Writer & Co`, `X`, 1800 and ACTIVE. Matches, including special characters. |
 
-These are 36 exchanges. “Matches” compares only the specific prediction stated in the table; it does not assert that every source rule or database side effect was observed. No recorded comparison establishes a contradiction to those predictions. The new response to the old `bookcatalog-read.json#active-books-in-title-order` was not retained: the Windows job warned of drift (`drift=1`). Its cause and changed fields are unknown; see the read-drift quirk draft. The read spec and recording remain unchanged.
+These are 36 exchanges. “Matches” compares only the specific prediction stated in the table; it does not assert that every source rule or database side effect was observed. No recorded comparison establishes a contradiction to those predictions. The new response to the old `bookcatalog-read.json#active-books-in-title-order` was not retained: the Windows job warned of drift (`drift=1`). The operator subsequently attributed it to the recorder's User-Agent in ruling #90; the changed response itself was not retained. The read spec and recording remain unchanged.
 
 ## Scope and gaps
 
 - The existing test inventory remains as in the previous handoff: the pinned legacy MVC application has no legacy test project; the modernized application's `tests/BookCatalog.Tests/BehaviorTests.cs` is context, not a legacy oracle.
 - Tokens in forms and the missing-cookie failure were recorded. Expired, mismatched and missing form-token cases were not separately recorded. The request documents form values, not the actual encoded bytes on the wire.
 - Successful lower year 1800 and upper year 2100 were recorded, as were 1799 and 2101; 13- and 14-character ISBN and short non-ISBN strings were exercised. No POST was recorded at title/author maximum and one beyond, with null/missing optional values, invalid numeric input, or inactive state. No read after the upper-bound edit confirms persisted values. Create's server-generated date was not observed directly. Request more Windows exchanges before claiming complete boundary or state coverage.
-- #20 (missing Delete POST) and #75 (short ISBN) remain open; the recordings add runtime evidence but do not decide them. #18 concerns model changes and restart; these exchanges establish neither schema recreation nor its absence.
+- #20 (missing Delete POST) and #75 (short ISBN) were open at recording time and were subsequently ruled as described below. #18 concerns model changes and restart; these exchanges establish neither schema recreation nor its absence.
 - Coverage was not collected by the Windows recorder; do not infer coverage or refresh the risk map from these recordings.
 
-## Operator decisions required
+## Historical operator decision requests
 
 The read JSON ruling #23 covers list and details only. Before authoring write-target expectations, please rule on:
 
@@ -51,7 +51,7 @@ The read JSON ruling #23 covers list and details only. Before authoring write-ta
 4. Are anti-forgery tokens retained for JSON requests, replaced by another protection, or omitted? Decide the 500 exception-page quirk separately.
 5. How should the unresolved missing-delete (#20) and ISBN (#75) quirks translate to this contract? Should Create/Edit/Delete GET form capabilities be replaced by JSON endpoints or handled as a separate UI?
 
-No write JSON spec case is asserted here. A ruling and an approved write spec ticket are needed before cases can honestly describe the target contract.
+At the time of this request no write JSON spec case was asserted. The subsequent rulings and write specs are described below.
 
 ## Continuation #120 — ruled JSON contract
 
@@ -60,3 +60,10 @@ The questions above record the state at the time of the Windows run, not the cur
 The three specs use public create requests to capture generated IDs and creation dates. PUT compares its date to the captured value, and DELETE and missing-book responses assert zero bytes. Malformed POST and PUT send the raw truncated object `{"title":` as `application/json`. The length and year boundaries in the JSON cases follow the rulings and model rules; the previously unrecorded title and author limits, nulls and inactive state are not new Windows observations.
 
 The HTTP adapter cannot control time: checking a nonempty date or its equality across an update does **not** prove create uses exactly `DateTime.Now`. The ruling does not specify a particular malformed/missing-body problem member or the Functions host's unauthorized status/body, so these cases do not invent them. The generic problem cases check a 400 JSON object; the exact problem shape and host authorization remain to be independently verified. The Windows recording does not establish coverage, wire-level form encoding, create's server date, or persistence after the upper-bound edit. The historical read recording and read spec remain unchanged under #90.
+
+## BWC-101 reconciliation and review gaps
+
+- The MVC observations above are not JSON API observations. Closed #89 sets the write routes, responses and legacy validation rules; #20 changes missing deletion from the recorded redirect to an empty 404; #75 preserves the optional, unformatted ISBN; #91 replaces the recorded antiforgery exception with function-key protection. #23 supplies the ruled JSON representation.
+- The write specs link each case to a ruling. They are pending implementation: #133 covers Create, #132 covers Edit/Delete, and #131 covers the shared mutation foundation. The four write ledger entries remain `status: pending`; tier A describes the recorded legacy boundary, not a passing target implementation.
+- For operator review, the malformed and missing-body cases prove only a 400 JSON object, not that it is a problem body as #89 requires. The host function-key refusal and absence of exception details are not exercised by these cases. `createdDate` is checked for presence/preservation but neither its ISO 8601 representation (#23) nor `DateTime.Now` (#89) is fully proved. The HTTP adapter cannot set time, and RFC 3339 `date-time` validation alone would not prove the ruled System.Text.Json representation for every `DateTime` kind. These gaps are not additional legacy observations or permission to weaken the rulings.
+- The mutation ledger cites observable create/edit/delete state changes, but these HTTP recordings do not directly inspect EF calls or database rows. In particular, the missing-delete redirect does not independently prove a no-op, and the upper-bound edit lacks a subsequent read. The source supports the corresponding predictions.

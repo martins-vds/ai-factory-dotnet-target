@@ -1,5 +1,7 @@
 capability: books.edit
 title: Edit a book
+# JSON expectations are operator rulings, not recorded legacy JSON.
+# The corresponding MVC observations and remaining gaps are in the write characterization report.
 background:
   given:
     requests:

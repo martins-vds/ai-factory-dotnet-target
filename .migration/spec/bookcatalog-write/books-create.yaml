@@ -1,0 +1,218 @@
+capability: books.create
+title: Create a book
+cases:
+  - title: Create a book without an antiforgery token
+    rule: [create-book, isbn-optional, year-range]
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: "AFS + & = % Café", author: "Writer & Co", isbn: X, publishedYear: 1800, isActive: true}
+    then:
+      status: 201
+      headers: {Location: "/api/books/${response.id}"}
+      json: {title: "AFS + & = % Café", author: "Writer & Co", isbn: X, publishedYear: 1800, isActive: true}
+      schema:
+        type: object
+        required: [id, title, author, isbn, publishedYear, isActive, createdDate]
+        additionalProperties: false
+        properties:
+          id: {type: integer}
+          title: {type: string}
+          author: {type: string}
+          isbn: {type: [string, "null"]}
+          publishedYear: {type: [integer, "null"]}
+          isActive: {type: boolean}
+          createdDate: {type: string, minLength: 1}
+
+  - title: Omitted optional fields and client generated fields do not set server values
+    rule: [create-book, input-defaults, isbn-optional, year-range]
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {id: -123, createdDate: "1900-01-01T00:00:00", title: Defaults, author: Writer, unknownField: ignored}
+    then:
+      status: 201
+      headers: {Location: "/api/books/${response.id}"}
+      json: {title: Defaults, author: Writer, isbn: null, publishedYear: null, isActive: false}
+      schema:
+        type: object
+        required: [id, createdDate]
+        properties:
+          id: {type: integer, not: {const: -123}}
+          createdDate: {type: string, minLength: 1, not: {const: "1900-01-01T00:00:00"}}
+        not: {required: [unknownField]}
+
+  - title: Optional null values are accepted
+    rule: [isbn-optional, year-range]
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: Nulls, author: Writer, isbn: null, publishedYear: null}
+    then:
+      status: 201
+      json: {isbn: null, publishedYear: null, isActive: false}
+
+  - title: Years at and just inside the limits are accepted
+    rule: year-range
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: Year, author: Writer, publishedYear: "{year}"}
+    then: {status: 201, json: {publishedYear: "{year}"}}
+    examples:
+      columns: [year]
+      rows: [[1800], [1801], [2099], [2100]]
+
+  - title: Every published year within the allowed range is accepted
+    rule: year-range
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    forall: {year: {int: {from: 1800, to: 2100}}}
+    when: {http: {method: POST, path: /api/books, json: {title: Year, author: Writer, publishedYear: "{year}"}}}
+    then: {status: 201, json: {publishedYear: "{year}"}}
+
+  - title: ISBN accepts short and maximum length values without checksum validation
+    rule: isbn-optional
+    ruling: martins-vds/ai-factory-dotnet-target#75
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: ISBN, author: Writer, isbn: "{isbn}"}
+    then: {status: 201, json: {isbn: "{isbn}"}}
+    examples:
+      columns: [isbn]
+      rows: [["X"], ["123456789012"], ["1234567890123"]]
+
+  - title: Missing, null and empty title are rejected
+    rule: title-required
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when: {http: {method: POST, path: /api/books, json: "{body}"}}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json: {errors: {title: ["The Title field is required."]}}
+    examples:
+      columns: [body]
+      rows:
+        - [{author: Writer}]
+        - [{title: null, author: Writer}]
+        - [{title: "", author: Writer}]
+        - [{title: "   ", author: Writer}]
+
+  - title: Titles just below and at the length limit are accepted
+    rule: title-required
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when: {http: {method: POST, path: /api/books, json: {title: "{value}", author: Writer}}}
+    then: {status: 201, json: {title: "{value}"}}
+    examples:
+      columns: [value]
+      rows:
+        - ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+        - ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+
+  - title: Title above the length limit is rejected
+    rule: title-required
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", author: Writer}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json: {errors: {title: ["The field Title must be a string with a maximum length of 200."]}}
+
+  - title: Missing, null and empty author are rejected
+    rule: author-required
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when: {http: {method: POST, path: /api/books, json: "{body}"}}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json: {errors: {author: ["The Author field is required."]}}
+    examples:
+      columns: [body]
+      rows:
+        - [{title: Book}]
+        - [{title: Book, author: null}]
+        - [{title: Book, author: ""}]
+        - [{title: Book, author: "   "}]
+
+  - title: Authors just below and at the length limit are accepted
+    rule: author-required
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when: {http: {method: POST, path: /api/books, json: {title: Book, author: "{value}"}}}
+    then: {status: 201, json: {author: "{value}"}}
+    examples:
+      columns: [value]
+      rows:
+        - ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+        - ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+
+  - title: Author above the length limit is rejected
+    rule: author-required
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: Book, author: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json: {errors: {author: ["The field Author must be a string with a maximum length of 100."]}}
+
+  - title: Years outside the inclusive limits are rejected
+    rule: year-range
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: Book, author: Writer, publishedYear: "{year}"}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json: {errors: {publishedYear: ["The field Published Year must be between 1800 and 2100."]}}
+    examples:
+      columns: [year]
+      rows: [[1799], [2101]]
+
+  - title: ISBN longer than thirteen characters is rejected
+    rule: isbn-optional
+    ruling: martins-vds/ai-factory-dotnet-target#75
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: Book, author: Writer, isbn: "12345678901234"}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json: {errors: {isbn: ["The field ISBN must be a string with a maximum length of 13."]}}
+
+  - title: Malformed JSON is rejected as a problem
+    rule: invalid-json
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when:
+      http:
+        method: POST
+        path: /api/books
+        headers: {Content-Type: application/json}
+        body: '{"title":'
+    then: {status: 400, schema: {type: object}}
+
+  - title: A missing JSON body is rejected as a problem
+    rule: invalid-json
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    when: {http: {method: POST, path: /api/books, headers: {Content-Type: application/json}}}
+    then: {status: 400, schema: {type: object}}

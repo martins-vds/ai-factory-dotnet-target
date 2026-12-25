@@ -1,0 +1,35 @@
+[
+  {
+    "at": "2026-12-25T04:21:51Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 6737,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/bookcatalog-write/",
+      ".migration/evidence/bookcatalog-write/",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.list.yaml"
+    ],
+    "enabled": false,
+    "ticket": "120",
+    "role": null,
+    "changed": [
+      ".migration/evidence/runs/120.md"
+    ],
+    "decision": "allow",
+    "why": "no ticket/role for this session"
+  }
+]

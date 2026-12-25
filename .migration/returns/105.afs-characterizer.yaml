@@ -1,0 +1,11 @@
+role: afs-characterizer
+ticket: "105"
+issue: martins-vds/ai-factory-dotnet-target#105
+pr: martins-vds/ai-factory-dotnet-target#106
+handoff: .migration/handoffs/105.md
+tier_used: {A: 0, B: 0, C: 0}
+suite: null
+predicted_vs_observed: {match: null, differs: null}
+ledger_updated: []
+quirk_tickets: []
+review_only_requests: []

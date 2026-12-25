@@ -13,18 +13,21 @@ quirks:
   - "martins-vds/ai-factory-dotnet-target#20"
   - "martins-vds/ai-factory-dotnet-target#89"
   - martins-vds/ai-factory-dotnet-target#91
-status: pending
+target:
+  components: [src/BookCatalog.Functions/BooksEditDeleteFunctions.cs]
+status: migrated
 verification: characterized
 characterization_tier: A
-evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/spec/bookcatalog-write/books-delete.yaml]
+evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/spec/bookcatalog-write/books-delete.yaml, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::DeleteBook_ExistingBook_DeletesAndReturnsNoContent, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::DeleteBook_MissingBook_ReturnsNotFound, .migration/evidence/runs/BWC-104.md]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved delete as out of scope for the initial read slice."
 rules:
   - {id: delete-book, rule: "Delete an existing book and return 204 with an empty body without an antiforgery token.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
-  - {id: missing-book, rule: "A missing book returns 404 with an empty body.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#20"}
+  - {id: missing-book, kind: interface, rule: "A missing book returns 404 with an empty body.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#20"}
   - id: function-key
+    kind: interface
     rule: "The Functions host refuses requests without a valid function key without exposing exception details."
     source: "Operator ruling, martins-vds/ai-factory-dotnet-target#91"
     no_spec: "Host authorization and its response are not exercised by these customer cases."

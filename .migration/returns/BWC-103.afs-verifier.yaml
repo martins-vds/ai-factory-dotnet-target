@@ -1,0 +1,61 @@
+role: afs-verifier
+ticket: BWC-103
+issue: martins-vds/ai-factory-dotnet-target#153
+pr: martins-vds/ai-factory-dotnet-target#154
+reviewed_pr: martins-vds/ai-factory-dotnet-target#152
+verdict: pass
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  crap: 0
+  mutation_changed: 1.000
+  regression: 0
+  spec: 0
+evidence_logs:
+  - .migration/evidence/runs/BWC-103.md
+findings: []
+inherited:
+  - where: .migration/profile.yaml
+    what: "The configured CRAP command reports no C# files; an explicit run on the changed create function measured a maximum of 4.0."
+    origin: unknown
+    evidence: "run: crap-0; run: verifier-crap-explicit"
+tests_added: []
+ledger_issues: []
+quirk_tickets: []
+rules:
+  - capability: books.create
+    rule: Refuse missing, blank or overlength titles.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: title-required
+  - capability: books.create
+    rule: Refuse missing, blank or overlength authors.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: author-required
+  - capability: books.create
+    rule: Refuse ISBNs longer than thirteen characters.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: isbn-optional
+  - capability: books.create
+    rule: Refuse published years outside 1800 through 2100.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: year-range
+  - capability: books.create
+    rule: Set the creation date on the server.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_GeneratesIdentityAndCreationDateAndPersistsFields
+    enforced: true
+    ledger_rule: server-created-date
+notes:
+  - "Source b5a660551c75405a0a1e5ac7e7cdc06379b429c8; reviewed target f57fdafb2620e13398848949daafb07a769d1138."
+  - "The source Create form and redirect differ from the target JSON API by the approved #89 and #91 rulings; #23 defines the JSON representation. The legacy validation rules and messages are retained by #89 and #147; #75 retains short, unformatted ISBNs."
+  - "The spec gate passed 37 active cases; 32 edit/delete cases are pending outside this ticket. Function-key metadata is tested, while live enforcement is deferred to deployment by #51."
+  - "The builder journal contains an earlier failed tests-0 run followed by a successful run; this session's full suite passed."

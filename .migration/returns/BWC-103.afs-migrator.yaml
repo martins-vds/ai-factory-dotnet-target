@@ -1,0 +1,50 @@
+role: afs-migrator
+ticket: BWC-103
+issue: martins-vds/ai-factory-dotnet-target#133
+pr: martins-vds/ai-factory-dotnet-target#152
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  crap: 0
+  mutation_changed: 1.000
+  regression: 0
+  spec: 0
+  graph: 0
+evidence_logs:
+  - .migration/evidence/runs/BWC-103.md
+ledger_updated: [books.create]
+quirk_tickets: []
+new_tickets: []
+handoff: null
+rules:
+  - capability: books.create
+    rule: Refuse missing, blank or overlength titles.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: title-required
+  - capability: books.create
+    rule: Refuse missing, blank or overlength authors.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: author-required
+  - capability: books.create
+    rule: Refuse an ISBN longer than thirteen characters.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: isbn-optional
+  - capability: books.create
+    rule: Refuse a year outside 1800 through 2100.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: year-range
+  - capability: books.create
+    rule: Set the creation date on the server.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_GeneratesIdentityAndCreationDateAndPersistsFields
+    enforced: true
+    ledger_rule: server-created-date

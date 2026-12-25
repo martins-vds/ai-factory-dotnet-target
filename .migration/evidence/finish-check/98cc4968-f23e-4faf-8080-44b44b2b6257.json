@@ -1,0 +1,44 @@
+[
+  {
+    "at": "2026-12-25T18:28:54Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4052,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs",
+      ".migration/ledger/books.create.yaml"
+    ],
+    "enabled": false,
+    "ticket": "BWC-103",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/mutants/BWC-103.md",
+      ".migration/evidence/runs/BWC-103.md",
+      ".migration/ledger/books.create.yaml",
+      ".migration/returns/BWC-103.afs-migrator.yaml",
+      "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/BWC-103.afs-migrator.yaml": "739cfb6088688e127ff4394688ce39afb82a2de5"
+    }
+  }
+]

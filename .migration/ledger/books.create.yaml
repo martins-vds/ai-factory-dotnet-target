@@ -9,27 +9,30 @@ source:
 boundary: "POST /Books/Create requires the MVC anti-forgery token. Valid model state stamps CreatedDate, adds the book to EF6, saves, and redirects to Index; invalid model state redisplays the submitted book and validation state."
 slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70", "martins-vds/ai-factory-dotnet-target#130", "martins-vds/ai-factory-dotnet-target#133"]
-status: pending
+target:
+  components: [src/BookCatalog.Functions/BooksCreateFunctions.cs::BooksCreateFunctions, src/BookCatalog.Functions/BookMutations.cs::BookMutations]
+status: migrated
 verification: characterized
 characterization_tier: A
-evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/characterization/bookcatalog-write-2-empty.json, .migration/spec/bookcatalog-write/books-create.yaml]
+evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/characterization/bookcatalog-write-2-empty.json, .migration/spec/bookcatalog-write/books-create.yaml, tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_ValidRequest_ReturnsCreatedBookAndLocation, tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_InvalidFields_ReturnsSharedValidationErrorsWithoutPersisting, tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_InvalidJson_ReturnsProblemWithoutPersisting, .migration/evidence/runs/BWC-103.md]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved create as out of scope for the initial read slice."
 rules:
-  - {id: create-book, rule: "Create a book and return 201, its location and JSON representation without an antiforgery token.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: create-book, kind: interface, rule: "Create a book and return 201, its location and JSON representation without an antiforgery token.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
   - {id: title-required, rule: "Title is required and at most 200 characters.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
   - {id: author-required, rule: "Author is required and at most 100 characters.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
   - {id: isbn-optional, rule: "ISBN is optional and at most 13 characters without format or checksum validation.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#75"}
   - {id: year-range, rule: "Published year is optional and between 1800 and 2100 inclusive when supplied.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
-  - {id: input-defaults, rule: "Ignore body id, createdDate and unknown fields; omitted isActive is false.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
-  - {id: invalid-json, rule: "Malformed or missing JSON produces a 400 problem body.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: input-defaults, kind: interface, rule: "Ignore body id, createdDate and unknown fields; omitted isActive is false.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: invalid-json, kind: interface, rule: "Malformed or missing JSON produces a 400 problem body.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
   - id: server-created-date
     rule: "The server sets createdDate to DateTime.Now."
     source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"
     no_spec: "The HTTP adapter cannot control time; a date-time format check does not prove DateTime.Now."
   - id: function-key
+    kind: interface
     rule: "The Functions host refuses requests without a valid function key without exposing exception details."
     source: "Operator ruling, martins-vds/ai-factory-dotnet-target#91"
     no_spec: "Host authorization and its response are not exercised by these customer cases."

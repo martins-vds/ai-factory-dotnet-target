@@ -1,0 +1,39 @@
+[
+  {
+    "at": "2026-12-25T18:47:59Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4949,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs"
+    ],
+    "enabled": false,
+    "ticket": "BWC-103",
+    "role": "afs-verifier",
+    "changed": [
+      ".migration/costs/ff75e19b-285a-419e-aaf9-9595e556067a.json",
+      ".migration/evidence/runs/BWC-103.md",
+      ".migration/returns/BWC-103.afs-verifier.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/BWC-103.afs-verifier.yaml": "726c36e8b3108f8c5421e7fac5652fa9d203765f"
+    }
+  }
+]

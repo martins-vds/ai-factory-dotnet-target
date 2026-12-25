@@ -10,12 +10,12 @@ boundary: "Create screen has Title (required, max 200), Author (required, max 10
 slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
 quirks: ["martins-vds/ai-factory-dotnet-target#75"]
-status: pending
+status: deferred
 verification: characterized
 characterization_tier: A
 evidence: [.migration/evidence/bookcatalog-write/characterization.md]
 approval:
   by: martins-vds
-  ref: "martins-vds/ai-factory-dotnet-target#15"
-  reason: "Operator approved UI and create as out of scope for the initial read slice."
+  ref: "martins-vds/ai-factory-dotnet-target#89"
+  reason: "Operator ruled the MVC create screen deferred as UI because the target is a JSON API."
 notes: "The #15 approval is retained as historical read-slice scope. Form and validation observations and gaps are in the evidence report. ISBN format/checksum behavior remains unresolved in #75."

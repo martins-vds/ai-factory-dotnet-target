@@ -9,14 +9,14 @@ source:
 boundary: "GET /Books/Edit/{id} looks up the book; an absent id returns 404 and a present book is supplied to the Edit view."
 slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
-status: pending
+status: deferred
 verification: characterized
 characterization_tier: A
 evidence: [.migration/evidence/bookcatalog-write/characterization.md]
 approval:
   by: martins-vds
-  ref: "martins-vds/ai-factory-dotnet-target#15"
-  reason: "Operator approved edit as out of scope for the initial read slice."
+  ref: "martins-vds/ai-factory-dotnet-target#89"
+  reason: "Operator ruled the MVC edit form deferred as UI because the target is a JSON API."
 rules:
   - id: find-book
     rule: "Load the requested book by id before rendering the Edit view."

@@ -1,5 +1,5 @@
 ## Handoff — afs-program-orchestrator · 2026-12-25
-**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-write-acceptance-gap-164  ·  **Last commit:** de132be1e4b9d6e81c4bcdd4c621c360684e72f3
+**State:** blocked  ·  **Branch / PR:** https://github.com/martins-vds/ai-factory-dotnet-target/pull/169  ·  **Last commit:** eba2c6f
 ### Done
 - #160 was closed. Under ruling #156, BWC-104 continuation #162, #157 and #151 were merged bottom-up; #151 landed at `de132be1e4b9d6e81c4bcdd4c621c360684e72f3`. Its Migrator reported 82 passing tests, 69 passing customer-spec cases and changed-code mutation 0.933.
 - Dispatched durable acceptance gates on that exact commit: https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51846732882 attempt 1. GitHub reports success; `afs-acceptance fetch` and `afs-acceptance verify` passed in a clean worktree for the same commit, run and attempt. The artifact has 30-day retention; the audit must independently verify it.

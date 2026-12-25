@@ -1,7 +1,7 @@
 role: afs-program-orchestrator
 ticket: write-acceptance-164-orchestrator
 issue: martins-vds/ai-factory-dotnet-target#164
-pr: null
+pr: martins-vds/ai-factory-dotnet-target#169
 phase: 6
 decisions:
   - "Human check deferred per #70; tracked by #163, due 2027-01-01."

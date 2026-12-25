@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "00edf129f40733279ec98977a4d572f9fa9e82f1",
-  "installed_at": "2026-12-25T16:05:20Z",
+  "harness_commit": "19b6a70092bc4ed947aa05297ccfd059f3e73824",
+  "installed_at": "2026-12-25T19:06:54Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1023,7 +1023,7 @@
         ".migration/harness/tools/check_inputs.py": "3c4fff58965163feb6e8aaae62e9e8e40b3ff4fd367fd809cfad9f189677bc5e",
         ".migration/harness/tools/check_installed.py": "6f95e854ed5513ab5e7c0596898a9ae27f77a7413ba525faf8152e372bfe6c42",
         ".migration/harness/tools/check_layers.py": "7345cd49606286b410937fa96f16f93a3cbac701ae5739d97807b8f9ae212d58",
-        ".migration/harness/tools/check_plan.py": "a49cd107f137c822c44fc24ba168f0c8251d9a7d16cdf4fc25445e341bed5189",
+        ".migration/harness/tools/check_plan.py": "d6794a2796e02776f765c7f002087bcde4159899ac58b4ea16800e8297e6766c",
         ".migration/harness/tools/check_pr_hygiene.py": "24fd58e08ecd341cf93ba61364b1c35636af21fd4c4b97098c69c8f2573c5040",
         ".migration/harness/tools/check_recordings.py": "3109712390035343dcd4683c9883218664bf6d427c44761284f104013c9bc980",
         ".migration/harness/tools/check_return_contract.py": "6aa218b6fce7677825d5c8f832e1e2048cad516fb49aac8168f0df6f27efa8a9",

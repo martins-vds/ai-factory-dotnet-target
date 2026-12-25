@@ -1,0 +1,44 @@
+[
+  {
+    "at": "2026-12-25T02:00:48Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5404,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/bookcatalog-write/",
+      ".migration/evidence/bookcatalog-write/",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.list.yaml"
+    ],
+    "enabled": false,
+    "ticket": "101",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/101.md",
+      ".migration/handoffs/101.md",
+      ".migration/returns/101.afs-characterizer.yaml",
+      ".migration/returns/95.afs-characterizer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/95.afs-characterizer.yaml`. A session writes only its own return (`.migration/returns/101.afs-characterizer.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  }
+]

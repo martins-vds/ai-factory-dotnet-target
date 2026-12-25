@@ -1,0 +1,28 @@
+capability: books.delete
+title: Delete a book
+cases:
+  - title: An existing book is deleted without an antiforgery token
+    rule: delete-book
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Delete me, author: Writer}
+          capture: {id: id}
+    when: {http: {method: DELETE, path: "/api/books/${id}"}}
+    then: {status: 204, empty: true}
+
+  - title: A missing book returns an empty 404
+    rule: missing-book
+    ruling: martins-vds/ai-factory-dotnet-target#20
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Already deleted, author: Writer}
+          capture: {id: id}
+        - method: DELETE
+          path: "/api/books/${id}"
+    when: {http: {method: DELETE, path: "/api/books/${id}"}}
+    then: {status: 404, empty: true}

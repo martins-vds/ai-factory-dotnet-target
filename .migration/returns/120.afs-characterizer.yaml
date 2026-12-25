@@ -1,0 +1,21 @@
+role: afs-characterizer
+ticket: "120"
+issue: martins-vds/ai-factory-dotnet-target#120
+pr: martins-vds/ai-factory-dotnet-target#124
+tier_used: {A: 3, B: 0, C: 0}
+suite:
+  path: .migration/spec/bookcatalog-write
+  cases: 62
+  passing: "n/a: all 62 write cases are pending; 7 other spec cases passed"
+  run_log: .migration/evidence/runs/120.md
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: [books.create, books.edit, books.delete]
+quirk_tickets: []
+review_only_requests: []
+spec:
+  files:
+    - .migration/spec/bookcatalog-write/books-create.yaml
+    - .migration/spec/bookcatalog-write/books-edit.yaml
+    - .migration/spec/bookcatalog-write/books-delete.yaml
+  cases: 62
+  rules_proved: 17

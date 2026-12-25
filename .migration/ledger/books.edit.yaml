@@ -18,22 +18,17 @@ approval:
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved edit as out of scope for the initial read slice."
 rules:
-  - id: anti-forgery
-    rule: "Require a valid MVC anti-forgery token on the state-changing POST."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:63-64
-  - id: model-validation
-    rule: "Only update when ModelState is valid; otherwise return the submitted model to the Edit view with its validation state."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:67-85
-  - id: missing-book-404
-    rule: "After valid model state, return 404 if the posted Id no longer identifies a stored book."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:69-73
-  - id: editable-fields-only
-    rule: "Copy Title, Author, ISBN, PublishedYear, and IsActive onto the stored entity; do not overwrite CreatedDate."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:75-80
-  - id: persist-edit
-    rule: "Save a valid edit and redirect to Index."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:82-83
-notes: "The former #15 read-slice deferral and its approval are retained as history. Recorded cases and untested boundaries are listed in the evidence report; ISBN validation remains unresolved in #75."
+  - {id: update-book, rule: "Update the route's book and return 200 with its JSON representation without an antiforgery token.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: title-required, rule: "Title is required and at most 200 characters.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: author-required, rule: "Author is required and at most 100 characters.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: isbn-optional, rule: "ISBN is optional and at most 13 characters without format or checksum validation.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#75"}
+  - {id: year-range, rule: "Published year is optional and between 1800 and 2100 inclusive when supplied.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: editable-fields, rule: "Ignore body id, createdDate and unknown fields, preserve the original createdDate and default omitted isActive to false.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: missing-book, rule: "A missing book returns 404 with an empty body.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: invalid-json, rule: "Malformed or missing JSON produces a 400 problem body.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+no_replay: "Recorded MVC form submissions contain form strings and tokens and return HTML or redirects; the ruled PUT JSON API has different input types and outcomes."
+notes: "The former #15 read-slice deferral and its approval are retained as history. Legacy observations and remaining gaps are in the evidence report."
 quirks:
   - martins-vds/ai-factory-dotnet-target#75
+  - martins-vds/ai-factory-dotnet-target#89
   - martins-vds/ai-factory-dotnet-target#91

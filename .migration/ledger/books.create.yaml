@@ -18,19 +18,20 @@ approval:
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved create as out of scope for the initial read slice."
 rules:
-  - id: anti-forgery
-    rule: "Require a valid MVC anti-forgery token on the state-changing POST."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:38-39
-  - id: model-validation
-    rule: "Only create when ModelState is valid; otherwise return the submitted model to the Create view with its validation state."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:42-50
+  - {id: create-book, rule: "Create a book and return 201, its location and JSON representation without an antiforgery token.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: title-required, rule: "Title is required and at most 200 characters.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: author-required, rule: "Author is required and at most 100 characters.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: isbn-optional, rule: "ISBN is optional and at most 13 characters without format or checksum validation.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#75"}
+  - {id: year-range, rule: "Published year is optional and between 1800 and 2100 inclusive when supplied.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: input-defaults, rule: "Ignore body id, createdDate and unknown fields; omitted isActive is false.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: invalid-json, rule: "Malformed or missing JSON produces a 400 problem body.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
   - id: server-created-date
-    rule: "Overwrite CreatedDate with DateTime.Now when a valid book is created."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:44
-  - id: persist-created-book
-    rule: "Add the valid book to Books, save changes, and redirect to Index."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:45-48
-notes: "The former #15 read-slice deferral and its approval are retained as history. Recorded cases and untested boundaries are listed in the evidence report; ISBN validation remains unresolved in #75."
+    rule: "The server sets createdDate to DateTime.Now."
+    source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"
+    no_spec: "The HTTP adapter cannot control time; a date-time format check does not prove DateTime.Now."
+no_replay: "The recorded MVC form requests require antiforgery and return HTML or redirects; the ruled JSON API accepts different input types and returns different outcomes."
+notes: "The former #15 read-slice deferral and its approval are retained as history. Legacy observations and remaining gaps are in the evidence report."
 quirks:
   - martins-vds/ai-factory-dotnet-target#75
+  - martins-vds/ai-factory-dotnet-target#89
   - martins-vds/ai-factory-dotnet-target#91

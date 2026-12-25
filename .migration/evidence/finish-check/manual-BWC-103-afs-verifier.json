@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-25T18:47:40Z",
+    "ticket": "BWC-103",
+    "role": "afs-verifier",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/BWC-103.afs-verifier.yaml": "726c36e8b3108f8c5421e7fac5652fa9d203765f"
+    }
+  }
+]

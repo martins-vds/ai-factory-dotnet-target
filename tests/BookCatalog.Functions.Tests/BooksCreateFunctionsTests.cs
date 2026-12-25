@@ -127,4 +127,55 @@ public class BooksCreateFunctionsTests
         Assert.InRange(book.CreatedDate, before, DateTime.Now);
         Assert.Equal(book.Id, (await database.Db.Books.AsNoTracking().SingleAsync()).Id);
     }
+
+    [Fact]
+    public async Task CreateBook_ThenEditAndGetAcrossRequests_ReturnsSameCreatedDateString()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        var options = new DbContextOptionsBuilder<BookCatalogDbContext>()
+            .UseSqlServer(database.ConnectionString)
+            .Options;
+
+        int id;
+        string createdDate;
+        await using (var db = new BookCatalogDbContext(options))
+        {
+            var request = new DefaultHttpContext().Request;
+            request.Body = new MemoryStream(Encoding.UTF8.GetBytes("""{"title":"Book","author":"Writer"}"""));
+            var result = await new BooksCreateFunctions(new BookMutations(db)).CreateBook(request, default);
+            var book = Assert.IsType<Book>(Assert.IsType<CreatedResult>(result).Value);
+            Assert.Equal(DateTimeKind.Unspecified, book.CreatedDate.Kind);
+            id = book.Id;
+            createdDate = CreatedDateJson(book);
+        }
+
+        string updatedDate;
+        await using (var db = new BookCatalogDbContext(options))
+        {
+            var request = new DefaultHttpContext().Request;
+            request.Body = new MemoryStream(Encoding.UTF8.GetBytes("""{"title":"Edited","author":"Writer"}"""));
+            var result = await new BooksEditDeleteFunctions(new BookMutations(db)).EditBook(request, id, default);
+            var book = Assert.IsType<Book>(Assert.IsType<OkObjectResult>(result).Value);
+            updatedDate = CreatedDateJson(book);
+        }
+
+        string fetchedDate;
+        await using (var db = new BookCatalogDbContext(options))
+        {
+            var result = await new BooksFunctions(new BookQueries(db))
+                .GetBook(new DefaultHttpContext().Request, id, default);
+            var book = Assert.IsType<Book>(Assert.IsType<OkObjectResult>(result).Value);
+            fetchedDate = CreatedDateJson(book);
+        }
+
+        Assert.Equal(createdDate, updatedDate);
+        Assert.Equal(createdDate, fetchedDate);
+    }
+
+    private static string CreatedDateJson(Book book)
+    {
+        using var document = JsonDocument.Parse(JsonSerializer.Serialize(book, JsonSerializerOptions.Web));
+        return document.RootElement.GetProperty("createdDate").GetString()!;
+    }
 }

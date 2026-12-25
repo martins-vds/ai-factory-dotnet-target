@@ -1,0 +1,15 @@
+role: afs-planner
+ticket: BWC-PLAN-TEST-AMEND
+issue: martins-vds/ai-factory-dotnet-target#143
+pr: martins-vds/ai-factory-dotnet-target#145
+handoff: null
+plan: .migration/plan/bookcatalog-write.tickets.yaml
+slices:
+  - name: bookcatalog-write
+    anchor: "POST /Books/Create, POST /Books/Edit, POST /Books/Delete/{id}"
+    tickets: 4
+    blocked_by: []
+design_tickets: []
+data_slices: []
+unmapped_capabilities: []
+open_questions: []

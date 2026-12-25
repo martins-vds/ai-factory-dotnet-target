@@ -651,6 +651,86 @@
       "at": "2026-12-25T17:05:52.319Z",
       "detail": "rtk cat README.md && rtk git --no-pager status --short && rtk git --no-pager log --oneline -5",
       "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:07:32.936Z",
+      "tool": "read_agent"
+    },
+    {
+      "at": "2026-12-25T17:07:32.938Z",
+      "tool": "read_agent"
+    },
+    {
+      "at": "2026-12-25T17:07:36.632Z",
+      "detail": "rtk bypass bash -c 'tail -20 .migration/runs/BWC-102/20261225T165410942151Z-crap-0.log; git status --short; tail -9 .mig\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:07:41.641Z",
+      "detail": "rtk bypass bash -c 'cat .migration/costs/60de52e8-51fb-491f-b2f5-8cbff92fa215.json; head -30 .migration/evidence/finish-\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:07:48.387Z",
+      "detail": "rtk bypass bash -c 'for f in .migration/evidence/finish-check/23f8abe4-36de-4a3e-8423-272f0b82942e.json .migration/evide\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:07:57.200Z",
+      "detail": "rtk bypass bash -c 'jq -c \".[0] | {ticket,role,decision,findings}\" .migration/evidence/finish-check/23f8abe4-36de-4a3e-8\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:08:08.769Z",
+      "detail": "rtk bypass bash -c 'printf \"\\n/.migration/evidence/finish-check/23f8abe4-36de-4a3e-8423-272f0b82942e.json\\n/.migration/e\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:08:11.445Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-25T17:08:14.946Z",
+      "detail": "rtk bypass bash -c 'git add .migration/evidence/runs/BWC-102.md .migration/costs/60de52e8-51fb-491f-b2f5-8cbff92fa215.js\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:08:18.892Z",
+      "detail": "rtk bypass python .migration/harness/tools/afs-finish-check --ticket BWC-102 --role afs-migrator",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:08:18.892Z",
+      "detail": "rtk bypass python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:08:18.892Z",
+      "detail": "rtk bypass python .migration/harness/tools/afs-preflight --base origin/copilot/bwc-102-complete-sql-server-tests",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:08:30.441Z",
+      "detail": "rtk bypass bash -c 'git status --short; git log -2 --oneline'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:08:33.829Z",
+      "detail": "rtk bypass bash -c 'git diff --stat -- .migration/evidence/finish-check/manual-BWC-102-afs-migrator.json; git diff -- .m\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-25T17:08:37.549Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-25T17:08:41.583Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-25T17:08:46.753Z",
+      "detail": "rtk bypass bash -c 'git show --stat --oneline HEAD; git status --short; git log -3 --oneline'",
+      "tool": "bash"
     }
   ],
   "activity_truncated": 0,
@@ -835,6 +915,12 @@
         "metadata",
         "role"
       ],
+      "system.notification": [
+        "causalDependencies",
+        "content",
+        "kind",
+        "responsesReasoning"
+      ],
       "tool.execution_complete": [
         "causalDependencies",
         "error",
@@ -883,42 +969,43 @@
       ]
     },
     "event_types": {
-      "assistant.message": 109,
-      "assistant.turn_end": 90,
-      "assistant.turn_start": 91,
+      "assistant.message": 127,
+      "assistant.turn_end": 105,
+      "assistant.turn_start": 105,
       "external_tool.completed": 1,
       "external_tool.requested": 1,
-      "hook.end": 256,
-      "hook.start": 257,
-      "permission.completed": 106,
-      "permission.requested": 106,
+      "hook.end": 290,
+      "hook.start": 291,
+      "permission.completed": 121,
+      "permission.requested": 121,
       "session.auto_mode_resolved": 1,
       "session.start": 1,
       "session.tool_baseline": 1,
-      "session.usage_record": 91,
+      "session.usage_record": 105,
       "skill.context_delivered_ref": 16,
       "skill.invoked": 14,
       "skill.invoked_ref": 2,
-      "subagent.completed": 1,
+      "subagent.completed": 2,
       "subagent.configured": 2,
       "subagent.selected": 3,
       "subagent.started": 2,
       "system.message": 3,
-      "tool.execution_complete": 142,
-      "tool.execution_start": 143,
+      "system.notification": 2,
+      "tool.execution_complete": 160,
+      "tool.execution_start": 160,
       "user.message": 4
     },
-    "events": 1443,
+    "events": 1640,
     "usage_fields": [
       "apiCallIdFromUsageId",
       "usage"
     ]
   },
-  "ended_at": "2026-12-25T17:06:00.667Z",
+  "ended_at": "2026-12-25T17:08:50.381Z",
   "event": "agentStop",
   "harness_tools": [
     {
-      "count": 1,
+      "count": 2,
       "exit": 0,
       "tool": "afs-finish-check"
     },
@@ -928,7 +1015,7 @@
       "tool": "afs-finish-check"
     },
     {
-      "count": 1,
+      "count": 2,
       "exit": 0,
       "tool": "afs-gates"
     },
@@ -938,7 +1025,7 @@
       "tool": "afs-gates"
     },
     {
-      "count": 1,
+      "count": 2,
       "exit": 0,
       "tool": "afs-mutation"
     },
@@ -948,12 +1035,12 @@
       "tool": "afs-mutation"
     },
     {
-      "count": 3,
+      "count": 4,
       "exit": 0,
       "tool": "afs-preflight"
     },
     {
-      "count": 67,
+      "count": 74,
       "exit": 0,
       "tool": "afs-run"
     },
@@ -968,17 +1055,17 @@
       "tool": "afs-run"
     },
     {
-      "count": 4,
+      "count": 5,
       "exit": 0,
       "tool": "afs-services"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "afs-spec"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "afs-test-health"
     },
@@ -988,12 +1075,12 @@
       "tool": "afs-understand"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "check_entry_points.py"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "check_graph_fresh.py"
     },
@@ -1003,32 +1090,32 @@
       "tool": "check_inputs.py"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "check_installed.py"
     },
     {
-      "count": 8,
+      "count": 10,
       "exit": 0,
       "tool": "check_plan.py"
     },
     {
-      "count": 6,
+      "count": 9,
       "exit": 0,
       "tool": "check_pr_hygiene.py"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "check_recordings.py"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "check_return_contract.py"
     },
     {
-      "count": 4,
+      "count": 5,
       "exit": 0,
       "tool": "check_runtime.py"
     },
@@ -1038,7 +1125,7 @@
       "tool": "check_stack_base.py"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "check_verified_merge.py"
     },
@@ -1048,17 +1135,17 @@
       "tool": "enrich_graph.py"
     },
     {
-      "count": 6,
+      "count": 8,
       "exit": 0,
       "tool": "graph_gate.py"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "preserve_graph.py"
     },
     {
-      "count": 7,
+      "count": 9,
       "exit": 0,
       "tool": "validate.py"
     },
@@ -1084,16 +1171,16 @@
       "requests": 12
     },
     "gpt-6.1-terra": {
-      "cache_read": 7567790,
-      "cache_write": 97977,
-      "input": 7666004,
-      "output": 19397,
-      "reasoning": 6477,
-      "requests": 79
+      "cache_read": 9467370,
+      "cache_write": 107873,
+      "input": 9575522,
+      "output": 22850,
+      "reasoning": 8278,
+      "requests": 93
     }
   },
   "prompt_head": null,
-  "recorded_at": "2026-12-25T17:06:08+00:00",
+  "recorded_at": "2026-12-25T17:08:57+00:00",
   "schema": "afs-cost/1",
   "session_id": "60de52e8-51fb-491f-b2f5-8cbff92fa215",
   "shutdown_wait_s": "skipped: the coding agent writes session.shutdown after session hooks",
@@ -1160,24 +1247,24 @@
   "tool_counts": {
     "actions_list": 1,
     "apply_patch": 9,
-    "bash": 74,
+    "bash": 86,
     "codeql_checker": 1,
     "get_job_logs": 1,
     "issue_read": 6,
     "pull_request_read": 1,
+    "read_agent": 2,
     "read_bash": 19,
-    "report_progress": 2,
-    "secret_scanning": 3,
+    "report_progress": 3,
+    "secret_scanning": 5,
     "skill": 16,
     "task": 2,
     "view": 6,
     "vote_memory": 2
   },
-  "trigger_id": "23f8abe4-36de-4a3e-8423-272f0b82942e",
   "usage_records": {
-    "credits": 42.9728,
-    "nano_aiu": 42972799100,
-    "records": 91,
+    "credits": 51.6987,
+    "nano_aiu": 51698719100,
+    "records": 105,
     "source": "session.usage_record (undocumented)",
     "status": [
       "complete"

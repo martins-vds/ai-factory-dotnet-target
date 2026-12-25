@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-25T19:27:43Z",
+    "ticket": "write-created-date-70-orchestrator",
+    "role": "afs-program-orchestrator",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/write-created-date-70-orchestrator.md": "770674912ab6e666b5b41092c817695d5f09d721",
+      ".migration/returns/write-created-date-70-orchestrator.afs-program-orchestrator.yaml": "15860fe66a9194232028c2ffac85603588dd7a0a"
+    }
+  }
+]

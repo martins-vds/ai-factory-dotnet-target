@@ -123,9 +123,14 @@ public class BookMutationsTests
     public async Task Model_MapsStringConstraints(string propertyName, int maxLength, bool nullable)
     {
         await using var database = new SqlTestDatabase();
-        await database.Db.Database.EnsureCreatedAsync();
+        var options = new DbContextOptionsBuilder<BookCatalogDbContext>()
+            .UseSqlServer(database.ConnectionString)
+            .EnableServiceProviderCaching(false)
+            .Options;
+        await using var db = new BookCatalogDbContext(options);
+        await db.Database.EnsureCreatedAsync();
 
-        var property = database.Db.Model.FindEntityType(typeof(Book))!.FindProperty(propertyName)!;
+        var property = db.Model.FindEntityType(typeof(Book))!.FindProperty(propertyName)!;
 
         Assert.Equal(maxLength, property.GetMaxLength());
         Assert.Equal(nullable, property.IsNullable);

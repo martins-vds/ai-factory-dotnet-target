@@ -8,11 +8,24 @@ source:
   risk: { crap: 12, complexity: 3, coverage: 0 }
 boundary: "The EF6 Books DbSet persists new books, updates an existing book's editable columns, or removes a matching book; SaveChanges is called for successful create/update and present-book delete."
 slice: bookcatalog-write
-tickets: ["martins-vds/ai-factory-dotnet-target#70", "martins-vds/ai-factory-dotnet-target#130", "martins-vds/ai-factory-dotnet-target#131"]
-status: pending
+tickets: ["martins-vds/ai-factory-dotnet-target#70", "martins-vds/ai-factory-dotnet-target#130", "martins-vds/ai-factory-dotnet-target#131", "martins-vds/ai-factory-dotnet-target#147"]
+target:
+  components:
+    - src/BookCatalog.Functions/BookMutations.cs::BookMutations
+    - src/BookCatalog.Functions/BookCatalogDbContext.cs::BookCatalogDbContext
+status: in-progress
 verification: characterized
 characterization_tier: A
-evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/characterization/bookcatalog-write-2-empty.json]
+evidence:
+  - .migration/evidence/bookcatalog-write/characterization.md
+  - .migration/characterization/bookcatalog-write-1-seeded.json
+  - .migration/characterization/bookcatalog-write-2-empty.json
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_GeneratesIdentityAndCreationDateAndPersistsFields
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_ChangesEditableFieldsButPreservesIdentityAndCreationDate
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_MissingRow_ReturnsNullWithoutChangingExistingRows
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::DeleteAsync_DeletesOnlyTheRequestedRowAndReturnsFalseWhenMissing
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::Model_MapsStringConstraints
+  - .migration/evidence/runs/BWC-102.md
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
@@ -31,4 +44,4 @@ rules:
   - id: delete-existing-row
     rule: "Remove and save a row only when the delete POST finds the requested Id."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-105
-notes: "The recordings observe create, edit and delete through subsequent HTTP reads, not direct EF or database inspection. The connection is the existing catalog.localdb integration; startup model-change drop/recreate and empty-database seed behavior remain tracked by #18/#52 and are not characterized here. #20 rules a missing delete returns an empty 404 in the target; #75 preserves optional ISBN with at most 13 characters and no format check. Implementation remains pending in #131."
+notes: "The recordings observe create, edit and delete through subsequent HTTP reads, not direct EF or database inspection. The SQL Server tests exercise the persistence foundation and model constraints, but do not prove the full valid-model condition in the create and update rules; the entry remains in progress. The connection is the existing catalog.localdb integration; startup model-change drop/recreate and empty-database seed behavior remain tracked by #18/#52 and are not characterized here. #20 rules a missing delete returns an empty 404 in the target; #75 preserves optional ISBN with at most 13 characters and no format check."

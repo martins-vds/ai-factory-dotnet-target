@@ -18,7 +18,7 @@ target:
 status: migrated
 verification: characterized
 characterization_tier: A
-evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/spec/bookcatalog-write/books-delete.yaml, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::DeleteBook_ExistingBook_DeletesAndReturnsNoContent, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::DeleteBook_MissingBook_ReturnsNotFound, .migration/evidence/runs/BWC-104.md]
+evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/spec/bookcatalog-write/books-delete.yaml, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::DeleteBook_ExistingBook_DeletesAndReturnsNoContent, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::DeleteBook_MissingBook_ReturnsNotFound, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::DeleteBook_WithoutFunctionKeyReturnsUnauthorizedAndWithoutAuthDeletesBook, .migration/evidence/runs/BWC-104.md, .migration/evidence/runs/173.md]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
@@ -32,4 +32,4 @@ rules:
     source: "Operator ruling, martins-vds/ai-factory-dotnet-target#91"
     no_spec: "Host authorization and its response are not exercised by these customer cases."
 no_replay: "The legacy DELETE is a token-bearing form POST with redirect, not the ruled JSON API DELETE with empty response."
-notes: "The former #15 read-slice deferral and its approval are retained as history. Recorded cases and gaps are listed in the evidence report. The missing-id redirect is tracked by #20. The view posts a hidden Id; the graph models a route Id."
+notes: "The host test observed DELETE without a key returning 401 without exception details and leaving the SQL row unchanged; the same DELETE with auth disabled returned 204 and removed the row. AuthorizationLevel.Function metadata is tested separately. Acceptance with a valid key is Functions platform behavior, not an observed result. The former #15 read-slice deferral and its approval are retained as history. Recorded cases and gaps are listed in the evidence report. The missing-id redirect is tracked by #20. The view posts a hidden Id; the graph models a route Id."

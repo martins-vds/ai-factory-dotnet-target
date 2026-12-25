@@ -1,0 +1,38 @@
+[
+  {
+    "at": "2026-12-25T04:39:02Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4101,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/evidence/runs/120.md",
+      ".migration/handoffs/120.md",
+      ".migration/returns/120.afs-characterizer.yaml"
+    ],
+    "enabled": false,
+    "ticket": "120",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/120.md",
+      ".migration/handoffs/120.md",
+      ".migration/returns/120.afs-characterizer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
+  }
+]

@@ -1,5 +1,5 @@
 ## Handoff — afs-program-orchestrator · 2026-12-25T05:30:27Z
-**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-plan-scope-70-handoff / pending  ·  **Last commit:** dd31998
+**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-plan-scope-70-handoff / https://github.com/martins-vds/ai-factory-dotnet-target/pull/129  ·  **Last commit:** ead17b0
 ### Done
 - Closed #126 and merged #124 and #121 using `afs-merge continuation` after their checks passed.
 - Merged #96 with `afs-merge work` as `dd31998`; #95 closed.

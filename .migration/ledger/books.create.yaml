@@ -9,10 +9,12 @@ source:
 boundary: "POST /Books/Create requires the MVC anti-forgery token. Valid model state stamps CreatedDate, adds the book to EF6, saves, and redirects to Index; invalid model state redisplays the submitted book and validation state."
 slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70", "martins-vds/ai-factory-dotnet-target#130", "martins-vds/ai-factory-dotnet-target#133"]
-status: pending
+target:
+  components: [src/BookCatalog.Functions/BooksCreateFunctions.cs, src/BookCatalog.Functions/BookMutations.cs]
+status: in-progress
 verification: characterized
 characterization_tier: A
-evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/characterization/bookcatalog-write-2-empty.json, .migration/spec/bookcatalog-write/books-create.yaml]
+evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/characterization/bookcatalog-write-2-empty.json, .migration/spec/bookcatalog-write/books-create.yaml, tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_ValidRequest_ReturnsCreatedBookAndLocation, tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_InvalidFields_ReturnsSharedValidationErrorsWithoutPersisting, tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_InvalidJson_ReturnsProblemWithoutPersisting, .migration/evidence/runs/BWC-103.md]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"

@@ -1,10 +1,14 @@
 using System.Reflection;
 using System.Text;
+using System.Text.Json;
 using BookCatalog.Functions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Abstractions;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BookCatalog.Functions.Tests;
 
@@ -59,7 +63,7 @@ public class BooksCreateFunctionsTests
 
         var result = await new BooksCreateFunctions(new BookMutations(database.Db)).CreateBook(request, default);
 
-        var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+        var badRequest = Assert.IsAssignableFrom<BadRequestObjectResult>(result);
         Assert.Contains("application/problem+json", badRequest.ContentTypes);
         Assert.IsType<ProblemDetails>(badRequest.Value);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
@@ -75,7 +79,7 @@ public class BooksCreateFunctionsTests
 
         var result = await new BooksCreateFunctions(new BookMutations(database.Db)).CreateBook(request, default);
 
-        var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+        var badRequest = Assert.IsAssignableFrom<BadRequestObjectResult>(result);
         Assert.Contains("application/problem+json", badRequest.ContentTypes);
         var problem = Assert.IsType<ValidationProblemDetails>(badRequest.Value);
         Assert.Equal(["The Title field is required."], problem.Errors["title"]);
@@ -83,6 +87,18 @@ public class BooksCreateFunctionsTests
         Assert.Equal(["The field ISBN must be a string with a maximum length of 13."], problem.Errors["isbn"]);
         Assert.Equal(["The field Published Year must be between 1800 and 2100."], problem.Errors["publishedYear"]);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddMvcCore();
+        await using var provider = services.BuildServiceProvider();
+        request.HttpContext.RequestServices = provider;
+        request.HttpContext.Response.Body = new MemoryStream();
+        await badRequest.ExecuteResultAsync(new ActionContext(request.HttpContext, new RouteData(), new ActionDescriptor()));
+        Assert.Equal("application/problem+json", request.HttpContext.Response.ContentType);
+        Assert.Equal(StatusCodes.Status400BadRequest, request.HttpContext.Response.StatusCode);
+        request.HttpContext.Response.Body.Position = 0;
+        using var body = await JsonDocument.ParseAsync(request.HttpContext.Response.Body);
+        Assert.Equal("The Title field is required.", body.RootElement.GetProperty("errors").GetProperty("title")[0].GetString());
     }
 
     [Fact]

@@ -46,21 +46,37 @@ public sealed class BooksCreateFunctions(BookMutations mutations)
             {
                 Status = StatusCodes.Status400BadRequest
             };
-            var result = new BadRequestObjectResult(problem);
-            result.ContentTypes.Add("application/problem+json");
-            return result;
+            return new ProblemResult(problem);
         }
     }
 
     private static BadRequestObjectResult InvalidJson()
     {
-        var result = new BadRequestObjectResult(new ProblemDetails
+        return new ProblemResult(new ProblemDetails
         {
             Status = StatusCodes.Status400BadRequest,
             Title = "Invalid JSON request body."
         });
-        result.ContentTypes.Add("application/problem+json");
-        return result;
+    }
+
+    private sealed class ProblemResult : BadRequestObjectResult
+    {
+        private readonly ProblemDetails problem;
+
+        public ProblemResult(ProblemDetails problem) : base(problem)
+        {
+            this.problem = problem;
+            ContentTypes.Add("application/problem+json");
+        }
+
+        public override async Task ExecuteResultAsync(ActionContext context)
+        {
+            var response = context.HttpContext.Response;
+            response.StatusCode = StatusCodes.Status400BadRequest;
+            response.ContentType = "application/problem+json";
+            await JsonSerializer.SerializeAsync(response.Body, problem, problem.GetType(),
+                JsonSerializerOptions.Web, context.HttpContext.RequestAborted);
+        }
     }
 
     private sealed class CreateBookRequest

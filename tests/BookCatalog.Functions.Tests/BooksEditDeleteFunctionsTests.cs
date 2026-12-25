@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Net;
 using System.Text;
 using System.Text.Json;
 using BookCatalog.Functions;
@@ -153,6 +154,24 @@ public class BooksEditDeleteFunctionsTests
     }
 
     [Fact]
+    public async Task EditBook_WithoutFunctionKeyReturnsUnauthorizedAndDoesNotChangeBook()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Original", Author = "Writer" });
+        await using var host = await BookCatalogHttpHost.StartAsync(database.ConnectionString);
+
+        using var response = await host.Client.PutAsync(
+            $"/api/books/{book.Id}",
+            new StringContent("""{"title":"Unauthorized","author":"Writer"}""", Encoding.UTF8, "application/json"));
+        var body = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        BookCatalogHttpHost.AssertNoExceptionDetails(body);
+        Assert.Equal("Original", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
+    }
+
+    [Fact]
     public async Task DeleteBook_ExistingBook_DeletesAndReturnsNoContent()
     {
         await using var database = new SqlTestDatabase();
@@ -164,5 +183,21 @@ public class BooksEditDeleteFunctionsTests
 
         Assert.IsType<NoContentResult>(result);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
+    }
+
+    [Fact]
+    public async Task DeleteBook_WithoutFunctionKeyReturnsUnauthorizedAndDoesNotDeleteBook()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Keep me", Author = "Writer" });
+        await using var host = await BookCatalogHttpHost.StartAsync(database.ConnectionString);
+
+        using var response = await host.Client.DeleteAsync($"/api/books/{book.Id}");
+        var body = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        BookCatalogHttpHost.AssertNoExceptionDetails(body);
+        Assert.Equal("Keep me", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
     }
 }

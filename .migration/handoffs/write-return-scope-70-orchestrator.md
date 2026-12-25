@@ -1,5 +1,5 @@
 ## Handoff — afs-program-orchestrator · 2026-12-25T04:27:05Z
-**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-write-return-scope-handoff / pending  ·  **Last commit:** b794009
+**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-write-return-scope-handoff / https://github.com/martins-vds/ai-factory-dotnet-target/pull/122  ·  **Last commit:** 4e86987
 ### Done
 - Carried #118's handoff into the continuation ticket and closed #118 without deleting its branch.
 - Merged #117 into #96's branch with `afs-merge continuation`; #116's return and handoff are retained.

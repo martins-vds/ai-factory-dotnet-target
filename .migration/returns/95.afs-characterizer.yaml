@@ -1,0 +1,13 @@
+role: afs-characterizer
+ticket: "95"
+issue: martins-vds/ai-factory-dotnet-target#95
+pr: martins-vds/ai-factory-dotnet-target#96
+handoff: .migration/handoffs/101.md
+tier_used: {A: 0, B: 0, C: 0}
+suite: null
+predicted_vs_observed: {match: null, differs: null}
+ledger_updated: []
+quirk_tickets: []
+review_only_requests: []
+spec: {files: [], cases: 0, rules_proved: 0}
+gates: null

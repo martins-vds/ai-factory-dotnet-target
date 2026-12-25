@@ -1,5 +1,7 @@
 capability: books.create
 title: Create a book
+# JSON expectations are operator rulings, not recorded legacy JSON.
+# The corresponding MVC observations and remaining gaps are in the write characterization report.
 cases:
   - title: Create a book without an antiforgery token
     rule: [create-book, isbn-optional, year-range]

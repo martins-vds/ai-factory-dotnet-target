@@ -1,0 +1,21 @@
+role: afs-characterizer
+ticket: BWC-101
+issue: martins-vds/ai-factory-dotnet-target#130
+pr: martins-vds/ai-factory-dotnet-target#134
+tier_used: {A: 4, B: 0, C: 0}
+suite:
+  path: .migration/spec/bookcatalog-write
+  cases: 62
+  passing: "n/a: write implementation remains pending"
+  run_log: .migration/evidence/runs/BWC-101.md
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: [books.create, books.edit, books.delete, catalog.book-mutations]
+quirk_tickets: []
+review_only_requests: []
+spec:
+  files:
+    - .migration/spec/bookcatalog-write/books-create.yaml
+    - .migration/spec/bookcatalog-write/books-edit.yaml
+    - .migration/spec/bookcatalog-write/books-delete.yaml
+  cases: 62
+  rules_proved: 17

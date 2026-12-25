@@ -8,11 +8,11 @@ source:
   risk: { crap: 6, complexity: 2, coverage: 0 }
 boundary: "POST /Books/Create requires the MVC anti-forgery token. Valid model state stamps CreatedDate, adds the book to EF6, saves, and redirects to Index; invalid model state redisplays the submitted book and validation state."
 slice: bookcatalog-write
-tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70", "martins-vds/ai-factory-dotnet-target#130", "martins-vds/ai-factory-dotnet-target#133"]
 status: pending
 verification: characterized
 characterization_tier: A
-evidence: [.migration/evidence/bookcatalog-write/characterization.md]
+evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/characterization/bookcatalog-write-2-empty.json, .migration/spec/bookcatalog-write/books-create.yaml]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
@@ -29,6 +29,10 @@ rules:
     rule: "The server sets createdDate to DateTime.Now."
     source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"
     no_spec: "The HTTP adapter cannot control time; a date-time format check does not prove DateTime.Now."
+  - id: function-key
+    rule: "The Functions host refuses requests without a valid function key without exposing exception details."
+    source: "Operator ruling, martins-vds/ai-factory-dotnet-target#91"
+    no_spec: "Host authorization and its response are not exercised by these customer cases."
 no_replay: "The recorded MVC form requests require antiforgery and return HTML or redirects; the ruled JSON API accepts different input types and returns different outcomes."
 notes: "The former #15 read-slice deferral and its approval are retained as history. Legacy observations and remaining gaps are in the evidence report."
 quirks:

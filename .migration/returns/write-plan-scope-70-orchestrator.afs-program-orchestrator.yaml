@@ -1,0 +1,14 @@
+role: afs-program-orchestrator
+ticket: write-plan-scope-70-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+phase: 4
+decisions: []
+dispatched:
+  - agent: afs-planner
+    ticket: martins-vds/ai-factory-dotnet-target#70
+    status: blocked
+awaiting_human:
+  - "Authorize the three plan and slice paths listed in the Planner handoff on PR #128."
+next_step: "After scope authorization, restart the Planner and present its checked draft plan for approval."
+handoff: .migration/handoffs/write-plan-scope-70-orchestrator.md

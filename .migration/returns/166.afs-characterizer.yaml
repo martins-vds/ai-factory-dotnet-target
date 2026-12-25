@@ -1,0 +1,16 @@
+role: afs-characterizer
+ticket: "166"
+issue: martins-vds/ai-factory-dotnet-target#166
+pr: martins-vds/ai-factory-dotnet-target#171
+tier_used: {A: 0, B: 0, C: 0}
+suite: null
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated:
+  - books.create.get
+  - books.edit.get
+  - books.delete.get
+  - books.create.screen
+  - books.edit.screen
+  - books.delete.screen
+quirk_tickets: []
+review_only_requests: []

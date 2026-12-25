@@ -54,3 +54,26 @@ After the operator authorizes the three plan and slice paths on the issue, resta
 - No unresolved harness failure remains.
 ### Next step for the next session
 Keep PR #128, rerun `check_dispatch_paths.py --tickets BWC-103,BWC-104`, run preflight and finish-check, then update the PR/issue for human approval without publishing or dispatching.
+
+## Handoff — afs-planner · 2026-12-25T05:50:00Z
+**State:** needs human  ·  **Branch / PR:** afs/bookcatalog-write-plan-70 / https://github.com/martins-vds/ai-factory-dotnet-target/pull/128  ·  **Last commit:** 81c88dc
+### Done
+- Pushed the approval-ready draft to PR #128 at commit `81c88dc`.
+- `validate.py .migration` passed twice; final result: 73 files, zero errors.
+- `graph_gate.py --side source` passed all write and read data paths.
+- Deterministic target working-tree graph gate passed; the three write endpoints are reported as planned/not built.
+- `check_dispatch_paths.py --tickets BWC-103,BWC-104` passed: work=2 conflicts=0.
+- `afs-preflight` passed: all 14 checked sections, failed=0.
+- `afs-finish-check` was rerun after the push and found no scope or validation issue for the committed work; it stopped only because pre-existing untracked `.migration/evidence/runs/write-merge-handoff-70.md` remains dirty. The file was explicitly preserved and not committed.
+### Remaining
+- [ ] Human approval of `.migration/plan/bookcatalog-write.md` and the ticket breakdown.
+- [ ] Publish and dispatch only after approval.
+### Decisions made
+- No architecture, mappings or ledger status decisions were invented. Existing rulings and open quirk references are preserved.
+### Blockers / questions
+- Pre-existing unrelated dirty journal blocks a clean finish-check result. It must remain untouched per operator instructions.
+- Human approval remains the only gate to publish and dispatch.
+### Failing commands
+- `afs-finish-check --ticket write-plan-70 --role afs-planner` exited 1 only for the preserved pre-existing untracked journal.
+### Next step for the next session
+The plan is ready for operator review on PR #128. Do not publish or dispatch. Preserve unrelated dirty files.

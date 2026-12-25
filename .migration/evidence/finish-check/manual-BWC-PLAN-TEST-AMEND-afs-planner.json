@@ -1,0 +1,24 @@
+[
+  {
+    "at": "2026-12-25T15:52:12Z",
+    "ticket": "BWC-PLAN-TEST-AMEND",
+    "role": "afs-planner",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/plan/bookcatalog-write.tickets.yaml": "6d992e1dd8c749db83d6179ff33020d008a61bac",
+      ".migration/returns/BWC-PLAN-TEST-AMEND.afs-planner.yaml": "be095807e7f386618e5762b368e1788e8aee037a"
+    }
+  },
+  {
+    "at": "2026-12-25T15:53:05Z",
+    "ticket": "BWC-PLAN-TEST-AMEND",
+    "role": "afs-planner",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/plan/bookcatalog-write.tickets.yaml": "6d992e1dd8c749db83d6179ff33020d008a61bac",
+      ".migration/returns/BWC-PLAN-TEST-AMEND.afs-planner.yaml": "ec70cc5a886c534aadca6f895557ff1b5d829ce1"
+    }
+  }
+]

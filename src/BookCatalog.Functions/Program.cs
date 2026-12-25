@@ -11,4 +11,5 @@ var connectionString = builder.Configuration.GetConnectionString("BookCatalog")
     ?? throw new InvalidOperationException("ConnectionStrings__BookCatalog is required.");
 builder.Services.AddDbContext<BookCatalogDbContext>(options => options.UseSqlServer(connectionString));
 builder.Services.AddScoped<BookQueries>();
+builder.Services.AddScoped<BookMutations>();
 builder.Build().Run();

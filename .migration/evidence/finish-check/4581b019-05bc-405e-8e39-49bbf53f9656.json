@@ -1,0 +1,51 @@
+[
+  {
+    "at": "2026-12-25T16:20:23Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4830,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "src/BookCatalog.Functions/Book.cs",
+      "src/BookCatalog.Functions/BookCatalogDbContext.cs",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "src/BookCatalog.Functions/Program.cs",
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs",
+      ".migration/ledger/catalog.book-mutations.yaml",
+      ".migration/ledger/catalog.routing.yaml",
+      ".migration/ledger/catalog.localdb.yaml"
+    ],
+    "enabled": false,
+    "ticket": "BWC-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/4581b019-05bc-405e-8e39-49bbf53f9656.json",
+      ".migration/evidence/mutants/BWC-102.md",
+      ".migration/evidence/runs/BWC-102.md",
+      ".migration/handoffs/BWC-102.md",
+      ".migration/ledger/catalog.book-mutations.yaml",
+      ".migration/returns/BWC-102.afs-migrator.yaml",
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/BWC-102.md": "316b9382c84d04647d89b45080853a3aa54c30a7",
+      ".migration/returns/BWC-102.afs-migrator.yaml": "ce33f1e91b6961d306f5dbe56d57676692a813d7"
+    }
+  }
+]

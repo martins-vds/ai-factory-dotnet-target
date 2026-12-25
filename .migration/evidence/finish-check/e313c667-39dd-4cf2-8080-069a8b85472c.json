@@ -1,0 +1,44 @@
+[
+  {
+    "at": "2026-12-25T06:08:49Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3916,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "src/BookCatalog.Functions/Book.cs",
+      "src/BookCatalog.Functions/BookCatalogDbContext.cs",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "src/BookCatalog.Functions/Program.cs",
+      ".migration/ledger/catalog.book-mutations.yaml",
+      ".migration/ledger/catalog.routing.yaml",
+      ".migration/ledger/catalog.localdb.yaml"
+    ],
+    "enabled": false,
+    "ticket": "BWC-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/runs/BWC-102.md",
+      ".migration/handoffs/BWC-102.md",
+      ".migration/returns/BWC-102.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] `.migration/returns/BWC-102.afs-migrator.yaml` has no `gates.mutation_changed`. Copy the score `afs-mutation` printed for your changed files from your journal; if it truly doesn't apply, write `n/a: <reason>` (e.g. `n/a: no mutable code changed`, or `n/a: not run, handed off`). It can't be left empty."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  }
+]

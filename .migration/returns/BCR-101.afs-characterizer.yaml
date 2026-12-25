@@ -4,9 +4,9 @@ issue: martins-vds/ai-factory-dotnet-target#107
 pr: martins-vds/ai-factory-dotnet-target#108
 tier_used: {A: 0, B: 0, C: 0}
 suite:
-  path: .migration/spec/bookcatalog-read/books-details.yaml
-  cases: 3
-  passing: "n/a: spec check only; no response cases executed"
+  path: .migration/spec/bookcatalog-read
+  cases: 7
+  passing: 7
   run_log: .migration/evidence/runs/BCR-101.md
 predicted_vs_observed: {match: 0, differs: 0}
 ledger_updated: []

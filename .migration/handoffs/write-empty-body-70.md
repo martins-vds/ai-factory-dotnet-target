@@ -1,5 +1,5 @@
 ## Handoff — afs-program-orchestrator · 2026-12-25T02:00:58Z
-**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-write-empty-body-handoff  ·  **Last commit:** 76653451585a2ae23954252c96f47a05f93b2020
+**State:** blocked  ·  **Branch / PR:** https://github.com/martins-vds/ai-factory-dotnet-target/pull/103  ·  **Last commit:** 1557911
 
 ### Done
 - Verified main's installed harness pin `501977e`; setup checks passed for the orchestrator at source pin `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`. Setup probe exited 0; see `.migration/evidence/runs/write-merge-handoff-70.md`.

@@ -11,7 +11,7 @@ slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70", "martins-vds/ai-factory-dotnet-target#130", "martins-vds/ai-factory-dotnet-target#132"]
 target:
   components: [src/BookCatalog.Functions/BooksEditDeleteFunctions.cs]
-status: migrated
+status: in-progress
 verification: characterized
 characterization_tier: A
 evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/spec/bookcatalog-write/books-edit.yaml, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::EditBook_ValidRequest_UpdatesEditableFieldsAndPreservesCreatedDate, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::EditBook_InvalidFields_ReturnsSharedErrorsWithoutChangingBook, .migration/evidence/runs/BWC-104.md]

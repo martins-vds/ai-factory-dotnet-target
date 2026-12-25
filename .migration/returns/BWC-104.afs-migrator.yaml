@@ -1,17 +1,19 @@
 role: afs-migrator
 ticket: BWC-104
-issue: martins-vds/ai-factory-dotnet-target#132
-pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/151
+issue: martins-vds/ai-factory-dotnet-target#156
+pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/157
 gates:
-  build: null
-  behavior: null
-  idiom: null
+  build: 0
+  behavior: 0
+  idiom: 0
   crap: null
   mutation_changed: null
-  regression: null
+  regression: 0
+  spec: 1
+  graph: 0
 evidence_logs:
   - .migration/evidence/runs/BWC-104.md
-ledger_updated: []
+ledger_updated: [books.edit, books.delete]
 quirk_tickets: []
 new_tickets: []
 handoff: .migration/handoffs/BWC-104.md

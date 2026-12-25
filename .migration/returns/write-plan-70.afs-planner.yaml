@@ -1,0 +1,12 @@
+role: afs-planner
+ticket: write-plan-70
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+handoff: .migration/handoffs/write-plan-70.md
+plan: null
+slices: null
+design_tickets: null
+data_slices: null
+unmapped_capabilities: null
+open_questions:
+  - "Will the operator authorize .migration/plan/bookcatalog-write.md, .migration/plan/bookcatalog-write.tickets.yaml, and .migration/slices/bookcatalog-write.yaml on issue #70, or provide a separately scoped Planner ticket?"

@@ -1,0 +1,11 @@
+role: afs-program-orchestrator
+ticket: write-recording-82-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#82
+pr: martins-vds/ai-factory-dotnet-target#83
+phase: 3
+decisions: []
+dispatched: []
+awaiting_human:
+  - "Resolve afs-merge's refusal of stacked recording PR #84 and review the recording before integration."
+next_step: "Integrate recording PR #84 through an authorized harness-supported process, then resume the Characterizer."
+handoff: .migration/handoffs/write-recording-82-orchestrator.md

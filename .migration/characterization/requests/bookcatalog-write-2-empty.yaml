@@ -1,0 +1,13 @@
+exchanges:
+  empty-catalog-at-start:
+    request: {method: GET, path: /Books}
+  create-form-empty:
+    request: {method: GET, path: /Books/Create}
+  create-encoded-short-isbn:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "AFS + & = % Café", Author: "Writer & Co", ISBN: X, PublishedYear: "1800", IsActive: "true"}
+    form_from: /Books/Create
+  created-book-in-catalog:
+    request: {method: GET, path: /Books}

@@ -9,9 +9,13 @@ source:
 boundary: "POST /Books/Delete requires the MVC anti-forgery token. It removes and saves a matching book; an absent Id is a no-op. Both paths redirect to Index."
 slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
-quirks: ["martins-vds/ai-factory-dotnet-target#20"]
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#20"
+  - martins-vds/ai-factory-dotnet-target#91
 status: pending
-verification: pending
+verification: characterized
+characterization_tier: A
+evidence: [.migration/evidence/bookcatalog-write/characterization.md]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
@@ -26,4 +30,4 @@ rules:
   - id: redirect-after-delete
     rule: "Redirect to Index after the POST whether or not a matching book existed."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-108
-notes: "The former #15 read-slice deferral and its approval are retained as history; this write-slice inventory is pending. The missing-id redirect is tracked by #20. The view posts a hidden Id; the graph models a route Id."
+notes: "The former #15 read-slice deferral and its approval are retained as history. Recorded cases and gaps are listed in the evidence report. The missing-id redirect is tracked by #20. The view posts a hidden Id; the graph models a route Id."

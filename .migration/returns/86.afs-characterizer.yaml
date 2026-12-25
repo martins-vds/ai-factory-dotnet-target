@@ -1,0 +1,26 @@
+role: afs-characterizer
+ticket: "86"
+issue: martins-vds/ai-factory-dotnet-target#86
+pr: martins-vds/ai-factory-dotnet-target#87
+handoff: .migration/handoffs/86.md
+tier_used: {A: 9, B: 0, C: 0}
+suite:
+  path: .migration/characterization
+  cases: 36
+  passing: "n/a: recorded exchanges, not an executable suite"
+  run_log: .migration/evidence/runs/86.md
+predicted_vs_observed: {match: 36, differs: 0}
+ledger_updated:
+  - books.create
+  - books.create.get
+  - books.create.screen
+  - books.edit
+  - books.edit.get
+  - books.edit.screen
+  - books.delete
+  - books.delete.get
+  - books.delete.screen
+quirk_tickets:
+  - .migration/quirks/write-antiforgery-error.md
+  - .migration/quirks/read-recording-drift.md
+review_only_requests: []

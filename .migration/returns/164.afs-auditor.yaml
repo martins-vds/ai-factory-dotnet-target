@@ -1,6 +1,7 @@
 role: afs-auditor
 ticket: "164"
 issue: "martins-vds/ai-factory-dotnet-target#164"
+pr: "https://github.com/martins-vds/ai-factory-dotnet-target/pull/168"
 scope: bookcatalog-write
 report: .migration/evidence/bookcatalog-write/auditor-report.md
 capabilities_checked: 10

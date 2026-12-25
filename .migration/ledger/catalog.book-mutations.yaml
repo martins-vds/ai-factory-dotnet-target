@@ -13,7 +13,7 @@ target:
   components:
     - src/BookCatalog.Functions/BookMutations.cs::BookMutations
     - src/BookCatalog.Functions/BookCatalogDbContext.cs::BookCatalogDbContext
-status: in-progress
+status: migrated
 verification: characterized
 characterization_tier: A
 evidence:
@@ -25,6 +25,11 @@ evidence:
   - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_MissingRow_ReturnsNullWithoutChangingExistingRows
   - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::DeleteAsync_DeletesOnlyTheRequestedRowAndReturnsFalseWhenMissing
   - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::Model_MapsStringConstraints
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAndUpdateAsync_ValidBoundariesPersistUnchanged
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidMissingRow_ValidatesBeforeLookup
+  - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_ReturnsErrorsForAllInvalidFields
   - .migration/evidence/runs/BWC-102.md
 approval:
   by: martins-vds
@@ -44,4 +49,16 @@ rules:
   - id: delete-existing-row
     rule: "Remove and save a row only when the delete POST finds the requested Id."
     source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-105
-notes: "The recordings observe create, edit and delete through subsequent HTTP reads, not direct EF or database inspection. The SQL Server tests exercise the persistence foundation and model constraints, but do not prove the full valid-model condition in the create and update rules; the entry remains in progress. The connection is the existing catalog.localdb integration; startup model-change drop/recreate and empty-database seed behavior remain tracked by #18/#52 and are not characterized here. #20 rules a missing delete returns an empty 404 in the target; #75 preserves optional ISBN with at most 13 characters and no format check."
+  - id: title-valid
+    rule: "Require a non-whitespace title of at most 200 characters on create and update."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12
+  - id: author-valid
+    rule: "Require a non-whitespace author of at most 100 characters on create and update."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:14-16
+  - id: isbn-length
+    rule: "Allow an optional ISBN of at most 13 characters without a format check."
+    source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:18-19; martins-vds/ai-factory-dotnet-target#75"
+  - id: year-range
+    rule: "Allow an optional published year from 1800 through 2100 inclusive."
+    source: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:21-23
+notes: "The recordings observe create, edit and delete through subsequent HTTP reads, not direct EF or database inspection. SQL Server use-case tests exercise valid persistence, every validation refusal and unchanged persisted state. The connection is the existing catalog.localdb integration; startup model-change drop/recreate and empty-database seed behavior remain tracked by #18/#52 and are not characterized here. #20 rules a missing delete returns an empty 404 in the target; #75 preserves optional ISBN with at most 13 characters and no format check."

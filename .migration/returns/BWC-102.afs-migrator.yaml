@@ -1,17 +1,87 @@
 role: afs-migrator
 ticket: BWC-102
-issue: martins-vds/ai-factory-dotnet-target#147
-pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/148
+issue: martins-vds/ai-factory-dotnet-target#149
+pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/150
 gates:
   build: 0
   behavior: 0
   idiom: 0
   crap: 0
-  mutation_changed: 1.000
+  mutation_changed: 0.938
   regression: 0
 evidence_logs:
   - .migration/evidence/runs/BWC-102.md
 ledger_updated: [catalog.book-mutations]
 quirk_tickets: []
 new_tickets: []
-handoff: .migration/handoffs/BWC-102.md
+handoff: null
+rules:
+  - capability: catalog.book-mutations
+    rule: Refuse creation of an invalid model without writing.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: create-row
+  - capability: catalog.book-mutations
+    rule: Refuse an invalid update without changing the existing row.
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: update-existing-row
+  - capability: catalog.book-mutations
+    rule: Refuse deletion when the requested row is missing.
+    use_case: BookMutations.DeleteAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::DeleteAsync_DeletesOnlyTheRequestedRowAndReturnsFalseWhenMissing
+    enforced: true
+    ledger_rule: delete-existing-row
+  - capability: catalog.book-mutations
+    rule: Refuse missing, blank or overlength titles.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: title-valid
+  - capability: catalog.book-mutations
+    rule: Refuse missing, blank or overlength titles on update.
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: title-valid
+  - capability: catalog.book-mutations
+    rule: Refuse missing, blank or overlength authors.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: author-valid
+  - capability: catalog.book-mutations
+    rule: Refuse missing, blank or overlength authors on update.
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: author-valid
+  - capability: catalog.book-mutations
+    rule: Refuse an ISBN longer than thirteen characters.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: isbn-length
+  - capability: catalog.book-mutations
+    rule: Refuse an ISBN longer than thirteen characters on update.
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: isbn-length
+  - capability: catalog.book-mutations
+    rule: Refuse years outside 1800 through 2100.
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: year-range
+  - capability: catalog.book-mutations
+    rule: Refuse years outside 1800 through 2100 on update.
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: year-range
+no_rules:
+  catalog.routing: Routing rules are interface contracts, not use-case validation.
+  catalog.localdb: Provider and connection wiring carry no business rule.

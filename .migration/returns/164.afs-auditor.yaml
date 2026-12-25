@@ -1,0 +1,36 @@
+role: afs-auditor
+ticket: "164"
+issue: "martins-vds/ai-factory-dotnet-target#164"
+scope: bookcatalog-write
+report: .migration/evidence/bookcatalog-write/auditor-report.md
+capabilities_checked: 10
+gaps:
+  - class: untested
+    ledger_id: books.create
+    ticket: https://github.com/martins-vds/ai-factory-dotnet-target/issues/165
+  - class: untested
+    ledger_id: books.edit
+    ticket: https://github.com/martins-vds/ai-factory-dotnet-target/issues/165
+  - class: untested
+    ledger_id: books.delete
+    ticket: https://github.com/martins-vds/ai-factory-dotnet-target/issues/165
+  - class: missing
+    ledger_id: books.create.get
+    ticket: https://github.com/martins-vds/ai-factory-dotnet-target/issues/166
+  - class: missing
+    ledger_id: books.edit.get
+    ticket: https://github.com/martins-vds/ai-factory-dotnet-target/issues/166
+  - class: missing
+    ledger_id: books.delete.get
+    ticket: https://github.com/martins-vds/ai-factory-dotnet-target/issues/166
+  - class: missing
+    ledger_id: books.create.screen
+    ticket: https://github.com/martins-vds/ai-factory-dotnet-target/issues/166
+  - class: missing
+    ledger_id: books.edit.screen
+    ticket: https://github.com/martins-vds/ai-factory-dotnet-target/issues/166
+  - class: missing
+    ledger_id: books.delete.screen
+    ticket: https://github.com/martins-vds/ai-factory-dotnet-target/issues/166
+graph_inconsistencies: []
+verdict: gaps-remain

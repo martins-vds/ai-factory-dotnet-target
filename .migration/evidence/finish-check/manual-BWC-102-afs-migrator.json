@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-25T06:38:02Z",
+    "ticket": "BWC-102",
+    "role": "afs-migrator",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/BWC-102.md": "763a14c7445d3eb2661ed2b8ff6461e240c5aba3",
+      ".migration/returns/BWC-102.afs-migrator.yaml": "5ad55fac477ab8ac8249a64233d37c4e7bf83a69"
+    }
+  }
+]

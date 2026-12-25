@@ -1,7 +1,7 @@
 role: afs-planner
 ticket: write-plan-70
 issue: martins-vds/ai-factory-dotnet-target#70
-pr: null
+pr: martins-vds/ai-factory-dotnet-target#128
 handoff: .migration/handoffs/write-plan-70.md
 plan: null
 slices: null

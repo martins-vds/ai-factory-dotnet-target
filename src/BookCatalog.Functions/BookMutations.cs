@@ -15,7 +15,7 @@ public sealed class BookMutations(BookCatalogDbContext db)
     {
         Validate(book);
         book.Id = 0;
-        book.CreatedDate = DateTime.Now;
+        book.CreatedDate = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Unspecified);
         db.Books.Add(book);
         await db.SaveChangesAsync(cancellationToken);
         return book;

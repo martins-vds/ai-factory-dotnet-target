@@ -1,0 +1,53 @@
+[
+  {
+    "at": "2026-12-25T20:01:43Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 7659,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/ledger/books.delete.yaml",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs",
+      "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs"
+    ],
+    "enabled": false,
+    "ticket": "BWC-104",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/mutants/BWC-104.md",
+      ".migration/evidence/runs/BWC-104.md",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/returns/BWC-104.afs-migrator.yaml",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/BWC-104.afs-migrator.yaml": "9d87e38ac226c326a72b0c8c9d845dbc2921967b"
+    }
+  }
+]

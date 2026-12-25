@@ -1,0 +1,41 @@
+[
+  {
+    "at": "2026-12-25T00:46:50Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4637,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/bookcatalog-write/",
+      ".migration/evidence/bookcatalog-write/",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.list.yaml"
+    ],
+    "enabled": false,
+    "ticket": "97",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/97.md",
+      ".migration/handoffs/97.md",
+      ".migration/returns/97.afs-characterizer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
+  }
+]

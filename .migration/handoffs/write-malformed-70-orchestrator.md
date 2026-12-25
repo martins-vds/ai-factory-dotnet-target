@@ -1,5 +1,5 @@
 ## Handoff — afs-program-orchestrator · 2026-12-25T03:37:43Z
-**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-write-malformed-json-handoff / pending  ·  **Last commit:** 0d7aa1e6dec4c1432eaa96677f938cf45c518fb6
+**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-write-malformed-json-handoff / https://github.com/martins-vds/ai-factory-dotnet-target/pull/118  ·  **Last commit:** f24e5f3
 ### Done
 - Merged continuation #102 into #96's branch with `afs-merge continuation`; it carries #95's handoff return.
 - Dispatched exactly one Characterizer continuation, #116, on #96's branch. Base-input preflight passed. Its draft PR #117 contains its handoff, return and run journal.

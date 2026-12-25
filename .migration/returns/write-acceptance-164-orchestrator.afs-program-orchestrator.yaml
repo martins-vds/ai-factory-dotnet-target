@@ -6,9 +6,11 @@ phase: 6
 decisions:
   - "Human check deferred per #70; tracked by #163, due 2027-01-01."
 dispatched:
-  - {agent: afs-auditor, ticket: "martins-vds/ai-factory-dotnet-target#164", status: running}
+  - {agent: afs-auditor, ticket: "martins-vds/ai-factory-dotnet-target#164", status: returned}
 awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#165: resolve the function-key host boundary evidence gap."
+  - "martins-vds/ai-factory-dotnet-target#166: resolve the pending UI/form capability dispositions."
   - "martins-vds/ai-factory-dotnet-target#167: resolve the C# spec-mutation report gap."
   - "martins-vds/ai-factory-dotnet-target#163: perform the deferred side-by-side comparison."
-next_step: "Review the Auditor return and resolve #167 before preparing acceptance for approval."
+next_step: "Review #168 and resolve #165, #166 and #167 before preparing acceptance for approval."
 handoff: .migration/handoffs/write-acceptance-164-orchestrator.md

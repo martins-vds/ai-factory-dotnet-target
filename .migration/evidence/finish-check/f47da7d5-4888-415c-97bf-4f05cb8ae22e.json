@@ -1,0 +1,51 @@
+[
+  {
+    "at": "2026-12-25T16:18:22Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4830,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "src/BookCatalog.Functions/Book.cs",
+      "src/BookCatalog.Functions/BookCatalogDbContext.cs",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "src/BookCatalog.Functions/Program.cs",
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs",
+      ".migration/ledger/catalog.book-mutations.yaml",
+      ".migration/ledger/catalog.routing.yaml",
+      ".migration/ledger/catalog.localdb.yaml"
+    ],
+    "enabled": false,
+    "ticket": "BWC-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/mutants/BWC-102.md",
+      ".migration/evidence/runs/BWC-102.md",
+      ".migration/ledger/catalog.book-mutations.yaml",
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] `.migration/returns/BWC-102.afs-migrator.yaml` exists but this branch didn't update it. Update it with this session's gates and PR, and commit it.",
+      "[stuck] Your return reports a handoff (`.migration/handoffs/BWC-102.md`) but this branch didn't commit it. Write the `## Handoff` section with afs-handoff and commit `.migration/handoffs/BWC-102.md`.",
+      "[mechanical] You have uncommitted work (2 file(s), `git status` lists them): .migration/evidence/mutants/BWC-102.md, .migration/evidence/runs/BWC-102.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  }
+]

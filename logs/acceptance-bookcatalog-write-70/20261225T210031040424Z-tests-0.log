@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  BookCatalog.Functions -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.Functions/bin/Debug/net11.0/BookCatalog.Functions.dll
+  BookCatalog.SpecReset -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.SpecReset/bin/Debug/net11.0/BookCatalog.SpecReset.dll
+  BookCatalog.Functions.Tests -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/bin/Debug/net11.0/BookCatalog.Functions.Tests.dll
+Test run for /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/bin/Debug/net11.0/BookCatalog.Functions.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    82, Skipped:     0, Total:    82, Duration: 30 s - BookCatalog.Functions.Tests.dll (net11.0)

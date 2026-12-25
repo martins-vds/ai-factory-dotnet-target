@@ -1,0 +1,34 @@
+AFS-TOOL graph_gate.py exit=0
+# Graph gate: target
+
+- 91 nodes, 135 edges
+- Edges added by harness enrichers: 52
+
+## Required types (profile graph.require)
+
+- node `endpoint`: 5
+- node `table`: 1
+- edge `routes`: 5
+- edge `reads_from`: 6
+
+## Data paths (slice specs data_paths)
+
+- `bookcatalog-read` **endpoint=GET /api/books**: `GET /api/books` →routes `BooksFunctions.ListBooks` →calls `BookQueries.ListAsync` →reads_from `Book`
+- `bookcatalog-read` **endpoint=GET /api/books/{id}**: `GET /api/books/{id}` →routes `BooksFunctions.GetBook` →calls `BookQueries.FindAsync` →reads_from `Book`
+- `bookcatalog-write` **endpoint=POST /api/books**: `POST /api/books` →routes `BooksCreateFunctions.CreateBook` →calls `BookMutations.CreateAsync` →writes_to `Book`
+- `bookcatalog-write` **endpoint=PUT /api/books/{id}**: `PUT /api/books/{id}` →routes `BooksEditDeleteFunctions.EditBook` →calls `BookMutations.UpdateAsync` →reads_from `Book`
+- `bookcatalog-write` **endpoint=DELETE /api/books/{id}**: `DELETE /api/books/{id}` →routes `BooksEditDeleteFunctions.DeleteBook` →calls `BookMutations.DeleteAsync` →reads_from `Book`
+
+## Entry points owned by a slice (ADR-0026)
+
+- 5 owned, 0 not owned
+
+## Entry points reaching data (for review)
+
+- 5 of 5 pages/endpoints
+
+## Gate
+
+- PASS
+
+AFS-RESULT gate=graph side=target verdict=pass failures=0 entry_points=5 reaching_data=5 enriched_edges=52

@@ -1,0 +1,15 @@
+role: afs-planner
+ticket: write-plan-70
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: martins-vds/ai-factory-dotnet-target#128
+handoff: .migration/handoffs/write-plan-70.md
+plan: .migration/plan/bookcatalog-write.md
+slices:
+  - name: bookcatalog-write
+    anchor: "POST /Books/Create, POST /Books/Edit, POST /Books/Delete/{id}"
+    tickets: 4
+    blocked_by: []
+design_tickets: []
+data_slices: []
+unmapped_capabilities: []
+open_questions: []

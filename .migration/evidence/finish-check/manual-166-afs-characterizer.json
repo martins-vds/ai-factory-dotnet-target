@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-25T21:57:18Z",
+    "ticket": "166",
+    "role": "afs-characterizer",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/166.afs-characterizer.yaml": "f96b7f7bec793826911f0d9492ae750daf65a28b"
+    }
+  }
+]

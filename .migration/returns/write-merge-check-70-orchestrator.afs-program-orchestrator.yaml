@@ -1,0 +1,15 @@
+role: afs-program-orchestrator
+ticket: write-merge-check-70-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+phase: 3
+decisions:
+  - "Operator withdrew predecessor-return edit; only #120's own return was updated."
+dispatched:
+  - agent: afs-characterizer
+    ticket: martins-vds/ai-factory-dotnet-target#123
+    status: returned
+awaiting_human:
+  - "Resolve the cancelled-check-run refusal for PR #124 without bypassing afs-merge."
+next_step: "After #124 is mergeable, continue the stack through #121 and #96, then prepare the Planner's approval plan."
+handoff: .migration/handoffs/write-merge-check-70-orchestrator.md

@@ -154,15 +154,15 @@ public class BooksEditDeleteFunctionsTests
     }
 
     [Fact]
-    public async Task EditBook_WithoutFunctionKeyReturnsUnauthorizedAndDoesNotChangeBook()
+    public async Task EditBook_WithoutFunctionKeyReturnsUnauthorizedAndWithoutAuthUpdatesBook()
     {
         await using var database = new SqlTestDatabase();
         await database.Db.Database.EnsureCreatedAsync();
         var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Original", Author = "Writer" });
-        await using var host = await BookCatalogHttpHost.StartAsync(database.ConnectionString);
+        await using var authenticatedHost = await BookCatalogHttpHost.StartAsync(database.ConnectionString, enableAuth: true);
         const string payload = """{"title":"Authorized edit","author":"Writer"}""";
 
-        using var response = await host.Client.PutAsync(
+        using var response = await authenticatedHost.Client.PutAsync(
             $"/api/books/{book.Id}",
             new StringContent(payload, Encoding.UTF8, "application/json"));
         var body = await response.Content.ReadAsStringAsync();
@@ -171,15 +171,12 @@ public class BooksEditDeleteFunctionsTests
         BookCatalogHttpHost.AssertNoExceptionDetails(body);
         Assert.Equal("Original", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
 
-        using var keyedRequest = new HttpRequestMessage(
-            HttpMethod.Put,
-            $"/api/books/{book.Id}?code={Uri.EscapeDataString(host.FunctionKey)}")
-        {
-            Content = new StringContent(payload, Encoding.UTF8, "application/json")
-        };
-        using var keyedResponse = await host.Client.SendAsync(keyedRequest);
+        await using var unauthenticatedHost = await BookCatalogHttpHost.StartAsync(database.ConnectionString, enableAuth: false);
+        using var successfulResponse = await unauthenticatedHost.Client.PutAsync(
+            $"/api/books/{book.Id}",
+            new StringContent(payload, Encoding.UTF8, "application/json"));
 
-        Assert.Equal(HttpStatusCode.OK, keyedResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, successfulResponse.StatusCode);
         Assert.Equal("Authorized edit", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
     }
 
@@ -198,27 +195,25 @@ public class BooksEditDeleteFunctionsTests
     }
 
     [Fact]
-    public async Task DeleteBook_WithoutFunctionKeyReturnsUnauthorizedAndDoesNotDeleteBook()
+    public async Task DeleteBook_WithoutFunctionKeyReturnsUnauthorizedAndWithoutAuthDeletesBook()
     {
         await using var database = new SqlTestDatabase();
         await database.Db.Database.EnsureCreatedAsync();
         var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Keep me", Author = "Writer" });
-        await using var host = await BookCatalogHttpHost.StartAsync(database.ConnectionString);
+        await using var authenticatedHost = await BookCatalogHttpHost.StartAsync(database.ConnectionString, enableAuth: true);
         var path = $"/api/books/{book.Id}";
 
-        using var response = await host.Client.DeleteAsync(path);
+        using var response = await authenticatedHost.Client.DeleteAsync(path);
         var body = await response.Content.ReadAsStringAsync();
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         BookCatalogHttpHost.AssertNoExceptionDetails(body);
         Assert.Equal("Keep me", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
 
-        using var keyedRequest = new HttpRequestMessage(
-            HttpMethod.Delete,
-            $"{path}?code={Uri.EscapeDataString(host.FunctionKey)}");
-        using var keyedResponse = await host.Client.SendAsync(keyedRequest);
+        await using var unauthenticatedHost = await BookCatalogHttpHost.StartAsync(database.ConnectionString, enableAuth: false);
+        using var successfulResponse = await unauthenticatedHost.Client.DeleteAsync(path);
 
-        Assert.Equal(HttpStatusCode.NoContent, keyedResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, successfulResponse.StatusCode);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
     }
 }

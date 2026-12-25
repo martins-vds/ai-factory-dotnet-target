@@ -1,0 +1,14 @@
+role: afs-program-orchestrator
+ticket: write-created-date-70-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+phase: 6
+decisions:
+  - "Validation ownership ruled on #139 and #147: shared BookMutations use case."
+dispatched:
+  - {agent: afs-migrator, ticket: "martins-vds/ai-factory-dotnet-target#156", status: blocked}
+  - {agent: afs-verifier, ticket: "martins-vds/ai-factory-dotnet-target#153", status: returned}
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#156: rule on createdDate representation and authorize any needed scope."
+next_step: "After the ruling, resume BWC-104 from #157 and complete its gates before merging."
+handoff: .migration/handoffs/write-created-date-70-orchestrator.md

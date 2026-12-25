@@ -1,0 +1,14 @@
+role: afs-program-orchestrator
+ticket: write-empty-body-70
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+handoff: .migration/handoffs/write-empty-body-70.md
+phase: 3
+decisions: []
+dispatched:
+  - agent: afs-characterizer
+    ticket: martins-vds/ai-factory-dotnet-target#101
+    status: blocked
+awaiting_human:
+  - "Provide a reviewed harness capability for exact empty-body assertions: #101 handoff on #102."
+next_step: "Install the reviewed harness pin and restart the Characterizer from #101's handoff."

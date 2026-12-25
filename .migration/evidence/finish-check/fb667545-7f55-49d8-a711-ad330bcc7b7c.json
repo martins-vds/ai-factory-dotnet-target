@@ -1,0 +1,40 @@
+[
+  {
+    "at": "2026-12-25T15:54:05Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 66179,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "BWC-PLAN-TEST-AMEND",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/evidence/runs/BWC-PLAN-TEST-AMEND.md",
+      ".migration/plan/bookcatalog-write.tickets.yaml",
+      ".migration/returns/BWC-PLAN-TEST-AMEND.afs-planner.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/BWC-PLAN-TEST-AMEND.afs-auditor.yaml` with `role: afs-auditor`, `ticket: BWC-PLAN-TEST-AMEND`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/BWC-PLAN-TEST-AMEND.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/BWC-PLAN-TEST-AMEND.afs-planner.yaml`. A session writes only its own return (`.migration/returns/BWC-PLAN-TEST-AMEND.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  }
+]

@@ -1,7 +1,7 @@
 role: afs-program-orchestrator
 ticket: write-created-date-70-orchestrator
 issue: martins-vds/ai-factory-dotnet-target#70
-pr: null
+pr: martins-vds/ai-factory-dotnet-target#160
 phase: 6
 decisions:
   - "Validation ownership ruled on #139 and #147: shared BookMutations use case."

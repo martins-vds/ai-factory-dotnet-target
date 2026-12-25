@@ -1,5 +1,5 @@
 ## Handoff — afs-program-orchestrator · 2026-12-25
-**State:** needs human  ·  **Branch / PR:** afs/bwc-104-created-date-handoff-70  ·  **Last commit:** ed84a2b065c5ead164b671fba15dde99bdefcde6
+**State:** needs human  ·  **Branch / PR:** https://github.com/martins-vds/ai-factory-dotnet-target/pull/160  ·  **Last commit:** 9f27fdf
 ### Done
 - Operator ruling on #139 and #147 assigned validation to the shared use case. BWC-102 continuation #150 and its parents #148 and #140 merged bottom-up; #136 merged to main.
 - `check_dispatch_paths.py --tickets BWC-103,BWC-104` passed with two tickets and zero conflicts. Both Migrators were dispatched concurrently: #151 and #152.

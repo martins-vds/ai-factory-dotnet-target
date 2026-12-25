@@ -52,3 +52,11 @@ The read JSON ruling #23 covers list and details only. Before authoring write-ta
 5. How should the unresolved missing-delete (#20) and ISBN (#75) quirks translate to this contract? Should Create/Edit/Delete GET form capabilities be replaced by JSON endpoints or handled as a separate UI?
 
 No write JSON spec case is asserted here. A ruling and an approved write spec ticket are needed before cases can honestly describe the target contract.
+
+## Continuation #120 — ruled JSON contract
+
+The questions above record the state at the time of the Windows run, not the current decision status. The operator subsequently ruled the write JSON contract in #89, missing DELETE in #20, optional unformatted ISBN in #75, the read drift in #90 and the legacy antiforgery exception in #91. The write specs cite those rulings for JSON results; they do not represent the legacy HTML as JSON observations. The former MVC write rules remain described in the predictions and observations above; the write ledger rules now describe the approved JSON contract.
+
+The three specs use public create requests to capture generated IDs and creation dates. PUT compares its date to the captured value, and DELETE and missing-book responses assert zero bytes. Malformed POST and PUT send the raw truncated object `{"title":` as `application/json`. The length and year boundaries in the JSON cases follow the rulings and model rules; the previously unrecorded title and author limits, nulls and inactive state are not new Windows observations.
+
+The HTTP adapter cannot control time: checking a nonempty date or its equality across an update does **not** prove create uses exactly `DateTime.Now`. The ruling does not specify a particular malformed/missing-body problem member or the Functions host's unauthorized status/body, so these cases do not invent them. The generic problem cases check a 400 JSON object; the exact problem shape and host authorization remain to be independently verified. The Windows recording does not establish coverage, wire-level form encoding, create's server date, or persistence after the upper-bound edit. The historical read recording and read spec remain unchanged under #90.

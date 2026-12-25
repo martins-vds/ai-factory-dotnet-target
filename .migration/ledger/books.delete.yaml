@@ -11,6 +11,7 @@ slice: bookcatalog-write
 tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
 quirks:
   - "martins-vds/ai-factory-dotnet-target#20"
+  - "martins-vds/ai-factory-dotnet-target#89"
   - martins-vds/ai-factory-dotnet-target#91
 status: pending
 verification: characterized
@@ -21,13 +22,7 @@ approval:
   ref: "martins-vds/ai-factory-dotnet-target#15"
   reason: "Operator approved delete as out of scope for the initial read slice."
 rules:
-  - id: anti-forgery
-    rule: "Require a valid MVC anti-forgery token on the state-changing POST."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:97-98
-  - id: delete-if-present
-    rule: "Remove and save a book when the POST id exists."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-105
-  - id: redirect-after-delete
-    rule: "Redirect to Index after the POST whether or not a matching book existed."
-    source: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-108
+  - {id: delete-book, rule: "Delete an existing book and return 204 with an empty body without an antiforgery token.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#89"}
+  - {id: missing-book, rule: "A missing book returns 404 with an empty body.", source: "Operator ruling, martins-vds/ai-factory-dotnet-target#20"}
+no_replay: "The legacy DELETE is a token-bearing form POST with redirect, not the ruled JSON API DELETE with empty response."
 notes: "The former #15 read-slice deferral and its approval are retained as history. Recorded cases and gaps are listed in the evidence report. The missing-id redirect is tracked by #20. The view posts a hidden Id; the graph models a route Id."

@@ -1,7 +1,8 @@
-using System.Reflection;
 using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
+using System.Reflection;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using BookCatalog.Functions;
@@ -137,15 +138,27 @@ public class BooksCreateFunctionsTests
         await using var database = new SqlTestDatabase();
         await database.Db.Database.EnsureCreatedAsync();
         await using var host = await BookCatalogHttpHost.StartAsync(database.ConnectionString);
+        const string payload = """{"title":"Unauthorized","author":"Writer"}""";
 
         using var response = await host.Client.PostAsync(
             "/api/books",
-            new StringContent("""{"title":"Unauthorized","author":"Writer"}""", Encoding.UTF8, "application/json"));
+            new StringContent(payload, Encoding.UTF8, "application/json"));
         var body = await response.Content.ReadAsStringAsync();
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         BookCatalogHttpHost.AssertNoExceptionDetails(body);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
+
+        using var keyedRequest = new HttpRequestMessage(
+            HttpMethod.Post,
+            $"/api/books?code={Uri.EscapeDataString(host.FunctionKey)}")
+        {
+            Content = new StringContent(payload, Encoding.UTF8, "application/json")
+        };
+        using var keyedResponse = await host.Client.SendAsync(keyedRequest);
+
+        Assert.Equal(HttpStatusCode.Created, keyedResponse.StatusCode);
+        Assert.Equal("Unauthorized", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
     }
 
     [Fact]
@@ -206,19 +219,24 @@ internal sealed class BookCatalogHttpHost : IAsyncDisposable
     private readonly string _workingDirectory;
 
     public HttpClient Client { get; }
+    public string FunctionKey { get; }
 
-    private BookCatalogHttpHost(Process host, string workingDirectory, HttpClient client)
+    private BookCatalogHttpHost(Process host, string workingDirectory, HttpClient client, string functionKey)
     {
         _host = host;
         _workingDirectory = workingDirectory;
         Client = client;
+        FunctionKey = functionKey;
     }
 
     public static async Task<BookCatalogHttpHost> StartAsync(string connectionString)
     {
         var workingDirectory = Path.Combine(Path.GetTempPath(), $"bookcatalog-host-{Guid.NewGuid():N}");
-        Directory.CreateDirectory(workingDirectory);
+        CreatePrivateDirectory(workingDirectory);
         CopyFunctionApp(workingDirectory);
+        var secretsDirectory = Path.Combine(workingDirectory, "secrets");
+        CreatePrivateDirectory(secretsDirectory);
+        var (masterKey, _) = await WriteHostSecretsAsync(secretsDirectory);
 
         var port = GetAvailablePort();
         var start = new ProcessStartInfo("func")
@@ -230,10 +248,14 @@ internal sealed class BookCatalogHttpHost : IAsyncDisposable
         };
         start.ArgumentList.Add("start");
         start.ArgumentList.Add("--no-build");
+        start.ArgumentList.Add("--enableAuth");
         start.ArgumentList.Add("--port");
         start.ArgumentList.Add(port.ToString(System.Globalization.CultureInfo.InvariantCulture));
         start.Environment["ConnectionStrings__BookCatalog"] = connectionString;
         start.Environment["FUNCTIONS_WORKER_RUNTIME"] = "dotnet-isolated";
+        start.Environment["AzureWebJobsSecretStorageType"] = "files";
+        start.Environment["FUNCTIONS_SECRETS_PATH"] = secretsDirectory;
+        start.Environment["AzureFunctionsWebHost__SecretsPath"] = secretsDirectory;
 
         var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
         host.BeginOutputReadLine();
@@ -247,7 +269,8 @@ internal sealed class BookCatalogHttpHost : IAsyncDisposable
         try
         {
             await WaitForHostAsync(host, client);
-            return new BookCatalogHttpHost(host, workingDirectory, client);
+            var functionKey = await GetFunctionKeyAsync(client, masterKey);
+            return new BookCatalogHttpHost(host, workingDirectory, client, functionKey);
         }
         catch
         {
@@ -262,6 +285,65 @@ internal sealed class BookCatalogHttpHost : IAsyncDisposable
     {
         Assert.DoesNotContain("Exception", body, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(" at ", body, StringComparison.Ordinal);
+    }
+
+    private static void CreatePrivateDirectory(string path)
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            Directory.CreateDirectory(path);
+            return;
+        }
+
+        Directory.CreateDirectory(
+            path,
+            UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+    }
+
+    private static string CreateEphemeralKey()
+    {
+        return Convert.ToBase64String(RandomNumberGenerator.GetBytes(32))
+            .TrimEnd('=')
+            .Replace('+', '-')
+            .Replace('/', '_');
+    }
+
+    private static async Task<(string MasterKey, string FunctionKey)> WriteHostSecretsAsync(string secretsDirectory)
+    {
+        var masterKey = CreateEphemeralKey();
+        var functionKey = CreateEphemeralKey();
+        var secrets = new
+        {
+            masterKey = new { name = "_master", value = masterKey, encrypted = false },
+            functionKeys = new[] { new { name = "default", value = functionKey, encrypted = false } },
+            systemKeys = Array.Empty<object>()
+        };
+        var path = Path.Combine(secretsDirectory, "host.json");
+        await File.WriteAllTextAsync(path, JsonSerializer.Serialize(secrets));
+        return (masterKey, functionKey);
+    }
+
+    private static async Task<string> GetFunctionKeyAsync(HttpClient client, string masterKey)
+    {
+        var path = $"/admin/host/keys?code={Uri.EscapeDataString(masterKey)}";
+        using var response = await client.GetAsync(path);
+        if (response.StatusCode != HttpStatusCode.OK)
+        {
+            throw new InvalidOperationException(
+                $"Functions host did not accept its temporary master key (HTTP {(int)response.StatusCode}).");
+        }
+
+        using var keys = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
+        foreach (var key in keys.RootElement.GetProperty("functionKeys").EnumerateArray())
+        {
+            if (key.GetProperty("name").GetString() == "default")
+            {
+                return key.GetProperty("value").GetString()
+                    ?? throw new InvalidOperationException("Functions host returned an empty generated function key.");
+            }
+        }
+
+        throw new InvalidOperationException("Functions host did not provide its default function key.");
     }
 
     public async ValueTask DisposeAsync()
@@ -303,7 +385,7 @@ internal sealed class BookCatalogHttpHost : IAsyncDisposable
             try
             {
                 using var response = await client.GetAsync("/api/books");
-                if (response.StatusCode == HttpStatusCode.OK)
+                if (response.StatusCode is HttpStatusCode.OK or HttpStatusCode.Unauthorized)
                 {
                     return;
                 }

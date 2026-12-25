@@ -1,5 +1,5 @@
-using System.Reflection;
 using System.Net;
+using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using BookCatalog.Functions;
@@ -160,15 +160,27 @@ public class BooksEditDeleteFunctionsTests
         await database.Db.Database.EnsureCreatedAsync();
         var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Original", Author = "Writer" });
         await using var host = await BookCatalogHttpHost.StartAsync(database.ConnectionString);
+        const string payload = """{"title":"Authorized edit","author":"Writer"}""";
 
         using var response = await host.Client.PutAsync(
             $"/api/books/{book.Id}",
-            new StringContent("""{"title":"Unauthorized","author":"Writer"}""", Encoding.UTF8, "application/json"));
+            new StringContent(payload, Encoding.UTF8, "application/json"));
         var body = await response.Content.ReadAsStringAsync();
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         BookCatalogHttpHost.AssertNoExceptionDetails(body);
         Assert.Equal("Original", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
+
+        using var keyedRequest = new HttpRequestMessage(
+            HttpMethod.Put,
+            $"/api/books/{book.Id}?code={Uri.EscapeDataString(host.FunctionKey)}")
+        {
+            Content = new StringContent(payload, Encoding.UTF8, "application/json")
+        };
+        using var keyedResponse = await host.Client.SendAsync(keyedRequest);
+
+        Assert.Equal(HttpStatusCode.OK, keyedResponse.StatusCode);
+        Assert.Equal("Authorized edit", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
     }
 
     [Fact]
@@ -192,12 +204,21 @@ public class BooksEditDeleteFunctionsTests
         await database.Db.Database.EnsureCreatedAsync();
         var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Keep me", Author = "Writer" });
         await using var host = await BookCatalogHttpHost.StartAsync(database.ConnectionString);
+        var path = $"/api/books/{book.Id}";
 
-        using var response = await host.Client.DeleteAsync($"/api/books/{book.Id}");
+        using var response = await host.Client.DeleteAsync(path);
         var body = await response.Content.ReadAsStringAsync();
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         BookCatalogHttpHost.AssertNoExceptionDetails(body);
         Assert.Equal("Keep me", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
+
+        using var keyedRequest = new HttpRequestMessage(
+            HttpMethod.Delete,
+            $"{path}?code={Uri.EscapeDataString(host.FunctionKey)}");
+        using var keyedResponse = await host.Client.SendAsync(keyedRequest);
+
+        Assert.Equal(HttpStatusCode.NoContent, keyedResponse.StatusCode);
+        Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
     }
 }

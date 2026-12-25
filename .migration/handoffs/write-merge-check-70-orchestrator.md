@@ -1,5 +1,5 @@
 ## Handoff — afs-program-orchestrator · 2026-12-25T04:45:56Z
-**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-write-merge-check-handoff / pending  ·  **Last commit:** b794009
+**State:** blocked  ·  **Branch / PR:** afs/bookcatalog-write-merge-check-handoff / https://github.com/martins-vds/ai-factory-dotnet-target/pull/126  ·  **Last commit:** fefcc6d
 ### Done
 - Closed #122 after its handoff content was carried into the resumed continuation.
 - The operator withdrew the request to alter #95's return. Dispatched exactly one continuation, #123, under #120 on PR #121's branch; its PR is #124.

@@ -1,0 +1,16 @@
+role: afs-program-orchestrator
+ticket: write-plan-amend-70-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+phase: 5
+decisions:
+  - "martins-vds/ai-factory-dotnet-target#131: operator authorized BWC-102 mutation test scope."
+  - "martins-vds/ai-factory-dotnet-target#139: operator authorized the same test scope for the continuation."
+dispatched:
+  - agent: afs-planner
+    ticket: martins-vds/ai-factory-dotnet-target#143
+    status: blocked
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#143: resolve local worker setup failure and approve the amended plan PR when ready."
+next_step: Resolve the local worker setup failure and restart the Planner for #143.
+handoff: .migration/handoffs/write-plan-amend-70-orchestrator.md

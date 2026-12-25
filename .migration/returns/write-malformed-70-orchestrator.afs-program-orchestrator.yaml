@@ -1,0 +1,14 @@
+role: afs-program-orchestrator
+ticket: write-malformed-70-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+phase: 3
+decisions: []
+dispatched:
+  - agent: afs-characterizer
+    ticket: martins-vds/ai-factory-dotnet-target#116
+    status: blocked
+awaiting_human:
+  - "Resolve the malformed JSON request capability question documented in PR #117."
+next_step: "Resolve the harness capability question and resume #116 from its handoff."
+handoff: .migration/handoffs/write-malformed-70-orchestrator.md

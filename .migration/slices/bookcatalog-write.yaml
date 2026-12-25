@@ -1,0 +1,12 @@
+epic: 70
+data_paths:
+  source:
+    - "endpoint=POST /Books/Create"
+    - "endpoint=POST /Books/Edit"
+    - "endpoint=POST /Books/Delete/{id}"
+  target:
+    - "endpoint=POST /api/books"
+    - "endpoint=PUT /api/books/{id}"
+    - "endpoint=DELETE /api/books/{id}"
+entry_points:
+  target: []

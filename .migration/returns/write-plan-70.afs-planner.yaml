@@ -3,10 +3,16 @@ ticket: write-plan-70
 issue: martins-vds/ai-factory-dotnet-target#70
 pr: martins-vds/ai-factory-dotnet-target#128
 handoff: .migration/handoffs/write-plan-70.md
-plan: null
-slices: null
-design_tickets: null
-data_slices: null
-unmapped_capabilities: null
+plan: .migration/plan/bookcatalog-write.md
+slices:
+  - name: bookcatalog-write
+    anchor: "POST /Books/Create, POST /Books/Edit, POST /Books/Delete/{id}"
+    tickets: 4
+    blocked_by: []
+design_tickets: []
+data_slices: []
+unmapped_capabilities: []
 open_questions:
-  - "Will the operator authorize .migration/plan/bookcatalog-write.md, .migration/plan/bookcatalog-write.tickets.yaml, and .migration/slices/bookcatalog-write.yaml on issue #70, or provide a separately scoped Planner ticket?"
+  - "Resolve write anti-forgery quirk/ruling #91 for legacy 500 behavior outside the ruled JSON contract."
+  - "Resolve model-change drop/recreate quirk/ruling #18 before implementation claims startup or data lifecycle equivalence."
+  - "Create the deferred 30-day acceptance human-check issue with exact comparison points and martins-vds approval."

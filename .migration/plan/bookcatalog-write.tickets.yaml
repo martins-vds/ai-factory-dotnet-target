@@ -1,0 +1,66 @@
+slice: bookcatalog-write
+tickets:
+  - id: BWC-101
+    title: Reconcile the write customer specification and write ledgers
+    role: afs-characterizer
+    specialty: null
+    files:
+      - .migration/spec/bookcatalog-write/
+      - .migration/evidence/bookcatalog-write/characterization.md
+      - .migration/ledger/books.create.yaml
+      - .migration/ledger/books.edit.yaml
+      - .migration/ledger/books.delete.yaml
+      - .migration/ledger/catalog.book-mutations.yaml
+    capabilities:
+      - books.create
+      - books.edit
+      - books.delete
+      - catalog.book-mutations
+    blocked_by: []
+  - id: BWC-102
+    title: Add the shared EF Core write foundation
+    role: afs-migrator
+    specialty: data
+    files:
+      - src/BookCatalog.Functions/Book.cs
+      - src/BookCatalog.Functions/BookCatalogDbContext.cs
+      - src/BookCatalog.Functions/BookMutations.cs
+      - src/BookCatalog.Functions/Program.cs
+      - .migration/ledger/catalog.book-mutations.yaml
+      - .migration/ledger/catalog.routing.yaml
+      - .migration/ledger/catalog.localdb.yaml
+    capabilities:
+      - catalog.book-mutations
+      - catalog.routing
+      - catalog.localdb
+    blocked_by: [BWC-101]
+  - id: BWC-103
+    title: Implement Create book function
+    role: afs-migrator
+    specialty: null
+    files:
+      - src/BookCatalog.Functions/BooksCreateFunctions.cs
+      - tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs
+      - .migration/ledger/books.create.yaml
+    capabilities:
+      - books.create
+    blocked_by: [BWC-101, BWC-102]
+    builds:
+      - "endpoint=POST /api/books"
+  - id: BWC-104
+    title: Implement Edit and Delete book functions
+    role: afs-migrator
+    specialty: null
+    files:
+      - src/BookCatalog.Functions/BooksEditDeleteFunctions.cs
+      - tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs
+      - .migration/ledger/books.edit.yaml
+      - .migration/ledger/books.delete.yaml
+    capabilities:
+      - books.edit
+      - books.delete
+    blocked_by: [BWC-101, BWC-102]
+    builds:
+      - "endpoint=PUT /api/books/{id}"
+      - "endpoint=DELETE /api/books/{id}"
+cross_slice: []

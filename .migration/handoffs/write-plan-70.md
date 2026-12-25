@@ -26,3 +26,31 @@
 
 ### Next step for the next session
 After the operator authorizes the three plan and slice paths on the issue, restart setup and draft the write plan against merged PR #96.
+
+## Handoff — afs-planner · 2026-12-25T05:40:00Z
+**State:** needs human  ·  **Branch / PR:** afs/bookcatalog-write-plan-70 / https://github.com/martins-vds/ai-factory-dotnet-target/pull/128  ·  **Last commit:** ff8c8fd
+### Done
+- Reran Planner setup: target ancestry complete; migration validation passed 71 files, zero errors before the draft; runtime dotnet 11.0.101 passed; the setup probe passed; Planner services were intentionally not required and SQL Server/ARM reported unavailable; source checks were skipped by role.
+- Read issue #70, the latest preceding Planner handoff, write ledgers, merged customer specs, write evidence, source/target graph inventory and write risk map.
+- Added only the operator-authorized plan and slice files: `.migration/plan/bookcatalog-write.md`, `.migration/plan/bookcatalog-write.tickets.yaml`, `.migration/slices/bookcatalog-write.yaml`.
+- Updated this ticket's return contract and linked the draft plan, four-ticket slice, concurrent Migrators and open decisions.
+- `validate.py .migration` passed: 73 files, zero errors.
+- Source `graph_gate.py --side source` passed, including all three write data paths.
+- Target deterministic working-tree `afs-understand --gate` passed: existing read endpoints remain owned and all three write anchors are correctly reported as not built yet.
+- Checked the two concurrent Migrator ticket IDs with `check_dispatch_paths.py --tickets BWC-103,BWC-104`; result pending until rerun after handoff update.
+### Remaining
+- [ ] Operator approval of the draft plan.
+- [ ] Publish and dispatch only after approval.
+- [ ] Resolve open quirk/ruling issues #91 and #18.
+- [ ] Create the deferred acceptance human-check issue.
+### Decisions made
+- Split implementation at shared EF foundation then concurrent Create and Edit/Delete work.
+- No source or target code was changed.
+### Blockers / questions
+- Human approval is still required before publication or implementation.
+- The target committed graph is absent; working-tree target graph evidence is local and not committed.
+### Failing commands
+- Initial `check_dispatch_paths.py --tickets BWC-101,BWC-102,BWC-103,BWC-104` exited 1 on 4 characterizer/foundation ledger overlaps; that set was too broad because the characterizer/foundation are sequential prerequisites, not the concurrent dispatch pair.
+- No unresolved harness failure remains.
+### Next step for the next session
+Keep PR #128, rerun `check_dispatch_paths.py --tickets BWC-103,BWC-104`, run preflight and finish-check, then update the PR/issue for human approval without publishing or dispatching.

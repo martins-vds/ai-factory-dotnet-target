@@ -1,0 +1,14 @@
+role: afs-program-orchestrator
+ticket: write-return-scope-70-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#70
+pr: null
+phase: 3
+decisions: []
+dispatched:
+  - agent: afs-characterizer
+    ticket: martins-vds/ai-factory-dotnet-target#120
+    status: blocked
+awaiting_human:
+  - "Resolve the predecessor-return scope conflict recorded in PR #121."
+next_step: "Resolve #120's predecessor-return conflict and resume its handoff."
+handoff: .migration/handoffs/write-return-scope-70-orchestrator.md

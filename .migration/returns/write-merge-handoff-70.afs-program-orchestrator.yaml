@@ -7,6 +7,6 @@ decisions:
   - "Operator rulings #89, #20, #75, #90 and #91 are confirmed closed."
 dispatched: []
 awaiting_human:
-  - "Resolve the afs-merge work HTTP 403 and land PR #83 through the harness."
-next_step: "Use a harness-supported async merge path for #83, then write the write spec and draft the slice plan."
+  - "Authorize the refresh of #83: stack refresh run 51694118710 found no stacked PRs, and #83 lacks current main."
+next_step: "Refresh #83 onto current main, wait for its checks, and use afs-merge work."
 handoff: .migration/handoffs/write-merge-handoff-70.md

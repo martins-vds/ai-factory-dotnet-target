@@ -1,7 +1,7 @@
 role: afs-planner
 ticket: BWC-PLAN-TEST-AMEND
 issue: martins-vds/ai-factory-dotnet-target#143
-pr: null
+pr: martins-vds/ai-factory-dotnet-target#145
 handoff: null
 plan: .migration/plan/bookcatalog-write.tickets.yaml
 slices:

@@ -103,5 +103,221 @@
     "blocks_before": 0,
     "decision": "allow",
     "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T05:45:09Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 62031,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "write-merge-handoff-70",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.20261225T053138Z.json",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/write-merge-handoff-70.md",
+      ".migration/evidence/runs/write-plan-70.md",
+      ".migration/handoffs/write-plan-70.md",
+      ".migration/plan/bookcatalog-write.md",
+      ".migration/plan/bookcatalog-write.tickets.yaml",
+      ".migration/returns/write-plan-70.afs-planner.yaml",
+      ".migration/slices/bookcatalog-write.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/write-merge-handoff-70.afs-auditor.yaml` with `role: afs-auditor`, `ticket: write-merge-handoff-70`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/write-merge-handoff-70.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/write-plan-70.afs-planner.yaml`. A session writes only its own return (`.migration/returns/write-merge-handoff-70.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/write-merge-handoff-70.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T05:59:28Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 62805,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "write-merge-handoff-70",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/write-merge-handoff-70.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/write-merge-handoff-70.afs-auditor.yaml` with `role: afs-auditor`, `ticket: write-merge-handoff-70`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/write-merge-handoff-70.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/write-merge-handoff-70.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T06:03:44Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 62805,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "write-merge-handoff-70",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/write-merge-handoff-70.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/write-merge-handoff-70.afs-auditor.yaml` with `role: afs-auditor`, `ticket: write-merge-handoff-70`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/write-merge-handoff-70.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/write-merge-handoff-70.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T06:06:16Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 62805,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "write-merge-handoff-70",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/write-merge-handoff-70.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/write-merge-handoff-70.afs-auditor.yaml` with `role: afs-auditor`, `ticket: write-merge-handoff-70`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/write-merge-handoff-70.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/write-merge-handoff-70.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T06:45:26Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 62805,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "write-merge-handoff-70",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/write-merge-handoff-70.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/write-merge-handoff-70.afs-auditor.yaml` with `role: afs-auditor`, `ticket: write-merge-handoff-70`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/write-merge-handoff-70.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/write-merge-handoff-70.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T15:36:01Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 64137,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "write-merge-handoff-70",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/write-merge-handoff-70.md",
+      ".migration/evidence/runs/write-plan-amend-70-orchestrator.md",
+      ".migration/handoffs/write-plan-amend-70-orchestrator.md",
+      ".migration/returns/write-plan-amend-70-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/write-merge-handoff-70.afs-auditor.yaml` with `role: afs-auditor`, `ticket: write-merge-handoff-70`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/write-merge-handoff-70.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/write-plan-amend-70-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/write-merge-handoff-70.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/write-merge-handoff-70.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
   }
 ]

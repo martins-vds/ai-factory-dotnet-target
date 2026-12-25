@@ -1,26 +1,19 @@
 role: afs-characterizer
 ticket: BCR-101
-issue: martins-vds/ai-factory-dotnet-target#34
-pr: martins-vds/ai-factory-dotnet-target#37
-tier_used: {A: 6, B: 0, C: 0}
+issue: martins-vds/ai-factory-dotnet-target#107
+pr: martins-vds/ai-factory-dotnet-target#108
+tier_used: {A: 0, B: 0, C: 0}
 suite:
   path: .migration/spec/bookcatalog-read
   cases: 7
-  passing: "n/a: target not built; spec check only"
+  passing: 7
   run_log: .migration/evidence/runs/BCR-101.md
-predicted_vs_observed: {match: 6, differs: 0}
-ledger_updated:
-  - books.list
-  - books.details
-  - books.list.user-agent
-  - books.list.last-updated
-  - catalog.book-entity
-  - catalog.routing
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: []
 quirk_tickets: []
 review_only_requests: []
 spec:
   files:
-    - .migration/spec/bookcatalog-read/books-list.yaml
     - .migration/spec/bookcatalog-read/books-details.yaml
-  cases: 7
-  rules_proved: 5
+  cases: 3
+  rules_proved: 1

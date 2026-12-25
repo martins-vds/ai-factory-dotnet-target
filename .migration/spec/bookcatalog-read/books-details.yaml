@@ -74,6 +74,7 @@ cases:
         as: {method: GET, path: /api/books/2147483647}
     then:
       status: 404
+      empty: true
       replay: {body: ignore}
 
   - title: Id zero returns not found
@@ -85,6 +86,7 @@ cases:
         as: {method: GET, path: /api/books/0}
     then:
       status: 404
+      empty: true
       replay: {body: ignore}
 
   - title: A negative id returns not found
@@ -96,4 +98,5 @@ cases:
         as: {method: GET, path: /api/books/-1}
     then:
       status: 404
+      empty: true
       replay: {body: ignore}

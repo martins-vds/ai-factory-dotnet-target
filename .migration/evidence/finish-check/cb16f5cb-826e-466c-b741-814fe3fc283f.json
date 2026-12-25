@@ -1,0 +1,52 @@
+[
+  {
+    "at": "2026-12-25T04:29:19Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 7090,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/bookcatalog-write/",
+      ".migration/evidence/bookcatalog-write/",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.list.yaml"
+    ],
+    "enabled": false,
+    "ticket": "120",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/costs/73adb7cc-1fb0-4d38-b439-db1e84229bd0.json",
+      ".migration/evidence/bookcatalog-write/characterization.md",
+      ".migration/evidence/runs/120.md",
+      ".migration/handoffs/120.md",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/returns/120.afs-characterizer.yaml",
+      ".migration/spec/bookcatalog-write/books-create.yaml",
+      ".migration/spec/bookcatalog-write/books-delete.yaml",
+      ".migration/spec/bookcatalog-write/books-edit.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean"
+  }
+]

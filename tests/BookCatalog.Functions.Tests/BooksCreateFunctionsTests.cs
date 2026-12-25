@@ -65,7 +65,9 @@ public class BooksCreateFunctionsTests
 
         var badRequest = Assert.IsAssignableFrom<BadRequestObjectResult>(result);
         Assert.Contains("application/problem+json", badRequest.ContentTypes);
-        Assert.IsType<ProblemDetails>(badRequest.Value);
+        var problem = Assert.IsType<ProblemDetails>(badRequest.Value);
+        Assert.Equal(StatusCodes.Status400BadRequest, problem.Status);
+        Assert.Equal("Invalid JSON request body.", problem.Title);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
     }
 
@@ -82,6 +84,7 @@ public class BooksCreateFunctionsTests
         var badRequest = Assert.IsAssignableFrom<BadRequestObjectResult>(result);
         Assert.Contains("application/problem+json", badRequest.ContentTypes);
         var problem = Assert.IsType<ValidationProblemDetails>(badRequest.Value);
+        Assert.Equal(StatusCodes.Status400BadRequest, problem.Status);
         Assert.Equal(["The Title field is required."], problem.Errors["title"]);
         Assert.Equal(["The Author field is required."], problem.Errors["author"]);
         Assert.Equal(["The field ISBN must be a string with a maximum length of 13."], problem.Errors["isbn"]);

@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "2c35bbb465a26716b4c6522f0a51cf4ef7fa056c",
-  "installed_at": "2026-12-25T02:13:09Z",
+  "harness_commit": "b436178563689486626524da4cd9c1909e1779d3",
+  "installed_at": "2026-12-25T03:23:01Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -981,7 +981,7 @@
         ".migration/harness/tools/afs-acceptance": "f3ba5eabd329ff242ddf8747cec51db2eeb743b58641fcd420acb90300b0b2d5",
         ".migration/harness/tools/afs-cost-hook": "a4ecc3979140148476bd6849c74a86516e3f941362d4ecd697d670e59aa213f2",
         ".migration/harness/tools/afs-costs": "2da8961ff7e23695b82b797d5ff3ef65a3a6f804592a8dfe9994ca98360543b0",
-        ".migration/harness/tools/afs-dispatch-cloud": "b6f9f28d3ca4b965fa1de8455f4efda2f773011bd7ddbefa817bf1d1099c05a0",
+        ".migration/harness/tools/afs-dispatch-cloud": "6a7076c208430975a4af353e667ff3a67c5eb56512965c77cf5e9db539fb8a79",
         ".migration/harness/tools/afs-drill": "492a257416ff87015f9fd84eb8d6cdc00abb1ffe1b1a40a061042da42094ed72",
         ".migration/harness/tools/afs-finish-check": "96b6f4926012e1436b81c6d5d4227f77d6c8373746c2e8e3c84499025c8bf0c7",
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
@@ -1020,7 +1020,7 @@
         ".migration/harness/tools/check_entry_points.py": "e607311542064b9b6a4c2c8755836d4177ec30a82bdeaa6757cc28c5a0a98aa2",
         ".migration/harness/tools/check_graph.py": "7f50c51db2306797b2d11739938b37373fa8b41815175e8dabd14cd6bc048343",
         ".migration/harness/tools/check_graph_fresh.py": "7114d2b97beddf08a58587e74f64b9b3856ed06400a3cd57b0672e0557fb939e",
-        ".migration/harness/tools/check_inputs.py": "259980ead972d51fa2dbc8946e6079a5391e461f0060be4ee056747fecf77540",
+        ".migration/harness/tools/check_inputs.py": "3c4fff58965163feb6e8aaae62e9e8e40b3ff4fd367fd809cfad9f189677bc5e",
         ".migration/harness/tools/check_installed.py": "6f95e854ed5513ab5e7c0596898a9ae27f77a7413ba525faf8152e372bfe6c42",
         ".migration/harness/tools/check_layers.py": "7345cd49606286b410937fa96f16f93a3cbac701ae5739d97807b8f9ae212d58",
         ".migration/harness/tools/check_plan.py": "2660786e5b46c04de819a8619c89698cba7e5b8b7ec1b810833d4f292864eaf6",

@@ -1,0 +1,46 @@
+[
+  {
+    "at": "2026-12-26T20:03:01Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5918,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "tests/BookCatalog.Functions.Tests/"
+    ],
+    "enabled": false,
+    "ticket": "200",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/5d15d85d-1743-4f55-8d7a-4e6e3545b394.20261226T192651Z.json",
+      ".migration/costs/5d15d85d-1743-4f55-8d7a-4e6e3545b394.json",
+      ".migration/evidence/runs/200.md",
+      ".migration/handoffs/200.md",
+      ".migration/returns/200.afs-migrator.yaml",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksHttpTests.cs",
+      "tests/BookCatalog.Functions.Tests/FunctionsHostReadiness.cs",
+      "tests/BookCatalog.Functions.Tests/FunctionsHostReadinessTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/200.md": "c4beb4c3f39ecb2d5dddd9c948b1abb9134a5a55",
+      ".migration/returns/200.afs-migrator.yaml": "a67700f3917bc8ec70c88a21d7a4ec3515bad301"
+    }
+  }
+]

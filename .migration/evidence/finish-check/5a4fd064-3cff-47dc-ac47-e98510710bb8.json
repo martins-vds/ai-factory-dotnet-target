@@ -1,0 +1,68 @@
+[
+  {
+    "at": "2026-12-26T19:21:55Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5363,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "tests/BookCatalog.Functions.Tests/"
+    ],
+    "enabled": false,
+    "ticket": "200",
+    "role": null,
+    "changed": [
+      ".migration/costs/5d15d85d-1743-4f55-8d7a-4e6e3545b394.json",
+      ".migration/evidence/runs/200.md",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksHttpTests.cs",
+      "tests/BookCatalog.Functions.Tests/FunctionsHostReadiness.cs",
+      "tests/BookCatalog.Functions.Tests/FunctionsHostReadinessTests.cs"
+    ],
+    "decision": "allow",
+    "why": "no ticket/role for this session"
+  },
+  {
+    "at": "2026-12-26T19:26:50Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5772,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "tests/BookCatalog.Functions.Tests/"
+    ],
+    "enabled": false,
+    "ticket": "200",
+    "role": null,
+    "changed": [
+      ".migration/costs/5d15d85d-1743-4f55-8d7a-4e6e3545b394.json",
+      ".migration/evidence/runs/200.md",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksHttpTests.cs",
+      "tests/BookCatalog.Functions.Tests/FunctionsHostReadiness.cs",
+      "tests/BookCatalog.Functions.Tests/FunctionsHostReadinessTests.cs"
+    ],
+    "decision": "allow",
+    "why": "no ticket/role for this session"
+  }
+]

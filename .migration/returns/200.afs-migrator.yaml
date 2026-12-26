@@ -1,0 +1,18 @@
+role: afs-migrator
+ticket: "200"
+issue: martins-vds/ai-factory-dotnet-target#200
+pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/201
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  crap: 0
+  mutation_changed: "n/a: no mutable code changed"
+  regression: 0
+  spec: 1
+evidence_logs:
+  - .migration/evidence/runs/200.md
+ledger_updated: []
+quirk_tickets: []
+new_tickets: []
+handoff: .migration/handoffs/200.md

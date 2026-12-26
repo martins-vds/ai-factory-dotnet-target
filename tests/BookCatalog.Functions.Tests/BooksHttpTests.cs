@@ -8,6 +8,18 @@ namespace BookCatalog.Functions.Tests;
 public class BooksHttpTests
 {
     [Fact]
+    public async Task WaitForHostAsync_DefaultProbe_InvokesBooksFunction()
+    {
+        using var host = Process.GetCurrentProcess();
+        using var handler = new RecordingHandler();
+        using var client = new HttpClient(handler);
+
+        using var response = await WaitForHostAsync(host, client, Task.CompletedTask, 12345);
+
+        Assert.Equal("/api/books", handler.RequestPath);
+    }
+
+    [Fact]
     public async Task HostStartup_DoesNotCreateSchemaOrSeed()
     {
         var baseConnection = Environment.GetEnvironmentVariable("ConnectionStrings__BookCatalog")
@@ -24,12 +36,12 @@ public class BooksHttpTests
         using var hostPackage = new HostPackage();
         var start = CreateHostStartInfo(port, target.ConnectionString, hostPackage.Path);
         using var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
-        host.BeginOutputReadLine();
+        var hostStarted = FunctionsHostReadiness.ObserveStartup(host);
         host.BeginErrorReadLine();
         try
         {
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
-            await WaitForHostAsync(host, client, port);
+            using var ready = await WaitForHostAsync(host, client, hostStarted, port, "/");
 
             var admin = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(baseConnection) { InitialCatalog = "master" };
             await using var connection = new Microsoft.Data.SqlClient.SqlConnection(admin.ConnectionString);
@@ -62,12 +74,12 @@ public class BooksHttpTests
         using var hostPackage = new HostPackage();
         var start = CreateHostStartInfo(port, database.ConnectionString, hostPackage.Path);
         using var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
-        host.BeginOutputReadLine();
+        var hostStarted = FunctionsHostReadiness.ObserveStartup(host);
         host.BeginErrorReadLine();
         try
         {
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
-            using var response = await WaitForHostAsync(host, client, port, "/api/books");
+            using var response = await WaitForHostAsync(host, client, hostStarted, port, "/api/books");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.Equal("[]", await response.Content.ReadAsStringAsync());
         }
@@ -88,12 +100,12 @@ public class BooksHttpTests
         using var host = Process.Start(
             CreateHostStartInfo(port, database.ConnectionString, hostPackage.Path))
             ?? throw new InvalidOperationException("Could not start Functions host.");
-        host.BeginOutputReadLine();
+        var hostStarted = FunctionsHostReadiness.ObserveStartup(host);
         host.BeginErrorReadLine();
         try
         {
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
-            using var ready = await WaitForHostAsync(host, client, port);
+            using var ready = await WaitForHostAsync(host, client, hostStarted, port);
             using var response = await client.GetAsync($"http://127.0.0.1:{port}/api/books/2147483647");
 
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
@@ -116,12 +128,12 @@ public class BooksHttpTests
         using var host = Process.Start(
             CreateHostStartInfo(port, database.ConnectionString, hostPackage.Path))
             ?? throw new InvalidOperationException("Could not start Functions host.");
-        host.BeginOutputReadLine();
+        var hostStarted = FunctionsHostReadiness.ObserveStartup(host);
         host.BeginErrorReadLine();
         try
         {
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
-            using var ready = await WaitForHostAsync(host, client, port);
+            using var ready = await WaitForHostAsync(host, client, hostStarted, port);
             using var response = await client.GetAsync($"http://127.0.0.1:{port}/api/books/abc");
 
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
@@ -149,12 +161,12 @@ public class BooksHttpTests
         using var host = Process.Start(
             CreateHostStartInfo(hostPort, unavailableDatabase.ConnectionString, hostPackage.Path))
             ?? throw new InvalidOperationException("Could not start Functions host.");
-        host.BeginOutputReadLine();
+        var hostStarted = FunctionsHostReadiness.ObserveStartup(host);
         host.BeginErrorReadLine();
         try
         {
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-            using var ready = await WaitForHostAsync(host, client, hostPort);
+            using var ready = await WaitForHostAsync(host, client, hostStarted, hostPort, expectServerError: true);
             using var response = await client.GetAsync($"http://127.0.0.1:{hostPort}/api/books/2147483647");
             var body = await response.Content.ReadAsStringAsync();
 
@@ -190,6 +202,7 @@ public class BooksHttpTests
         };
         start.ArgumentList.Add("start");
         start.ArgumentList.Add("--no-build");
+        start.ArgumentList.Add("--verbose");
         start.ArgumentList.Add("--port");
         start.ArgumentList.Add(port.ToString(System.Globalization.CultureInfo.InvariantCulture));
         start.Environment["ConnectionStrings__BookCatalog"] = connectionString;
@@ -197,34 +210,18 @@ public class BooksHttpTests
         return start;
     }
 
-    private static async Task<HttpResponseMessage> WaitForHostAsync(
+    private static Task<HttpResponseMessage> WaitForHostAsync(
         Process host,
         HttpClient client,
+        Task hostStarted,
         int port,
-        string path = "/")
-    {
-        var deadline = DateTime.UtcNow.AddSeconds(90);
-        while (DateTime.UtcNow < deadline && !host.HasExited)
-        {
-            try
-            {
-                var response = await client.GetAsync($"http://127.0.0.1:{port}{path}");
-                if ((int)response.StatusCode < 500)
-                {
-                    return response;
-                }
-                response.Dispose();
-            }
-            catch (HttpRequestException)
-            {
-            }
-            catch (TaskCanceledException)
-            {
-            }
-            await Task.Delay(500);
-        }
-        throw new InvalidOperationException($"Functions host did not answer GET {path}.");
-    }
+        string path = "/api/books",
+        bool expectServerError = false)
+        => FunctionsHostReadiness.WaitForHostAsync(
+            host, client, hostStarted, $"http://127.0.0.1:{port}{path}",
+            response => expectServerError
+                ? response.StatusCode == HttpStatusCode.InternalServerError
+                : path == "/" ? (int)response.StatusCode < 500 : response.StatusCode == HttpStatusCode.OK);
 
     private static async Task StopHostAsync(Process host)
     {
@@ -232,6 +229,17 @@ public class BooksHttpTests
         {
             host.Kill(entireProcessTree: true);
             await host.WaitForExitAsync();
+        }
+    }
+
+    private sealed class RecordingHandler : HttpMessageHandler
+    {
+        public string? RequestPath { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            RequestPath = request.RequestUri!.AbsolutePath;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
         }
     }
 

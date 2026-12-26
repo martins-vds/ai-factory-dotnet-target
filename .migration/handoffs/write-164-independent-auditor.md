@@ -1,5 +1,5 @@
 ## Handoff — afs-auditor · 2026-12-26T09:57:02Z
-**State:** blocked  ·  **Branch / PR:** auditor/write-164-independent-20261226  ·  **Last commit:** 48f1203dd9d60cb135fedfba9e6b4f46d4c1eccc
+**State:** blocked  ·  **Branch / PR:** https://github.com/martins-vds/ai-factory-dotnet-target/pull/189  ·  **Last commit:** 1d19a2e
 ### Done
 - Created an isolated worktree on the requested main pin. Source HEAD was `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`, matched `source.lock`, was not writable to this session and was ignored. The source was not modified.
 - Setup validation passed: 90 files, zero errors; ticket inputs: zero missing; setup probe passed in `.migration/evidence/runs/write-164-independent-auditor.md`; target history was complete; runtime passed. SQL Server was down and the service check reported the Auditor-specific notice.

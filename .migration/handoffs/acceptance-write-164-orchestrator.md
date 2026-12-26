@@ -118,3 +118,31 @@ Read the resolution on #181/#177, re-run setup, then continue only after the int
 
 ### Next step for the next session
 Read the latest #177/#164 decisions, arrange role-owned corrections and legitimate PR readiness, then merge #180 only through `afs-merge work` once the checks are green.
+
+## Handoff — afs-program-orchestrator · 2026-12-26 10:30 UTC
+**State:** blocked · **Branch / PR:** afs/bookcatalog-write-acceptance-164-handoff · **Last commit:** f8e0ab6b2067089f239defe00812de4be188cd08
+
+### Done
+- Setup passed on harness `70de322`; the current main commit was `5d973fdd5e2cefbd96e25684ec27530f60a9ce2e`. The operator supplied the pushed handoff branch and its reconciled `70.yaml`; no reconciliation file was modified.
+- Started durable acceptance [run 51934179835](https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51934179835), attempt 1, on that main commit and waited for its actual completion. Its target graph job succeeded, but the acceptance job failed at the target graph gate before build, tests, spec exchanges and full mutation.
+- The diagnostic artifact was published and fetched from `afs/acceptance/51934179835-1`. It is a failed, partial artifact, not acceptance evidence.
+- Reported the exact graph-gate result and five unowned routes on #164. No Auditor was dispatched for the failed run.
+
+### Remaining
+- [ ] Resolve the graph/code ownership discrepancy without changing another role's files or bypassing the gate.
+- [ ] Start and independently verify a successful fresh durable acceptance run on the resulting main commit.
+- [ ] Dispatch the independent Auditor and wait for its PR. Do not close #176, #187 or #189.
+- [ ] Run `ticket_guard.py --repo martins-vds/ai-factory-dotnet-target --reconcile-epic 70` and report its result without editing `70.yaml`.
+- [ ] Post the successful run ID, exchange branch and Auditor PR number on #164 and #163; leave #70 and #163 open.
+
+### Decisions made
+- No new policy or scope decision. The failed partial artifact cannot satisfy the acceptance-evidence contract.
+
+### Blockers / questions
+- Target graph gate reports five unowned endpoints: `DELETE /books/{id}`, `GET /books`, `GET /books/{id}`, `POST /books` and `PUT /books/{id}`. The code/graph discrepancy or ownership must be resolved before acceptance.
+
+### Failing commands
+- Acceptance workflow's `afs-acceptance run` → exit 1 at `graph-target`; `AFS-RESULT gate=graph side=target verdict=fail failures=5 entry_points=10 reaching_data=5 enriched_edges=48`. See the published artifact's `logs/acceptance-bookcatalog-write-70/20261226T102726552829Z-graph-target.log`.
+
+### Next step for the next session
+Read #164 for the graph ownership resolution, re-run setup and start fresh acceptance only after the discrepancy is fixed.

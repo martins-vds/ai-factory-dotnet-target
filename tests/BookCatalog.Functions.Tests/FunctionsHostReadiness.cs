@@ -30,8 +30,9 @@ internal static class FunctionsHostReadiness
         {
             try
             {
+                var startedBeforeRequest = hostStarted.IsCompletedSuccessfully;
                 var response = await client.GetAsync(path);
-                if (hostStarted.IsCompletedSuccessfully && isReady(response))
+                if (startedBeforeRequest && isReady(response))
                 {
                     return response;
                 }

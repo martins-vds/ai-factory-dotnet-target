@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "06e30e5a14af21521760cb8ff218e80a003beaec",
-  "installed_at": "2026-12-26T11:24:45Z",
+  "harness_commit": "05601d5d769932dcba556c6dcd69eabef092d48a",
+  "installed_at": "2026-12-26T13:33:16Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -138,7 +138,7 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-slice-acceptance/SKILL.md": "ed38d6c655f8ba10a898d24ea1131f11cb3123edd5aea3934990f9366fcb855e"
+        ".github/skills/afs-slice-acceptance/SKILL.md": "ea0db5be76408d6694ac4cc3b3bd1f0044a67d4cf25bc158e75bb76a48cb5301"
       }
     },
     {
@@ -1049,14 +1049,14 @@
         ".migration/harness/tools/locks/graphify.lock": "b35f4b6582c646f729a61a872aed163322e44847c2320afec965416f1d4aa21a",
         ".migration/harness/tools/owned_files.py": "35c02f286ba15a77304b9ed8626c193208b69536b7676e9cab8438c6d06297f7",
         ".migration/harness/tools/preserve_graph.py": "04d033c67e7fcdf56122a8016aaad99a998769d38e26dc2d9252a40dc529581f",
-        ".migration/harness/tools/reconcile_epic.py": "15ca368fc4ddbb609f9f19817865dc57608415a98465e913287b581a63a65574",
+        ".migration/harness/tools/reconcile_epic.py": "05fd145e7b4099133573c675d50bf6136f701b0f960db0e7d210cbc4d5de8b32",
         ".migration/harness/tools/rules/aspnet-mvc5.yaml": "a11b06063215ad8cb3cc5974ef42059cf2d63627af21fe80255c9f1ddee91dc3",
         ".migration/harness/tools/rules/azure-functions.yaml": "5011438f06f2d63e36f9085e0f4c834accf0077ede54c79546bc1ad2458cca1f",
         ".migration/harness/tools/rules/efcore.yaml": "fb582ddb5077d1fc4ca5caa2b7455dbd968115eb7f07372fe9fa8f7e379be562",
         ".migration/harness/tools/stack_gaps.py": "ef19325ae0e9bbf17a4246047e33d444d39c36f05e7a91502b117d879ce25e38",
         ".migration/harness/tools/stack_packs.py": "0b14fda48412ca0a49bfe8bf0964637ff57269edf85773a95c6d6ece0f525086",
         ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
-        ".migration/harness/tools/ticket_guard.py": "4296c5b5271fe64248ab583aa36af191b8349af1b210f67fa5fe291fce8fdfce",
+        ".migration/harness/tools/ticket_guard.py": "a9e44951b47651ba62ccbadf51af71a3d4372484367bb51138d3f20193a10933",
         ".migration/harness/tools/understand.py": "c4f3b8f4f13b0ad744dcf530ed96f18105cf985a559de646348651e0a14c6510",
         ".migration/harness/tools/validate.py": "3bb8436fdc57383bf39c08a215b439acec5fa10a017c03c61521059ca2d85a02"
       }

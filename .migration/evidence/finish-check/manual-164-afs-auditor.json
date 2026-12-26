@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-26T12:16:23Z",
+    "ticket": "164",
+    "role": "afs-auditor",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/164.afs-auditor.yaml": "9936b3ca36973b96cde282b918f84abbd229252c"
+    }
+  }
+]

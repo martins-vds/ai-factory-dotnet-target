@@ -59,3 +59,31 @@ Re-run setup, inspect #176's checks and review, then resolve the reconciliation 
 
 ### Next step for the next session
 Read the latest #164/#177 comments and wait for the operator's scope decision; do not dispatch another Characterizer or merge #180 until the required spec check and all PR checks pass.
+
+## Handoff — afs-program-orchestrator · 2026-12-26 05:41 UTC
+**State:** blocked · **Branch / PR:** afs/bookcatalog-write-acceptance-164-handoff · **Last commit:** d5e774d5bd88378a67952e5a6b7c285e6f004455
+
+### Done
+- Setup passed on harness `643fc63`. Per the operator's ruling on #177, dispatched exactly one cloud Characterizer continuation, #181 on #180's branch; its draft PR is #182.
+- The Characterizer restored the exact operator-ruled `no_spec` reason in the three write ledgers. Its journal `.migration/evidence/runs/issue-181.md` on #182 records `afs-spec check --require` failing both before and after the edit with the same three missing `function-key` interface-rule cases. The Characterizer wrote `.migration/handoffs/issue-181.md` on that branch and stopped.
+- Inspected the pinned checker: `.migration/harness/tools/afs-spec` lines 214–220 expressly excludes rules with `kind: interface` from the `no_spec` exemption. The operator-directed reasons alone cannot make this check pass.
+- Reported the blocker on #181 and #164. The earlier acceptance run is stale for this purpose; no fresh run was started and no new Auditor was dispatched.
+
+### Remaining
+- [ ] Obtain an operator/harness decision resolving the conflict between the three required `no_spec` entries and the pinned interface-rule checker. Never change the pinned harness or another role's artifacts locally.
+- [ ] Once resolved, complete the Characterizer work and merge the green stack with `afs-merge continuation` then `afs-merge work`.
+- [ ] Start and verify a fresh durable acceptance run against resulting main; dispatch an independent Auditor against its exact run.
+- [ ] Regenerate reconciliation only if needed, preserving every operator-filled entry. Post the new run ID and exchanges link on #164 and #163, then stop.
+
+### Decisions made
+- No new policy or scope decision. Followed the explicit ruling and left the checker and role outputs untouched.
+
+### Blockers / questions
+- The pinned checker contradicts the operator's expectation that reasoned `no_spec` exempts an interface rule. Its repeated failure triggered the migration-contract stop rule; do not bypass the check or dispatch another continuation without a resolution.
+- #182 remains a blocked draft, #180 remains unmerged; #70 and #163 must stay open and #167 remains closed.
+
+### Failing commands
+- #181's `.migration/harness/tools/afs-run --ticket issue-181 --name spec-check-before -- python .migration/harness/tools/afs-spec check --require` and `--name spec-check` both exited 1 with `gate=spec-check files=5 problems=3`; see its committed journal and handoff on #182.
+
+### Next step for the next session
+Read the resolution on #181/#177, re-run setup, then continue only after the interface-rule check conflict is resolved.

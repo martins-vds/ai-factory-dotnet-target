@@ -1,0 +1,4 @@
+# Pinned, read-only migration source. Written by bootstrap; change only through a new setup PR.
+repo: microsoft/dotnet-modernization-for-beginners
+sha: b5a660551c75405a0a1e5ac7e7cdc06379b429c8
+path: shared-legacy-app

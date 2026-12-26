@@ -139,5 +139,549 @@
     "blocks_before": 0,
     "decision": "allow",
     "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T16:25:03Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 68120,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "BCR-102",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/BCR-102.afs-auditor.yaml` with `role: afs-auditor`, `ticket: BCR-102`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/BCR-102.md`). See afs-migration-contract \u2192 Return files."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T19:27:50Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 69232,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "write-validation-70-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/write-validation-70-orchestrator.md",
+      ".migration/handoffs/write-created-date-70-orchestrator.md",
+      ".migration/returns/write-created-date-70-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/write-validation-70-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: write-validation-70-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/write-validation-70-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/write-created-date-70-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/write-validation-70-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T21:31:00Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 72631,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-bookcatalog-write-70",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/acceptance-bookcatalog-write-70.md",
+      ".migration/evidence/runs/write-date-ruling-70-orchestrator.md",
+      ".migration/handoffs/write-acceptance-164-orchestrator.md",
+      ".migration/returns/write-acceptance-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-bookcatalog-write-70.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-bookcatalog-write-70`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-bookcatalog-write-70.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/write-acceptance-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-bookcatalog-write-70.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T21:33:12Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 72631,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-bookcatalog-write-70",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/acceptance-bookcatalog-write-70.md",
+      ".migration/evidence/runs/write-date-ruling-70-orchestrator.md",
+      ".migration/handoffs/write-acceptance-164-orchestrator.md",
+      ".migration/returns/write-acceptance-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-bookcatalog-write-70.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-bookcatalog-write-70`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-bookcatalog-write-70.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/write-acceptance-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-bookcatalog-write-70.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-25T22:28:05Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 73814,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "write-gaps-70-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/write-gaps-70-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: write-gaps-70-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/write-gaps-70-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/write-gaps-70-orchestrator.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-26T01:16:15Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 77911,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.json",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (2 file(s), `git status` lists them): .audit-worktree/, .migration/evidence/ticket-reconciliation/70.yaml. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-26T05:28:51Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 79503,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (2 file(s), `git status` lists them): .migration/evidence/runs/acceptance-write-164-orchestrator.md, .audit-worktree/. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-26T05:41:03Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 80780,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.20261226T052900Z.json",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .audit-worktree/. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-26T07:16:07Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 82332,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.20261226T052900Z.json",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .audit-worktree/. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-26T08:22:56Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 85200,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.20261226T052900Z.json",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .audit-worktree/. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-26T08:23:41Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 85200,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.20261226T052900Z.json",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .audit-worktree/. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-26T09:59:20Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 87938,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.20261226T052900Z.json",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .audit-worktree/. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-26T10:29:22Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 88857,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.20261226T052900Z.json",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .audit-worktree/. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-26T12:21:17Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 91624,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.20261226T052900Z.json",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .audit-worktree/. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
   }
 ]

@@ -1,0 +1,46 @@
+[
+  {
+    "at": "2026-12-26T12:20:53Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-target/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 91624,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-auditor",
+    "changed": [
+      ".audit-worktree/",
+      ".migration/costs/4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9.20261226T052900Z.json",
+      ".migration/evidence/runs/acceptance-write-164-orchestrator.md",
+      ".migration/evidence/runs/write-gaps-70-orchestrator.md",
+      ".migration/evidence/runs/write-host-ruling-164-orchestrator.md",
+      ".migration/evidence/ticket-reconciliation/70.yaml",
+      ".migration/handoffs/acceptance-write-164-orchestrator.md",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml` with `role: afs-auditor`, `ticket: acceptance-write-164-orchestrator`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/acceptance-write-164-orchestrator.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml`. A session writes only its own return (`.migration/returns/acceptance-write-164-orchestrator.afs-auditor.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .audit-worktree/. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  }
+]

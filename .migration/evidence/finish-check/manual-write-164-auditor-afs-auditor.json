@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-26T08:23:01Z",
+    "ticket": "write-164-auditor",
+    "role": "afs-auditor",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/write-164-auditor.md": "f8fd7daf2a153abaeebc289448370c2548d9d882",
+      ".migration/returns/write-164-auditor.afs-auditor.yaml": "d7a3f4e4de5b0c5826aa29c64edf650d68135ef4"
+    }
+  }
+]

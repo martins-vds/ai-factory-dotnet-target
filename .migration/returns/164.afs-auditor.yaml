@@ -1,0 +1,12 @@
+role: afs-auditor
+ticket: "164"
+issue: martins-vds/ai-factory-dotnet-target#164
+scope: bookcatalog-write
+report: .migration/evidence/bookcatalog-write/auditor-51942404610.md
+capabilities_checked: 10
+gaps: []
+graph_inconsistencies:
+  - "The checkout's committed target graph was stale/unpinned and excluded; the verified acceptance-run graph was built and gated for the exact audited commit. No accepted-run graph/code inconsistency was found."
+verdict: complete
+acceptance_run: .migration/evidence/acceptance-runs/51942404610-1.json
+pr: null

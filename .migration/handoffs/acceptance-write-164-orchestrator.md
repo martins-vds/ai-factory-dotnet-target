@@ -29,3 +29,33 @@
 
 ### Next step for the next session
 Re-run setup, inspect #176's checks and review, then resolve the reconciliation evidence without changing another role's artifacts.
+
+## Handoff — afs-program-orchestrator · 2026-12-26 05:27 UTC
+**State:** blocked · **Branch / PR:** afs/bookcatalog-write-acceptance-164-handoff · **Last commit:** 4879496968d9627c1c582a53a2d0745d8abe5ed4
+
+### Done
+- Setup passed on harness `643fc63`; the pinned runtime is .NET 11.0.101. This role does not run tests locally; SQL Server is unavailable on this ARM64 host, so `afs-where afs-characterizer` routed #177 to cloud.
+- The operator's merged reconciliation at `4879496` is authoritative: `ticket_guard --reconcile-epic 70` passes with 30 tickets and zero failures. Do not regenerate or rewrite its operator-reviewed entries unless a later merged PR requires it.
+- #167 is closed/withdrawn under its operator ruling; leave it closed.
+- Dispatched exactly one Characterizer session for #177. It added only the two requested spec cases and its own role artifacts in PR #180. The Characterizer handed off because the mandatory `afs-spec check --require` found missing `function-key` cases in `books.create`, `books.edit` and `books.delete`.
+- Independently ran `.migration/harness/tools/afs-run --ticket acceptance-write-164-orchestrator --name spec-check -- python .migration/harness/tools/afs-spec check --require`; it exited 1 with those same three missing-case findings. Journal: `.migration/evidence/runs/acceptance-write-164-orchestrator.md`.
+- Reported the block on #177 and #164. PR #180 remains open/draft and its changed-code gate is still running; it is not green and must not be merged.
+
+### Remaining
+- [ ] Obtain an operator scope/ownership decision for the three required function-key spec cases; #177 explicitly forbids other spec-case changes and only authorizes the create/edit files.
+- [ ] After that decision, have the Characterizer complete the authorized spec work and verify the full spec gate, exchanges and PR checks before merging.
+- [ ] Only after the amended spec PR lands, start and wait for a fresh durable acceptance run on the resulting `main`, independently verify its artifact, then dispatch the Auditor against that exact run.
+- [ ] Update #164 and #163 with the new run ID and exchange link after the Auditor; keep both issues and #70 open as instructed. Do not claim human sign-off or close #167.
+
+### Decisions made
+- No new behavior or scope decision. Preserved the operator's #177 instructions and left its out-of-scope function-key cases unchanged.
+
+### Blockers / questions
+- Required `afs-spec check --require` is red for three missing interface-rule proofs: `function-key` for `books.create`, `books.edit` and `books.delete`. #177 forbids changing any other cases; the spec-only PR cannot be completed within that authorization.
+- The deferred comparison found no create/edit GET exchanges yet. No fresh acceptance run has been started, so there is no new run ID or exchange link for #163.
+
+### Failing commands
+- `.migration/harness/tools/afs-run --ticket acceptance-write-164-orchestrator --name spec-check -- python .migration/harness/tools/afs-spec check --require` → exit 1; `.migration/runs/acceptance-write-164-orchestrator/20261226T052635668847Z-spec-check.log`.
+
+### Next step for the next session
+Read the latest #164/#177 comments and wait for the operator's scope decision; do not dispatch another Characterizer or merge #180 until the required spec check and all PR checks pass.

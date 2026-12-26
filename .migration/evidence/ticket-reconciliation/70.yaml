@@ -1,0 +1,191 @@
+epic: 70
+scope: slice-epic-descendants
+generated_by: reconcile_epic.py (ADR-0049)
+issues:
+- number: 82
+  disposition: completed
+  pull_requests:
+  - 83
+  - 87
+  returns:
+  - .migration/returns/write-continuation-86-orchestrator.afs-program-orchestrator.yaml
+  - .migration/returns/write-recording-82-orchestrator.afs-program-orchestrator.yaml
+- number: 86
+  disposition: completed
+  pull_requests:
+  - 87
+  returns:
+  - .migration/returns/write-continuation-86-orchestrator.afs-program-orchestrator.yaml
+- number: 95
+  disposition: completed
+  pull_requests:
+  - 124
+  - 162
+  returns:
+  - .migration/returns/120.afs-characterizer.yaml
+  - .migration/returns/BWC-104.afs-migrator.yaml
+- number: 97
+  disposition: superseded
+  replacement: 120
+  failure:
+    pull_request: 98
+    handoff: .migration/handoffs/97.md
+- number: 101
+  disposition: superseded
+  replacement: 120
+  failure:
+    pull_request: 102
+    handoff: .migration/handoffs/101.md
+- number: 105
+  disposition: superseded
+  replacement: 120
+  failure:
+    pull_request: 106
+    handoff: .migration/handoffs/105.md
+- number: 109
+  disposition: superseded
+  replacement: 120
+  failure:
+    pull_request: 110
+    handoff: .migration/handoffs/109.md
+- number: 111
+  disposition: superseded
+  replacement: 120
+  failure:
+    pull_request: 112
+    handoff: .migration/handoffs/111.md
+- number: 113
+  disposition: superseded
+  replacement: 120
+  failure:
+    pull_request: 114
+    session_run: 51709836140
+- number: 116
+  disposition: superseded
+  replacement: 120
+  failure:
+    pull_request: 117
+    handoff: .migration/handoffs/116.md
+- number: 120
+  disposition: completed
+  pull_requests:
+  - 124
+  - 162
+  returns:
+  - .migration/returns/120.afs-characterizer.yaml
+  - .migration/returns/BWC-104.afs-migrator.yaml
+- number: 123
+  disposition: completed
+  pull_requests:
+  - 124
+  - 162
+  returns:
+  - .migration/returns/120.afs-characterizer.yaml
+  - .migration/returns/BWC-104.afs-migrator.yaml
+- number: 130
+  disposition: completed
+  pull_requests:
+  - 134
+  - 162
+  returns:
+  - .migration/returns/BWC-101.afs-characterizer.yaml
+  - .migration/returns/BWC-104.afs-migrator.yaml
+- number: 131
+  disposition: completed
+  pull_requests:
+  - 136
+  - 150
+  returns:
+  - .migration/returns/BWC-102.afs-migrator.yaml
+- number: 132
+  disposition: completed
+  pull_requests:
+  - 162
+  returns:
+  - .migration/returns/BWC-104.afs-migrator.yaml
+- number: 133
+  disposition: completed
+  pull_requests:
+  - 152
+  - 154
+  returns:
+  - .migration/returns/BWC-103.afs-migrator.yaml
+  - .migration/returns/BWC-103.afs-verifier.yaml
+- number: 139
+  disposition: completed
+  pull_requests:
+  - 150
+  returns:
+  - .migration/returns/BWC-102.afs-migrator.yaml
+- number: 143
+  disposition: completed
+  pull_requests:
+  - 145
+  returns:
+  - .migration/returns/BWC-PLAN-TEST-AMEND.afs-planner.yaml
+- number: 147
+  disposition: completed
+  pull_requests:
+  - 150
+  returns:
+  - .migration/returns/BWC-102.afs-migrator.yaml
+- number: 149
+  disposition: completed
+  pull_requests:
+  - 150
+  returns:
+  - .migration/returns/BWC-102.afs-migrator.yaml
+- number: 153
+  disposition: completed
+  pull_requests:
+  - 154
+  returns:
+  - .migration/returns/BWC-103.afs-verifier.yaml
+- number: 156
+  disposition: completed
+  pull_requests:
+  - 162
+  returns:
+  - .migration/returns/BWC-104.afs-migrator.yaml
+- number: 161
+  disposition: completed
+  pull_requests:
+  - 162
+  returns:
+  - .migration/returns/BWC-104.afs-migrator.yaml
+- number: 163
+  disposition: retained-open
+  outstanding: 'Item 1 of the human side-by-side comparison: a GET after create and after edit, compared with legacy
+    created-book-in-catalog and edited-seeded-book. Items 2-4 are recorded on the issue as matching the rulings.'
+  blocker: 'The target exchanges have no read-back; #177 adds the spec cases, then a fresh acceptance run records
+    them.'
+- number: 164
+  disposition: retained-open
+  outstanding: Acceptance report, reconciled ticket file and acceptance return; approver review of the acceptance
+    PR; closing the epic.
+  blocker: '#163 is open until #177 lands and a fresh acceptance run records the read-back.'
+- number: 165
+  disposition: completed
+  pull_requests:
+  - 174
+  returns:
+  - .migration/returns/173.afs-migrator.yaml
+- number: 166
+  disposition: completed
+  pull_requests:
+  - 171
+  returns:
+  - .migration/returns/166.afs-characterizer.yaml
+- number: 167
+  disposition: withdrawn
+  ruling: https://github.com/martins-vds/ai-factory-dotnet-target/issues/167#issuecomment-8077805928
+- number: 173
+  disposition: completed
+  pull_requests:
+  - 174
+  returns:
+  - .migration/returns/173.afs-migrator.yaml
+- number: 177
+  disposition: retained-open
+  outstanding: 'Two read-back spec cases (create, edit) in books-create.yaml and books-edit.yaml for #163.'
+  blocker: 'Not yet dispatched: run 58 dispatches it to the Characterizer once this reconciliation is committed.'

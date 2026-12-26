@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "05601d5d769932dcba556c6dcd69eabef092d48a",
-  "installed_at": "2026-12-26T13:33:16Z",
+  "harness_commit": "e41c0ad10dfcab317b0ec09e666792db98d82183",
+  "installed_at": "2026-12-26T15:01:53Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -138,7 +138,7 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-slice-acceptance/SKILL.md": "ea0db5be76408d6694ac4cc3b3bd1f0044a67d4cf25bc158e75bb76a48cb5301"
+        ".github/skills/afs-slice-acceptance/SKILL.md": "56d625f5cc2a87c07a3a9969007834f69a0646b44501db31262669ed05822a9f"
       }
     },
     {

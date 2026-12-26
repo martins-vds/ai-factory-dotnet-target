@@ -1,5 +1,5 @@
 ## Handoff — afs-auditor · 2026-12-26T08:22:00Z
-**State:** blocked  ·  **Branch / PR:** auditor/write-164-reaudit-51918577608  ·  **Last commit:** 2ac4be26874aa1b2e510d28bf24ec49b0d57510d
+**State:** blocked  ·  **Branch / PR:** https://github.com/martins-vds/ai-factory-dotnet-target/pull/187  ·  **Last commit:** 9d34d01
 ### Done
 - Created a separate worktree at the exact requested commit. The parent checkout and its session records were not modified.
 - The source checkout at `/home/vinima/repos/ai-factory-dotnet-target/.source` reported `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`, matching `source.lock`, and the write probe failed as intended. The temporary `.source` symlink in the new worktree was not ignored; it was removed without changing the source.

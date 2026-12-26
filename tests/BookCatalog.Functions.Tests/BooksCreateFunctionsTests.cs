@@ -239,6 +239,7 @@ internal sealed class BookCatalogHttpHost : IAsyncDisposable
         };
         start.ArgumentList.Add("start");
         start.ArgumentList.Add("--no-build");
+        start.ArgumentList.Add("--verbose");
         if (enableAuth)
         {
             start.ArgumentList.Add("--enableAuth");
@@ -249,7 +250,7 @@ internal sealed class BookCatalogHttpHost : IAsyncDisposable
         start.Environment["FUNCTIONS_WORKER_RUNTIME"] = "dotnet-isolated";
 
         var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
-        host.BeginOutputReadLine();
+        var hostStarted = FunctionsHostReadiness.ObserveStartup(host);
         host.BeginErrorReadLine();
         var client = new HttpClient
         {
@@ -259,7 +260,9 @@ internal sealed class BookCatalogHttpHost : IAsyncDisposable
 
         try
         {
-            await WaitForHostAsync(host, client);
+            using var ready = await FunctionsHostReadiness.WaitForHostAsync(
+                host, client, hostStarted, "/api/books",
+                response => response.StatusCode is HttpStatusCode.OK or HttpStatusCode.Unauthorized);
             return new BookCatalogHttpHost(host, workingDirectory, client);
         }
         catch
@@ -319,30 +322,6 @@ internal sealed class BookCatalogHttpHost : IAsyncDisposable
         var port = ((IPEndPoint)listener.LocalEndpoint).Port;
         listener.Stop();
         return port;
-    }
-
-    private static async Task WaitForHostAsync(Process host, HttpClient client)
-    {
-        var deadline = DateTime.UtcNow.AddSeconds(90);
-        while (DateTime.UtcNow < deadline && !host.HasExited)
-        {
-            try
-            {
-                using var response = await client.GetAsync("/api/books");
-                if (response.StatusCode is HttpStatusCode.OK or HttpStatusCode.Unauthorized)
-                {
-                    return;
-                }
-            }
-            catch (HttpRequestException)
-            {
-            }
-            catch (TaskCanceledException)
-            {
-            }
-            await Task.Delay(500);
-        }
-        throw new InvalidOperationException("Functions host did not become ready.");
     }
 
     private static async Task StopHostAsync(Process host)

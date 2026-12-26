@@ -1,0 +1,11 @@
+role: afs-auditor
+ticket: "164"
+issue: martins-vds/ai-factory-dotnet-target#164
+scope: bookcatalog-write
+report: null
+capabilities_checked: null
+gaps: null
+graph_inconsistencies: null
+verdict: null
+handoff: .migration/handoffs/164.md
+pr: null

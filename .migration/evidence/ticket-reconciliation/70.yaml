@@ -157,10 +157,9 @@ issues:
   disposition: human-check
   comparison: https://github.com/martins-vds/ai-factory-dotnet-target/issues/163#issuecomment-8092858768
 - number: 164
-  disposition: retained-open
-  outstanding: Acceptance report, reconciled ticket file and acceptance return; approver review of the acceptance
-    PR; closing the epic.
-  blocker: '#163 is open until #177 lands and a fresh acceptance run records the read-back.'
+  disposition: completed
+  pull_requests: [198]
+  returns: [.migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml]
 - number: 165
   disposition: completed
   pull_requests:

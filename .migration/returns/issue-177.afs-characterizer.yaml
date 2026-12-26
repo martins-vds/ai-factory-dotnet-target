@@ -1,0 +1,21 @@
+role: afs-characterizer
+ticket: issue-177
+issue: martins-vds/ai-factory-dotnet-target#177
+pr: martins-vds/ai-factory-dotnet-target#180
+tier_used: {A: 0, B: 0, C: 0}
+suite:
+  path: .migration/spec/bookcatalog-write
+  cases: 2
+  passing: null
+  run_log: .migration/evidence/runs/issue-177.md
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: []
+quirk_tickets: []
+review_only_requests: []
+spec:
+  files:
+    - .migration/spec/bookcatalog-write/books-create.yaml
+    - .migration/spec/bookcatalog-write/books-edit.yaml
+  cases: 2
+  rules_proved: null
+handoff: .migration/handoffs/issue-177.md

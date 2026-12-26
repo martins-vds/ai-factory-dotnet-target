@@ -3,6 +3,20 @@ title: Create a book
 # JSON expectations are operator rulings, not recorded legacy JSON.
 # The corresponding MVC observations and remaining gaps are in the write characterization report.
 cases:
+  - title: A created book reads back unchanged
+    rule: [create-book, isbn-optional, year-range]
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: "AFS + & = % Café", author: "Writer & Co", isbn: X, publishedYear: 1800, isActive: true}
+          capture: {id: id, created: createdDate}
+    when: {http: {method: GET, path: "/api/books/${id}"}}
+    then:
+      status: 200
+      json: {id: "${id}", createdDate: "${created}", title: "AFS + & = % Café", author: "Writer & Co", isbn: X, publishedYear: 1800, isActive: true}
+
   - title: Create a book without an antiforgery token
     rule: [create-book, isbn-optional, year-range]
     ruling: martins-vds/ai-factory-dotnet-target#89

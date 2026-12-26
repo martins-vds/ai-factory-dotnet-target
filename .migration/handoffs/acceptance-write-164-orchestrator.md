@@ -114,6 +114,7 @@ Read the resolution on #181/#177, re-run setup, then continue only after the int
 ### Failing commands
 - `python .migration/harness/tools/afs-merge work --repo martins-vds/ai-factory-dotnet-target --pr 180 --dry-run` → exit 1: `#180 is a draft; mark it ready for review first`.
 - The initial `afs-merge continuation --pr 186` from the main checkout exited 2 because an existing modified finish-check record would be overwritten by checkout. Re-running it from the isolated worktree succeeded; no stash or overwrite was used.
+- `python .migration/harness/tools/afs-preflight` → exit 1: the known three `function-key` spec-require failures on this handoff branch, which does not include #180's fix. Migration validation itself passed.
 
 ### Next step for the next session
 Read the latest #177/#164 decisions, arrange role-owned corrections and legitimate PR readiness, then merge #180 only through `afs-merge work` once the checks are green.

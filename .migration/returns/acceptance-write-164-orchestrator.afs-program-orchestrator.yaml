@@ -1,0 +1,27 @@
+role: afs-program-orchestrator
+ticket: acceptance-write-164-orchestrator
+issue: martins-vds/ai-factory-dotnet-target#164
+phase: 6
+decisions:
+  - "martins-vds/ai-factory-dotnet-target#163: operator passed the comparison against run 51942404610."
+dispatched:
+  - agent: afs-auditor
+    ticket: martins-vds/ai-factory-dotnet-target#197
+    status: returned
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-target#198: approver review of the acceptance PR."
+next_step: "Obtain human review of the acceptance PR."
+pr: martins-vds/ai-factory-dotnet-target#198
+acceptance:
+  slice: bookcatalog-write
+  tickets:
+    total: 32
+    merged: 23
+    open: 0
+    blocked: []
+  report: .migration/evidence/bookcatalog-write/report.md
+  gates: all-green
+  mutation_score: 0.957
+  coverage_gaps: 0
+  human_check: passed
+  quirk_tickets: []

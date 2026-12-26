@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-26T17:06:48Z",
+    "ticket": "acceptance-write-164-orchestrator",
+    "role": "afs-program-orchestrator",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/acceptance-write-164-orchestrator.md": "4f6dd8cd1d9743d9eb5e8ea1726877f8789b6dd9",
+      ".migration/returns/acceptance-write-164-orchestrator.afs-program-orchestrator.yaml": "11cbd4ee7e587aa89505844ec5f8c03174853859"
+    }
+  }
+]

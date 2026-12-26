@@ -1,0 +1,45 @@
+[
+  {
+    "at": "2026-12-26T05:40:22Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3878,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/ledger/books.delete.yaml"
+    ],
+    "enabled": false,
+    "ticket": "issue-181",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/issue-181.md",
+      ".migration/handoffs/issue-181.md",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/returns/issue-181.afs-characterizer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/issue-181.md": "1914c58908941cda02f29b20162f24d4d0804610",
+      ".migration/returns/issue-181.afs-characterizer.yaml": "c92a853b96eed962a73caf1a4f383ae8dad49d10"
+    }
+  }
+]

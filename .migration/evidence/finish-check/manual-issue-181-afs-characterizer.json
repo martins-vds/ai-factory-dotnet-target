@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-26T05:40:04Z",
+    "ticket": "issue-181",
+    "role": "afs-characterizer",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/issue-181.md": "1914c58908941cda02f29b20162f24d4d0804610",
+      ".migration/returns/issue-181.afs-characterizer.yaml": "c92a853b96eed962a73caf1a4f383ae8dad49d10"
+    }
+  }
+]

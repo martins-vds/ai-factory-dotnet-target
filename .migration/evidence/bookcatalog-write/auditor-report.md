@@ -111,10 +111,10 @@ No new gate-7 capability ticket was required. The former #165 no-key host-test
 claim is covered by the merged #170 tests; the six deferred UI ledger entries
 from #166 are reconciled by merged PR #171.
 
-Issue #167 is currently **OPEN/REOPENED**. The C# customer-spec mutation runner
-was **not measured** by harness `deaf56e`; the acceptance run reports 69 passing
-customer-spec cases, not a spec-mutation score. I neither close #167 nor count
-the missing runner as a gate-7 capability gap.
+Issue #167 tracks the C# customer-spec mutation runner. The runner was **not
+measured** by harness `deaf56e`; the acceptance run reports 69 passing
+customer-spec cases, not a spec-mutation score. Tracker status does not establish
+measurement, and the missing runner is not a gate-7 capability gap.
 
 Issue #163 remains open for the operator's human comparison. It now links the
 fresh exchange file in the acceptance artifact branch at
@@ -126,16 +126,16 @@ That exchange is evidence for the comparison, not a sign-off.
 
 No unresolved gate-7 capability gaps at the audited commit. The six UI entries
 are human-approved deferrals, not silent losses. The missing C# spec-mutation
-runner remains tracked separately by open/reopened #167 and is not reported as
-measured. The operator's human comparison remains pending on #163.
+runner remains unmeasured and is tracked separately in #167; no score is claimed.
+The operator's human comparison remains pending on #163.
 
 ## G. Assessment
 
 **Gate-7 verdict: complete** for `bookcatalog-write` at
 `711475906cbaae6b4c7aa5c98595fca7b388b037`. This does not mean the migration
-or slice has human sign-off. Issue #163 is still pending, #167 remains
-OPEN/REOPENED, and #70 must remain open until the operator's comparison and
-acceptance process are complete.
+or slice has human sign-off. Issue #163's human comparison is pending. This
+audit does not alter tracker status; issue #70 remains open as of this audit
+pending the operator's comparison and acceptance process.
 
 The verified AFS acceptance run passed build, idiom, tests (85 passed),
 customer specs (69 passed, 0 failed, 0 pending), CRAP and full mutation. Full

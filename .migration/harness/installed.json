@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "a8f72b5ca4253020765e4cdb4f3aa5adba4f63ac",
-  "installed_at": "2026-12-26T08:52:44Z",
+  "harness_commit": "70de322016d8c520fbc0370d701a85405a3787a8",
+  "installed_at": "2026-12-26T10:08:12Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1049,7 +1049,7 @@
         ".migration/harness/tools/locks/graphify.lock": "b35f4b6582c646f729a61a872aed163322e44847c2320afec965416f1d4aa21a",
         ".migration/harness/tools/owned_files.py": "35c02f286ba15a77304b9ed8626c193208b69536b7676e9cab8438c6d06297f7",
         ".migration/harness/tools/preserve_graph.py": "04d033c67e7fcdf56122a8016aaad99a998769d38e26dc2d9252a40dc529581f",
-        ".migration/harness/tools/reconcile_epic.py": "c3a919459fda5af44d7efd3dba868971ffc0b90cf6a10625d0dd2ee1fe2626b0",
+        ".migration/harness/tools/reconcile_epic.py": "15ca368fc4ddbb609f9f19817865dc57608415a98465e913287b581a63a65574",
         ".migration/harness/tools/rules/aspnet-mvc5.yaml": "a11b06063215ad8cb3cc5974ef42059cf2d63627af21fe80255c9f1ddee91dc3",
         ".migration/harness/tools/rules/azure-functions.yaml": "5011438f06f2d63e36f9085e0f4c834accf0077ede54c79546bc1ad2458cca1f",
         ".migration/harness/tools/rules/efcore.yaml": "fb582ddb5077d1fc4ca5caa2b7455dbd968115eb7f07372fe9fa8f7e379be562",

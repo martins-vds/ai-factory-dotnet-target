@@ -1,0 +1,45 @@
+[
+  {
+    "at": "2026-12-26T05:17:25Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4768,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/bookcatalog-write/books-create.yaml",
+      ".migration/spec/bookcatalog-write/books-edit.yaml"
+    ],
+    "enabled": false,
+    "ticket": "issue-177",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/issue-177.md",
+      ".migration/handoffs/issue-177.md",
+      ".migration/returns/issue-177.afs-characterizer.yaml",
+      ".migration/spec/bookcatalog-write/books-create.yaml",
+      ".migration/spec/bookcatalog-write/books-edit.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/issue-177.md": "6b684029a16aea586ed51c26782ceed88c3728fc",
+      ".migration/returns/issue-177.afs-characterizer.yaml": "9382e8a2ca843be66fc8acba39d914cea267fc52",
+      ".migration/spec/bookcatalog-write/books-create.yaml": "c04b8941e0c11c3596b9f8bae4bf7c0f3aa02676",
+      ".migration/spec/bookcatalog-write/books-edit.yaml": "299386b5d311723bddc403604b0f23c2e6eeb15d"
+    }
+  }
+]

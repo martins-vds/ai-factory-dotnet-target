@@ -1,0 +1,32 @@
+AFS-TOOL graph_gate.py exit=0
+# Graph gate: source
+
+- 131 nodes, 157 edges
+- Edges added by harness enrichers: 61
+
+## Required types (profile graph.require)
+
+- node `table`: 1
+- node `endpoint`: 10
+- node `page`: 5
+- edge `reads_from`: 7
+- edge `writes_to`: 4
+- edge `routes`: 34
+
+## Data paths (slice specs data_paths)
+
+- `bookcatalog-read` **endpoint=GET /Books/Index**: `GET /Books/Index` →routes `BooksController.Index` →reads_from `Book`
+- `bookcatalog-read` **endpoint=GET /Books/Details/{id}**: `GET /Books/Details/{id}` →routes `BooksController.Details` →reads_from `Book`
+- `bookcatalog-write` **endpoint=POST /Books/Create**: `POST /Books/Create` →routes `BooksController.Create` →writes_to `Book`
+- `bookcatalog-write` **endpoint=POST /Books/Edit**: `POST /Books/Edit` →routes `BooksController.Edit` →reads_from `Book`
+- `bookcatalog-write` **endpoint=POST /Books/Delete/{id}**: `POST /Books/Delete/{id}` →routes `BooksController.DeleteConfirmed` →reads_from `Book`
+
+## Entry points reaching data (for review)
+
+- 15 of 15 pages/endpoints
+
+## Gate
+
+- PASS
+
+AFS-RESULT gate=graph side=source verdict=pass failures=0 entry_points=15 reaching_data=15 enriched_edges=61

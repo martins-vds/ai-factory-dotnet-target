@@ -1,0 +1,86 @@
+role: afs-migrator
+ticket: "173"
+issue: martins-vds/ai-factory-dotnet-target#173
+pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/174
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  crap: 0
+  mutation_changed: "n/a: no mutable code changed"
+  regression: 0
+  spec: 0
+evidence_logs:
+  - .migration/evidence/runs/173.md
+ledger_updated: [books.create, books.edit, books.delete]
+quirk_tickets: []
+new_tickets: []
+handoff: none
+notes: "Observed with the real Functions host and SQL Server: POST, PUT and DELETE without keys under --enableAuth each returned 401 without exception details and did not change database state. The same requests with auth disabled returned 201 with Location, 200 and 204 respectively, with the expected rows persisted or deleted. Valid-key acceptance is Functions platform behavior and was not tested or observed; AuthorizationLevel.Function trigger metadata tests remain in place."
+rules:
+  - capability: books.create
+    rule: "Title is required and at most 200 characters."
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: title-required
+  - capability: books.create
+    rule: "Author is required and at most 100 characters."
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: author-required
+  - capability: books.create
+    rule: "ISBN is optional and at most 13 characters without format or checksum validation."
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: isbn-optional
+  - capability: books.create
+    rule: "Published year is optional and between 1800 and 2100 inclusive when supplied."
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: year-range
+  - capability: books.create
+    rule: "The server sets createdDate to DateTime.Now."
+    use_case: BookMutations.CreateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_GeneratesIdentityAndCreationDateAndPersistsFields
+    enforced: true
+    ledger_rule: server-created-date
+  - capability: books.edit
+    rule: "Title is required and at most 200 characters."
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: title-required
+  - capability: books.edit
+    rule: "Author is required and at most 100 characters."
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: author-required
+  - capability: books.edit
+    rule: "ISBN is optional and at most 13 characters without format or checksum validation."
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: isbn-optional
+  - capability: books.edit
+    rule: "Published year is optional and between 1800 and 2100 inclusive when supplied."
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting
+    enforced: true
+    ledger_rule: year-range
+  - capability: books.edit
+    rule: "Ignore body id and createdDate, preserve the original createdDate, and default omitted isActive to false."
+    use_case: BookMutations.UpdateAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_ChangesEditableFieldsButPreservesIdentityAndCreationDate
+    enforced: true
+    ledger_rule: editable-fields
+  - capability: books.delete
+    rule: "Delete an existing book."
+    use_case: BookMutations.DeleteAsync
+    test: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::DeleteAsync_DeletesOnlyTheRequestedRowAndReturnsFalseWhenMissing
+    enforced: true
+    ledger_rule: delete-book

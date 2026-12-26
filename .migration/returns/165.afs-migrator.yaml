@@ -1,0 +1,17 @@
+role: afs-migrator
+ticket: "165"
+issue: "martins-vds/ai-factory-dotnet-target#165"
+pr: "https://github.com/martins-vds/ai-factory-dotnet-target/pull/170"
+gates:
+  build: null
+  behavior: null
+  idiom: null
+  crap: null
+  mutation_changed: null
+  regression: null
+evidence_logs:
+  - .migration/evidence/runs/165.md
+ledger_updated: []
+quirk_tickets: []
+new_tickets: []
+handoff: .migration/handoffs/165.md

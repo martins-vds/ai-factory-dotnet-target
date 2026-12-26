@@ -14,7 +14,7 @@ target:
 status: migrated
 verification: characterized
 characterization_tier: A
-evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/spec/bookcatalog-write/books-edit.yaml, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::EditBook_ValidRequest_UpdatesEditableFieldsAndPreservesCreatedDate, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::EditBook_InvalidFields_ReturnsSharedErrorsWithoutChangingBook, tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_ThenEditAndGetAcrossRequests_ReturnsSameCreatedDateString, .migration/evidence/runs/BWC-104.md]
+evidence: [.migration/evidence/bookcatalog-write/characterization.md, .migration/characterization/bookcatalog-write-1-seeded.json, .migration/spec/bookcatalog-write/books-edit.yaml, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::EditBook_ValidRequest_UpdatesEditableFieldsAndPreservesCreatedDate, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::EditBook_InvalidFields_ReturnsSharedErrorsWithoutChangingBook, tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_ThenEditAndGetAcrossRequests_ReturnsSameCreatedDateString, tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::EditBook_WithoutFunctionKeyReturnsUnauthorizedAndWithoutAuthUpdatesBook, .migration/evidence/runs/BWC-104.md, .migration/evidence/runs/173.md]
 approval:
   by: martins-vds
   ref: "martins-vds/ai-factory-dotnet-target#15"
@@ -32,9 +32,8 @@ rules:
     kind: interface
     rule: "The Functions host refuses requests without a valid function key without exposing exception details."
     source: "Operator ruling, martins-vds/ai-factory-dotnet-target#91"
-    no_spec: "Host authorization and its response are not exercised by these customer cases."
 no_replay: "Recorded MVC form submissions contain form strings and tokens and return HTML or redirects; the ruled PUT JSON API has different input types and outcomes."
-notes: "The former #15 read-slice deferral and its approval are retained as history. Legacy observations and remaining gaps are in the evidence report."
+notes: "The host test observed PUT without a key returning 401 without exception details and leaving the SQL row unchanged; the same PUT with auth disabled returned 200 and persisted the update. AuthorizationLevel.Function metadata is tested separately. Acceptance with a valid key is Functions platform behavior, not an observed result. The former #15 read-slice deferral and its approval are retained as history. Legacy observations and remaining gaps are in the evidence report."
 quirks:
   - martins-vds/ai-factory-dotnet-target#75
   - martins-vds/ai-factory-dotnet-target#89

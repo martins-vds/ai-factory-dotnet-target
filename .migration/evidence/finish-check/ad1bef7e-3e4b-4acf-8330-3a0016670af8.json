@@ -1,0 +1,48 @@
+[
+  {
+    "at": "2026-12-25T23:36:01Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 7383,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/ledger/books.delete.yaml"
+    ],
+    "enabled": false,
+    "ticket": "173",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/ad1bef7e-3e4b-4acf-8330-3a0016670af8.json",
+      ".migration/evidence/runs/173.md",
+      ".migration/ledger/books.create.yaml",
+      ".migration/ledger/books.delete.yaml",
+      ".migration/ledger/books.edit.yaml",
+      ".migration/returns/173.afs-migrator.yaml",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/173.afs-migrator.yaml": "9657c0a3f0211f82315c08dd0d6bcd83ab4fc0be"
+    }
+  }
+]

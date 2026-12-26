@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using System.Net;
+using System.Net.Sockets;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
@@ -129,6 +132,33 @@ public class BooksCreateFunctionsTests
     }
 
     [Fact]
+    public async Task CreateBook_WithoutFunctionKeyReturnsUnauthorizedAndWithoutAuthCreatesBook()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        await using var authenticatedHost = await BookCatalogHttpHost.StartAsync(database.ConnectionString, enableAuth: true);
+        const string payload = """{"title":"Unauthorized","author":"Writer"}""";
+
+        using var response = await authenticatedHost.Client.PostAsync(
+            "/api/books",
+            new StringContent(payload, Encoding.UTF8, "application/json"));
+        var body = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        BookCatalogHttpHost.AssertNoExceptionDetails(body);
+        Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
+
+        await using var unauthenticatedHost = await BookCatalogHttpHost.StartAsync(database.ConnectionString, enableAuth: false);
+        using var successfulResponse = await unauthenticatedHost.Client.PostAsync(
+            "/api/books",
+            new StringContent(payload, Encoding.UTF8, "application/json"));
+
+        Assert.Equal(HttpStatusCode.Created, successfulResponse.StatusCode);
+        Assert.NotNull(successfulResponse.Headers.Location);
+        Assert.Equal("Unauthorized", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
+    }
+
+    [Fact]
     public async Task CreateBook_ThenEditAndGetAcrossRequests_ReturnsSameCreatedDateString()
     {
         await using var database = new SqlTestDatabase();
@@ -177,5 +207,151 @@ public class BooksCreateFunctionsTests
     {
         using var document = JsonDocument.Parse(JsonSerializer.Serialize(book, JsonSerializerOptions.Web));
         return document.RootElement.GetProperty("createdDate").GetString()!;
+    }
+}
+
+internal sealed class BookCatalogHttpHost : IAsyncDisposable
+{
+    private readonly Process _host;
+    private readonly string _workingDirectory;
+
+    public HttpClient Client { get; }
+    private BookCatalogHttpHost(Process host, string workingDirectory, HttpClient client)
+    {
+        _host = host;
+        _workingDirectory = workingDirectory;
+        Client = client;
+    }
+
+    public static async Task<BookCatalogHttpHost> StartAsync(string connectionString, bool enableAuth)
+    {
+        var workingDirectory = Path.Combine(Path.GetTempPath(), $"bookcatalog-host-{Guid.NewGuid():N}");
+        CreatePrivateDirectory(workingDirectory);
+        CopyFunctionApp(workingDirectory);
+
+        var port = GetAvailablePort();
+        var start = new ProcessStartInfo("func")
+        {
+            WorkingDirectory = workingDirectory,
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        start.ArgumentList.Add("start");
+        start.ArgumentList.Add("--no-build");
+        if (enableAuth)
+        {
+            start.ArgumentList.Add("--enableAuth");
+        }
+        start.ArgumentList.Add("--port");
+        start.ArgumentList.Add(port.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        start.Environment["ConnectionStrings__BookCatalog"] = connectionString;
+        start.Environment["FUNCTIONS_WORKER_RUNTIME"] = "dotnet-isolated";
+
+        var host = Process.Start(start) ?? throw new InvalidOperationException("Could not start Functions host.");
+        host.BeginOutputReadLine();
+        host.BeginErrorReadLine();
+        var client = new HttpClient
+        {
+            BaseAddress = new Uri($"http://127.0.0.1:{port}"),
+            Timeout = TimeSpan.FromSeconds(10)
+        };
+
+        try
+        {
+            await WaitForHostAsync(host, client);
+            return new BookCatalogHttpHost(host, workingDirectory, client);
+        }
+        catch
+        {
+            client.Dispose();
+            await StopHostAsync(host);
+            Directory.Delete(workingDirectory, true);
+            throw;
+        }
+    }
+
+    public static void AssertNoExceptionDetails(string body)
+    {
+        Assert.DoesNotContain("Exception", body, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(" at ", body, StringComparison.Ordinal);
+    }
+
+    private static void CreatePrivateDirectory(string path)
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            Directory.CreateDirectory(path);
+            return;
+        }
+
+        Directory.CreateDirectory(
+            path,
+            UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        Client.Dispose();
+        await StopHostAsync(_host);
+        Directory.Delete(_workingDirectory, true);
+    }
+
+    private static void CopyFunctionApp(string destination)
+    {
+        var source = Path.GetFullPath(
+            "../../../../../src/BookCatalog.Functions/bin/Debug/net11.0", AppContext.BaseDirectory);
+        foreach (var directory in Directory.GetDirectories(source, "*", SearchOption.AllDirectories))
+        {
+            Directory.CreateDirectory(Path.Combine(destination, Path.GetRelativePath(source, directory)));
+        }
+        foreach (var file in Directory.GetFiles(source, "*", SearchOption.AllDirectories))
+        {
+            File.Copy(file, Path.Combine(destination, Path.GetRelativePath(source, file)));
+        }
+        File.Copy(typeof(Book).Assembly.Location, Path.Combine(destination, "BookCatalog.Functions.dll"), true);
+    }
+
+    private static int GetAvailablePort()
+    {
+        var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+        return port;
+    }
+
+    private static async Task WaitForHostAsync(Process host, HttpClient client)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(90);
+        while (DateTime.UtcNow < deadline && !host.HasExited)
+        {
+            try
+            {
+                using var response = await client.GetAsync("/api/books");
+                if (response.StatusCode is HttpStatusCode.OK or HttpStatusCode.Unauthorized)
+                {
+                    return;
+                }
+            }
+            catch (HttpRequestException)
+            {
+            }
+            catch (TaskCanceledException)
+            {
+            }
+            await Task.Delay(500);
+        }
+        throw new InvalidOperationException("Functions host did not become ready.");
+    }
+
+    private static async Task StopHostAsync(Process host)
+    {
+        if (!host.HasExited)
+        {
+            host.Kill(entireProcessTree: true);
+            await host.WaitForExitAsync();
+        }
+        host.Dispose();
     }
 }

@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "204322e3aa91db6a5f69cd901c2045e704d757af",
-  "installed_at": "2026-12-26T16:35:07Z",
+  "harness_commit": "7b6d54b51949217fd6e931813fe06296eb0eb757",
+  "installed_at": "2026-12-26T18:36:44Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1030,7 +1030,7 @@
         ".migration/harness/tools/check_return_contract.py": "26b9553824614d8f1aefc7b9d147031dc6f806cb7617f14ef7d86b1cf09ebfc9",
         ".migration/harness/tools/check_runtime.py": "2efbc1aee381cce244815f375f87f4dd7805aba6a95cfb00cc3fffe117d92463",
         ".migration/harness/tools/check_signoff.py": "f00d8ba8b600f7dbb118c7b54cfdf552670fd1e2b1c7dc6cd327bce7092efd90",
-        ".migration/harness/tools/check_slice_returns.py": "af64de1703b8a363d0a97ef6ce71ec2b65054b4c6e9a287d90b779923579f70c",
+        ".migration/harness/tools/check_slice_returns.py": "d9552dfac422b49af70f6eabe9854d90813a0d8ddc7e55d564a1419910a7cacc",
         ".migration/harness/tools/check_stack_base.py": "8b7430f4241b0409581d82cca1ccc3505d1e998bff0b8d09ffe3ccb6bf92b66d",
         ".migration/harness/tools/check_ui.py": "a68b012c632b312e94b96264da2443c5f0994d0721aa6e8bf2eb8149f49a0586",
         ".migration/harness/tools/check_verified_merge.py": "59f416fe1c24f5c4546417f5cb9a37cf3b1267cc7e675ce3ff41f273e0b713b0",
@@ -1057,7 +1057,7 @@
         ".migration/harness/tools/stack_gaps.py": "ef19325ae0e9bbf17a4246047e33d444d39c36f05e7a91502b117d879ce25e38",
         ".migration/harness/tools/stack_packs.py": "0b14fda48412ca0a49bfe8bf0964637ff57269edf85773a95c6d6ece0f525086",
         ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
-        ".migration/harness/tools/ticket_guard.py": "a9e44951b47651ba62ccbadf51af71a3d4372484367bb51138d3f20193a10933",
+        ".migration/harness/tools/ticket_guard.py": "e570e8fd7b1123c156b65b63fb254acb7a8d184db3e7a7c566543ccf8c3c5d99",
         ".migration/harness/tools/understand.py": "c4f3b8f4f13b0ad744dcf530ed96f18105cf985a559de646348651e0a14c6510",
         ".migration/harness/tools/validate.py": "3bb8436fdc57383bf39c08a215b439acec5fa10a017c03c61521059ca2d85a02"
       }

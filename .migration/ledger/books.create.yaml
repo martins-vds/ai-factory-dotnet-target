@@ -35,6 +35,8 @@ rules:
     kind: interface
     rule: "The Functions host refuses requests without a valid function key without exposing exception details."
     source: "Operator ruling, martins-vds/ai-factory-dotnet-target#91"
+    no_spec: "Spec replay runs the host without function keys, so a customer case can't exercise the key check. The 401 boundary is proven by the host test (#174), with key checking on and off, under ruling (d) on martins-vds/ai-factory-dotnet-target#165. Acceptance of a valid key is Functions platform behaviour."
+    no_spec_ruling: martins-vds/ai-factory-dotnet-target#165
 no_replay: "The recorded MVC form requests require antiforgery and return HTML or redirects; the ruled JSON API accepts different input types and returns different outcomes."
 notes: "The host test observed POST without a key returning 401 without exception details and leaving SQL unchanged; the same POST with auth disabled returned 201 with Location and persisted the book. AuthorizationLevel.Function metadata is tested separately. Acceptance with a valid key is Functions platform behavior, not an observed result. The former #15 read-slice deferral and its approval are retained as history. Legacy observations and remaining gaps are in the evidence report."
 quirks:

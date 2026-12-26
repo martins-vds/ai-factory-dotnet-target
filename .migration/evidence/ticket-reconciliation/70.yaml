@@ -186,6 +186,14 @@ issues:
   returns:
   - .migration/returns/173.afs-migrator.yaml
 - number: 177
-  disposition: retained-open
-  outstanding: 'Two read-back spec cases (create, edit) in books-create.yaml and books-edit.yaml for #163.'
-  blocker: 'Not yet dispatched: run 58 dispatches it to the Characterizer once this reconciliation is committed.'
+  disposition: completed
+  pull_requests: [182, 186]
+  returns: [.migration/returns/issue-185.afs-characterizer.yaml]
+- number: 181
+  disposition: completed
+  pull_requests: [182, 186]
+  returns: [.migration/returns/issue-185.afs-characterizer.yaml]
+- number: 185
+  disposition: completed
+  pull_requests: [180, 182, 186]
+  returns: [.migration/returns/issue-185.afs-characterizer.yaml]

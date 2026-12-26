@@ -9,4 +9,4 @@ graph_inconsistencies:
   - "The checkout's committed target graph was stale/unpinned and excluded; the verified acceptance-run graph was built and gated for the exact audited commit. No accepted-run graph/code inconsistency was found."
 verdict: complete
 acceptance_run: .migration/evidence/acceptance-runs/51942404610-1.json
-pr: null
+pr: martins-vds/ai-factory-dotnet-target#197

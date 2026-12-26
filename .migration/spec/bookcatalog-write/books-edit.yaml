@@ -10,6 +10,19 @@ background:
         json: {title: Original, author: Writer, isActive: true}
         capture: {id: id, created: createdDate}
 cases:
+  - title: An edited book reads back with its original creation date
+    rule: [update-book, editable-fields, isbn-optional, year-range]
+    ruling: martins-vds/ai-factory-dotnet-target#89
+    given:
+      requests:
+        - method: PUT
+          path: "/api/books/${id}"
+          json: {id: -123, createdDate: "1900-01-01T00:00:00", title: "Edited + & = % café", author: "Writer & Co", isbn: X-1, publishedYear: 1800, unknownField: ignored}
+    when: {http: {method: GET, path: "/api/books/${id}"}}
+    then:
+      status: 200
+      json: {id: "${id}", createdDate: "${created}", title: "Edited + & = % café", author: "Writer & Co", isbn: X-1, publishedYear: 1800, isActive: false}
+
   - title: Update editable values and preserve the original creation date
     rule: [update-book, editable-fields, isbn-optional, year-range]
     ruling: martins-vds/ai-factory-dotnet-target#89

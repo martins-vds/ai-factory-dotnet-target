@@ -1,0 +1,14 @@
+role: afs-characterizer
+ticket: issue-185
+issue: martins-vds/ai-factory-dotnet-target#185
+pr: martins-vds/ai-factory-dotnet-target#182
+tier_used: {A: 0, B: 0, C: 0}
+suite:
+  path: .migration/spec/bookcatalog-write
+  cases: 71
+  passing: 71
+  run_log: .migration/evidence/runs/issue-185.md
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: [books.create, books.edit, books.delete]
+quirk_tickets: []
+review_only_requests: []

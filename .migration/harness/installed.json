@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "70de322016d8c520fbc0370d701a85405a3787a8",
-  "installed_at": "2026-12-26T10:08:12Z",
+  "harness_commit": "06e30e5a14af21521760cb8ff218e80a003beaec",
+  "installed_at": "2026-12-26T11:24:45Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1042,7 +1042,7 @@
         ".migration/harness/tools/enrich_graph.py": "746aacb20b30e50c8bbcb0d09fcbeb859aa02e63f1a0971cb91f5246dfbdf117",
         ".migration/harness/tools/extract_slice.py": "254a4455213b9a70625cb0542ca4a797b7927e251e17cb6e22f41675e8c9b4ca",
         ".migration/harness/tools/fog_rewalk.py": "b86c3581384a9f7b469d0d20348018489fd2ac667fc52c0425649be847101bd3",
-        ".migration/harness/tools/graph_gate.py": "141b1b8d39bd16bac9deb20fb752cf7588572ff4e7f34c6813f57d6e8bb9572d",
+        ".migration/harness/tools/graph_gate.py": "d989a0efd8336511847be2aba61a847b733897774f35213ff9895d03ce179a5e",
         ".migration/harness/tools/graph_rules.py": "6fb2e134e24282fd83db07264ccab8670a9fba03b3d901491f55172c6a189db1",
         ".migration/harness/tools/harness_coverage.py": "be987254061fe59c8039cf13a9bf49b400aa534bdfe031cb5f16303dfde1e153",
         ".migration/harness/tools/java/JdbcSnapshot.java": "7b234d7904fd49627577668d817dc1e03070874dca3d647acba10906ca8cd845",

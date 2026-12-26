@@ -87,3 +87,33 @@ Read the latest #164/#177 comments and wait for the operator's scope decision; d
 
 ### Next step for the next session
 Read the resolution on #181/#177, re-run setup, then continue only after the interface-rule check conflict is resolved.
+
+## Handoff — afs-program-orchestrator · 2026-12-26 07:10 UTC
+**State:** blocked · **Branch / PR:** afs/bookcatalog-write-acceptance-164-handoff · **Last commit:** 5ec39a2132dec99c5808e185e1ad8664c5b8c858
+
+### Done
+- Setup passed on harness `e41c59b`. The operator ruling on #177 requires `no_spec_ruling: martins-vds/ai-factory-dotnet-target#165` beside the three `function-key` reasons.
+- Dispatched exactly one Characterizer continuation, #185 / #186, on #182's branch. Its `afs-spec check --require` passed and its HTTP spec replay passed 71 cases; its own `afs-spec rulings --required` could not verify issues because the cloud agent received HTTP 403.
+- Independently checked the exact #186 head in an isolated worktree with `afs-run --ticket acceptance-write-164-orchestrator --name spec-rulings -- python .migration/harness/tools/afs-spec rulings --required`: exit 0, six rulings, zero problems, zero unchecked. Its local journal is in the isolated worktree under `.migration/evidence/runs/acceptance-write-164-orchestrator.md`.
+- Merged #186 into #182 and #182 into #180 using `afs-merge continuation` from the isolated worktree; both continuation issues were closed by the merge tool. #180's current checks are green.
+- Preserved the operator-reviewed reconciliation and all unrelated worktree changes. No fresh acceptance run or Auditor has been started.
+
+### Remaining
+- [ ] Resolve the draft/return blockers described below without editing another role's outputs as orchestrator.
+- [ ] Once #180 is legitimately ready and green, merge it with `afs-merge work`.
+- [ ] Run and verify durable acceptance on the resulting exact main commit, dispatch the independent Auditor, and post the new run ID and exchange link on #164 and #163.
+- [ ] Regenerate reconciliation only if needed, preserving all operator-filled entries. Keep #70 and #163 open.
+
+### Decisions made
+- No new policy or scope decision. Did not mark a handed-off Characterizer PR ready or rewrite another role's return.
+
+### Blockers / questions
+- `afs-merge work --dry-run` refuses #180 because it remains a draft. The #177 Characterizer return on its branch still has `suite.passing: null` and references its blocked handoff.
+- The #185 Characterizer return on #180's branch names PR #182, not its own PR #186, contrary to the return contract. The user authorized only one continuation in this session; the operator must decide how its role-owned records and PR readiness are resolved.
+
+### Failing commands
+- `python .migration/harness/tools/afs-merge work --repo martins-vds/ai-factory-dotnet-target --pr 180 --dry-run` → exit 1: `#180 is a draft; mark it ready for review first`.
+- The initial `afs-merge continuation --pr 186` from the main checkout exited 2 because an existing modified finish-check record would be overwritten by checkout. Re-running it from the isolated worktree succeeded; no stash or overwrite was used.
+
+### Next step for the next session
+Read the latest #177/#164 decisions, arrange role-owned corrections and legitimate PR readiness, then merge #180 only through `afs-merge work` once the checks are green.

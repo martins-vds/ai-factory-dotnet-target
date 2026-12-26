@@ -13,9 +13,12 @@ dispatched:
   - agent: afs-characterizer
     ticket: martins-vds/ai-factory-dotnet-target#181
     status: blocked
+  - agent: afs-characterizer
+    ticket: martins-vds/ai-factory-dotnet-target#185
+    status: returned
 awaiting_human:
   - "martins-vds/ai-factory-dotnet-target#163: deferred comparison, due 2027-01-01."
-  - "martins-vds/ai-factory-dotnet-target#181: resolve the conflict between the no_spec ruling and the interface-rule checker."
-next_step: "Resume the stacked Characterizer work only after the checker conflict is resolved."
+  - "martins-vds/ai-factory-dotnet-target#177: resolve draft readiness and role-owned return evidence."
+next_step: "Resolve #180 draft readiness and Characterizer returns before merging the work PR."
 handoff: .migration/handoffs/acceptance-write-164-orchestrator.md
 pr: null

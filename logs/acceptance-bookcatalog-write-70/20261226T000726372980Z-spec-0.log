@@ -1,0 +1,191 @@
+afs-spec http: start: p=$(git ls-files '*.csproj' | xargs grep -l -E 'Azure\.Functions\.Sdk|Microsoft\.Azure\.Functions\.Worker' | grep -v -i test | head -1); [ -n "$p" ] || { echo 'no Azure Functions project in the repository' >&2; exit 1; }; cd "$(dirname "$p")" && exec func start --port 7071
+afs-spec http: ready: GET / -> 200
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec: 175 exchange(s) written to /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/runs/acceptance-51867973177-1/exchanges/spec-0.json
+PASS .migration/spec/bookcatalog-read/books-details.yaml#1: Details return the active book with its approved JSON fields and date
+PASS .migration/spec/bookcatalog-read/books-details.yaml#2: Details return an inactive book and include its null fields and date
+PASS .migration/spec/bookcatalog-read/books-details.yaml#3: A missing id returns not found
+PASS .migration/spec/bookcatalog-read/books-details.yaml#4: Id zero returns not found
+PASS .migration/spec/bookcatalog-read/books-details.yaml#5: A negative id returns not found
+PASS .migration/spec/bookcatalog-read/books-list.yaml#1: Active books are returned in SQL Server title order
+PASS .migration/spec/bookcatalog-read/books-list.yaml#2: The list uses only the approved JSON fields and preserves nulls and dates
+PASS .migration/spec/bookcatalog-write/books-create.yaml#1: Create a book without an antiforgery token
+PASS .migration/spec/bookcatalog-write/books-create.yaml#2: Omitted optional fields and client generated fields do not set server values
+PASS .migration/spec/bookcatalog-write/books-create.yaml#3: Optional null values are accepted
+PASS .migration/spec/bookcatalog-write/books-create.yaml#4.1: Years at and just inside the limits are accepted — year=1800
+PASS .migration/spec/bookcatalog-write/books-create.yaml#4.2: Years at and just inside the limits are accepted — year=1801
+PASS .migration/spec/bookcatalog-write/books-create.yaml#4.3: Years at and just inside the limits are accepted — year=2099
+PASS .migration/spec/bookcatalog-write/books-create.yaml#4.4: Years at and just inside the limits are accepted — year=2100
+PASS .migration/spec/bookcatalog-write/books-create.yaml#5: Every published year within the allowed range is accepted
+PASS .migration/spec/bookcatalog-write/books-create.yaml#6.1: ISBN accepts short and maximum length values without checksum validation — isbn=X
+PASS .migration/spec/bookcatalog-write/books-create.yaml#6.2: ISBN accepts short and maximum length values without checksum validation — isbn=123456789012
+PASS .migration/spec/bookcatalog-write/books-create.yaml#6.3: ISBN accepts short and maximum length values without checksum validation — isbn=1234567890123
+PASS .migration/spec/bookcatalog-write/books-create.yaml#7.1: Missing, null and empty title are rejected — body={'author': 'Writer'}
+PASS .migration/spec/bookcatalog-write/books-create.yaml#7.2: Missing, null and empty title are rejected — body={'title': None, 'author': 'Writer'}
+PASS .migration/spec/bookcatalog-write/books-create.yaml#7.3: Missing, null and empty title are rejected — body={'title': '', 'author': 'Writer'}
+PASS .migration/spec/bookcatalog-write/books-create.yaml#7.4: Missing, null and empty title are rejected — body={'title': '   ', 'author': 'Writer'}
+PASS .migration/spec/bookcatalog-write/books-create.yaml#8.1: Titles just below and at the length limit are accepted — value=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS .migration/spec/bookcatalog-write/books-create.yaml#8.2: Titles just below and at the length limit are accepted — value=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS .migration/spec/bookcatalog-write/books-create.yaml#9: Title above the length limit is rejected
+PASS .migration/spec/bookcatalog-write/books-create.yaml#10.1: Missing, null and empty author are rejected — body={'title': 'Book'}
+PASS .migration/spec/bookcatalog-write/books-create.yaml#10.2: Missing, null and empty author are rejected — body={'title': 'Book', 'author': None}
+PASS .migration/spec/bookcatalog-write/books-create.yaml#10.3: Missing, null and empty author are rejected — body={'title': 'Book', 'author': ''}
+PASS .migration/spec/bookcatalog-write/books-create.yaml#10.4: Missing, null and empty author are rejected — body={'title': 'Book', 'author': '   '}
+PASS .migration/spec/bookcatalog-write/books-create.yaml#11.1: Authors just below and at the length limit are accepted — value=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS .migration/spec/bookcatalog-write/books-create.yaml#11.2: Authors just below and at the length limit are accepted — value=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS .migration/spec/bookcatalog-write/books-create.yaml#12: Author above the length limit is rejected
+PASS .migration/spec/bookcatalog-write/books-create.yaml#13.1: Years outside the inclusive limits are rejected — year=1799
+PASS .migration/spec/bookcatalog-write/books-create.yaml#13.2: Years outside the inclusive limits are rejected — year=2101
+PASS .migration/spec/bookcatalog-write/books-create.yaml#14: ISBN longer than thirteen characters is rejected
+PASS .migration/spec/bookcatalog-write/books-create.yaml#15: Malformed JSON is rejected as a problem
+PASS .migration/spec/bookcatalog-write/books-create.yaml#16: A missing JSON body is rejected as a problem
+PASS .migration/spec/bookcatalog-write/books-delete.yaml#1: An existing book is deleted without an antiforgery token
+PASS .migration/spec/bookcatalog-write/books-delete.yaml#2: A missing book returns an empty 404
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#1: Update editable values and preserve the original creation date
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#2: Optional null values and active state are accepted
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#3.1: Years at and just inside the limits are accepted — year=1800
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#3.2: Years at and just inside the limits are accepted — year=1801
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#3.3: Years at and just inside the limits are accepted — year=2099
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#3.4: Years at and just inside the limits are accepted — year=2100
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#4: Every published year within the allowed range is accepted
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#5.1: ISBN accepts short and maximum length values without checksum validation — isbn=X
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#5.2: ISBN accepts short and maximum length values without checksum validation — isbn=123456789012
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#5.3: ISBN accepts short and maximum length values without checksum validation — isbn=1234567890123
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#6.1: Missing, null and empty title are rejected — body={'author': 'Writer'}
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#6.2: Missing, null and empty title are rejected — body={'title': None, 'author': 'Writer'}
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#6.3: Missing, null and empty title are rejected — body={'title': '', 'author': 'Writer'}
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#6.4: Missing, null and empty title are rejected — body={'title': '   ', 'author': 'Writer'}
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#7.1: Titles just below and at the length limit are accepted — value=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#7.2: Titles just below and at the length limit are accepted — value=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#8: Title above the length limit is rejectedAFS-TOOL afs-spec exit=0
+
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#9.1: Missing, null and empty author are rejected — body={'title': 'Book'}
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#9.2: Missing, null and empty author are rejected — body={'title': 'Book', 'author': None}
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#9.3: Missing, null and empty author are rejected — body={'title': 'Book', 'author': ''}
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#9.4: Missing, null and empty author are rejected — body={'title': 'Book', 'author': '   '}
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#10.1: Authors just below and at the length limit are accepted — value=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#10.2: Authors just below and at the length limit are accepted — value=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#11: Author above the length limit is rejected
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#12.1: Years outside the inclusive limits are rejected — year=1799
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#12.2: Years outside the inclusive limits are rejected — year=2101
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#13: ISBN longer than thirteen characters is rejected
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#14: Malformed JSON is rejected as a problem
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#15: A missing JSON body is rejected as a problem
+PASS .migration/spec/bookcatalog-write/books-edit.yaml#16: A missing book returns an empty 404
+AFS-RESULT gate=spec cases=69 failed=0 pending=0

@@ -1,0 +1,18 @@
+  Determining projects to restore...
+  Restored /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.Functions/BookCatalog.Functions.csproj (in 1.36 sec).
+  Restored /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.SpecReset/BookCatalog.SpecReset.csproj (in 1.37 sec).
+  Restored /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/BookCatalog.Functions.Tests.csproj (in 1.49 sec).
+/home/runner/.nuget/packages/azure.functions.sdk/1.1.0/targets/extensions/Azure.Functions.Sdk.Extensions.targets(179,5): warning AZFW0108: The Functions extensions project was not restored prior to build. Falling back to restore-during-build for the Functions extensions project. This may cause issues in some build environments. [/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.Functions/BookCatalog.Functions.csproj]
+  Determining projects to restore...
+  Restored /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.Functions/obj/azure_functions/azure_functions.g.csproj (in 2 ms).
+  BookCatalog.Functions -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.Functions/bin/Debug/net11.0/BookCatalog.Functions.dll
+  BookCatalog.SpecReset -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.SpecReset/bin/Debug/net11.0/BookCatalog.SpecReset.dll
+  BookCatalog.Functions.Tests -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/bin/Debug/net11.0/BookCatalog.Functions.Tests.dll
+
+Build succeeded.
+
+/home/runner/.nuget/packages/azure.functions.sdk/1.1.0/targets/extensions/Azure.Functions.Sdk.Extensions.targets(179,5): warning AZFW0108: The Functions extensions project was not restored prior to build. Falling back to restore-during-build for the Functions extensions project. This may cause issues in some build environments. [/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.Functions/BookCatalog.Functions.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.74

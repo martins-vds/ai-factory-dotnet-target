@@ -1,0 +1,4093 @@
+{
+ "format": 1,
+ "adapter": "HttpAdapter",
+ "exchanges": [
+  {
+   "case": ".migration/spec/bookcatalog-read/books-details.yaml#1",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books/101",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:07:33 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":101,\"title\":\"alpha\",\"author\":\"Ada Alpha\",\"isbn\":\"9780000000101\",\"publishedYear\":2001,\"isActive\":true,\"createdDate\":\"2020-01-02T03:04:05\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-read/books-details.yaml#2",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books/106",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:07:38 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":106,\"title\":\"Hidden book\",\"author\":\"H. Reader\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2025-06-07T08:09:10\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-read/books-details.yaml#3",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books/2147483647",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-length": "0",
+     "connection": "close",
+     "date": "Sat, 26 Dec 2026 00:07:43 GMT",
+     "server": "Kestrel"
+    },
+    "body": ""
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-read/books-details.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books/0",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-length": "0",
+     "connection": "close",
+     "date": "Sat, 26 Dec 2026 00:07:48 GMT",
+     "server": "Kestrel"
+    },
+    "body": ""
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-read/books-details.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books/-1",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-length": "0",
+     "connection": "close",
+     "date": "Sat, 26 Dec 2026 00:07:53 GMT",
+     "server": "Kestrel"
+    },
+    "body": ""
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-read/books-list.yaml#1",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:07:59 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "[{\"id\":101,\"title\":\"alpha\",\"author\":\"Ada Alpha\",\"isbn\":\"9780000000101\",\"publishedYear\":2001,\"isActive\":true,\"createdDate\":\"2020-01-02T03:04:05\"},{\"id\":102,\"title\":\"Alpha\",\"author\":\"Alan Beta\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2021-02-03T04:05:06\"},{\"id\":103,\"title\":\"Beta\",\"author\":\"B. Reader\",\"isbn\":\"9780000000103\",\"publishedYear\":2003,\"isActive\":true,\"createdDate\":\"2022-03-04T05:06:07\"},{\"id\":104,\"title\":\"Eclair\",\"author\":\"C. Reader\",\"isbn\":\"9780000000104\",\"publishedYear\":2004,\"isActive\":true,\"createdDate\":\"2023-04-05T06:07:08\"},{\"id\":105,\"title\":\"\u00c9clair\",\"author\":\"D. Reader\",\"isbn\":\"9780000000105\",\"publishedYear\":2005,\"isActive\":true,\"createdDate\":\"2024-05-06T07:08:09\"}]"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-read/books-list.yaml#2",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:04 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "[{\"id\":101,\"title\":\"alpha\",\"author\":\"Ada Alpha\",\"isbn\":\"9780000000101\",\"publishedYear\":2001,\"isActive\":true,\"createdDate\":\"2020-01-02T03:04:05\"},{\"id\":102,\"title\":\"Alpha\",\"author\":\"Alan Beta\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2021-02-03T04:05:06\"},{\"id\":103,\"title\":\"Beta\",\"author\":\"B. Reader\",\"isbn\":\"9780000000103\",\"publishedYear\":2003,\"isActive\":true,\"createdDate\":\"2022-03-04T05:06:07\"},{\"id\":104,\"title\":\"Eclair\",\"author\":\"C. Reader\",\"isbn\":\"9780000000104\",\"publishedYear\":2004,\"isActive\":true,\"createdDate\":\"2023-04-05T06:07:08\"},{\"id\":105,\"title\":\"\u00c9clair\",\"author\":\"D. Reader\",\"isbn\":\"9780000000105\",\"publishedYear\":2005,\"isActive\":true,\"createdDate\":\"2024-05-06T07:08:09\"}]"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#1",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"AFS + & = % Caf\\u00e9\", \"author\": \"Writer & Co\", \"isbn\": \"X\", \"publishedYear\": 1800, \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:09 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"AFS + & = % Caf\u00e9\",\"author\":\"Writer & Co\",\"isbn\":\"X\",\"publishedYear\":1800,\"isActive\":true,\"createdDate\":\"2026-12-26T00:08:09.6782569\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#2",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\": -123, \"createdDate\": \"1900-01-01T00:00:00\", \"title\": \"Defaults\", \"author\": \"Writer\", \"unknownField\": \"ignored\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:14 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Defaults\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:08:14.9019048\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#3",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Nulls\", \"author\": \"Writer\", \"isbn\": null, \"publishedYear\": null}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:19 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Nulls\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:08:20.0087109\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#4.1",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1800}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:24 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1800,\"isActive\":false,\"createdDate\":\"2026-12-26T00:08:25.2367053\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#4.2",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1801}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:30 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1801,\"isActive\":false,\"createdDate\":\"2026-12-26T00:08:30.5064101\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#4.3",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2099}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:35 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2099,\"isActive\":false,\"createdDate\":\"2026-12-26T00:08:35.613102\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#4.4",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2100}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:40 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2100,\"isActive\":false,\"createdDate\":\"2026-12-26T00:08:40.7285914\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1800}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:45 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1800,\"isActive\":false,\"createdDate\":\"2026-12-26T00:08:45.865804\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1801}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:50 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1801,\"isActive\":false,\"createdDate\":\"2026-12-26T00:08:51.0486076\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1950}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:08:55 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1950,\"isActive\":false,\"createdDate\":\"2026-12-26T00:08:56.1695357\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2099}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:01 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2099,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:01.3128795\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2100}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:06 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2100,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:06.4330643\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2085}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:11 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2085,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:11.5371959\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1827}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:16 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1827,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:16.6048639\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2006}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:21 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2006,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:21.6882819\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2080}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:26 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2080,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:26.8058727\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2072}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:31 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2072,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:31.9341234\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1907}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:36 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1907,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:37.1200357\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2061}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:41 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2061,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:42.1943146\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1887}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:47 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1887,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:47.355026\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2098}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:52 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2098,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:52.486594\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2093}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:09:57 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2093,\"isActive\":false,\"createdDate\":\"2026-12-26T00:09:57.5660351\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1814}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:02 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1814,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:02.6863382\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2016}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:07 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2016,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:07.8269802\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2029}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:12 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2029,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:13.0643782\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1949}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:17 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1949,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:18.1373637\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1920}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:22 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1920,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:23.2150949\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1943}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:28 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1943,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:28.3294504\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1831}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:33 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1831,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:33.4414374\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1963}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:38 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1963,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:38.5191316\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1874}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:43 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1874,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:43.6302522\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#5",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2049}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:48 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2049,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:48.7268128\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#6.1",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"ISBN\", \"author\": \"Writer\", \"isbn\": \"X\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:53 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"ISBN\",\"author\":\"Writer\",\"isbn\":\"X\",\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:53.8269872\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#6.2",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"ISBN\", \"author\": \"Writer\", \"isbn\": \"123456789012\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:10:58 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"ISBN\",\"author\":\"Writer\",\"isbn\":\"123456789012\",\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:10:58.8683283\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#6.3",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"ISBN\", \"author\": \"Writer\", \"isbn\": \"1234567890123\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:11:03 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"ISBN\",\"author\":\"Writer\",\"isbn\":\"1234567890123\",\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:11:03.945238\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#7.1",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:08 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The Title field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#7.2",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": null, \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:10 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The Title field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#7.3",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:12 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The Title field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#7.4",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"   \", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:14 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The Title field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#8.1",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:11:17 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:11:17.3061381\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#8.2",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:11:22 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:11:22.4156697\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#9",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:27 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The field Title must be a string with a maximum length of 200.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#10.1",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:29 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The Author field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#10.2",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": null}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:31 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The Author field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#10.3",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:33 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The Author field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#10.4",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"   \"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:35 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The Author field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#11.1",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:11:37 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Book\",\"author\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:11:38.0639518\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#11.2",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:11:42 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Book\",\"author\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:11:43.1764442\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#12",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:48 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The field Author must be a string with a maximum length of 100.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#13.1",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"Writer\", \"publishedYear\": 1799}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:50 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"publishedYear\":[\"The field Published Year must be between 1800 and 2100.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#13.2",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"Writer\", \"publishedYear\": 2101}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:52 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"publishedYear\":[\"The field Published Year must be between 1800 and 2100.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#14",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"Writer\", \"isbn\": \"12345678901234\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:54 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"isbn\":[\"The field ISBN must be a string with a maximum length of 13.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#15",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\":"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:56 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"Invalid JSON request body.\",\"status\":400}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-create.yaml#16",
+   "phase": "when",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:11:58 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"Invalid JSON request body.\",\"status\":400}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-delete.yaml#1",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Delete me\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:00 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Delete me\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:01.0499332\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-delete.yaml#1",
+   "phase": "when",
+   "request": {
+    "method": "DELETE",
+    "path": "/api/books/107",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "connection": "close",
+     "date": "Sat, 26 Dec 2026 00:12:00 GMT",
+     "server": "Kestrel"
+    },
+    "body": ""
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-delete.yaml#2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Already deleted\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:05 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Already deleted\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:06.1617465\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-delete.yaml#2",
+   "phase": "setup",
+   "request": {
+    "method": "DELETE",
+    "path": "/api/books/107",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "connection": "close",
+     "date": "Sat, 26 Dec 2026 00:12:05 GMT",
+     "server": "Kestrel"
+    },
+    "body": ""
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-delete.yaml#2",
+   "phase": "when",
+   "request": {
+    "method": "DELETE",
+    "path": "/api/books/107",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-length": "0",
+     "connection": "close",
+     "date": "Sat, 26 Dec 2026 00:12:05 GMT",
+     "server": "Kestrel"
+    },
+    "body": ""
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#1",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:11 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:11.3010102\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#1",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"id\": -123, \"createdDate\": \"1900-01-01T00:00:00\", \"title\": \"Edited + & = % caf\\u00e9\", \"author\": \"Writer & Co\", \"isbn\": \"X-1\", \"publishedYear\": 1800, \"unknownField\": \"ignored\"}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:11 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Edited + & = % caf\u00e9\",\"author\":\"Writer & Co\",\"isbn\":\"X-1\",\"publishedYear\":1800,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:11.3010102\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:16 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:16.4311459\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#2",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Nulls\", \"author\": \"Writer\", \"isbn\": null, \"publishedYear\": null, \"isActive\": true}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:16 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Nulls\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:16.4311459\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#3.1",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:21 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:21.6333654\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#3.1",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1800}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:21 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1800,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:21.6333654\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#3.2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:26 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:26.8368994\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#3.2",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1801}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:26 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1801,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:26.8368994\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#3.3",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:31 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:31.9781339\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#3.3",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2099}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:31 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2099,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:31.9781339\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#3.4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:36 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:37.063288\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#3.4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2100}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:36 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2100,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:37.063288\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:41 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:42.2075372\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1800}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:41 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1800,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:42.2075372\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:47 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:47.3043644\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1801}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:47 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1801,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:47.3043644\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:52 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:52.4431507\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1950}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:52 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1950,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:52.4431507\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:57 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:12:57.5118695\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2099}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:12:57 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2099,\"isActive\":false,\"createdDate\":\"2026-12-26T00:12:57.5118695\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:02 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:02.6044389\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2100}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:02 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2100,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:02.6044389\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:07 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:07.7336213\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2058}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:07 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2058,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:07.7336213\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:12 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:12.8605808\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1932}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:12 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1932,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:12.8605808\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:17 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:17.9710806\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1869}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:17 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1869,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:17.9710806\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:22 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:23.1365005\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2093}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:22 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2093,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:23.1365005\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:28 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:28.3305312\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2050}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:28 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2050,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:28.3305312\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:33 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:34.0773072\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1954}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:33 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1954,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:34.0773072\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:38 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:39.1588939\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2040}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:38 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2040,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:39.1588939\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:44 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:44.2995653\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2078}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:44 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2078,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:44.2995653\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:49 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:49.3974391\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1934}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:49 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1934,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:49.3974391\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:54 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:54.5244138\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1921}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:54 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1921,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:54.5244138\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:59 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:13:59.6085154\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2036}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:13:59 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2036,\"isActive\":false,\"createdDate\":\"2026-12-26T00:13:59.6085154\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:04 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:04.7550239\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1856}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:04 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1856,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:04.7550239\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:09 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:09.8838539\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2081}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:09 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2081,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:09.8838539\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:14 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:15.0033892\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2094}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:14 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2094,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:15.0033892\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:19 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:20.1291762\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1895}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:19 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1895,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:20.1291762\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:24 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:25.2847564\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2053}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:25 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2053,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:25.2847564\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:30 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:30.3832892\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1843}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:30 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1843,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:30.3832892\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:35 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:35.7143302\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1880}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:35 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1880,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:35.7143302\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:40 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:40.7928504\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 1854}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:40 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":1854,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:40.7928504\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:45 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:45.8952246\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Year\", \"author\": \"Writer\", \"publishedYear\": 2009}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:45 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Year\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":2009,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:45.8952246\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#5.1",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:50 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:51.0289308\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#5.1",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"ISBN\", \"author\": \"Writer\", \"isbn\": \"X\"}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:50 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"ISBN\",\"author\":\"Writer\",\"isbn\":\"X\",\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:51.0289308\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#5.2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:55 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:14:56.1419515\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#5.2",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"ISBN\", \"author\": \"Writer\", \"isbn\": \"123456789012\"}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:14:55 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"ISBN\",\"author\":\"Writer\",\"isbn\":\"123456789012\",\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:14:56.1419515\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#5.3",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:00 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:01.2591196\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#5.3",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"ISBN\", \"author\": \"Writer\", \"isbn\": \"1234567890123\"}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:00 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"ISBN\",\"author\":\"Writer\",\"isbn\":\"1234567890123\",\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:15:01.2591196\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#6.1",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:06 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:06.4092939\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#6.1",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:15:06 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The Title field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#6.2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:11 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:11.6185433\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#6.2",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": null, \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:15:11 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The Title field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#6.3",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:16 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:16.7894138\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#6.3",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:15:16 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The Title field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#6.4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:21 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:21.8902247\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#6.4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"   \", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:15:21 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The Title field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#7.1",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:26 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:27.0026987\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#7.1",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:26 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:15:27.0026987\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#7.2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:31 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:32.2059972\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#7.2",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:31 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:15:32.2059972\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#8",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:37 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:37.3998369\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#8",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:15:37 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"title\":[\"The field Title must be a string with a maximum length of 200.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#9.1",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:42 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:42.5117917\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#9.1",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:15:42 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The Author field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#9.2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:47 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:47.6564435\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#9.2",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": null}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:15:47 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The Author field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#9.3",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:52 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:52.7983043\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#9.3",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:15:52 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The Author field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#9.4",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:15:57 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:15:57.9481106\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#9.4",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"   \"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:15:57 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The Author field is required.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#10.1",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:02 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:16:03.0688032\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#10.1",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:02 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Book\",\"author\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:16:03.0688032\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#10.2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:07 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:16:08.1923818\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#10.2",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:07 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Book\",\"author\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2026-12-26T00:16:08.1923818\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#11",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:13 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:16:13.3972852\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#11",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:16:13 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"author\":[\"The field Author must be a string with a maximum length of 100.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#12.1",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:18 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:16:18.6150063\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#12.1",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"Writer\", \"publishedYear\": 1799}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:16:18 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"publishedYear\":[\"The field Published Year must be between 1800 and 2100.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#12.2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:23 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:16:23.7184185\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#12.2",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"Writer\", \"publishedYear\": 2101}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:16:23 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"publishedYear\":[\"The field Published Year must be between 1800 and 2100.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#13",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:28 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:16:28.8438613\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#13",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Book\", \"author\": \"Writer\", \"isbn\": \"12345678901234\"}"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:16:28 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"isbn\":[\"The field ISBN must be a string with a maximum length of 13.\"]}}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#14",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:33 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:16:33.9834637\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#14",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\":"
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:16:33 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"Invalid JSON request body.\",\"status\":400}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#15",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:38 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:16:39.1292424\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#15",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": null
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/problem+json",
+     "date": "Sat, 26 Dec 2026 00:16:38 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"title\":\"Invalid JSON request body.\",\"status\":400}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#16",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Original\", \"author\": \"Writer\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sat, 26 Dec 2026 00:16:44 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"Original\",\"author\":\"Writer\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-26T00:16:44.3149105\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#16",
+   "phase": "setup",
+   "request": {
+    "method": "DELETE",
+    "path": "/api/books/107",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "connection": "close",
+     "date": "Sat, 26 Dec 2026 00:16:44 GMT",
+     "server": "Kestrel"
+    },
+    "body": ""
+   }
+  },
+  {
+   "case": ".migration/spec/bookcatalog-write/books-edit.yaml#16",
+   "phase": "when",
+   "request": {
+    "method": "PUT",
+    "path": "/api/books/107",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Missing\", \"author\": \"Writer\"}"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-length": "0",
+     "connection": "close",
+     "date": "Sat, 26 Dec 2026 00:16:44 GMT",
+     "server": "Kestrel"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

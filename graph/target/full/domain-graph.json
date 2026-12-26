@@ -1,0 +1,564 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "BookCatalog.Functions",
+    "languages": [
+      "csharp"
+    ],
+    "frameworks": [
+      "Azure Functions",
+      "ASP.NET Core",
+      "Entity Framework Core"
+    ],
+    "description": "HTTP API for maintaining and browsing a catalog of books.",
+    "analyzedAt": "2026-12-26T00:05:00.000Z",
+    "gitCommitHash": "711475906cbaae6b4c7aa5c98595fca7b388b037",
+    "analyzedCommit": "587d207a0a04b23577d69ba3eb3fd04271a8cf0d"
+  },
+  "nodes": [
+    {
+      "id": "domain:catalog-browsing",
+      "type": "domain",
+      "name": "Catalog Browsing",
+      "summary": "Read-only access to the book catalog. Lists active books in a stable order and looks up individual books.",
+      "tags": [
+        "read",
+        "catalog"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entities": [
+          "Book"
+        ],
+        "businessRules": [
+          "Only active books are listed",
+          "Books are sorted by case-insensitive title, then id"
+        ],
+        "crossDomainInteractions": [
+          "Reads books written by Catalog Management"
+        ]
+      }
+    },
+    {
+      "id": "domain:catalog-management",
+      "type": "domain",
+      "name": "Catalog Management",
+      "summary": "Write-side maintenance of the book catalog: creating, editing and deleting books with validation of book data.",
+      "tags": [
+        "write",
+        "validation",
+        "catalog"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entities": [
+          "Book",
+          "BookValidationException"
+        ],
+        "businessRules": [
+          "Title, author, ISBN and published year must satisfy data-annotation constraints",
+          "New books get a fresh Id and CreatedDate",
+          "Validation errors are returned per field in camelCase"
+        ],
+        "crossDomainInteractions": [
+          "Changes are visible to Catalog Browsing"
+        ]
+      }
+    },
+    {
+      "id": "flow:list-books",
+      "type": "flow",
+      "name": "List Books",
+      "summary": "Returns all active books ordered by title.",
+      "tags": [
+        "read"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /api/books",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:get-book",
+      "type": "flow",
+      "name": "Get Book",
+      "summary": "Returns one book by id or 404 when it does not exist.",
+      "tags": [
+        "read"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /api/books/{id}",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:create-book",
+      "type": "flow",
+      "name": "Create Book",
+      "summary": "Parses and validates a new book and stores it, returning 201 or a 400 problem response.",
+      "tags": [
+        "write",
+        "validation"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "POST /api/books",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:update-book",
+      "type": "flow",
+      "name": "Update Book",
+      "summary": "Validates and applies changes to an existing book, returning 200, 404 or a 400 problem response.",
+      "tags": [
+        "write",
+        "validation"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "PUT /api/books/{id}",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:delete-book",
+      "type": "flow",
+      "name": "Delete Book",
+      "summary": "Removes a book by id, returning 204 or 404.",
+      "tags": [
+        "write"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "DELETE /api/books/{id}",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "step:list-books:receive-list-request",
+      "type": "step",
+      "name": "Receive list request",
+      "summary": "ListBooks function handles the GET request.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        9,
+        13
+      ]
+    },
+    {
+      "id": "step:list-books:query-active-books",
+      "type": "step",
+      "name": "Query active books",
+      "summary": "Reads active books without tracking, ordered by case-insensitive title then id.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
+      "lineRange": [
+        7,
+        12
+      ]
+    },
+    {
+      "id": "step:list-books:return-ok",
+      "type": "step",
+      "name": "Return 200 with books",
+      "summary": "Responds with the list of books.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        9,
+        13
+      ]
+    },
+    {
+      "id": "step:get-book:receive-get-request",
+      "type": "step",
+      "name": "Receive get request",
+      "summary": "GetBook function handles the GET request with an id.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        15,
+        23
+      ]
+    },
+    {
+      "id": "step:get-book:find-book",
+      "type": "step",
+      "name": "Find book by id",
+      "summary": "Looks up a single book without tracking.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
+      "lineRange": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "step:get-book:return-book-or-not-found",
+      "type": "step",
+      "name": "Return book or 404",
+      "summary": "Responds 200 with the book or 404 when missing.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        15,
+        23
+      ]
+    },
+    {
+      "id": "step:create-book:parse-request-body",
+      "type": "step",
+      "name": "Parse request body",
+      "summary": "Deserializes the JSON body into a book request.",
+      "tags": [
+        "http",
+        "parsing"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "lineRange": [
+        10,
+        51
+      ]
+    },
+    {
+      "id": "step:create-book:validate-book",
+      "type": "step",
+      "name": "Validate book",
+      "summary": "Runs DataAnnotations validation and raises BookValidationException with grouped camelCase errors.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        55,
+        66
+      ]
+    },
+    {
+      "id": "step:create-book:insert-book",
+      "type": "step",
+      "name": "Insert book",
+      "summary": "Resets the Id, stamps CreatedDate and inserts the book.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        14,
+        22
+      ]
+    },
+    {
+      "id": "step:create-book:return-created-or-problem",
+      "type": "step",
+      "name": "Return 201 or 400 problem",
+      "summary": "Responds 201 on success or an RFC 7807 problem response on bad input.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "lineRange": [
+        10,
+        51
+      ]
+    },
+    {
+      "id": "step:update-book:parse-request-body",
+      "type": "step",
+      "name": "Parse request body",
+      "summary": "Deserializes the JSON body for the update.",
+      "tags": [
+        "http",
+        "parsing"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "lineRange": [
+        10,
+        51
+      ]
+    },
+    {
+      "id": "step:update-book:validate-book",
+      "type": "step",
+      "name": "Validate book",
+      "summary": "Validates the changed fields against the Book constraints.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        55,
+        66
+      ]
+    },
+    {
+      "id": "step:update-book:apply-changes",
+      "type": "step",
+      "name": "Apply changes",
+      "summary": "Updates the existing book, or returns null when it is not found.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "step:update-book:return-result",
+      "type": "step",
+      "name": "Return 200, 404 or 400",
+      "summary": "Maps the outcome to a 200, 404 or problem response.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "lineRange": [
+        10,
+        51
+      ]
+    },
+    {
+      "id": "step:delete-book:receive-delete-request",
+      "type": "step",
+      "name": "Receive delete request",
+      "summary": "DeleteBook function handles the DELETE request.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "lineRange": [
+        53,
+        58
+      ]
+    },
+    {
+      "id": "step:delete-book:remove-book",
+      "type": "step",
+      "name": "Remove book",
+      "summary": "Removes the book by id and reports whether it existed.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        42,
+        53
+      ]
+    },
+    {
+      "id": "step:delete-book:return-no-content-or-not-found",
+      "type": "step",
+      "name": "Return 204 or 404",
+      "summary": "Responds 204 when deleted or 404 when missing.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "lineRange": [
+        53,
+        58
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "domain:catalog-browsing",
+      "target": "flow:list-books",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-browsing",
+      "target": "flow:get-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:create-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:update-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:delete-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "domain:catalog-browsing",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Books created, edited or deleted become visible to readers",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:receive-list-request",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:query-active-books",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:list-books",
+      "target": "step:list-books:return-ok",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "flow:get-book",
+      "target": "step:get-book:receive-get-request",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:get-book",
+      "target": "step:get-book:find-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:get-book",
+      "target": "step:get-book:return-book-or-not-found",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "flow:create-book",
+      "target": "step:create-book:parse-request-body",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.25
+    },
+    {
+      "source": "flow:create-book",
+      "target": "step:create-book:validate-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:create-book",
+      "target": "step:create-book:insert-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.75
+    },
+    {
+      "source": "flow:create-book",
+      "target": "step:create-book:return-created-or-problem",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:update-book",
+      "target": "step:update-book:parse-request-body",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.25
+    },
+    {
+      "source": "flow:update-book",
+      "target": "step:update-book:validate-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:update-book",
+      "target": "step:update-book:apply-changes",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.75
+    },
+    {
+      "source": "flow:update-book",
+      "target": "step:update-book:return-result",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:delete-book",
+      "target": "step:delete-book:receive-delete-request",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:delete-book",
+      "target": "step:delete-book:remove-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:delete-book",
+      "target": "step:delete-book:return-no-content-or-not-found",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.9
+    }
+  ],
+  "layers": [],
+  "tour": []
+}

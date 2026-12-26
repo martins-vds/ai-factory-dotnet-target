@@ -154,11 +154,8 @@ issues:
   returns:
   - .migration/returns/BWC-104.afs-migrator.yaml
 - number: 163
-  disposition: retained-open
-  outstanding: 'Item 1 of the human side-by-side comparison: a GET after create and after edit, compared with legacy
-    created-book-in-catalog and edited-seeded-book. Items 2-4 are recorded on the issue as matching the rulings.'
-  blocker: 'The target exchanges have no read-back; #177 adds the spec cases, then a fresh acceptance run records
-    them.'
+  disposition: human-check
+  comparison: https://github.com/martins-vds/ai-factory-dotnet-target/issues/163#issuecomment-8092858768
 - number: 164
   disposition: retained-open
   outstanding: Acceptance report, reconciled ticket file and acceptance return; approver review of the acceptance

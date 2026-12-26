@@ -28,5 +28,15 @@
     "owned": {
       ".migration/returns/164.afs-auditor.yaml": "7298157c297f69a7e694fa3c19cbcdfcfd9bb9a5"
     }
+  },
+  {
+    "at": "2026-12-26T00:39:57Z",
+    "ticket": "164",
+    "role": "afs-auditor",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/164.afs-auditor.yaml": "7298157c297f69a7e694fa3c19cbcdfcfd9bb9a5"
+    }
   }
 ]

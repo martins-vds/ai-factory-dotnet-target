@@ -8,6 +8,18 @@ namespace BookCatalog.Functions.Tests;
 public class BooksHttpTests
 {
     [Fact]
+    public async Task WaitForHostAsync_DefaultProbe_InvokesBooksFunction()
+    {
+        using var host = Process.GetCurrentProcess();
+        using var handler = new RecordingHandler();
+        using var client = new HttpClient(handler);
+
+        using var response = await WaitForHostAsync(host, client, Task.CompletedTask, 12345);
+
+        Assert.Equal("/api/books", handler.RequestPath);
+    }
+
+    [Fact]
     public async Task HostStartup_DoesNotCreateSchemaOrSeed()
     {
         var baseConnection = Environment.GetEnvironmentVariable("ConnectionStrings__BookCatalog")
@@ -29,7 +41,7 @@ public class BooksHttpTests
         try
         {
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
-            using var ready = await WaitForHostAsync(host, client, hostStarted, port);
+            using var ready = await WaitForHostAsync(host, client, hostStarted, port, "/");
 
             var admin = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(baseConnection) { InitialCatalog = "master" };
             await using var connection = new Microsoft.Data.SqlClient.SqlConnection(admin.ConnectionString);
@@ -154,7 +166,7 @@ public class BooksHttpTests
         try
         {
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-            using var ready = await WaitForHostAsync(host, client, hostStarted, hostPort);
+            using var ready = await WaitForHostAsync(host, client, hostStarted, hostPort, expectServerError: true);
             using var response = await client.GetAsync($"http://127.0.0.1:{hostPort}/api/books/2147483647");
             var body = await response.Content.ReadAsStringAsync();
 
@@ -203,9 +215,13 @@ public class BooksHttpTests
         HttpClient client,
         Task hostStarted,
         int port,
-        string path = "/")
+        string path = "/api/books",
+        bool expectServerError = false)
         => FunctionsHostReadiness.WaitForHostAsync(
-            host, client, hostStarted, $"http://127.0.0.1:{port}{path}", response => (int)response.StatusCode < 500);
+            host, client, hostStarted, $"http://127.0.0.1:{port}{path}",
+            response => expectServerError
+                ? response.StatusCode == HttpStatusCode.InternalServerError
+                : path == "/" ? (int)response.StatusCode < 500 : response.StatusCode == HttpStatusCode.OK);
 
     private static async Task StopHostAsync(Process host)
     {
@@ -213,6 +229,17 @@ public class BooksHttpTests
         {
             host.Kill(entireProcessTree: true);
             await host.WaitForExitAsync();
+        }
+    }
+
+    private sealed class RecordingHandler : HttpMessageHandler
+    {
+        public string? RequestPath { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            RequestPath = request.RequestUri!.AbsolutePath;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
         }
     }
 

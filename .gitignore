@@ -3,3 +3,4 @@
 .migration/data/snapshot/
 .migration/data/target-export/
 __pycache__/
+/.source

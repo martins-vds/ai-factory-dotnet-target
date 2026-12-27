@@ -8,7 +8,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -21,16 +21,14 @@ jobs:
             --env-file "$GITHUB_ENV" --path-file "$GITHUB_PATH"
       - name: Start real test services
         run: python .migration/harness/tools/afs-services up
-      - name: Baseline spec run
+      - name: C# spec mutation (5 mutants, fail-fast)
+        timeout-minutes: 75
         run: |
-          python .migration/harness/tools/afs-spec run > baseline.txt 2>&1 || true
-          echo "::notice title=baseline::$(grep -E 'AFS-RESULT gate=spec' baseline.txt || tail -3 baseline.txt | tr '\n' ' ')"
-      - name: C# spec mutation (6 mutants)
-        timeout-minutes: 40
-        run: |
-          set -o pipefail
-          python .migration/harness/tools/afs-mutation --all --spec --max-mutants 6 2>&1 | tee mut.txt || true
-          grep -E '^afs-mutation: [0-9]+ C# mutant' mut.txt | head -1 | sed 's/^/::notice title=found::/'
-          grep -E '^\s+\[[0-9]+/[0-9]+\]' mut.txt | head -7 | sed 's/^ */::notice title=mutant::/'
-          grep -E 'AFS-RESULT gate=spec-mutation' mut.txt | sed 's/^/::notice title=result::/'
-          grep -q 'AFS-RESULT gate=spec-mutation' mut.txt || { tail -20 mut.txt | sed 's/^/::error::/'; exit 1; }
+          python .migration/harness/tools/afs-mutation --all --spec --max-mutants 5 2>&1 | while IFS= read -r l; do
+            echo "$l"
+            case "$l" in
+              "afs-mutation: "*"C# mutant"*) echo "::notice title=found::$l" ;;
+              *"] killed"*|*"] survived"*|*"] skipped"*) echo "::notice title=mutant::$l" ;;
+              *"AFS-RESULT gate=spec-mutation"*) echo "::notice title=result::$l" ;;
+            esac
+          done

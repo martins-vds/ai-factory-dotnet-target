@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "3bfc9352c383332a516ade9fe46931ef669eef72",
-  "installed_at": "2026-12-26T23:34:05Z",
+  "harness_commit": "b48e4bfe8c2bfc363ff45676d4b3dc76d32f1309",
+  "installed_at": "2026-12-27T00:06:57Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -138,7 +138,7 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-slice-acceptance/SKILL.md": "56d625f5cc2a87c07a3a9969007834f69a0646b44501db31262669ed05822a9f"
+        ".github/skills/afs-slice-acceptance/SKILL.md": "514fc32a6761f47c99082a52b014d83188de3c997ce979688e1ac36ea507254e"
       }
     },
     {
@@ -989,7 +989,7 @@
         ".migration/harness/tools/afs-gh": "9a97f9e1bf99de8160cab2a63503a676e4b564c5a14c1c0a9609c65e26c8ce62",
         ".migration/harness/tools/afs-graph-query": "a736754967062081c3878f54e72cc4dd43e9a9d0d931bfe1570d63240db56305",
         ".migration/harness/tools/afs-merge": "261287ccb381b238ac1fe4acd090c9dafab41df316c657fabd3934e22dc40045",
-        ".migration/harness/tools/afs-mutation": "2d91e73e187beb92f3b0da5fa5a00bc1234aad9826f4073726a76cb1bc70e141",
+        ".migration/harness/tools/afs-mutation": "6426d146225c91f358834d2045b1f4d29b061b482f58bda8c73b2d90a53e9c94",
         ".migration/harness/tools/afs-orchestrate": "6a72720a9004e05691dd420900b2647295fe5a18d4a5ed8025d79f9a7ffaf037",
         ".migration/harness/tools/afs-preflight": "2eb0166a752893702b0710f537752b573dc4ab7240aca327a80a3d51b30f9bdd",
         ".migration/harness/tools/afs-quirk-open": "6b2912b7cd707bc8951713af4868eed1a158c49224ce1d9b84b65154056153fb",
@@ -1036,6 +1036,7 @@
         ".migration/harness/tools/check_verified_merge.py": "59f416fe1c24f5c4546417f5cb9a37cf3b1267cc7e675ce3ff41f273e0b713b0",
         ".migration/harness/tools/close_gap_issues.py": "55bc5f9a74313f870e14075672b06315cd38dbc487a096aec7f21bff1b491419",
         ".migration/harness/tools/crap.py": "78f19ab57dcdeca3bb7f024ba731f00d8a31671ed670aff6ab292d0c3f3f2797",
+        ".migration/harness/tools/cs_spec_mutation.py": "6f0d931f4230a0e78065fbbe18f0edbc76e73fb2c4b22be74c4b201f5a662efc",
         ".migration/harness/tools/csharp_di.py": "633bca20a2672ade6d211427e9a258161ff2fb58d08e18d1bb62e6e4b4781bdb",
         ".migration/harness/tools/data_reconcile.py": "f1fa71e7354bccb8bdb9dc42038a3c596512a49afdfda66dc81553a7394ad781",
         ".migration/harness/tools/data_snapshot.py": "3c4312a8aa055055a44d488e776621fb576174ddc028508b63031038ad810e57",

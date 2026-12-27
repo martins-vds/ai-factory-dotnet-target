@@ -1,0 +1,36 @@
+# Probe for martins-vds/ai-factory-swarm (C# spec mutation runner). Not for merge: the PR is closed after the run.
+name: Probe C# spec mutation
+on:
+  pull_request:
+    paths: [".github/workflows/probe-cs-spec-mutation.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install dependencies
+        run: pip install -q jsonschema pyyaml lizard tree-sitter==0.25.2 tree-sitter-c-sharp==0.23.5
+      - name: Runtimes the profile declares
+        run: |
+          python .migration/harness/tools/afs-session-setup runtimes tools --home "$HOME/.afs" \
+            --env-file "$GITHUB_ENV" --path-file "$GITHUB_PATH"
+      - name: Start real test services
+        run: python .migration/harness/tools/afs-services up
+      - name: Baseline spec run
+        run: |
+          python .migration/harness/tools/afs-spec run > baseline.txt 2>&1 || true
+          echo "::notice title=baseline::$(grep -E 'AFS-RESULT gate=spec' baseline.txt || tail -3 baseline.txt | tr '\n' ' ')"
+      - name: C# spec mutation (6 mutants)
+        timeout-minutes: 40
+        run: |
+          set -o pipefail
+          python .migration/harness/tools/afs-mutation --all --spec --max-mutants 6 2>&1 | tee mut.txt || true
+          grep -E '^afs-mutation: [0-9]+ C# mutant' mut.txt | head -1 | sed 's/^/::notice title=found::/'
+          grep -E '^\s+\[[0-9]+/[0-9]+\]' mut.txt | head -7 | sed 's/^ */::notice title=mutant::/'
+          grep -E 'AFS-RESULT gate=spec-mutation' mut.txt | sed 's/^/::notice title=result::/'
+          grep -q 'AFS-RESULT gate=spec-mutation' mut.txt || { tail -20 mut.txt | sed 's/^/::error::/'; exit 1; }

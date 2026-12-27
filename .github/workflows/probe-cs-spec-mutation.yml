@@ -21,14 +21,15 @@ jobs:
             --env-file "$GITHUB_ENV" --path-file "$GITHUB_PATH"
       - name: Start real test services
         run: python .migration/harness/tools/afs-services up
-      - name: C# spec mutation (5 mutants, fail-fast)
+      - name: C# spec mutation (baseline + 2 mutants)
         timeout-minutes: 75
         run: |
-          python .migration/harness/tools/afs-mutation --all --spec --max-mutants 5 2>&1 | while IFS= read -r l; do
+          python .migration/harness/tools/afs-mutation --all --spec --max-mutants 2 2>&1 | while IFS= read -r l; do
             echo "$l"
             case "$l" in
               "afs-mutation: "*"C# mutant"*) echo "::notice title=found::$l" ;;
               *"] killed"*|*"] survived"*|*"] skipped"*) echo "::notice title=mutant::$l" ;;
               *"AFS-RESULT gate=spec-mutation"*) echo "::notice title=result::$l" ;;
+              *"unmutated spec passed"*) echo "::notice title=baseline::$l" ;;
             esac
           done

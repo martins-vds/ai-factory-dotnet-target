@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "8aec24d9fa1013a613f8647a284d41a9ff3b27dc",
-  "installed_at": "2026-12-27T04:35:11Z",
+  "harness_commit": "c826343f9f0f6b82b9e2ed45e23d3051d4db3265",
+  "installed_at": "2026-12-27T15:42:55Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -59,7 +59,7 @@
       "install": "harness",
       "files": {
         ".github/skills/afs-migration-contract/SKILL.md": "9cdf41d11bd257bc945abca804c2df3a642e6138de848bcba60a340a673dabf7",
-        ".github/skills/afs-migration-contract/references/adoption.md": "1aaaae2c6c54ddce0816dd3b1bbcd25262766540610a36f1093fce636c7f983a",
+        ".github/skills/afs-migration-contract/references/adoption.md": "e5b7983fbc5be28ca9653321cebb3f70f5ce8d04515447946f301f9464080c22",
         ".github/skills/afs-migration-contract/references/capability-coverage.md": "a0b43baddc3a0e2be7396e68361704d9db49761698c10c3753545038c8782ffd",
         ".github/skills/afs-migration-contract/references/characterization.md": "238698007d354348905231cbfbb0d2b8ea08a1cea273a2451520e5861cf6d41d",
         ".github/skills/afs-migration-contract/references/final-verification.md": "847e361034d3f5a7f0ddcf26a0602183588b752cb91206c298c55c4c3cfcb12b",
@@ -979,9 +979,9 @@
       "path": ".migration/harness/tools",
       "kind": "tools",
       "files": {
-        ".migration/harness/tools/adoption.py": "db2194e232cf7a6510899457f65aa104975dda5a1e728d168f77212d2a63764c",
+        ".migration/harness/tools/adoption.py": "dfe3d7624e639466e6f3f3101320db13aeabf903855cab20406f7ab9a6af10cc",
         ".migration/harness/tools/afs-acceptance": "474f6c47be37bec80118f3cbe4e17465a043d5f3c64bd7980df7f80fdd218190",
-        ".migration/harness/tools/afs-adopt": "4ae6de1adb45f2e821a4cdfad20c01956811e2700d4d91c276adcdb2d8dc90b7",
+        ".migration/harness/tools/afs-adopt": "0f511dfc10b45e584baffe11dfe7488cb2a329e4fb08e4d6d719e74341da5987",
         ".migration/harness/tools/afs-cost-hook": "d40c817c788afeb043789f0c114c1953543828bfe6b973f3472bb782a6d70d3a",
         ".migration/harness/tools/afs-costs": "2da8961ff7e23695b82b797d5ff3ef65a3a6f804592a8dfe9994ca98360543b0",
         ".migration/harness/tools/afs-dispatch-cloud": "172c3b432501bf061670a69fef23bd534e5e3f137101bc487c98fff569b847d1",

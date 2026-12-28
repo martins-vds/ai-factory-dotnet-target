@@ -1,0 +1,6 @@
+afs-understand: prepare: source full
+afs-understand: understand: Understand Anything through the Copilot SDK
+understand: invalid domain entry point: source entry point does not exist: 'afs-drill/no-such-page.xhtml'
+AFS-TOOL understand.py exit=2
+afs-understand: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/understand.py --dir …` exited 2
+AFS-TOOL afs-understand exit=1

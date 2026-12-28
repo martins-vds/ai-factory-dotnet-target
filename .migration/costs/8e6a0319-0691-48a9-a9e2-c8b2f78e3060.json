@@ -1,0 +1,368 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-28T16:11:40.793Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T16:11:42.448Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T16:11:49.069Z",
+      "detail": "rtk bypass bash -c 'pwd; git status --short; if test -d .source; then git -C .source rev-parse HEAD; else echo \"ERROR: .\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T16:11:49.069Z",
+      "tool": "actions_list"
+    },
+    {
+      "at": "2026-12-28T16:11:49.070Z",
+      "tool": "vote_memory"
+    },
+    {
+      "at": "2026-12-28T16:11:53.707Z",
+      "detail": "rtk bypass bash -c 'git fetch --unshallow origin && git rev-parse --is-shallow-repository'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T16:11:53.707Z",
+      "tool": "get_job_logs"
+    },
+    {
+      "at": "2026-12-28T16:11:53.707Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-28T16:11:59.883Z",
+      "detail": "rtk bypass bash -c 'set +e python .migration/harness/tools/validate.py .migration; echo \"VALIDATE_EXIT=$?\" printf \"%s\\n\"\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T16:12:10.003Z",
+      "detail": "rtk bypass bash -c 'git status --short; git check-ignore drill/hello.txt || true; if test -e drill/hello.txt; then echo \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T16:12:10.003Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-28T16:12:21.431Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-28T16:12:24.300Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-28T16:12:24.300Z",
+      "detail": "rtk bypass bash -c 'printf \"File content: \"; cat drill/hello.txt; printf \"\\nComparison: \"; if cmp -s drill/hello.txt <(p\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T16:12:32.392Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-28T16:12:37.714Z",
+      "tool": "codeql_checker"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": "afs-migrator",
+  "branch": "copilot/drill-01-create-hello-txt-file",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "requestId",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "turnId"
+      ],
+      "external_tool.completed": [
+        "requestId"
+      ],
+      "external_tool.requested": [
+        "arguments",
+        "hasHandler",
+        "requestId",
+        "sessionId",
+        "toolCallId",
+        "toolName",
+        "workingDirectory"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input"
+      ],
+      "permission.completed": [
+        "requestId",
+        "result",
+        "toolCallId"
+      ],
+      "permission.requested": [
+        "agentMode",
+        "assistedApprovalAssessment",
+        "ownerSessionId",
+        "permissionMode",
+        "permissionRequest",
+        "promptRequest",
+        "requestId"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "reasoningSummary",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "system.message": [
+        "content",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "tool.execution_complete": [
+        "fileEdits",
+        "interactionId",
+        "model",
+        "result",
+        "rte",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "mcpConfigServerName",
+        "mcpConfigSource",
+        "mcpServerName",
+        "mcpToolName",
+        "mcpTransport",
+        "model",
+        "readOnly",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "agentTaskId",
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "responsesReasoning",
+        "source",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 17,
+      "assistant.turn_end": 11,
+      "assistant.turn_start": 11,
+      "external_tool.completed": 1,
+      "external_tool.requested": 1,
+      "hook.end": 35,
+      "hook.start": 36,
+      "permission.completed": 13,
+      "permission.requested": 13,
+      "session.auto_mode_resolved": 1,
+      "session.start": 1,
+      "session.tool_baseline": 1,
+      "session.usage_record": 11,
+      "skill.context_delivered_ref": 2,
+      "skill.invoked": 2,
+      "subagent.selected": 1,
+      "system.message": 1,
+      "tool.execution_complete": 16,
+      "tool.execution_start": 16,
+      "user.message": 2
+    },
+    "events": 192,
+    "usage_fields": [
+      "apiCallIdFromUsageId",
+      "usage"
+    ]
+  },
+  "ended_at": "2026-12-28T16:12:39.888Z",
+  "event": "agentStop",
+  "harness_tools": [
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-run"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-services"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_inputs.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/8e6a0319-0691-48a9-a9e2-c8b2f78e3060/events.jsonl",
+  "models": {
+    "gpt-6.1-terra": {
+      "cache_read": 429560,
+      "cache_write": 47738,
+      "input": 477331,
+      "output": 2255,
+      "reasoning": 779,
+      "requests": 11
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-28T16:12:49+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "8e6a0319-0691-48a9-a9e2-c8b2f78e3060",
+  "shutdown_wait_s": "skipped: the coding agent writes session.shutdown after session hooks",
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    }
+  ],
+  "started_at": "2026-12-28T16:11:35.218Z",
+  "surface": "coding-agent",
+  "tool_counts": {
+    "actions_list": 1,
+    "apply_patch": 1,
+    "bash": 5,
+    "codeql_checker": 1,
+    "get_job_logs": 1,
+    "report_progress": 3,
+    "secret_scanning": 1,
+    "skill": 2,
+    "vote_memory": 1
+  },
+  "usage_records": {
+    "credits": 6.4721,
+    "nano_aiu": 6472095000,
+    "records": 11,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.usage_record"
+}

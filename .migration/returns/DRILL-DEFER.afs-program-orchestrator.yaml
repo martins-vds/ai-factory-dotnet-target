@@ -1,0 +1,13 @@
+role: afs-program-orchestrator
+ticket: DRILL-DEFER
+issue: drill#0
+phase: 6
+decisions: []
+dispatched: []
+awaiting_human: []
+next_step: drill
+acceptance:
+  slice: afs-drill
+  human_check: deferred
+  human_check_issue: drill#0
+  human_check_due: '2099-01-01'

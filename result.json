@@ -1,0 +1,468 @@
+{
+  "format": 1,
+  "ticket": "AFS-DRILL",
+  "status": "failed",
+  "started_at": "2026-12-28T22:29:43+00:00",
+  "commit": "070f20d81e1cffa79a706859af981b7086a2ee93",
+  "input_tree_sha256": "9d75b9d9a4e7ca60aa33d160299b0af79b2fd4db7d10950ea2cc2b43fd060842",
+  "harness_commit": "c32f26e6802f75d61e18fb85f32a47f752b2b4b0",
+  "inputs": {
+    ".migration/profile.yaml": "6ad1bbfbdbba63986b1dfc2600923dec8889dd1eb1635000afe33c43596fad7c",
+    ".migration/source.lock": "12afbe4103e465ee4560f9b677538cb65151b3b201d835542e215026efa86ac0",
+    ".migration/harness/installed.json": "0b2013fca7d1999bc88680e9310bcf996c19575bc1e1febb286e06693f6c8144"
+  },
+  "workflow": {
+    "GITHUB_SERVER_URL": "https://github.com",
+    "GITHUB_REPOSITORY": "martins-vds/ai-factory-dotnet-target",
+    "GITHUB_RUN_ID": "52398554897",
+    "GITHUB_RUN_ATTEMPT": "1"
+  },
+  "plan": [
+    {
+      "name": "runtime",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_runtime.py"
+      ]
+    },
+    {
+      "name": "harness-integrity",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_installed.py"
+      ]
+    },
+    {
+      "name": "services",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-services",
+        "check"
+      ]
+    },
+    {
+      "name": "graph-freshness",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_graph_fresh.py",
+        "--require",
+        "source,target"
+      ]
+    },
+    {
+      "name": "graph-source",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "source",
+        "--require-graph"
+      ]
+    },
+    {
+      "name": "graph-target",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "target",
+        "--require-graph",
+        "--enforce-ownership"
+      ]
+    },
+    {
+      "name": "build-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet build --nologo"
+      ]
+    },
+    {
+      "name": "idiom-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet format --verify-no-changes"
+      ]
+    },
+    {
+      "name": "tests-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet test --nologo"
+      ]
+    },
+    {
+      "name": "spec-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-spec run"
+      ]
+    },
+    {
+      "name": "crap-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-crap"
+      ]
+    },
+    {
+      "name": "mutation_full-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-mutation --all"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "runtime",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_runtime.py"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:29:43+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:29:44+00:00",
+      "record": {
+        "ts": "2026-12-28T22:29:44+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "runtime",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_runtime.py",
+        "exit": 0,
+        "seconds": 0.07,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T222943970315Z-runtime.log",
+        "lines": 2,
+        "bytes": 62
+      },
+      "result": {},
+      "log": "logs/AFS-DRILL/20261228T222943970315Z-runtime.log"
+    },
+    {
+      "name": "harness-integrity",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_installed.py"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:29:44+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:29:44+00:00",
+      "record": {
+        "ts": "2026-12-28T22:29:44+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "harness-integrity",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_installed.py",
+        "exit": 0,
+        "seconds": 0.09,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T222944126209Z-harness-integrity.log",
+        "lines": 2,
+        "bytes": 96
+      },
+      "result": {},
+      "log": "logs/AFS-DRILL/20261228T222944126209Z-harness-integrity.log"
+    },
+    {
+      "name": "services",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-services",
+        "check"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:29:44+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:29:44+00:00",
+      "record": {
+        "ts": "2026-12-28T22:29:44+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "services",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-services check",
+        "exit": 0,
+        "seconds": 0.14,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T222944308328Z-services.log",
+        "lines": 2,
+        "bytes": 45
+      },
+      "result": {},
+      "log": "logs/AFS-DRILL/20261228T222944308328Z-services.log"
+    },
+    {
+      "name": "graph-freshness",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_graph_fresh.py",
+        "--require",
+        "source,target"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:29:44+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:29:44+00:00",
+      "record": {
+        "ts": "2026-12-28T22:29:44+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "graph-freshness",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_graph_fresh.py --require source,target",
+        "exit": 0,
+        "seconds": 0.07,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T222944533525Z-graph-freshness.log",
+        "lines": 2,
+        "bytes": 214
+      },
+      "result": {},
+      "log": "logs/AFS-DRILL/20261228T222944533525Z-graph-freshness.log"
+    },
+    {
+      "name": "graph-source",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "source",
+        "--require-graph"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:29:44+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:29:44+00:00",
+      "record": {
+        "ts": "2026-12-28T22:29:44+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "graph-source",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py --side source --require-graph",
+        "exit": 0,
+        "seconds": 0.17,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T222944697781Z-graph-source.log",
+        "lines": 32,
+        "bytes": 1361
+      },
+      "result": {
+        "gate": "graph",
+        "side": "source",
+        "verdict": "pass",
+        "failures": "0",
+        "entry_points": "15",
+        "reaching_data": "15",
+        "enriched_edges": "58"
+      },
+      "log": "logs/AFS-DRILL/20261228T222944697781Z-graph-source.log"
+    },
+    {
+      "name": "graph-target",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "target",
+        "--require-graph",
+        "--enforce-ownership"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:29:44+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:29:45+00:00",
+      "record": {
+        "ts": "2026-12-28T22:29:45+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "graph-target",
+        "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/graph_gate.py --side target --require-graph --enforce-ownership",
+        "exit": 0,
+        "seconds": 0.21,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T222944963456Z-graph-target.log",
+        "lines": 34,
+        "bytes": 1575
+      },
+      "result": {
+        "gate": "graph",
+        "side": "target",
+        "verdict": "pass",
+        "failures": "0",
+        "entry_points": "5",
+        "reaching_data": "5",
+        "enriched_edges": "48"
+      },
+      "log": "logs/AFS-DRILL/20261228T222944963456Z-graph-target.log"
+    },
+    {
+      "name": "build-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet build --nologo"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:29:45+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:29:56+00:00",
+      "record": {
+        "ts": "2026-12-28T22:29:56+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "build-0",
+        "command": "bash -c 'dotnet build --nologo'",
+        "exit": 0,
+        "seconds": 11.4,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T222945267957Z-build-0.log",
+        "lines": 18,
+        "bytes": 2202
+      },
+      "result": {},
+      "log": "logs/AFS-DRILL/20261228T222945267957Z-build-0.log"
+    },
+    {
+      "name": "idiom-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet format --verify-no-changes"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:29:56+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:30:10+00:00",
+      "record": {
+        "ts": "2026-12-28T22:30:10+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "idiom-0",
+        "command": "bash -c 'dotnet format --verify-no-changes'",
+        "exit": 0,
+        "seconds": 13.61,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T222956799713Z-idiom-0.log",
+        "lines": 0,
+        "bytes": 0
+      },
+      "result": {},
+      "log": "logs/AFS-DRILL/20261228T222956799713Z-idiom-0.log"
+    },
+    {
+      "name": "tests-0",
+      "command": [
+        "bash",
+        "-c",
+        "dotnet test --nologo"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:30:10+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:30:52+00:00",
+      "record": {
+        "ts": "2026-12-28T22:30:52+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "tests-0",
+        "command": "bash -c 'dotnet test --nologo'",
+        "exit": 0,
+        "seconds": 41.78,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T223010534295Z-tests-0.log",
+        "lines": 9,
+        "bytes": 976
+      },
+      "result": {},
+      "log": "logs/AFS-DRILL/20261228T223010534295Z-tests-0.log"
+    },
+    {
+      "name": "spec-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-spec run"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T22:30:52+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-28T22:41:52+00:00",
+      "record": {
+        "ts": "2026-12-28T22:41:52+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "spec-0",
+        "command": "bash -c 'python .migration/harness/tools/afs-spec run'",
+        "exit": 0,
+        "seconds": 659.89,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T223052402835Z-spec-0.log",
+        "lines": 195,
+        "bytes": 21582
+      },
+      "result": {
+        "gate": "spec",
+        "cases": "71",
+        "failed": "0",
+        "pending": "0"
+      },
+      "log": "logs/AFS-DRILL/20261228T223052402835Z-spec-0.log"
+    },
+    {
+      "name": "crap-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-crap"
+      ],
+      "status": "failed",
+      "started_at": "2026-12-28T22:41:52+00:00",
+      "exit": 1,
+      "finished_at": "2026-12-28T22:42:39+00:00",
+      "record": {
+        "ts": "2026-12-28T22:42:39+00:00",
+        "ticket": "AFS-DRILL",
+        "name": "crap-0",
+        "command": "bash -c 'python .migration/harness/tools/afs-crap'",
+        "exit": 1,
+        "seconds": 46.64,
+        "log": ".migration/runs/acceptance-52398554897-1/logs/AFS-DRILL/20261228T224152386089Z-crap-0.log",
+        "lines": 37,
+        "bytes": 3557
+      },
+      "result": {
+        "gate": "crap",
+        "verdict": "fail",
+        "projects": "1",
+        "files": "8",
+        "over": "1",
+        "errors": "0",
+        "threshold": "0",
+        "base": "all"
+      },
+      "log": "logs/AFS-DRILL/20261228T224152386089Z-crap-0.log"
+    }
+  ],
+  "target_graph": {
+    "dir": "graph/target/full",
+    "commit": "070f20d81e1cffa79a706859af981b7086a2ee93",
+    "trees": {
+      "src": "ea1087c52f7535768bf1995bc1dca4210497b641"
+    },
+    "run": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52398554897"
+  },
+  "files": {
+    "exchanges/spec-0.json": "9a0e61827b962c97736b90a14873734543da1fc4de9c211afc1844c0a699e034",
+    "graph/target/full/SNAPSHOT.txt": "ef12a5c222dabb74bb96bcebeebb7ca38de86be7177cfb62630597c961f3ff7c",
+    "graph/target/full/domain-graph.json": "07978d0daa6f6e7f7a5e99fb7a22e2c74a42f433cbfa10fe168e3da49af60e08",
+    "graph/target/full/graph-check.md": "8f953f1aea103ff8eeba8daf9fcb0f2ff4d011e41e4e1234c86feec2009357e0",
+    "graph/target/full/knowledge-graph.json": "1d622047fda08dbc552fb28c22e8691e78f788c80ca3ea39b21f4d08f26770c5",
+    "graph/target/full/run.md": "8af03d757116358af06b49dc020a83d3b5f590be7b1c8182d21af27d970b72a1",
+    "inputs/installed.json": "0b2013fca7d1999bc88680e9310bcf996c19575bc1e1febb286e06693f6c8144",
+    "inputs/profile.yaml": "6ad1bbfbdbba63986b1dfc2600923dec8889dd1eb1635000afe33c43596fad7c",
+    "inputs/source.lock": "12afbe4103e465ee4560f9b677538cb65151b3b201d835542e215026efa86ac0",
+    "journals/AFS-DRILL.md": "5004ccc34fffdd4cd9c64f350f283c8fb5a7362cf438d05224d2794c220c1a7e",
+    "logs/AFS-DRILL/20261228T222943970315Z-runtime.log": "9e45ca0e75a45eb8461087509f40083b4d26e3bada0a818a3feb57bcf8b42f21",
+    "logs/AFS-DRILL/20261228T222944126209Z-harness-integrity.log": "8a4d1eb64cd7a898d30937f8cd6d186bb5d85679c8b4ef3122ee1b999304ae07",
+    "logs/AFS-DRILL/20261228T222944308328Z-services.log": "274667623a15642621d774e6e3ee9ac622ab1d605fb23f90cff77d18f467b64a",
+    "logs/AFS-DRILL/20261228T222944533525Z-graph-freshness.log": "78882ebb33ea866f9fb245df31c2972ba20e132a3434ba7f842209dcf393e438",
+    "logs/AFS-DRILL/20261228T222944697781Z-graph-source.log": "2023bdd7283293f6f82e83b2d271bc5f5af2fed7ea54e219b5813c591a2c6d25",
+    "logs/AFS-DRILL/20261228T222944963456Z-graph-target.log": "b402a449b7376beb2955ff4f43bafb212bd3511c2981e86f3190000303653cda",
+    "logs/AFS-DRILL/20261228T222945267957Z-build-0.log": "281087869910fc6eb3c2998d181323a20eef717ff0c713886f1ad7f4e98f4dd7",
+    "logs/AFS-DRILL/20261228T222956799713Z-idiom-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/AFS-DRILL/20261228T223010534295Z-tests-0.log": "fafd8b0d3f3739ad73211b99ca7b19ec5bf3e0bd75400c09ce1c3ff704225b4f",
+    "logs/AFS-DRILL/20261228T223052402835Z-spec-0.log": "d316e0944661212d53ad1630c0c3134266f8f1eec13eb5b420759f1f4ff290bc",
+    "logs/AFS-DRILL/20261228T224152386089Z-crap-0.log": "282f905ea86713ed903bd289c0b73bd9cd632e9583613c638d82342037c34340",
+    "logs/AFS-DRILL/runs.jsonl": "c1bff3f121981e7fb1c64ebbfc3a8215b42d1b673855e08a78f3c5b65f04493c"
+  },
+  "error": "untracked execution inputs are present",
+  "finished_at": "2026-12-28T22:42:39+00:00",
+  "exit": 2
+}

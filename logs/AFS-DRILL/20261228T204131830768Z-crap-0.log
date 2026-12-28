@@ -1,0 +1,3 @@
+AFS-TOOL afs-crap exit=0
+afs-crap: no C# file under src/ differs from origin/main
+AFS-RESULT gate=crap verdict=pass reason=no-csharp-changed base=origin/main

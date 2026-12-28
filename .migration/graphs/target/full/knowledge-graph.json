@@ -2,755 +2,108 @@
   "version": "1.0.0",
   "project": {
     "name": "BookCatalog.Functions",
-    "languages": [
-      "csharp",
-      "json"
-    ],
-    "frameworks": [
-      "Azure Functions",
-      "ASP.NET Core",
-      "Entity Framework Core"
-    ],
-    "description": "Azure Functions (isolated worker, .NET) HTTP API for a book catalog backed by EF Core SQL Server.",
-    "analyzedAt": "2026-12-25T06:11:53.323Z",
-    "gitCommitHash": "051416a2b1668f51cdb37d2ca093ca38d0cb8852",
-    "afsEnrichment": {
-      "enrichers": [
-        "graphify",
-        "azure-functions",
-        "efcore",
-        "csharp-di",
-        "data-mapping"
-      ],
-      "added": {
-        "edge:calls": 4,
-        "edge:contains": 4,
-        "edge:reads_from": 2,
-        "edge:routes": 2,
-        "node:endpoint": 2,
-        "node:method": 8,
-        "node:table": 1
-      },
-      "graphify": {
-        "schema_version": 1,
-        "graphify_version": "0.9.101"
-      }
-    },
-    "analyzedCommit": "cc79e619fb3e4fb123643d94982395f75cc0b3cf"
+    "languages": ["csharp", "json"],
+    "frameworks": ["Azure Functions", "ASP.NET Core", "Entity Framework Core"],
+    "description": "An Azure Functions (isolated worker) HTTP API for managing a book catalog, backed by SQL Server through Entity Framework Core.",
+    "analyzedAt": "2026-12-28T17:19:45.318Z",
+    "gitCommitHash": "001dcf5e9e52bf9a9a5816eb3066dbc808ad1648"
   },
   "nodes": [
-    {
-      "id": "config:src/BookCatalog.Functions/BookCatalog.Functions.csproj",
-      "type": "config",
-      "name": "BookCatalog.Functions.csproj",
-      "filePath": "src/BookCatalog.Functions/BookCatalog.Functions.csproj",
-      "summary": "MSBuild project targeting net11.0 with the Azure Functions SDK, ASP.NET Core framework reference, Functions worker packages and EF Core SQL Server.",
-      "tags": [
-        "configuration",
-        "build-system",
-        "dotnet",
-        "dependencies"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "config:src/BookCatalog.Functions/host.json",
-      "type": "config",
-      "name": "host.json",
-      "filePath": "src/BookCatalog.Functions/host.json",
-      "summary": "Azure Functions host configuration declaring runtime version 2.0.",
-      "tags": [
-        "configuration",
-        "azure-functions",
-        "host"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "config:src/BookCatalog.Functions/local.settings.json",
-      "type": "config",
-      "name": "local.settings.json",
-      "filePath": "src/BookCatalog.Functions/local.settings.json",
-      "summary": "Local development settings selecting the dotnet-isolated Functions worker runtime.",
-      "tags": [
-        "configuration",
-        "azure-functions",
-        "local-dev"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:src/BookCatalog.Functions/Book.cs",
-      "type": "file",
-      "name": "Book.cs",
-      "filePath": "src/BookCatalog.Functions/Book.cs",
-      "summary": "Defines the Book entity with title, author, optional ISBN/year, active flag and creation date.",
-      "tags": [
-        "entity",
-        "model",
-        "data"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Uses nullable reference types and file-scoped namespace."
-    },
-    {
-      "id": "class:src/BookCatalog.Functions/Book.cs:Book",
-      "type": "class",
-      "name": "Book",
-      "filePath": "src/BookCatalog.Functions/Book.cs",
-      "lineRange": [
-        3,
-        12
-      ],
-      "summary": "Sealed POCO entity persisted by EF Core.",
-      "tags": [
-        "entity",
-        "model"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs",
-      "type": "file",
-      "name": "BookCatalogDbContext.cs",
-      "filePath": "src/BookCatalog.Functions/BookCatalogDbContext.cs",
-      "summary": "EF Core DbContext exposing the Books DbSet.",
-      "tags": [
-        "database",
-        "ef-core",
-        "persistence"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Uses a C# primary constructor to pass options to DbContext."
-    },
-    {
-      "id": "class:src/BookCatalog.Functions/BookCatalogDbContext.cs:BookCatalogDbContext",
-      "type": "class",
-      "name": "BookCatalogDbContext",
-      "filePath": "src/BookCatalog.Functions/BookCatalogDbContext.cs",
-      "lineRange": [
-        5,
-        8
-      ],
-      "summary": "DbContext providing access to Book entities.",
-      "tags": [
-        "database",
-        "ef-core"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:src/BookCatalog.Functions/BookQueries.cs",
-      "type": "file",
-      "name": "BookQueries.cs",
-      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
-      "summary": "Read-side query service listing active books sorted case-insensitively by title and finding a book by id.",
-      "tags": [
-        "queries",
-        "ef-core",
-        "data-access"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries",
-      "type": "class",
-      "name": "BookQueries",
-      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
-      "lineRange": [
-        5,
-        16
-      ],
-      "summary": "Query service wrapping the DbContext with no-tracking reads.",
-      "tags": [
-        "queries",
-        "service"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/BookCatalog.Functions/BookQueries.cs:ListAsync",
-      "type": "function",
-      "name": "ListAsync",
-      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
-      "lineRange": [
-        7,
-        12
-      ],
-      "summary": "Returns active books ordered by SQL Server case-insensitive collated title, then id.",
-      "tags": [
-        "query",
-        "sorting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/BookCatalog.Functions/BookQueries.cs:FindAsync",
-      "type": "function",
-      "name": "FindAsync",
-      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
-      "lineRange": [
-        14,
-        15
-      ],
-      "summary": "Looks up a single book by id without tracking.",
-      "tags": [
-        "query",
-        "lookup"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:src/BookCatalog.Functions/BooksFunctions.cs",
-      "type": "file",
-      "name": "BooksFunctions.cs",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "summary": "HTTP-triggered Azure Functions exposing GET /books and GET /books/{id}.",
-      "tags": [
-        "api",
-        "http-trigger",
-        "azure-functions"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Uses attribute-based triggers and ASP.NET Core integration returning IActionResult."
-    },
-    {
-      "id": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions",
-      "type": "class",
-      "name": "BooksFunctions",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "lineRange": [
-        7,
-        24
-      ],
-      "summary": "Function class that delegates requests to BookQueries.",
-      "tags": [
-        "api",
-        "handler"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/BookCatalog.Functions/BooksFunctions.cs:ListBooks",
-      "type": "function",
-      "name": "ListBooks",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "lineRange": [
-        9,
-        13
-      ],
-      "summary": "GET /books handler returning all active books.",
-      "tags": [
-        "endpoint",
-        "http-get"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/BookCatalog.Functions/BooksFunctions.cs:GetBook",
-      "type": "function",
-      "name": "GetBook",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "lineRange": [
-        15,
-        23
-      ],
-      "summary": "GET /books/{id} handler returning the book or 404.",
-      "tags": [
-        "endpoint",
-        "http-get"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:src/BookCatalog.Functions/Program.cs",
-      "type": "file",
-      "name": "Program.cs",
-      "filePath": "src/BookCatalog.Functions/Program.cs",
-      "summary": "Entry point building the Functions host, reading the BookCatalog connection string, and registering DbContext (SQL Server) and BookQueries in DI.",
-      "tags": [
-        "entry-point",
-        "startup",
-        "dependency-injection"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Top-level statements; fails fast if the connection string is missing."
-    },
-    {
-      "id": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.BookQueries.FindAsync",
-      "type": "method",
-      "name": "BookQueries.BookQueries.FindAsync",
-      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
-      "summary": "method BookQueries.BookQueries.FindAsync (added by graphify)",
-      "tags": [
-        "afs-enriched",
-        "graphify"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        14,
-        14
-      ]
-    },
-    {
-      "id": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.BookQueries.ListAsync",
-      "type": "method",
-      "name": "BookQueries.BookQueries.ListAsync",
-      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
-      "summary": "method BookQueries.BookQueries.ListAsync (added by graphify)",
-      "tags": [
-        "afs-enriched",
-        "graphify"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        7,
-        7
-      ]
-    },
-    {
-      "id": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.BooksFunctions.GetBook",
-      "type": "method",
-      "name": "BooksFunctions.BooksFunctions.GetBook",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "summary": "method BooksFunctions.BooksFunctions.GetBook (added by graphify)",
-      "tags": [
-        "afs-enriched",
-        "graphify"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        15,
-        15
-      ]
-    },
-    {
-      "id": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.BooksFunctions.ListBooks",
-      "type": "method",
-      "name": "BooksFunctions.BooksFunctions.ListBooks",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "summary": "method BooksFunctions.BooksFunctions.ListBooks (added by graphify)",
-      "tags": [
-        "afs-enriched",
-        "graphify"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        9,
-        9
-      ]
-    },
-    {
-      "id": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.ListBooks",
-      "type": "method",
-      "name": "BooksFunctions.ListBooks",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "summary": "method BooksFunctions.ListBooks (added by csharp-di/injected-call)",
-      "tags": [
-        "afs-enriched",
-        "csharp-di/injected-call"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        9,
-        9
-      ]
-    },
-    {
-      "id": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.ListAsync",
-      "type": "method",
-      "name": "BookQueries.ListAsync",
-      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
-      "summary": "method BookQueries.ListAsync (added by csharp-di/injected-call)",
-      "tags": [
-        "afs-enriched",
-        "csharp-di/injected-call"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        7,
-        7
-      ]
-    },
-    {
-      "id": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.GetBook",
-      "type": "method",
-      "name": "BooksFunctions.GetBook",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "summary": "method BooksFunctions.GetBook (added by csharp-di/injected-call)",
-      "tags": [
-        "afs-enriched",
-        "csharp-di/injected-call"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        15,
-        15
-      ]
-    },
-    {
-      "id": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.FindAsync",
-      "type": "method",
-      "name": "BookQueries.FindAsync",
-      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
-      "summary": "method BookQueries.FindAsync (added by csharp-di/injected-call)",
-      "tags": [
-        "afs-enriched",
-        "csharp-di/injected-call"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        14,
-        14
-      ]
-    },
-    {
-      "id": "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /api/books",
-      "type": "endpoint",
-      "name": "GET /api/books",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "summary": "endpoint GET /api/books (added by azure-functions/http-trigger-route)",
-      "tags": [
-        "afs-enriched",
-        "azure-functions/http-trigger-route"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        11,
-        11
-      ]
-    },
-    {
-      "id": "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /api/books/{id}",
-      "type": "endpoint",
-      "name": "GET /api/books/{id}",
-      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
-      "summary": "endpoint GET /api/books/{id} (added by azure-functions/http-trigger-route)",
-      "tags": [
-        "afs-enriched",
-        "azure-functions/http-trigger-route"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        17,
-        17
-      ]
-    },
-    {
-      "id": "table:src/BookCatalog.Functions/BookCatalogDbContext.cs:Book",
-      "type": "table",
-      "name": "Book",
-      "filePath": "src/BookCatalog.Functions/BookCatalogDbContext.cs",
-      "summary": "table Book (added by efcore/dbset-table)",
-      "tags": [
-        "afs-enriched",
-        "efcore/dbset-table"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        7,
-        7
-      ]
-    }
+    {"id": "file:src/BookCatalog.Functions/Program.cs", "type": "file", "name": "Program.cs", "filePath": "src/BookCatalog.Functions/Program.cs", "summary": "Application entry point. Builds the Functions host, reads the BookCatalog connection string, registers the SQL Server DbContext and scopes BookQueries/BookMutations for dependency injection.", "tags": ["entry-point", "dependency-injection", "startup", "azure-functions"], "complexity": "simple"},
+    {"id": "file:src/BookCatalog.Functions/Book.cs", "type": "file", "name": "Book.cs", "filePath": "src/BookCatalog.Functions/Book.cs", "summary": "Defines the Book entity with data-annotation validation rules for title, author, ISBN and published year.", "tags": ["model", "entity", "validation", "domain"], "complexity": "simple"},
+    {"id": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs", "type": "file", "name": "BookCatalogDbContext.cs", "filePath": "src/BookCatalog.Functions/BookCatalogDbContext.cs", "summary": "EF Core DbContext exposing the Books set; the persistence gateway for the application.", "tags": ["database", "ef-core", "persistence"], "complexity": "simple"},
+    {"id": "file:src/BookCatalog.Functions/BookQueries.cs", "type": "file", "name": "BookQueries.cs", "filePath": "src/BookCatalog.Functions/BookQueries.cs", "summary": "Read-side service that lists active books sorted case-insensitively by title and finds a single book by id, using no-tracking queries.", "tags": ["service", "queries", "read-model", "ef-core"], "complexity": "simple"},
+    {"id": "file:src/BookCatalog.Functions/BookMutations.cs", "type": "file", "name": "BookMutations.cs", "filePath": "src/BookCatalog.Functions/BookMutations.cs", "summary": "Write-side service that validates and creates, updates and deletes books, and defines BookValidationException carrying per-field errors.", "tags": ["service", "mutations", "validation", "ef-core"], "complexity": "moderate"},
+    {"id": "file:src/BookCatalog.Functions/BooksFunctions.cs", "type": "file", "name": "BooksFunctions.cs", "filePath": "src/BookCatalog.Functions/BooksFunctions.cs", "summary": "HTTP-triggered functions for the read endpoints: list all books and get a book by id.", "tags": ["api", "http-trigger", "azure-functions", "read"], "complexity": "simple"},
+    {"id": "file:src/BookCatalog.Functions/BooksCreateFunctions.cs", "type": "file", "name": "BooksCreateFunctions.cs", "filePath": "src/BookCatalog.Functions/BooksCreateFunctions.cs", "summary": "HTTP POST function that parses the JSON body, creates a book and returns 201 or an RFC 7807 problem+json response on invalid input.", "tags": ["api", "http-trigger", "azure-functions", "create", "error-handling"], "complexity": "moderate"},
+    {"id": "file:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "type": "file", "name": "BooksEditDeleteFunctions.cs", "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "summary": "HTTP PUT and DELETE functions that update or remove a book by id, returning 404 when missing and problem+json for validation errors.", "tags": ["api", "http-trigger", "azure-functions", "update", "delete"], "complexity": "moderate"},
+    {"id": "config:src/BookCatalog.Functions/BookCatalog.Functions.csproj", "type": "config", "name": "BookCatalog.Functions.csproj", "filePath": "src/BookCatalog.Functions/BookCatalog.Functions.csproj", "summary": "MSBuild project targeting net11.0 with the Azure Functions SDK, ASP.NET Core framework reference and EF Core SQL Server packages.", "tags": ["build", "dotnet", "dependencies"], "complexity": "simple"},
+    {"id": "config:src/BookCatalog.Functions/host.json", "type": "config", "name": "host.json", "filePath": "src/BookCatalog.Functions/host.json", "summary": "Azure Functions host configuration declaring runtime version 2.0.", "tags": ["configuration", "azure-functions"], "complexity": "simple"},
+    {"id": "config:src/BookCatalog.Functions/local.settings.json", "type": "config", "name": "local.settings.json", "filePath": "src/BookCatalog.Functions/local.settings.json", "summary": "Local development settings selecting the dotnet-isolated worker runtime.", "tags": ["configuration", "local-dev", "azure-functions"], "complexity": "simple"},
+    {"id": "class:src/BookCatalog.Functions/Book.cs:Book", "type": "class", "name": "Book", "filePath": "src/BookCatalog.Functions/Book.cs", "lineRange": [5, 21], "summary": "Entity representing a catalog book with validated Title, Author, ISBN, PublishedYear, IsActive and CreatedDate.", "tags": ["entity", "model", "validation"], "complexity": "simple"},
+    {"id": "class:src/BookCatalog.Functions/BookCatalogDbContext.cs:BookCatalogDbContext", "type": "class", "name": "BookCatalogDbContext", "filePath": "src/BookCatalog.Functions/BookCatalogDbContext.cs", "lineRange": [5, 8], "summary": "DbContext with a Books DbSet.", "tags": ["database", "ef-core"], "complexity": "simple"},
+    {"id": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries", "type": "class", "name": "BookQueries", "filePath": "src/BookCatalog.Functions/BookQueries.cs", "lineRange": [5, 16], "summary": "Query service for listing and finding books.", "tags": ["service", "queries"], "complexity": "simple"},
+    {"id": "function:src/BookCatalog.Functions/BookQueries.cs:ListAsync", "type": "function", "name": "ListAsync", "filePath": "src/BookCatalog.Functions/BookQueries.cs", "lineRange": [7, 12], "summary": "Returns active books ordered by case-insensitive title, then id.", "tags": ["query", "sorting"], "complexity": "simple"},
+    {"id": "function:src/BookCatalog.Functions/BookQueries.cs:FindAsync", "type": "function", "name": "FindAsync", "filePath": "src/BookCatalog.Functions/BookQueries.cs", "lineRange": [14, 15], "summary": "Finds a single book by id or returns null.", "tags": ["query", "lookup"], "complexity": "simple"},
+    {"id": "class:src/BookCatalog.Functions/BookMutations.cs:BookMutations", "type": "class", "name": "BookMutations", "filePath": "src/BookCatalog.Functions/BookMutations.cs", "lineRange": [13, 67], "summary": "Write service performing validated create, update and delete operations on books.", "tags": ["service", "mutations"], "complexity": "moderate"},
+    {"id": "class:src/BookCatalog.Functions/BookMutations.cs:BookValidationException", "type": "class", "name": "BookValidationException", "filePath": "src/BookCatalog.Functions/BookMutations.cs", "lineRange": [6, 11], "summary": "ValidationException carrying a dictionary of field names to error messages.", "tags": ["exception", "validation"], "complexity": "simple"},
+    {"id": "function:src/BookCatalog.Functions/BookMutations.cs:CreateAsync", "type": "function", "name": "CreateAsync", "filePath": "src/BookCatalog.Functions/BookMutations.cs", "lineRange": [15, 23], "summary": "Validates a book, resets its id, stamps CreatedDate and inserts it.", "tags": ["create", "persistence"], "complexity": "simple"},
+    {"id": "function:src/BookCatalog.Functions/BookMutations.cs:UpdateAsync", "type": "function", "name": "UpdateAsync", "filePath": "src/BookCatalog.Functions/BookMutations.cs", "lineRange": [25, 41], "summary": "Validates and applies changes to an existing book, returning null when it does not exist.", "tags": ["update", "persistence"], "complexity": "simple"},
+    {"id": "function:src/BookCatalog.Functions/BookMutations.cs:DeleteAsync", "type": "function", "name": "DeleteAsync", "filePath": "src/BookCatalog.Functions/BookMutations.cs", "lineRange": [43, 54], "summary": "Removes a book by id and reports whether it existed.", "tags": ["delete", "persistence"], "complexity": "simple"},
+    {"id": "function:src/BookCatalog.Functions/BookMutations.cs:Validate", "type": "function", "name": "Validate", "filePath": "src/BookCatalog.Functions/BookMutations.cs", "lineRange": [56, 66], "summary": "Runs DataAnnotations validation and throws BookValidationException with camelCased field errors.", "tags": ["validation", "error-handling"], "complexity": "moderate"},
+    {"id": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions", "type": "class", "name": "BooksFunctions", "filePath": "src/BookCatalog.Functions/BooksFunctions.cs", "lineRange": [7, 24], "summary": "Container for the read HTTP functions.", "tags": ["api", "azure-functions"], "complexity": "simple"},
+    {"id": "function:src/BookCatalog.Functions/BooksFunctions.cs:ListBooks", "type": "function", "name": "ListBooks", "filePath": "src/BookCatalog.Functions/BooksFunctions.cs", "lineRange": [10, 14], "summary": "GET /books handler returning all active books.", "tags": ["api", "http-get"], "complexity": "simple"},
+    {"id": "function:src/BookCatalog.Functions/BooksFunctions.cs:GetBook", "type": "function", "name": "GetBook", "filePath": "src/BookCatalog.Functions/BooksFunctions.cs", "lineRange": [16, 23], "summary": "GET /books/{id} handler returning the book or 404.", "tags": ["api", "http-get"], "complexity": "simple"},
+    {"id": "class:src/BookCatalog.Functions/BooksCreateFunctions.cs:BooksCreateFunctions", "type": "class", "name": "BooksCreateFunctions", "filePath": "src/BookCatalog.Functions/BooksCreateFunctions.cs", "lineRange": [7, 90], "summary": "Container for the create HTTP function plus a private problem+json result and request DTO.", "tags": ["api", "azure-functions"], "complexity": "moderate"},
+    {"id": "function:src/BookCatalog.Functions/BooksCreateFunctions.cs:CreateBook", "type": "function", "name": "CreateBook", "filePath": "src/BookCatalog.Functions/BooksCreateFunctions.cs", "lineRange": [10, 47], "summary": "POST /books handler: deserializes JSON, creates the book, maps validation failures to 400 problem details.", "tags": ["api", "http-post", "error-handling"], "complexity": "moderate"},
+    {"id": "class:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:BooksEditDeleteFunctions", "type": "class", "name": "BooksEditDeleteFunctions", "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "lineRange": [7, 95], "summary": "Container for the update and delete HTTP functions plus private problem+json result and request DTO.", "tags": ["api", "azure-functions"], "complexity": "moderate"},
+    {"id": "function:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:EditBook", "type": "function", "name": "EditBook", "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "lineRange": [10, 42], "summary": "PUT /books/{id} handler that updates a book, returning 404 or 400 problem details as appropriate.", "tags": ["api", "http-put", "error-handling"], "complexity": "moderate"},
+    {"id": "function:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DeleteBook", "type": "function", "name": "DeleteBook", "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "lineRange": [44, 49], "summary": "DELETE /books/{id} handler returning 204 or 404.", "tags": ["api", "http-delete"], "complexity": "simple"},
+    {"id": "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /books", "type": "endpoint", "name": "GET /books", "filePath": "src/BookCatalog.Functions/BooksFunctions.cs", "summary": "Lists active books.", "tags": ["endpoint", "http-get"], "complexity": "simple"},
+    {"id": "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /books/{id}", "type": "endpoint", "name": "GET /books/{id}", "filePath": "src/BookCatalog.Functions/BooksFunctions.cs", "summary": "Fetches one book by integer id.", "tags": ["endpoint", "http-get"], "complexity": "simple"},
+    {"id": "endpoint:src/BookCatalog.Functions/BooksCreateFunctions.cs:POST /books", "type": "endpoint", "name": "POST /books", "filePath": "src/BookCatalog.Functions/BooksCreateFunctions.cs", "summary": "Creates a book from a JSON body.", "tags": ["endpoint", "http-post"], "complexity": "simple"},
+    {"id": "endpoint:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:PUT /books/{id}", "type": "endpoint", "name": "PUT /books/{id}", "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "summary": "Updates a book by id.", "tags": ["endpoint", "http-put"], "complexity": "simple"},
+    {"id": "endpoint:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DELETE /books/{id}", "type": "endpoint", "name": "DELETE /books/{id}", "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "summary": "Deletes a book by id.", "tags": ["endpoint", "http-delete"], "complexity": "simple"}
   ],
   "edges": [
-    {
-      "source": "config:src/BookCatalog.Functions/BookCatalog.Functions.csproj",
-      "target": "file:src/BookCatalog.Functions/Program.cs",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:src/BookCatalog.Functions/host.json",
-      "target": "file:src/BookCatalog.Functions/Program.cs",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:src/BookCatalog.Functions/local.settings.json",
-      "target": "file:src/BookCatalog.Functions/Program.cs",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/Book.cs",
-      "target": "class:src/BookCatalog.Functions/Book.cs:Book",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs",
-      "target": "class:src/BookCatalog.Functions/BookCatalogDbContext.cs:BookCatalogDbContext",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/BookQueries.cs",
-      "target": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries",
-      "target": "function:src/BookCatalog.Functions/BookQueries.cs:ListAsync",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries",
-      "target": "function:src/BookCatalog.Functions/BookQueries.cs:FindAsync",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/BooksFunctions.cs",
-      "target": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions",
-      "target": "function:src/BookCatalog.Functions/BooksFunctions.cs:ListBooks",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions",
-      "target": "function:src/BookCatalog.Functions/BooksFunctions.cs:GetBook",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs",
-      "target": "file:src/BookCatalog.Functions/Book.cs",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/BookQueries.cs",
-      "target": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/BookQueries.cs",
-      "target": "file:src/BookCatalog.Functions/Book.cs",
-      "type": "reads_from",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/BooksFunctions.cs",
-      "target": "file:src/BookCatalog.Functions/BookQueries.cs",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "function:src/BookCatalog.Functions/BooksFunctions.cs:ListBooks",
-      "target": "function:src/BookCatalog.Functions/BookQueries.cs:ListAsync",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/BookCatalog.Functions/BooksFunctions.cs:GetBook",
-      "target": "function:src/BookCatalog.Functions/BookQueries.cs:FindAsync",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/Program.cs",
-      "target": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:src/BookCatalog.Functions/Program.cs",
-      "target": "file:src/BookCatalog.Functions/BookQueries.cs",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries",
-      "target": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.BookQueries.FindAsync",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:graphify \u2014 method"
-    },
-    {
-      "source": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries",
-      "target": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.BookQueries.ListAsync",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:graphify \u2014 method"
-    },
-    {
-      "source": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions",
-      "target": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.BooksFunctions.GetBook",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:graphify \u2014 method"
-    },
-    {
-      "source": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions",
-      "target": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.BooksFunctions.ListBooks",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:graphify \u2014 method"
-    },
-    {
-      "source": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.BooksFunctions.GetBook",
-      "target": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.BookQueries.FindAsync",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:graphify \u2014 calls INFERRED src/BookCatalog.Functions/BooksFunctions.cs:L21"
-    },
-    {
-      "source": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.BooksFunctions.ListBooks",
-      "target": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.BookQueries.ListAsync",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:graphify \u2014 calls INFERRED src/BookCatalog.Functions/BooksFunctions.cs:L13"
-    },
-    {
-      "source": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.ListBooks",
-      "target": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.ListAsync",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:csharp-di/injected-call \u2014 queries.ListAsync (injected BookQueries)"
-    },
-    {
-      "source": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.GetBook",
-      "target": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.FindAsync",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:csharp-di/injected-call \u2014 queries.FindAsync (injected BookQueries)"
-    },
-    {
-      "source": "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /api/books",
-      "target": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.ListBooks",
-      "type": "routes",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:azure-functions/http-trigger-route"
-    },
-    {
-      "source": "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /api/books/{id}",
-      "target": "method:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions.GetBook",
-      "type": "routes",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:azure-functions/http-trigger-route"
-    },
-    {
-      "source": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.ListAsync",
-      "target": "table:src/BookCatalog.Functions/BookCatalogDbContext.cs:Book",
-      "type": "reads_from",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:efcore/read"
-    },
-    {
-      "source": "method:src/BookCatalog.Functions/BookQueries.cs:BookQueries.FindAsync",
-      "target": "table:src/BookCatalog.Functions/BookCatalogDbContext.cs:Book",
-      "type": "reads_from",
-      "direction": "forward",
-      "weight": 0.8,
-      "description": "afs-enriched:efcore/read"
-    }
+    {"source": "file:src/BookCatalog.Functions/Book.cs", "target": "class:src/BookCatalog.Functions/Book.cs:Book", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs", "target": "class:src/BookCatalog.Functions/BookCatalogDbContext.cs:BookCatalogDbContext", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/BookCatalog.Functions/BookQueries.cs", "target": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries", "target": "function:src/BookCatalog.Functions/BookQueries.cs:ListAsync", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BookQueries.cs:BookQueries", "target": "function:src/BookCatalog.Functions/BookQueries.cs:FindAsync", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/BookCatalog.Functions/BookMutations.cs", "target": "class:src/BookCatalog.Functions/BookMutations.cs:BookMutations", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/BookCatalog.Functions/BookMutations.cs", "target": "class:src/BookCatalog.Functions/BookMutations.cs:BookValidationException", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BookMutations.cs:BookMutations", "target": "function:src/BookCatalog.Functions/BookMutations.cs:CreateAsync", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BookMutations.cs:BookMutations", "target": "function:src/BookCatalog.Functions/BookMutations.cs:UpdateAsync", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BookMutations.cs:BookMutations", "target": "function:src/BookCatalog.Functions/BookMutations.cs:DeleteAsync", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BookMutations.cs:BookMutations", "target": "function:src/BookCatalog.Functions/BookMutations.cs:Validate", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/BookCatalog.Functions/BooksFunctions.cs", "target": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions", "target": "function:src/BookCatalog.Functions/BooksFunctions.cs:ListBooks", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BooksFunctions.cs:BooksFunctions", "target": "function:src/BookCatalog.Functions/BooksFunctions.cs:GetBook", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/BookCatalog.Functions/BooksCreateFunctions.cs", "target": "class:src/BookCatalog.Functions/BooksCreateFunctions.cs:BooksCreateFunctions", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BooksCreateFunctions.cs:BooksCreateFunctions", "target": "function:src/BookCatalog.Functions/BooksCreateFunctions.cs:CreateBook", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "target": "class:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:BooksEditDeleteFunctions", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:BooksEditDeleteFunctions", "target": "function:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:EditBook", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "class:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:BooksEditDeleteFunctions", "target": "function:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DeleteBook", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "function:src/BookCatalog.Functions/BooksFunctions.cs:ListBooks", "target": "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /books", "type": "routes", "direction": "forward", "weight": 0.5},
+    {"source": "function:src/BookCatalog.Functions/BooksFunctions.cs:GetBook", "target": "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /books/{id}", "type": "routes", "direction": "forward", "weight": 0.5},
+    {"source": "function:src/BookCatalog.Functions/BooksCreateFunctions.cs:CreateBook", "target": "endpoint:src/BookCatalog.Functions/BooksCreateFunctions.cs:POST /books", "type": "routes", "direction": "forward", "weight": 0.5},
+    {"source": "function:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:EditBook", "target": "endpoint:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:PUT /books/{id}", "type": "routes", "direction": "forward", "weight": 0.5},
+    {"source": "function:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DeleteBook", "target": "endpoint:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DELETE /books/{id}", "type": "routes", "direction": "forward", "weight": 0.5},
+    {"source": "function:src/BookCatalog.Functions/BooksFunctions.cs:ListBooks", "target": "function:src/BookCatalog.Functions/BookQueries.cs:ListAsync", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/BookCatalog.Functions/BooksFunctions.cs:GetBook", "target": "function:src/BookCatalog.Functions/BookQueries.cs:FindAsync", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/BookCatalog.Functions/BooksCreateFunctions.cs:CreateBook", "target": "function:src/BookCatalog.Functions/BookMutations.cs:CreateAsync", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:EditBook", "target": "function:src/BookCatalog.Functions/BookMutations.cs:UpdateAsync", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DeleteBook", "target": "function:src/BookCatalog.Functions/BookMutations.cs:DeleteAsync", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/BookCatalog.Functions/BookMutations.cs:CreateAsync", "target": "function:src/BookCatalog.Functions/BookMutations.cs:Validate", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/BookCatalog.Functions/BookMutations.cs:UpdateAsync", "target": "function:src/BookCatalog.Functions/BookMutations.cs:Validate", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "function:src/BookCatalog.Functions/BookMutations.cs:Validate", "target": "class:src/BookCatalog.Functions/BookMutations.cs:BookValidationException", "type": "calls", "direction": "forward", "weight": 0.8},
+    {"source": "file:src/BookCatalog.Functions/BooksFunctions.cs", "target": "file:src/BookCatalog.Functions/BookQueries.cs", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "file:src/BookCatalog.Functions/BooksCreateFunctions.cs", "target": "file:src/BookCatalog.Functions/BookMutations.cs", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "file:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "target": "file:src/BookCatalog.Functions/BookMutations.cs", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "file:src/BookCatalog.Functions/BookQueries.cs", "target": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "file:src/BookCatalog.Functions/BookMutations.cs", "target": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs", "target": "file:src/BookCatalog.Functions/Book.cs", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "file:src/BookCatalog.Functions/BookMutations.cs", "target": "file:src/BookCatalog.Functions/Book.cs", "type": "validates", "direction": "forward", "weight": 0.5},
+    {"source": "file:src/BookCatalog.Functions/BookQueries.cs", "target": "file:src/BookCatalog.Functions/Book.cs", "type": "reads_from", "direction": "forward", "weight": 0.5},
+    {"source": "file:src/BookCatalog.Functions/BookMutations.cs", "target": "file:src/BookCatalog.Functions/Book.cs", "type": "writes_to", "direction": "forward", "weight": 0.5},
+    {"source": "file:src/BookCatalog.Functions/Program.cs", "target": "file:src/BookCatalog.Functions/BookCatalogDbContext.cs", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "file:src/BookCatalog.Functions/Program.cs", "target": "file:src/BookCatalog.Functions/BookQueries.cs", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "file:src/BookCatalog.Functions/Program.cs", "target": "file:src/BookCatalog.Functions/BookMutations.cs", "type": "depends_on", "direction": "forward", "weight": 0.6},
+    {"source": "config:src/BookCatalog.Functions/BookCatalog.Functions.csproj", "target": "file:src/BookCatalog.Functions/Program.cs", "type": "configures", "direction": "forward", "weight": 0.6},
+    {"source": "config:src/BookCatalog.Functions/host.json", "target": "file:src/BookCatalog.Functions/Program.cs", "type": "configures", "direction": "forward", "weight": 0.6},
+    {"source": "config:src/BookCatalog.Functions/local.settings.json", "target": "file:src/BookCatalog.Functions/Program.cs", "type": "configures", "direction": "forward", "weight": 0.6}
   ],
   "layers": [
-    {
-      "id": "layer:api",
-      "name": "API Layer",
-      "description": "HTTP-triggered Azure Functions exposing the books endpoints.",
-      "nodeIds": [
-        "file:src/BookCatalog.Functions/BooksFunctions.cs"
-      ]
-    },
-    {
-      "id": "layer:data",
-      "name": "Data Access Layer",
-      "description": "Entity model, EF Core DbContext and query services.",
-      "nodeIds": [
-        "file:src/BookCatalog.Functions/Book.cs",
-        "file:src/BookCatalog.Functions/BookCatalogDbContext.cs",
-        "file:src/BookCatalog.Functions/BookQueries.cs"
-      ]
-    },
-    {
-      "id": "layer:startup-config",
-      "name": "Startup & Configuration",
-      "description": "Host bootstrap, DI registration, and project/runtime configuration.",
-      "nodeIds": [
-        "file:src/BookCatalog.Functions/Program.cs",
-        "config:src/BookCatalog.Functions/BookCatalog.Functions.csproj",
-        "config:src/BookCatalog.Functions/host.json",
-        "config:src/BookCatalog.Functions/local.settings.json"
-      ]
-    }
+    {"id": "layer:api", "name": "API (HTTP Functions)", "description": "HTTP-triggered Azure Functions and the endpoints they expose.", "nodeIds": ["file:src/BookCatalog.Functions/BooksFunctions.cs", "file:src/BookCatalog.Functions/BooksCreateFunctions.cs", "file:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs", "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /books", "endpoint:src/BookCatalog.Functions/BooksFunctions.cs:GET /books/{id}", "endpoint:src/BookCatalog.Functions/BooksCreateFunctions.cs:POST /books", "endpoint:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:PUT /books/{id}", "endpoint:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DELETE /books/{id}"]},
+    {"id": "layer:services", "name": "Application Services", "description": "Query and mutation services containing validation and business logic.", "nodeIds": ["file:src/BookCatalog.Functions/BookQueries.cs", "file:src/BookCatalog.Functions/BookMutations.cs"]},
+    {"id": "layer:data", "name": "Domain & Persistence", "description": "The Book entity and the EF Core DbContext.", "nodeIds": ["file:src/BookCatalog.Functions/Book.cs", "file:src/BookCatalog.Functions/BookCatalogDbContext.cs"]},
+    {"id": "layer:startup-config", "name": "Startup & Configuration", "description": "Host bootstrapping, DI registration, build and runtime configuration.", "nodeIds": ["file:src/BookCatalog.Functions/Program.cs", "config:src/BookCatalog.Functions/BookCatalog.Functions.csproj", "config:src/BookCatalog.Functions/host.json", "config:src/BookCatalog.Functions/local.settings.json"]}
   ],
   "tour": [
-    {
-      "order": 1,
-      "title": "Application Startup",
-      "description": "Program.cs builds the Functions host, reads the connection string and registers the DbContext and BookQueries.",
-      "nodeIds": [
-        "file:src/BookCatalog.Functions/Program.cs",
-        "config:src/BookCatalog.Functions/BookCatalog.Functions.csproj"
-      ]
-    },
-    {
-      "order": 2,
-      "title": "HTTP Endpoints",
-      "description": "BooksFunctions defines GET /books and GET /books/{id} triggers that delegate to the query service.",
-      "nodeIds": [
-        "file:src/BookCatalog.Functions/BooksFunctions.cs"
-      ]
-    },
-    {
-      "order": 3,
-      "title": "Queries and Persistence",
-      "description": "BookQueries reads through BookCatalogDbContext, which maps the Book entity.",
-      "nodeIds": [
-        "file:src/BookCatalog.Functions/BookQueries.cs",
-        "file:src/BookCatalog.Functions/BookCatalogDbContext.cs",
-        "file:src/BookCatalog.Functions/Book.cs"
-      ]
-    },
-    {
-      "order": 4,
-      "title": "Runtime Configuration",
-      "description": "host.json and local.settings.json configure the Functions host and local worker runtime.",
-      "nodeIds": [
-        "config:src/BookCatalog.Functions/host.json",
-        "config:src/BookCatalog.Functions/local.settings.json"
-      ]
-    }
+    {"order": 1, "title": "Startup and Wiring", "description": "Program.cs builds the Functions host, reads the BookCatalog connection string and registers the DbContext and services.", "nodeIds": ["file:src/BookCatalog.Functions/Program.cs", "config:src/BookCatalog.Functions/BookCatalog.Functions.csproj"]},
+    {"order": 2, "title": "Domain Model and Persistence", "description": "Book carries validation attributes; BookCatalogDbContext exposes it through EF Core.", "nodeIds": ["file:src/BookCatalog.Functions/Book.cs", "file:src/BookCatalog.Functions/BookCatalogDbContext.cs"]},
+    {"order": 3, "title": "Read and Write Services", "description": "BookQueries handles reads; BookMutations validates and persists changes, throwing BookValidationException on bad input.", "nodeIds": ["file:src/BookCatalog.Functions/BookQueries.cs", "file:src/BookCatalog.Functions/BookMutations.cs"]},
+    {"order": 4, "title": "HTTP API", "description": "Three function classes expose list/get, create and edit/delete endpoints and translate errors into problem+json responses.", "nodeIds": ["file:src/BookCatalog.Functions/BooksFunctions.cs", "file:src/BookCatalog.Functions/BooksCreateFunctions.cs", "file:src/BookCatalog.Functions/BooksEditDeleteFunctions.cs"]}
   ]
 }

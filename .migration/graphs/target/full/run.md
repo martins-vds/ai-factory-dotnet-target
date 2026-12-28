@@ -6,16 +6,16 @@
 
 ## understand
 
-- Seconds: 73
+- Seconds: 96
 - Error: none
-- Model calls: 14; tokens in 748,344, out 9,729, cache read 681,174
-- Tool calls: bash 10, create 2, skill 1, view 1
+- Model calls: 10; tokens in 516,366, out 15,577, cache read 443,147
+- Tool calls: bash 7, skill 1, create 1
 
 ## understand-domain
 
-- Seconds: 23
+- Seconds: 39
 - Error: none
-- Model calls: 6; tokens in 154,236, out 3,496, cache read 134,076
+- Model calls: 6; tokens in 177,134, out 6,845, cache read 147,203
 - Tool calls: bash 4, skill 1, create 1
 
 Graphs: knowledge-graph.json, domain-graph.json

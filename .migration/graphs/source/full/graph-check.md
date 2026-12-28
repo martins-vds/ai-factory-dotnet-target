@@ -2,21 +2,25 @@
 
 # Graph gate: source
 
-- 131 nodes, 157 edges
-- Edges added by harness enrichers: 61
+- 126 nodes, 158 edges
+- Edges added by harness enrichers: 58
 
 ## Required types (profile graph.require)
 
 - node `table`: 1
 - node `endpoint`: 10
 - node `page`: 5
-- edge `reads_from`: 7
+- edge `reads_from`: 6
 - edge `writes_to`: 4
-- edge `routes`: 34
+- edge `routes`: 28
 
 ## Data paths (slice specs data_paths)
 
-- none declared
+- `bookcatalog-read` **endpoint=GET /Books/Index**: `GET /Books/Index` →routes `BooksController.Index` →reads_from `Book` — reaches 1 data node(s): Book
+- `bookcatalog-read` **endpoint=GET /Books/Details/{id}**: `GET /Books/Details/{id}` →routes `BooksController.Details` →reads_from `Book` — reaches 1 data node(s): Book
+- `bookcatalog-write` **endpoint=POST /Books/Create**: `POST /Books/Create` →routes `BooksController.Create` →writes_to `Book` — reaches 1 data node(s): Book
+- `bookcatalog-write` **endpoint=POST /Books/Edit**: `POST /Books/Edit` →routes `BooksController.Edit` →reads_from `Book` — reaches 1 data node(s): Book
+- `bookcatalog-write` **endpoint=POST /Books/Delete/{id}**: `POST /Books/Delete/{id}` →routes `BooksController.DeleteConfirmed` →reads_from `Book` — reaches 1 data node(s): Book
 
 ## Entry points reaching data (for review)
 
@@ -26,13 +30,13 @@
 
 - PASS
 
-AFS-RESULT gate=graph side=source verdict=pass failures=0 entry_points=15 reaching_data=15 enriched_edges=61
+AFS-RESULT gate=graph side=source verdict=pass failures=0 entry_points=15 reaching_data=15 enriched_edges=58
 
 # Graph check: BookCatalog
 
-- Commit: `b5a660551c75405a0a1e5ac7e7cdc06379b429c8` · analyzed 2026-12-23T03:58:45.686Z
-- Languages: csharp, css, markdown, xml · frameworks: ASP.NET MVC, Entity Framework 6
-- 131 nodes, 157 edges, 6 layers
+- Commit: `b5a660551c75405a0a1e5ac7e7cdc06379b429c8` · analyzed 2026-12-28T19:15:57.755Z
+- Languages: asax, config, csharp, cshtml, csproj, css, json, markdown, sln · frameworks: ASP.NET MVC, Entity Framework 6
+- 126 nodes, 158 edges, 5 layers
 
 ## Required node types
 
@@ -44,25 +48,25 @@ AFS-RESULT gate=graph side=source verdict=pass failures=0 entry_points=15 reachi
 | `table` | 1 | data capabilities and data-migration slices |
 | `service` | **0** | service boundaries |
 | `domain` | 4 | bounded contexts |
-| `flow` | 10 | business flows → slice anchors |
-| `step` | 37 | flow steps → capabilities |
+| `flow` | 11 | business flows → slice anchors |
+| `step` | 40 | flow steps → capabilities |
 
 ## Required edge types
 
 | Type | Count | Needed for |
 |---|---|---|
-| `calls` | 12 | dependency resolution |
-| `reads_from` | 7 | data access (read) |
+| `calls` | 7 | dependency resolution |
+| `reads_from` | 6 | data access (read) |
 | `writes_to` | 4 | data access (write) |
-| `routes` | 34 | UI/HTTP routing |
+| `routes` | 28 | UI/HTTP routing |
 | `tested_by` | **0** | legacy test inventory |
-| `contains_flow` | 11 | domain → flow |
-| `flow_step` | 37 | flow → step |
+| `contains_flow` | 14 | domain → flow |
+| `flow_step` | 40 | flow → step |
 
 ## All node types
 
-`step` 37, `method` 21, `file` 16, `function` 12, `endpoint` 10, `flow` 10, `config` 7, `class` 7, `page` 5, `domain` 4, `document` 1, `table` 1
+`step` 40, `method` 21, `file` 16, `flow` 11, `endpoint` 10, `config` 7, `class` 7, `page` 5, `domain` 4, `function` 3, `document` 1, `table` 1
 
 ## All edge types
 
-`flow_step` 37, `routes` 34, `contains` 28, `depends_on` 13, `calls` 12, `contains_flow` 11, `reads_from` 7, `configures` 7, `writes_to` 4, `documents` 2, `cross_domain` 2
+`flow_step` 40, `routes` 28, `contains` 23, `depends_on` 14, `contains_flow` 14, `exports` 7, `calls` 7, `configures` 6, `reads_from` 6, `related` 5, `writes_to` 4, `cross_domain` 3, `documents` 1

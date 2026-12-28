@@ -37,6 +37,9 @@ approval: { by: <human>, ref: org/repo#131, reason: … }   # required for defer
 
 ## Rules (enforced by the schema)
 - `migrated` needs `target.components` and at least one `evidence` item, and verification ≠ `pending`.
+- `divergences` (only on `adopted`): spec cases the adopted code fails, `{case: <file>.yaml#<n>, reason, ruling}`.
+  The Characterizer adds them; the Migrator that fixes one removes it in the same PR (afs-migration-contract →
+  references/adoption.md).
 - `deferred`, `replaced`, `dropped` and `review-only` need a human `approval`. Never fill it yourself:
   link the ticket where a human decided.
 - `characterized` / `spec-derived` need `characterization_tier`.
@@ -55,7 +58,8 @@ Each item is one of: a committed file (`.migration/evidence/runs/<ticket>.md`, a
 ## Workflow
 1. **Discover** (Analyst, Characterizer, anyone): create the entry with `status: pending`, or `status: adopted` for a
    capability already ported outside the harness (ADR-0112: an adopted target; afs-migration-contract →
-   references/adoption.md). An adoption slice verifies it and sets `migrated`.
+   references/adoption.md). An adoption slice verifies it; its acceptance PR, with the passed acceptance record,
+   sets `migrated`. A Migrator leaves it `adopted` (check_return_contract refuses the move without that record).
 2. **Characterize:** add evidence and tier; set `verification`.
 3. **Migrate** (Migrator): set `target.components`, add the target test as evidence, `status: migrated`,
    and record the capability's business `rules` (or `no_rules`). The Migrator (step 6, ADR-0045) proves each is enforced in the

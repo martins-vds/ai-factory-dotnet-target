@@ -17,6 +17,8 @@ The operator decides that a PR merges; this tool decides how, and refuses the wa
   - any check on its head hasn't finished green, or a workflow run waits for approval (the operator
     approves runs; this tool never does);
   - the verified-merge check (`check_verified_merge.py`, ADR-0040/0045) isn't green.
+  After the merge it closes the ticket each return file the PR added names (`issue:`), when it is a sub-issue (a
+  ticket, never an epic), the body didn't already close it and it has no open sub-issues (M7: role PRs without `Closes #N` left their tickets open).
   It uses `merge-async` only when GitHub refuses the synchronous merge because the PR belongs to a native
   stack, and then only for the stack's bottom with nothing open above it, so it merges exactly this PR: that
   endpoint merges every PR up to the one asked for, and once merged a stacked PR before its stack was verified
@@ -156,8 +158,41 @@ def merge_work(repo, number, dry_run=False):
     except RuntimeError as e:
         if STACKED_REFUSAL not in str(e):
             raise
-        return merge_stack_bottom(repo, number, pr["head"]["sha"], default)
-    return f"#{number} merged into `{default}`"
+        return merge_stack_bottom(repo, number, pr["head"]["sha"], default) + close_role_tickets(repo, number, pr)
+    return f"#{number} merged into `{default}`" + close_role_tickets(repo, number, pr)
+
+
+def close_role_tickets(repo, number, pr):
+    """Close the tickets this PR's own return files name, now that it is on the default branch (M7: the adopt
+    repo's Analyst and Planner tickets stayed open after their PRs merged, since a role PR body needn't say
+    `Closes #N`). The rule is role_tickets.py's, shared with ticket_guard's as-if-merged check; never one the body
+    already closes (GitHub does)."""
+    import base64
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import role_tickets
+    done, kept = [], []
+    try:
+        for name in role_tickets.added_returns(paged(f"repos/{repo}/pulls/{number}/files")):
+            blob = api(f"repos/{repo}/contents/{name}?ref={pr['head']['sha']}")
+            text = base64.b64decode(blob.get("content") or "").decode("utf-8", "replace")
+            n = role_tickets.return_issue(text, repo)
+            if n is None or n in closes(pr) or n in done or n in kept:
+                continue
+            what = role_tickets.disposition(api(f"repos/{repo}/issues/{n}"), text)
+            if what == "keep":
+                kept.append(n)
+            elif what == "close":
+                api(f"repos/{repo}/issues/{n}/comments", "POST",
+                    {"body": f"Done: PR #{number}, whose return names this ticket, merged into the default branch "
+                             f"(afs-merge work)."})
+                api(f"repos/{repo}/issues/{n}", "PATCH", {"state": "closed", "state_reason": "completed"})
+                done.append(n)
+    except (RuntimeError, KeyError, ValueError) as e:
+        return f"; couldn't close the ticket its return names ({e}): close it by hand"
+    out = f"; closed {', '.join(f'#{n}' for n in done)} (named by its return)" if done else ""
+    if kept:
+        out += f"; left {', '.join(f'#{n}' for n in kept)} open: open sub-issues or blockers, or an unfinished verdict"
+    return out
 
 
 # GitHub's answer when the PR belongs to a native stack (stacked pull requests, 2026): only the async merge API
@@ -260,13 +295,21 @@ def merge_verifier(repo, number, dry_run=False, what="Verifier PR", pr=None):
         return f"#{number} would merge into `{base}` (work PR #{work[0]['number']}) with --no-ff"
     git("fetch", "--quiet", "origin", f"+refs/heads/{base}:refs/remotes/origin/{base}",
         f"+refs/heads/{head}:refs/remotes/origin/{head}")
-    git("checkout", "--quiet", "-B", base, f"origin/{base}")
-    r = git("merge", "--no-ff", "--quiet", f"origin/{head}", "-m",
-            f"Merge {what} #{number} into {base} (afs-merge, ADR-0047)", check=False)
-    if r.returncode != 0:
-        git("merge", "--abort", check=False)
-        raise Refused(f"merging `{head}` into `{base}` conflicts; resolve it in the {what}'s branch")
-    git("push", "--quiet", "origin", f"HEAD:refs/heads/{base}")
+    # In a throwaway worktree, never the operator's checkout: `checkout -B` there reset their local branch and
+    # aborted on a session's leftover record (M7, adopt#29). The clone's working tree and branches stay untouched.
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="afs-merge-") as d:
+        wt = str(pathlib.Path(d) / "wt")
+        git("worktree", "add", "--quiet", "--detach", wt, f"origin/{base}")
+        try:
+            r = git("-C", wt, "merge", "--no-ff", "--quiet", f"origin/{head}", "-m",
+                    f"Merge {what} #{number} into {base} (afs-merge, ADR-0047)", check=False)
+            if r.returncode != 0:
+                git("-C", wt, "merge", "--abort", check=False)
+                raise Refused(f"merging `{head}` into `{base}` conflicts; resolve it in the {what}'s branch")
+            git("-C", wt, "push", "--quiet", "origin", f"HEAD:refs/heads/{base}")
+        finally:
+            git("worktree", "remove", "--force", wt, check=False)
     return f"#{number} merged into `{base}` (work PR #{work[0]['number']})"
 
 

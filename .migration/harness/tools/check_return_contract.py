@@ -124,6 +124,191 @@ def spec_owner_problem(spec_files, return_files):
             "(ADR-0062): restore those files, and raise a spec dispute as a handoff instead")
 
 
+def adopted_to_migrated_problem(base, root=".", head="HEAD"):
+    """ADR-0112: an adopted capability becomes `migrated` at acceptance, on acceptance evidence. M7 (adopt#25): a
+    `mode: adopt` Migrator set both read capabilities `migrated` and nothing stopped it. So a ledger entry that is
+    `adopted` on the base and `migrated` on the head needs a passed acceptance record on the head (added by this PR
+    or already landed: `.migration/evidence/acceptance-runs/<run>-<attempt>.json`, `status: passed`) whose ticket
+    lists that capability in the plan."""
+    import yaml
+
+    def show(rev, path):
+        r = subprocess.run(["git", "-C", root, "show", f"{rev}:{path}"], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+
+    def diff(pattern, flt="d"):
+        r = subprocess.run(["git", "-C", root, "diff", "--name-only", f"--diff-filter={flt}", f"{base}...{head}",
+                            "--", pattern], capture_output=True, text=True)
+        return [ln for ln in r.stdout.splitlines() if ln]
+
+    def status(rev, path):
+        text = show(rev, path)
+        try:
+            return (yaml.safe_load(text) or {}).get("status") if text else None
+        except yaml.YAMLError:
+            return None
+
+    def cap(path):
+        text = show(head, path)
+        try:
+            return str((yaml.safe_load(text) or {}).get("id") or pathlib.Path(path).stem)
+        except yaml.YAMLError:
+            return pathlib.Path(path).stem
+
+    flipped = {cap(f): f for f in diff(".migration/ledger/*.yaml", "M")
+               if status(base, f) == "adopted" and status(head, f) == "migrated"}
+    if not flipped:
+        return None
+    # WSL on #428: the passed record excuses only the capabilities its own acceptance ticket lists in the plan.
+    # Any passed record on the head counts, not only one this PR adds: on the stand-in the Auditor's PR landed the
+    # record and the orchestrator's acceptance PR moved the ledger after it (#197, #198; adopt#28/#29).
+    covered = set()
+    listed = subprocess.run(["git", "-C", root, "ls-tree", "--name-only", f"{head}:.migration/evidence/acceptance-runs"],
+                            capture_output=True, text=True).stdout.split()
+    for rec in (f".migration/evidence/acceptance-runs/{n}" for n in listed if n.endswith(".json")):
+        try:
+            doc = json.loads(show(head, rec) or "{}")
+        except ValueError:
+            continue
+        if doc.get("status") == "passed":
+            covered |= ticket_capabilities(head, str(doc.get("ticket") or ""), show, root)
+    left = sorted(c for c in flipped if c not in covered)
+    if not left:
+        return None
+    return (f"{', '.join(flipped[c] for c in left)} went from `adopted` to `migrated` without a passed acceptance "
+            f"record whose ticket's plan entry lists {'it' if len(left) == 1 else 'them'} "
+            f"(`capabilities:`). An adopted capability becomes migrated at its slice's acceptance (ADR-0112, "
+            f"references/adoption.md): leave it `adopted` here; the acceptance PR moves it.")
+
+
+def ticket_capabilities(head, ticket, show, root="."):
+    """The `capabilities` of plan ticket `ticket` at `head` (`.migration/plan/*.tickets.yaml`)."""
+    import yaml
+    if not ticket:
+        return set()
+    r = subprocess.run(["git", "-C", root, "ls-tree", "--name-only", f"{head}:.migration/plan"],
+                       capture_output=True, text=True)
+    for name in r.stdout.split():
+        if not name.endswith(".tickets.yaml"):
+            continue
+        try:
+            doc = yaml.safe_load(show(head, f".migration/plan/{name}") or "") or {}
+        except yaml.YAMLError:
+            continue
+        for t in doc.get("tickets") or []:
+            if isinstance(t, dict) and str(t.get("id")) == ticket:
+                return {str(c) for c in t.get("capabilities") or []}
+    return set()
+
+
+def github_issue_title(ref):
+    """The title of `owner/repo#N` via the REST API in CI; None when it can't be read."""
+    import urllib.request
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    m = re.fullmatch(r"([\w.-]+/[\w.-]+)#(\d+)", ref or "")
+    if not m or not token:
+        return None
+    req = urllib.request.Request(f"https://api.github.com/repos/{m.group(1)}/issues/{m.group(2)}",
+                                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r).get("title")
+    except (OSError, ValueError):
+        return None
+
+
+def has_decision_map(repo):
+    """True/False: the repo has an open `wayfinder:map` issue (the one the fog re-walk uses); None when it can't be read."""
+    import urllib.request
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token or not repo:
+        return None
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues?labels=wayfinder:map&state=open&per_page=1",
+                                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return bool(json.load(r))
+    except (OSError, ValueError):
+        return None
+
+
+def decision_map_problem(base, repo, root=".", head="HEAD", lookup=None):
+    """Phase 4 (Chart) comes before the Planner: the slice plan is cut against the decision map, and each slice
+    acceptance's fog re-walk graduates questions from it (ADR-0022). M7: neither the stand-in nor the adopt repo
+    ever had a `wayfinder:map` issue, the Planner ran straight after the Analyst, and the re-walk found nothing to
+    re-walk. So a PR that adds a Planner return needs the repo to have a decision map."""
+    r = subprocess.run(["git", "-C", root, "diff", "--name-only", "--diff-filter=A", f"{base}...{head}", "--",
+                        ".migration/returns/"], capture_output=True, text=True)
+    if not any(n.endswith(".afs-planner.yaml") for n in r.stdout.split()):
+        return None
+    found = (lookup or has_decision_map)(repo)
+    if found:
+        return None
+    if found is None:
+        return ("this PR adds a Planner return, and the decision map (a `wayfinder:map` issue) couldn't be checked: "
+                "run in CI with `issues: read`")
+    return ("this PR adds a Planner return, but the repo has no decision map (a `wayfinder:map` issue). Chart comes "
+            "first (Phase 4): the orchestrator runs `wayfinder` with the operator to chart the map, then dispatches "
+            "the Planner (ADR-0022)")
+
+
+def deleted_draft_problems(base, root=".", head="HEAD", title_of=None):
+    """A quirk draft is an outbox the orchestrator empties with afs-quirk-open: it opens the issue, adds it to the
+    `quirks` of each ledger capability the draft's *Impact* names, and deletes the file. M7 (adopt#35): a Copilot
+    Characterizer deleted its own draft and answered the question itself. Every draft that existed in this branch's
+    history (base..head, so one added and deleted inside the branch counts) and is gone at head needs each named
+    capability to gain a `quirks:` link relative to the base, to the issue afs-quirk-open opened for it: its title is
+    the draft's `# ` line. Any new link isn't enough: adopt#35's session added the ruling issues it cited."""
+    title_of = title_of or github_issue_title
+    import yaml
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import quirk_draft
+
+    def git(*a):
+        r = subprocess.run(["git", "-C", root, *a], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else ""
+
+    def quirks(rev, cap):
+        for name in git("ls-tree", "-r", "--name-only", rev, "--", ".migration/ledger/").split():
+            try:
+                doc = yaml.safe_load(git("show", f"{rev}:{name}")) or {}
+            except yaml.YAMLError:
+                continue
+            if str(doc.get("id") or pathlib.Path(name).stem) == cap:
+                return {str(q) for q in doc.get("quirks") or []}
+        return None
+
+    seen = {}
+    for line in git("log", "--format=%H", "--name-only", "--diff-filter=AM", f"{base}..{head}", "--",
+                    ".migration/quirks/").splitlines():
+        if line.startswith(".migration/quirks/") and line.endswith(".md") and line not in seen:
+            seen[line] = None
+    problems = []
+    for draft in seen:
+        if subprocess.run(["git", "-C", root, "cat-file", "-e", f"{head}:{draft}"], capture_output=True).returncode == 0:
+            continue                                   # still there: the quirk-drafts check covers it
+        last = git("log", "-1", "--format=%H", f"{base}..{head}", "--", draft).strip()
+        text = git("show", f"{last}^:{draft}") or git("show", f"{last}:{draft}")
+        caps = quirk_draft.capabilities(text)
+        title = next((ln[2:].strip() for ln in text.splitlines() if ln.startswith("# ")), None)
+        if not caps:
+            problems.append(f"{draft} was deleted, but its Impact names no `Ledger capabilities:`, so nothing shows it "
+                            f"was opened; restore it and run afs-quirk-open")
+            continue
+        gained = {c: (quirks(head, c) or set()) - (quirks(base, c) or set()) for c in caps}
+        titles = {ref: title_of(ref) for refs in gained.values() for ref in refs}
+        if gained and all(t is None for t in titles.values()) and titles:
+            problems.append(f"{draft} was deleted; can't read the linked issues' titles to confirm afs-quirk-open "
+                            f"opened it ({', '.join(sorted(titles))}): run in CI, or restore the draft")
+            continue
+        missing = [c for c in caps if not any(titles.get(r) == title for r in gained[c])]
+        if missing:
+            problems.append(f"{draft} was deleted without being opened: {', '.join(missing)} gained no `quirks:` link to an issue titled {title!r}. "
+                            f"A session never answers its own quirk: restore the draft; the orchestrator runs "
+                            f"afs-quirk-open and the operator rules")
+    return problems
+
+
 def pr_identity(value):
     """Return a normalized repository/number pair for a PR reference, without network lookup."""
     if not isinstance(value, str):
@@ -399,8 +584,24 @@ def main():
     if spec_problem:
         print(f"::error title=Spec changed by the wrong role::{spec_problem}")
         return 1
+    drafts = deleted_draft_problems(base, head=head)
+    for problem in drafts:
+        print(f"::error title=Quirk draft deleted without being opened::{problem}")
+    if drafts:
+        return 1
+    map_problem = decision_map_problem(base, os.environ.get("GITHUB_REPOSITORY"), head=head)
+    if map_problem:
+        print(f"::error title=No decision map before planning::{map_problem}")
+        return 1
+    adopted_problem = adopted_to_migrated_problem(base, head=head)
+    if adopted_problem:
+        print(f"::error title=Adopted capability migrated before acceptance::{adopted_problem}")
+        return 1
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     import owned_files
+    for problem in owned_files.record_problems(base, head):
+        print(f"::error title=Finish-check record rewritten::{problem}")
+        return 1
     owned = owned_files.problems(base, head)
     for problem in owned:
         print(f"::error title=A role's file changed by another session::{problem}")

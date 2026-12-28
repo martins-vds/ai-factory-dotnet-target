@@ -1135,8 +1135,37 @@ def reconciliation_problems(repo, epic_number, epic, report_path=None):
     return len(scope), problems
 
 
+def role_ticket_closes(repo, pull):
+    """The tickets `afs-merge work` closes after merging `pull` into the default branch: role_tickets.py's rule,
+    shared with afs-merge. M7 (adopt#28): a role PR without `Closes #N` failed reconciliation, though its merge
+    closes the ticket; the two must agree."""
+    import base64
+    import os
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import role_tickets
+    default = (gh(f"repos/{repo}") or {}).get("default_branch") or "main"
+    if ((pull.get("base") or {}).get("ref")) != default:
+        return set()
+    out, page = set(), 1
+    while True:
+        files = gh(f"repos/{repo}/pulls/{pull['number']}/files?per_page=100&page={page}")
+        if not isinstance(files, list):
+            return out
+        for name in role_tickets.added_returns(files):
+            blob = gh(f"repos/{repo}/contents/{name}?ref={pull['head']['sha']}") or {}
+            text = base64.b64decode(blob.get("content") or "").decode("utf-8", "replace")
+            n = role_tickets.return_issue(text, repo)
+            if n is not None and role_tickets.disposition(gh(f"repos/{repo}/issues/{n}") or {}, text) == "close":
+                out.add(n)
+        if len(files) < 100:
+            return out
+        page += 1
+
+
 def pending_merge(repo, pull_number):
-    """The open PR under test and the issues its description closes (GitHub closes them on merge)."""
+    """The open PR under test and the issues it closes once merged: those its description names (GitHub closes
+    them) and the role tickets `afs-merge work` closes (role_ticket_closes)."""
     pull = _pull(repo, pull_number)
     if pull.get("state") != "open":
         raise ValueError(f"--as-if-merged needs an open PR; #{pull_number} is {pull.get('state')}")
@@ -1146,6 +1175,10 @@ def pending_merge(repo, pull_number):
                              r"(?:([\w.-]+/[\w.-]+))?#([1-9][0-9]*)\b", body):
         if match[1] in (None, repo):
             closes.add(int(match[2]))
+    try:
+        closes |= role_ticket_closes(repo, pull)
+    except (ValueError, KeyError, TypeError):
+        pass                            # no evidence for it: only the description's keywords count
     return {"pull": pull_number, "closes": frozenset(closes)}
 
 

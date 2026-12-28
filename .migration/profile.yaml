@@ -9,7 +9,7 @@ source:
 target:
   repo: martins-vds/ai-factory-dotnet-target
   stacks:
-    backend: [dotnet-11, azure-functions-4, ef-core-11]
+    backend: [dotnet-2, azure-functions-4, ef-core-11]
     data: [sql-server-2022]
   architecture:
     style: clean-architecture

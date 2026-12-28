@@ -27,8 +27,8 @@ by hand. It checks the session's own work, with the same rules CI applies:
 
 As a hook it reads the hook payload on stdin and prints `{"decision": "block", "reason": …}` to send the
 agent back with the exact fix, or nothing to let it stop. It allows the stop:
-  * when the profile's `self_heal.enabled` is not true (the hook is installed off until the drills pass on
-    the target; it then only reports what it would have blocked);
+  * when the profile sets `self_heal.enabled: false` (on by default since the ADR-0034 amendment; opted out,
+    it only reports what it would have blocked);
   * after `self_heal.max_blocks` blocks in this session (default 2), or when the same failure repeats.
     It then appends a `self-check failed` handoff for the ticket, so the work routes to the Slice
     Coordinator and then the operator like any other handoff;
@@ -221,6 +221,30 @@ def prompt_role(prompt):
         return m.group(1)
     at = [(prompt.find(f"`{r}`"), r) for r in ROLES if f"`{r}`" in prompt]
     return min(at)[1] if at else None
+
+
+def planned_ticket(ticket):
+    """The plan's entry for a ticket, or None."""
+    for _, (_, doc) in check_plan.load_plans(MIG, schemas_dir(), []).items():
+        for t in doc["tickets"]:
+            if t["id"] == ticket:
+                return t
+    return None
+
+
+def untouched_ticket_files(ticket, role, changed, handed_off):
+    """A writer that changed none of its plan ticket's `files` hasn't done the ticket (M7 self-heal drill on adopt:
+    the session stopped before creating `drill/hello.txt`; the hook sent it back for its return file only, it wrote
+    that and stopped again, the work undone). Not for `mode: adopt` (verifying adopted code may change nothing), a
+    handed-off session, or a ticket outside the plan."""
+    if role not in ("afs-migrator", "afs-specialist-migrator") or handed_off:
+        return None
+    t = planned_ticket(ticket)
+    if not t or t.get("mode") == "adopt" or not t.get("files"):
+        return None
+    files = [str(f) for f in t["files"]]
+    hit = any(c == f or c.startswith(f.rstrip("/") + "/") for c in changed for f in files)
+    return None if hit else files
 
 
 def planned_role(ticket):
@@ -453,6 +477,11 @@ def findings(ticket, role, changed, prompt):
     ret = MIG / "returns" / f"{ticket}.{role}.yaml"
     ret_rel = ret.as_posix()
     if not ret.exists():
+        untouched = untouched_ticket_files(ticket, role, changed, False)
+        if untouched:
+            found.append(("mechanical", "ticket-files-untouched",
+                          f"You changed none of your ticket's files ({', '.join(f'`{f}`' for f in untouched)}), so the "
+                          "ticket isn't done. Do what the ticket asks first, then write your return."))
         found.append(("mechanical", "no-return",
                       f"No return file. Write and commit `{ret_rel}` with `role: {role}`, `ticket: {ticket}`, "
                       "`issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal "
@@ -490,6 +519,12 @@ def findings(ticket, role, changed, prompt):
             found.append(("mechanical", "no-verdict",
                           f"`{ret_rel}` has no `verdict:` and no `handoff:`. Finish the work and give its verdict, or "
                           "write a handoff (afs-handoff), set `handoff:` in your return, and stop."))
+        untouched = untouched_ticket_files(ticket, role, changed, not no_handoff)
+        if untouched:
+            found.append(("mechanical", "ticket-files-untouched",
+                          f"You changed none of your ticket's files ({', '.join(f'`{f}`' for f in untouched)}), so the "
+                          "ticket isn't done. Do what the ticket asks and commit it, or, if it can't be done, write a "
+                          "handoff saying why (afs-handoff) and set `handoff:` in your return."))
         if not no_handoff:
             hpath = str(handoff).split("#")[0]
             if hpath not in changed:
@@ -666,7 +701,7 @@ def profile_self_heal():
     except (OSError, yaml.YAMLError):
         prof = {}
     sh = prof.get("self_heal") or {}
-    return bool(sh.get("enabled")), int(sh.get("max_blocks", 2))
+    return sh.get("enabled", True) is not False, int(sh.get("max_blocks", 2))   # on unless opted out (ADR-0034)
 
 
 def state_path(session):
@@ -778,6 +813,12 @@ def hook(args):
 def decide(args, payload, session, prompt, trace):
     if IMPORT_ERROR:
         trace.update(decision="allow", why=f"missing package: {IMPORT_ERROR}")
+        return None
+    if os.environ.get("AFS_SESSION_ROLE") == "afs-program-orchestrator":
+        # afs-orchestrate's session dispatches and merges; it has no ticket of its own here. Its PRs are checked in
+        # CI. M7 (adopt): with self_heal on, a guessed ticket made it a Planner on ABR-302, blocked it, and wrote a
+        # bogus handoff for ABR-304.
+        trace.update(decision="allow", why="the local orchestrator session: no ticket of its own to check")
         return None
     enabled, max_blocks = profile_self_heal()
     restore_hidden_snapshot()

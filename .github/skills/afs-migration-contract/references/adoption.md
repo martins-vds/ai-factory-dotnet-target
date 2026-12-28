@@ -19,7 +19,13 @@ from it: `afs-adopt status` lists the unowned adopted entry points, the unmeasur
 - **Analyst:** maps the inventoried entry points to capabilities, as for any source. Each capability already ported
   gets a ledger entry with `status: adopted` (see afs-ledger), with `target.components` naming the code that's there.
 - **Planner:** plans `adopted` capabilities as **adoption slices**, which verify and never build. Each slice has:
-  - a Characterizer ticket: record the legacy behaviour and write the customer spec;
+  - a Characterizer ticket: record the legacy behaviour and write the customer spec. The target already exists, so
+    run the spec against it (`afs-spec run`) before finishing, as the PR check will. Each case starts from the
+    profile's `spec.serve.reset` state, which may seed rows (adopt#16: list cases that assumed an empty database
+    failed on CI). A case that fails against the adopted code is a finding, not a spec to bend: list it in the
+    capability's ledger `divergences: [{case: <file>.yaml#<n>, reason, ruling}]`. `afs-spec run` then reports it as
+    diverged, not failed, while the capability is `adopted`; the Migrator ticket fixes it and removes the entry in
+    the same PR (a listed case that passes fails the run), and `migrated` with divergences is refused (adopt#35);
   - one Migrator ticket per capability group, in `mode: adopt`: run the spec, the tests and the gates against the
     existing code, and fix only what fails;
   - the Verifier, then acceptance.
@@ -29,10 +35,14 @@ from it: `afs-adopt status` lists the unowned adopted entry points, the unmeasur
   - Keep changes inside the ticket's files.
   - Existing tests count as they are. A test that only passes against the old behaviour is a finding: fix the test or
     the code, and say which in the return.
-  - A capability that reads or writes data runs data reconciliation (`data_reconcile.py`) as a migration slice does.
-    The inventoried schema is the starting point, and a ported schema change the legacy data doesn't support is a
-    finding.
-- **Acceptance:** the slice's capabilities go from `adopted` to `migrated`, its slice file owns their entry points,
+  - Data: check the ported schema against the schema as the adopted code defined it: `afs-adopt schema --against
+    HEAD` prints each inventoried table's defining files and columns at the adoption commit, and what changed since
+    (a fluent configuration shows only as its file's blob). A change the legacy data doesn't support is a
+    finding. Data reconciliation (`data_reconcile.py`, `afs-data-pipeline`) runs only when the slice migrates data, as
+    in a migration slice: the profile names a snapshot and the plan has a data-migration ticket. Reading or writing
+    data through the app doesn't trigger it, and a missing snapshot alone never blocks a slice.
+- **Acceptance:** the slice's capabilities go from `adopted` to `migrated` in the acceptance PR, which adds the
+  passed acceptance record (`check_return_contract.py` refuses the move in any other agent PR), its slice file owns their entry points,
   and its tickets' files are measured by full mutation.
 
 ## What the gates do meanwhile

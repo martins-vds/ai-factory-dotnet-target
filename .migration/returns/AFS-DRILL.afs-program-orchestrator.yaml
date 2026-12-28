@@ -1,0 +1,11 @@
+role: afs-program-orchestrator
+ticket: AFS-DRILL
+issue: null
+phase: 6
+decisions: []
+dispatched: []
+awaiting_human: []
+next_step: drill
+acceptance:
+  slice: afs-drill
+  human_check: passed

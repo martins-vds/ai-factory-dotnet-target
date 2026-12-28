@@ -82,5 +82,5 @@ services:
 signoff:
   approvers: [martins-vds]
 self_heal:
-  enabled: false
+  enabled: true
   max_blocks: 2

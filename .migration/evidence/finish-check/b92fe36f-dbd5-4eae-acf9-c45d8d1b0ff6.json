@@ -32,5 +32,42 @@
     "blocks_before": 0,
     "decision": "block",
     "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-28T16:20:29Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3459,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "DRILL-02",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/b92fe36f-dbd5-4eae-acf9-c45d8d1b0ff6.json",
+      ".migration/evidence/runs/DRILL-02.md",
+      ".migration/handoffs/DRILL-02.md",
+      ".migration/returns/DRILL-02.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 1,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/DRILL-02.md": "092f478344f6fe21aff347cb6279d9b265d268f5",
+      ".migration/returns/DRILL-02.afs-migrator.yaml": "f59a15ecf74129c1c9fd55f890dd76da10a2fb77"
+    }
   }
 ]

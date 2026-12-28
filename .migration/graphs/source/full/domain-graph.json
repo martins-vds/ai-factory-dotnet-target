@@ -78,20 +78,6 @@
       }
     },
     {
-      "id": "flow:list-books",
-      "type": "flow",
-      "name": "List Books",
-      "summary": "Shows all books in the catalog.",
-      "tags": [
-        "book-catalog-management"
-      ],
-      "complexity": "simple",
-      "domainMeta": {
-        "entryPoint": "GET /Books",
-        "entryType": "http"
-      }
-    },
-    {
       "id": "step:list-books:receive-request",
       "type": "step",
       "name": "Receive request",
@@ -886,34 +872,6 @@
       "direction": "forward",
       "description": "Registers routes/filters and seeds sample books used by the catalog",
       "weight": 0.6
-    },
-    {
-      "source": "domain:book-catalog-management",
-      "target": "flow:list-books",
-      "type": "contains_flow",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "flow:list-books",
-      "target": "step:list-books:receive-request",
-      "type": "flow_step",
-      "direction": "forward",
-      "weight": 0.33
-    },
-    {
-      "source": "flow:list-books",
-      "target": "step:list-books:query-books",
-      "type": "flow_step",
-      "direction": "forward",
-      "weight": 0.67
-    },
-    {
-      "source": "flow:list-books",
-      "target": "step:list-books:render-list",
-      "type": "flow_step",
-      "direction": "forward",
-      "weight": 1.0
     },
     {
       "source": "domain:book-catalog-management",

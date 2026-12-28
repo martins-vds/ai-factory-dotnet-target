@@ -71,21 +71,6 @@
       }
     },
     {
-      "id": "flow:browse-catalog",
-      "type": "flow",
-      "name": "Browse Catalog",
-      "summary": "Lists active books ordered by title.",
-      "tags": [
-        "catalog-management",
-        "flow"
-      ],
-      "complexity": "simple",
-      "domainMeta": {
-        "entryPoint": "GET /Books",
-        "entryType": "http"
-      }
-    },
-    {
       "id": "step:browse-catalog:route-request-to-index",
       "type": "step",
       "name": "Route request to Index",
@@ -824,41 +809,6 @@
     }
   ],
   "edges": [
-    {
-      "source": "domain:catalog-management",
-      "target": "flow:browse-catalog",
-      "type": "contains_flow",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "flow:browse-catalog",
-      "target": "step:browse-catalog:route-request-to-index",
-      "type": "flow_step",
-      "direction": "forward",
-      "weight": 0.2
-    },
-    {
-      "source": "flow:browse-catalog",
-      "target": "step:browse-catalog:query-active-books",
-      "type": "flow_step",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "flow:browse-catalog",
-      "target": "step:browse-catalog:capture-user-agent",
-      "type": "flow_step",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "flow:browse-catalog",
-      "target": "step:browse-catalog:render-book-list",
-      "type": "flow_step",
-      "direction": "forward",
-      "weight": 1.0
-    },
     {
       "source": "domain:catalog-management",
       "target": "flow:view-book-details",

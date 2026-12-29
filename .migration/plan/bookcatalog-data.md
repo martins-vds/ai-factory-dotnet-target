@@ -8,7 +8,9 @@ Plan tickets: `.migration/plan/bookcatalog-data.tickets.yaml`. Source and target
 ## Slice outcome
 
 Transfer the pinned legacy LocalDB `Books` table into the target SQL Server schema, after the
-reviewed schema migration scripts from #214 have provisioned it. The operator runs the transfer
+reviewed, versioned schema migration scripts supplied by BCD-103 under #214 have provisioned it.
+Each script has a corresponding rollback; the operator or deploy pipeline applies the scripts.
+The operator runs the transfer
 explicitly; no schema or data work happens at application startup. The pipeline is reproducible:
 validate the snapshot, map source to target, load idempotently, export the target table, and
 reconcile the export against the snapshot.
@@ -47,6 +49,9 @@ not new HTTP endpoints or startup hooks.
 
 ## Tickets, blockers, and verification
 
+Execution order is BCD-101, BCD-103, then BCD-102. BCD-103 has no prerequisite; the
+order does not make BCD-101 a blocker for it.
+
 1. **[BCD-101 (#275)](https://github.com/martins-vds/ai-factory-dotnet-target/issues/275) — afs-characterizer: Specify the pinned Book data transfer.**
    No blockers. Write the customer spec and characterization evidence for `catalog.localdb`.
    Keep source observations, snapshot facts, and ruling-derived expectations distinct. The spec
@@ -54,8 +59,15 @@ not new HTTP endpoints or startup hooks.
    keys, unchanged `CreatedDate`, idempotent repeat, and trivial RI. Expected verification:
    `afs-spec check --require`; its fixtures are small committed test data, never the pinned
    artifact.
-2. **[BCD-102 (#276)](https://github.com/martins-vds/ai-factory-dotnet-target/issues/276) — afs-migrator (data): Load and reconcile the pinned Books snapshot.**
-   Blocked by BCD-101. Deliver the mapping, target-side `data.load` and `data.export` commands,
+2. **[BCD-103 (#277)](https://github.com/martins-vds/ai-factory-dotnet-target/issues/277) — afs-migrator: Version the Books schema and rollback.**
+   No blockers. Supply reviewed, versioned SQL Server schema scripts for the Books table matching
+   `src/BookCatalog.Functions/Book.cs` and its EF Core mapping, with a corresponding rollback for
+   every forward script. The operator or deploy pipeline applies and rolls back these scripts;
+   the application never creates, alters, or drops schema at startup. Verify forward, schema,
+   rollback, and reapplication on a disposable real SQL Server database through `afs-run`.
+   This prerequisite does not transfer or reconcile data, and does not change ledger fates.
+3. **[BCD-102 (#276)](https://github.com/martins-vds/ai-factory-dotnet-target/issues/276) — afs-migrator (data): Load and reconcile the pinned Books snapshot.**
+   Blocked by BCD-101 and BCD-103. Deliver the mapping, target-side `data.load` and `data.export` commands,
    tests, and reconciliation evidence. The ticket's complete write scope is in the YAML file.
    Expected verification: test the loader with committed fixture data (not the fetched snapshot);
    validate the exact pinned manifest with `data_reconcile.py snapshot`; run the load only after

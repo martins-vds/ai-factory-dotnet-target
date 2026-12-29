@@ -5,7 +5,8 @@ plan: .migration/plan/bookcatalog-data.md
 slices:
   - name: bookcatalog-data
     anchor: "GET /Books/Details/{id} → Books table; target bookcatalog-data-load/export commands"
-    tickets: 2
+    tickets: 3
+    # No external slice blockers; BCD-102 depends on BCD-101 and BCD-103.
     blocked_by: []
 design_tickets: []
 data_slices:

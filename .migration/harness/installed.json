@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "fb89a913f4ca1aa27b20b49f8619cf27e73c3ecc",
-  "installed_at": "2026-12-29T15:38:03Z",
+  "harness_commit": "a8a328d888de96ce74e8080d685dc8aefb76864f",
+  "installed_at": "2026-12-29T16:33:55Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -993,7 +993,7 @@
         ".migration/harness/tools/afs-gh": "9a97f9e1bf99de8160cab2a63503a676e4b564c5a14c1c0a9609c65e26c8ce62",
         ".migration/harness/tools/afs-graph-query": "87b3a75bd5954711eb023c1fa16ce210187ba2eb9817a282bd3471d516cc9c88",
         ".migration/harness/tools/afs-merge": "f43e6450bebd513f9c75fdb494a75a546f8efc659cbfab45fa6205ed6af2cd92",
-        ".migration/harness/tools/afs-mutation": "9de9aa670e361bee98414080249537bf8f72f012fb3d3dfae1dea591ac318c43",
+        ".migration/harness/tools/afs-mutation": "aba18bef5d60fcc800edbbf398d1c1fa02ec2f69f9af4593dbd550525c59a18c",
         ".migration/harness/tools/afs-orchestrate": "703b5e37ddb9fcfe154fc3a953e0ac33f1e40476bfc2754926eab4932b5fb0cb",
         ".migration/harness/tools/afs-preflight": "2eb0166a752893702b0710f537752b573dc4ab7240aca327a80a3d51b30f9bdd",
         ".migration/harness/tools/afs-quirk-open": "b3c64232e940d325dc86509c7a249c42d767909093401e5e534d391c433bee2e",
@@ -1008,7 +1008,7 @@
         ".migration/harness/tools/afs-test-health": "939683395d8eedc24b21287a5eb11bb49f8057f4bfffab81f52364e1967daf74",
         ".migration/harness/tools/afs-understand": "9b8428bffd6c99a719aeb5387404e4945ac30992bf5d61a9eb639d4f43c767ef",
         ".migration/harness/tools/afs-where": "9d89b4264c9eee871c467c06173152c1d3e60a68326820691df4f049346049b5",
-        ".migration/harness/tools/afs-worker": "756efd66505c81607ef8931b12320fcf49ce1fbc32e2e2cbd2100cee75eafa63",
+        ".migration/harness/tools/afs-worker": "e4916491f3c75fa7e3eaf41d781a1a6fbc75899d22cbf9a418e65cbe5db3d148",
         ".migration/harness/tools/afs-worktree": "f4a97f970eb15e228efb8e36eae97e7b01319c6037282cf72108db8196a26599",
         ".migration/harness/tools/afs_app_token.py": "7ea216e2aec4a8a88c1f0d4c1c05b84f11950803adc6737d1a3e17b7bf7e99a3",
         ".migration/harness/tools/afs_python.py": "1d2a638694747038d6bfb0f95ee2d638b1ac474b8dd8460d27fc32de2d870956",

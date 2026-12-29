@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "7eead4098c4ffcef45dc838311eff70764169fae",
-  "installed_at": "2026-12-29T04:42:17Z",
+  "harness_commit": "8359a12e5fe0895ba7ab79a29a6ad52acbcdd2f6",
+  "installed_at": "2026-12-29T05:13:44Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1043,7 +1043,7 @@
         ".migration/harness/tools/cs_spec_mutation.py": "9f41331d55b4e0b03849348b31ab554d87845b601d8aefe5cf06c4aee557e0dc",
         ".migration/harness/tools/csharp_di.py": "633bca20a2672ade6d211427e9a258161ff2fb58d08e18d1bb62e6e4b4781bdb",
         ".migration/harness/tools/data_reconcile.py": "f1fa71e7354bccb8bdb9dc42038a3c596512a49afdfda66dc81553a7394ad781",
-        ".migration/harness/tools/data_snapshot.py": "0c812b2576958989cb9e081728e0878bba4bd533ba513992b2f3da8a8918fd89",
+        ".migration/harness/tools/data_snapshot.py": "816f11fe9c505e03c1188da2c2ba5563c797d83f458d289d324a0138fbb6b0ae",
         ".migration/harness/tools/drills.json": "657393e6991b81d61fc97e0b3dd1254ae8471718b44c6a3f8dcd4a0d885a4349",
         ".migration/harness/tools/enrich_graph.py": "d0c35164cda6a69a02b3a8d11e466d0bfd03840ae1158aed3f02b50fa9349bd0",
         ".migration/harness/tools/extract_slice.py": "254a4455213b9a70625cb0542ca4a797b7927e251e17cb6e22f41675e8c9b4ca",

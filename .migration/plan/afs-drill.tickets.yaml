@@ -1,0 +1,12 @@
+slice: afs-drill
+tickets:
+  - id: DRILL-03
+    role: afs-migrator
+    specialty: ui
+    files: [drill/total.txt]
+    blocked_by: []
+  - id: DRILL-04
+    role: afs-migrator
+    specialty: ui
+    files: [drill/count.txt]
+    blocked_by: []

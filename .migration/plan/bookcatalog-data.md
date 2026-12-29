@@ -47,14 +47,14 @@ not new HTTP endpoints or startup hooks.
 
 ## Tickets, blockers, and verification
 
-1. **BCD-101 — afs-characterizer: Specify the pinned Book data transfer.**
+1. **[BCD-101 (#275)](https://github.com/martins-vds/ai-factory-dotnet-target/issues/275) — afs-characterizer: Specify the pinned Book data transfer.**
    No blockers. Write the customer spec and characterization evidence for `catalog.localdb`.
    Keep source observations, snapshot facts, and ruling-derived expectations distinct. The spec
    covers the exact 7-row snapshot, all mapped fields, nullability, boolean conversion, preserved
    keys, unchanged `CreatedDate`, idempotent repeat, and trivial RI. Expected verification:
    `afs-spec check --require`; its fixtures are small committed test data, never the pinned
    artifact.
-2. **BCD-102 — afs-migrator (data): Load and reconcile the pinned Books snapshot.**
+2. **[BCD-102 (#276)](https://github.com/martins-vds/ai-factory-dotnet-target/issues/276) — afs-migrator (data): Load and reconcile the pinned Books snapshot.**
    Blocked by BCD-101. Deliver the mapping, target-side `data.load` and `data.export` commands,
    tests, and reconciliation evidence. The ticket's complete write scope is in the YAML file.
    Expected verification: test the loader with committed fixture data (not the fetched snapshot);

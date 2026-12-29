@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "52ad2fa3484d3be18f95d59c5af356ef3666161c",
-  "installed_at": "2026-12-29T18:58:36Z",
+  "harness_commit": "d434fa8502fde111799aeee1eaf23fcdce6b8f30",
+  "installed_at": "2026-12-29T19:27:31Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1008,7 +1008,7 @@
         ".migration/harness/tools/afs-test-health": "939683395d8eedc24b21287a5eb11bb49f8057f4bfffab81f52364e1967daf74",
         ".migration/harness/tools/afs-understand": "9b8428bffd6c99a719aeb5387404e4945ac30992bf5d61a9eb639d4f43c767ef",
         ".migration/harness/tools/afs-where": "9d89b4264c9eee871c467c06173152c1d3e60a68326820691df4f049346049b5",
-        ".migration/harness/tools/afs-worker": "dc4c2ee23e842eb052c5b3f896ce811f02cde20d36611ecb1644cacd4b1f361c",
+        ".migration/harness/tools/afs-worker": "254d98253bc9afd6201d8537da6c1e6626d277dc3260b29c001fa0f234ae4f69",
         ".migration/harness/tools/afs-worktree": "f4a97f970eb15e228efb8e36eae97e7b01319c6037282cf72108db8196a26599",
         ".migration/harness/tools/afs_app_token.py": "7ea216e2aec4a8a88c1f0d4c1c05b84f11950803adc6737d1a3e17b7bf7e99a3",
         ".migration/harness/tools/afs_python.py": "1d2a638694747038d6bfb0f95ee2d638b1ac474b8dd8460d27fc32de2d870956",
@@ -1058,7 +1058,7 @@
         ".migration/harness/tools/preserve_graph.py": "04d033c67e7fcdf56122a8016aaad99a998769d38e26dc2d9252a40dc529581f",
         ".migration/harness/tools/quirk_draft.py": "cf256fec0592df10b2dce5e1e555b3dc1e3435d28d68a9c9c7d7d48aaec427a0",
         ".migration/harness/tools/reconcile_epic.py": "05fd145e7b4099133573c675d50bf6136f701b0f960db0e7d210cbc4d5de8b32",
-        ".migration/harness/tools/role_tickets.py": "41fabafce7c8b3e3a6f9593565691af38713d14c3577d1e75434ab7ee392c87c",
+        ".migration/harness/tools/role_tickets.py": "e6627812ba7d23b97ca55d0506e7a0457129039c13d1b298c59f8826e87803fc",
         ".migration/harness/tools/rules/aspnet-mvc5.yaml": "a11b06063215ad8cb3cc5974ef42059cf2d63627af21fe80255c9f1ddee91dc3",
         ".migration/harness/tools/rules/azure-functions.yaml": "46045471496a794fde7cbef5f78abdaaf369d6c2a13958a600520fe9745141fb",
         ".migration/harness/tools/rules/efcore.yaml": "fb582ddb5077d1fc4ca5caa2b7455dbd968115eb7f07372fe9fa8f7e379be562",

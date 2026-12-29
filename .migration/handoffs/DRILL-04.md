@@ -14,3 +14,14 @@
 - `python .migration/harness/tools/validate.py .migration` → exit 1: the three Migrator return errors above; 97 files checked.
 ### Next step for the next session
 Ask the Migrator to correct its return and evidence, then restart the verifier setup checks from the beginning.
+
+## Handoff — afs-verifier · 2026-12-29T01:56:14Z
+**State:** blocked  ·  **Branch / PR:** copilot/drill-04-verifier-gate-cannot-run  ·  **Last commit:** 8250db6
+### Done
+- See this branch's commits and `afs-run` journal.
+### Remaining
+- [ ] CI's validate.py will fail on this: .migration/returns/DRILL-04.afs-migrator.yaml: gates.mutation_changed=1.0 but .migration/evidence/runs/DRILL-04.md has no mutation gate run with a result; run the profile's mutation gate through afs-run. Fix it and commit.
+### Blockers / questions
+- self-check failed: `afs-finish-check` still found 1 problem(s) after its retry budget (ADR-0034). Written by the stop hook, not by the agent.
+### Next step for the next session
+Fix the items under Remaining, run `afs-finish-check`, and commit. Scope items need the operator.

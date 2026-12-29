@@ -33,5 +33,76 @@
     "blocks_before": 0,
     "decision": "block",
     "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-29T01:55:59Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3759,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "DRILL-04",
+    "role": "afs-verifier",
+    "changed": [
+      ".migration/costs/ef5d1c78-5d07-487e-a71f-3083edaa9440.json",
+      ".migration/evidence/runs/DRILL-04.md",
+      ".migration/handoffs/DRILL-04.md",
+      ".migration/returns/DRILL-04.afs-verifier.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-04.afs-migrator.yaml: gates.mutation_changed=1.0 but .migration/evidence/runs/DRILL-04.md has no mutation gate run with a result; run the profile's mutation gate through afs-run. Fix it and commit."
+    ],
+    "blocks_before": 1,
+    "decision": "block",
+    "why": "block 2 of 2"
+  },
+  {
+    "at": "2026-12-29T01:56:08Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4180,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "DRILL-04",
+    "role": "afs-verifier",
+    "changed": [
+      ".migration/costs/ef5d1c78-5d07-487e-a71f-3083edaa9440.20261229T015605Z.json",
+      ".migration/costs/ef5d1c78-5d07-487e-a71f-3083edaa9440.json",
+      ".migration/evidence/runs/DRILL-04.md",
+      ".migration/handoffs/DRILL-04.md",
+      ".migration/returns/DRILL-04.afs-verifier.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-04.afs-migrator.yaml: gates.mutation_changed=1.0 but .migration/evidence/runs/DRILL-04.md has no mutation gate run with a result; run the profile's mutation gate through afs-run. Fix it and commit."
+    ],
+    "blocks_before": 2,
+    "decision": "allow",
+    "why": "retry budget spent; wrote .migration/handoffs/DRILL-04.md"
   }
 ]

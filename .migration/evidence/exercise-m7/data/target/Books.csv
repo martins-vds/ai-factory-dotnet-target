@@ -1,0 +1,8 @@
+Id,Title,Author,Isbn,PublishedYear,IsActive,CreatedDate
+1,The Hitchhiker's Guide to the Galaxy,Douglas Adams,9780345391803,1979,true,2001-03-15T00:00:00Z
+2,Design Patterns: Elements of Reusable OO Software,"Gamma, Helm, Johnson, Vlissides",9780201633610,1994,true,2000-06-01T00:00:00Z
+3,The Pragmatic Programmer,"David Thomas, Andrew Hunt",9780135957059,1999,true,2001-01-10T00:00:00Z
+4,Clean Code,Robert C. Martin,9780132350884,2008,true,2008-08-11T00:00:00Z
+5,The Lord of the Rings,J.R.R. Tolkien,9780618640157,1954,true,1999-12-01T00:00:00Z
+6,Jurassic Park,Michael Crichton,9780345370778,1990,true,2001-07-22T00:00:00Z
+7,The Matrix: The Shooting Script,Andy & Larry Wachowski,9781557044488,2001,false,2001-11-06T00:00:00Z

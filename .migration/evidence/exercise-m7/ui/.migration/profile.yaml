@@ -1,0 +1,4 @@
+ui_checks:
+  templates: ["templates/**/*.html"]
+  htmx_errors: true
+  built_css: static/css/tailwind.css

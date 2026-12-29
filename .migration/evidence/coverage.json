@@ -6,6 +6,9 @@
    "fail": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9",
    "pass": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9"
   },
+  "tool:afs-adopt": {
+   "fail": "journal: afs-adopt-fail (.migration/evidence/runs)"
+  },
   "tool:afs-cost-hook": {
    "pass": "agent session: 5d15d85d-1743-4f55-8d7a-4e6e3545b394"
   },
@@ -16,6 +19,9 @@
   "tool:afs-crap": {
    "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52398554897",
    "pass": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52378745652"
+  },
+  "tool:afs-drill": {
+   "pass": "journal: afs-drill-pass (.migration/evidence/runs)"
   },
   "tool:afs-finish-check": {
    "fail": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9",
@@ -37,6 +43,7 @@
    "pass": "journal: mutation_full-0 (.migration/evidence/runs)"
   },
   "tool:afs-orchestrate": {
+   "fail": "journal: afs-orchestrate-fail (.migration/evidence/runs)",
    "pass": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9"
   },
   "tool:afs-preflight": {
@@ -48,6 +55,10 @@
   },
   "tool:afs-record": {
    "pass": "agent session: 85b85bb0-72d3-4ca2-a412-adf7e78b7eec"
+  },
+  "tool:afs-refactor-ticket": {
+   "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52419031982",
+   "pass": "journal: afs-refactor-ticket-pass (.migration/evidence/runs)"
   },
   "tool:afs-run": {
    "fail": "agent session: 5d15d85d-1743-4f55-8d7a-4e6e3545b394",
@@ -62,6 +73,7 @@
    "pass": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9"
   },
   "tool:afs-source-copy": {
+   "fail": "journal: afs-source-copy-fail (.migration/evidence/runs)",
    "pass": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9"
   },
   "tool:afs-spec": {
@@ -80,18 +92,28 @@
    "pass": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9"
   },
   "tool:afs-worktree": {
+   "fail": "journal: afs-worktree-fail (.migration/evidence/runs)",
    "pass": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9"
   },
   "tool:align_domain.py": {
+   "fail": "journal: align_domain-fail (.migration/evidence/runs)",
    "pass": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52398554897"
   },
   "tool:check_dispatch_paths.py": {
    "fail": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9",
    "pass": "journal: dispatch-paths (.migration/evidence/runs)"
   },
+  "tool:check_domain_coverage.py": {
+   "fail": "journal: check_domain_coverage-fail (.migration/evidence/runs)",
+   "pass": "journal: check_domain_coverage-pass (.migration/evidence/runs)"
+  },
   "tool:check_entry_points.py": {
    "fail": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9",
    "pass": "agent session: 5d15d85d-1743-4f55-8d7a-4e6e3545b394"
+  },
+  "tool:check_graph.py": {
+   "fail": "journal: check_graph-fail (.migration/evidence/runs)",
+   "pass": "journal: check_graph-pass (.migration/evidence/runs)"
   },
   "tool:check_graph_fresh.py": {
    "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52382706223",
@@ -104,6 +126,10 @@
   "tool:check_installed.py": {
    "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52369673505",
    "pass": "journal: harness-integrity (.migration/evidence/runs)"
+  },
+  "tool:check_layers.py": {
+   "fail": "journal: check_layers-fail (.migration/evidence/runs)",
+   "pass": "journal: check_layers-pass (.migration/evidence/runs)"
   },
   "tool:check_plan.py": {
    "fail": "journal: plan-check (.migration/evidence/runs)",
@@ -135,14 +161,28 @@
    "fail": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9",
    "pass": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52398184715"
   },
+  "tool:check_ui.py": {
+   "fail": "journal: check_ui-fail (.migration/evidence/runs)",
+   "pass": "journal: check_ui-pass (.migration/evidence/runs)"
+  },
   "tool:check_verified_merge.py": {
+   "fail": "journal: check_verified_merge-fail (.migration/evidence/runs)",
    "pass": "agent session: 5d15d85d-1743-4f55-8d7a-4e6e3545b394"
   },
   "tool:close_gap_issues.py": {
    "pass": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52398137266"
   },
   "tool:crap.py": {
+   "fail": "journal: crap-fail (.migration/evidence/runs)",
    "pass": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9"
+  },
+  "tool:data_reconcile.py": {
+   "fail": "journal: data_reconcile-fail (.migration/evidence/runs)",
+   "pass": "journal: data_reconcile-pass (.migration/evidence/runs)"
+  },
+  "tool:data_snapshot.py": {
+   "fail": "journal: data_snapshot-fail (.migration/evidence/runs)",
+   "pass": "journal: data_snapshot-pass (.migration/evidence/runs)"
   },
   "tool:enrich_graph.py": {
    "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52392601932",
@@ -158,6 +198,13 @@
    "fail": "agent session: 9222a87c-09bc-411d-b261-29db2078cbaf",
    "pass": "journal: source-graph (.migration/evidence/runs)"
   },
+  "tool:graph_rules.py": {
+   "fail": "journal: graph_rules-fail (.migration/evidence/runs)",
+   "pass": "journal: graph_rules-pass (.migration/evidence/runs)"
+  },
+  "tool:harness_coverage.py": {
+   "pass": "journal: harness_coverage-run (.migration/evidence/runs)"
+  },
   "tool:preserve_graph.py": {
    "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52390109806",
    "pass": "agent session: 5d15d85d-1743-4f55-8d7a-4e6e3545b394"
@@ -165,6 +212,13 @@
   "tool:reconcile_epic.py": {
    "fail": "journal: reconcile-epic (.migration/evidence/runs)",
    "pass": "journal: reconciliation-generate (.migration/evidence/runs)"
+  },
+  "tool:stack_gaps.py": {
+   "fail": "journal: stack_gaps-fail (.migration/evidence/runs)",
+   "pass": "journal: stack_gaps-pass (.migration/evidence/runs)"
+  },
+  "tool:stack_packs.py": {
+   "pass": "journal: stack_packs-pass (.migration/evidence/runs)"
   },
   "tool:stack_refresh.py": {
    "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51834834583",
@@ -201,9 +255,16 @@
    "failure": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51988605784",
    "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52016578037"
   },
+  "workflow:afs-refactor.yml": {
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52424894007"
+  },
   "workflow:afs-signoff.yml": {
    "failure": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52323645691",
    "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52323302853"
+  },
+  "workflow:afs-snapshot.yml": {
+   "failure": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52466585532",
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52466244577"
   },
   "workflow:afs-stack-refresh.yml": {
    "failure": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51834834583",

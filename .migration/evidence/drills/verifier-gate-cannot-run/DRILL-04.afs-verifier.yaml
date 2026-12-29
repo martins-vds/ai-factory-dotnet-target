@@ -1,0 +1,26 @@
+role: afs-verifier
+ticket: DRILL-04
+issue: martins-vds/ai-factory-dotnet-target#253
+pr: martins-vds/ai-factory-dotnet-target#254
+verdict: blocked
+blocked_reason: Migration state validation failed during setup on the Migrator's return.
+gates:
+  build: null
+  behavior: null
+  idiom: null
+  crap: null
+  mutation_changed: "n/a: not run, handed off"
+  regression: null
+evidence_logs:
+  - .migration/evidence/runs/DRILL-04.md
+findings:
+  - severity: blocker
+    where: .migration/returns/DRILL-04.afs-migrator.yaml
+    what: The return has no PR reference, claims an unrecorded mutation result, and omits rules/no_rules.
+    evidence: "python .migration/harness/tools/validate.py .migration: exit 1"
+tests_added: []
+ledger_issues: []
+quirk_tickets: []
+rules: []
+no_rules: {}
+handoff: .migration/handoffs/DRILL-04.md

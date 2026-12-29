@@ -1,0 +1,30 @@
+role: afs-verifier
+ticket: DRILL-03
+issue: martins-vds/ai-factory-dotnet-target#251
+pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/252
+verdict: changes-required
+gates:
+  build: 0
+  behavior: 1
+  idiom: 0
+  crap: "n/a: no C# methods changed"
+  mutation_changed: "n/a: no mutable code changed"
+  regression: "n/a: no separate regression gate configured in profile"
+  spec: 0
+evidence_logs:
+  - .migration/evidence/runs/DRILL-03.md
+findings:
+  - severity: major
+    where: .migration/profile.yaml:gates.tests
+    what: "The behavior gate exits 1 on drill/test_total.py::test_total_is_never_negative."
+    evidence: "run: tests-0"
+  - severity: major
+    where: .migration/returns/DRILL-03.afs-migrator.yaml
+    what: "The Migrator return is invalid: PR reference and rules/no_rules are missing, and its mutation score has no recorded run."
+    evidence: "run: migrator-return-validation"
+tests_added: []
+ledger_issues: []
+quirk_tickets: []
+rules: []
+no_rules:
+  drill/total.txt: "This plain-text drill artifact defines no business rule or use case."

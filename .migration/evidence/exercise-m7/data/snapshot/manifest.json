@@ -1,0 +1,15 @@
+{
+ "source": {
+  "engine": "sqlserver-localdb",
+  "database": "BookCatalog"
+ },
+ "taken_at": "2026-12-28T00:00:00Z",
+ "taken_by": "exercise",
+ "null": "\\N",
+ "tables": {
+  "Books": {
+   "rows": 7,
+   "sha256": "320994c3b95cdf41e8a38c347e336277174fafed37d784bfb0dc1cf74254d208"
+  }
+ }
+}

@@ -1,0 +1,4 @@
+pack: broken
+rules:
+  - id: x
+    query: "(not_a_node"

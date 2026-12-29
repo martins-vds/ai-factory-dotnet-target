@@ -1,0 +1,12 @@
+tables:
+  - target: Books
+    source: Books
+    key: [Id]
+    columns:
+      Id: {from: Id, as: int}
+      Title: Title
+      Author: Author
+      Isbn: ISBN
+      PublishedYear: {from: PublishedYear, as: int}
+      IsActive: {from: IsActive, as: bool}
+      CreatedDate: {from: CreatedDate, as: timestamp}

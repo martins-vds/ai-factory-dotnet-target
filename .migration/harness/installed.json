@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "a4c8c44c7ffc557cfdf8f3b39bce848fbf90af4e",
-  "installed_at": "2026-12-29T05:34:05Z",
+  "harness_commit": "eab3cd89a1a7d45b1f91f2cd0933ec6445df69b6",
+  "installed_at": "2026-12-29T05:54:24Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",

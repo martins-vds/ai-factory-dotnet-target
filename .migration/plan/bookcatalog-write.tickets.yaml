@@ -64,4 +64,10 @@ tickets:
     builds:
       - "endpoint=PUT /api/books/{id}"
       - "endpoint=DELETE /api/books/{id}"
-cross_slice: []
+cross_slice:
+  - file: .migration/ledger/catalog.localdb.yaml
+    slices:
+      - bookcatalog-read
+      - bookcatalog-write
+      - bookcatalog-data
+    note: Shared SQL persistence/data-preservation capability; the data slice settles the one-time transfer fate.

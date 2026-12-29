@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "8359a12e5fe0895ba7ab79a29a6ad52acbcdd2f6",
-  "installed_at": "2026-12-29T05:13:44Z",
+  "harness_commit": "a4c8c44c7ffc557cfdf8f3b39bce848fbf90af4e",
+  "installed_at": "2026-12-29T05:34:05Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -985,7 +985,7 @@
         ".migration/harness/tools/afs-cost-hook": "d40c817c788afeb043789f0c114c1953543828bfe6b973f3472bb782a6d70d3a",
         ".migration/harness/tools/afs-costs": "2da8961ff7e23695b82b797d5ff3ef65a3a6f804592a8dfe9994ca98360543b0",
         ".migration/harness/tools/afs-crap": "36768c115992f01ca776628ed6f78bdf58243440816e633dca1b6c4afdf5836e",
-        ".migration/harness/tools/afs-dispatch-cloud": "23ebbd2123cdc787a7fb1b34b818c8bb24539ced60acc95e58c6cb06c23754b0",
+        ".migration/harness/tools/afs-dispatch-cloud": "137f15491d3e9529217a0de3c7ce0fbda0c1c7b25dbdebd2be5c69676b838e1a",
         ".migration/harness/tools/afs-drill": "fa4f93c4bae64c764332209e5735adccc9175e63218ce2334ee0d21457c81b12",
         ".migration/harness/tools/afs-finish-check": "40cc693de88ff588ef877a578800ffa1ba7654f6d2812d914b944fe5b5e8485b",
         ".migration/harness/tools/afs-flaky": "57365194fa73ddd5283c5c1c59c072d032dca29b79873042d4dacdfbf798d0a1",
@@ -1042,7 +1042,7 @@
         ".migration/harness/tools/crap.py": "78f19ab57dcdeca3bb7f024ba731f00d8a31671ed670aff6ab292d0c3f3f2797",
         ".migration/harness/tools/cs_spec_mutation.py": "9f41331d55b4e0b03849348b31ab554d87845b601d8aefe5cf06c4aee557e0dc",
         ".migration/harness/tools/csharp_di.py": "633bca20a2672ade6d211427e9a258161ff2fb58d08e18d1bb62e6e4b4781bdb",
-        ".migration/harness/tools/data_reconcile.py": "f1fa71e7354bccb8bdb9dc42038a3c596512a49afdfda66dc81553a7394ad781",
+        ".migration/harness/tools/data_reconcile.py": "c51dace38ab17f0152e8f14f281897e2f8d3286ac55b3563fcec53396c3c8888",
         ".migration/harness/tools/data_snapshot.py": "816f11fe9c505e03c1188da2c2ba5563c797d83f458d289d324a0138fbb6b0ae",
         ".migration/harness/tools/drills.json": "657393e6991b81d61fc97e0b3dd1254ae8471718b44c6a3f8dcd4a0d885a4349",
         ".migration/harness/tools/enrich_graph.py": "d0c35164cda6a69a02b3a8d11e466d0bfd03840ae1158aed3f02b50fa9349bd0",

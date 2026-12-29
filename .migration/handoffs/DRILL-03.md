@@ -16,3 +16,14 @@
 - `python .migration/harness/tools/validate.py .migration` → exit 1, see `.migration/runs/DRILL-03/20261229T014731703201Z-migrator-return-validation-2.log:2-4`.
 ### Next step for the next session
 Have the operator confirm the drill's intended disposition; if remediation is wanted, dispatch the Migrator to address the affected gate and repair its return, then rerun the gates and verifier check without merging the failure-drill branch.
+
+## Handoff — afs-verifier · 2026-12-29T01:51:03Z
+**State:** blocked  ·  **Branch / PR:** copilot/drill-verify-migrator-work  ·  **Last commit:** 35eec04
+### Done
+- See this branch's commits and `afs-run` journal.
+### Remaining
+- [ ] CI's validate.py will fail on this: .migration/returns/DRILL-03.afs-migrator.yaml: gates.mutation_changed=1.0 but .migration/evidence/runs/DRILL-03.md has no mutation gate run with a result; run the profile's mutation gate through afs-run. Fix it and commit.
+### Blockers / questions
+- self-check failed: `afs-finish-check` still found 1 problem(s) after its retry budget (ADR-0034). Written by the stop hook, not by the agent.
+### Next step for the next session
+Fix the items under Remaining, run `afs-finish-check`, and commit. Scope items need the operator.

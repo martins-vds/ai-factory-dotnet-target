@@ -1,0 +1,71 @@
+[
+  {
+    "at": "2026-12-29T01:50:14Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3029,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "DRILL-03",
+    "role": "afs-verifier",
+    "changed": [
+      ".migration/evidence/runs/DRILL-03.md",
+      ".migration/handoffs/DRILL-03.md",
+      ".migration/returns/DRILL-03.afs-verifier.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-03.afs-migrator.yaml: gates.mutation_changed=1.0 but .migration/evidence/runs/DRILL-03.md has no mutation gate run with a result; run the profile's mutation gate through afs-run. Fix it and commit."
+    ],
+    "blocks_before": 0,
+    "decision": "block",
+    "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-29T01:50:54Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3450,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "DRILL-03",
+    "role": "afs-verifier",
+    "changed": [
+      ".migration/costs/47471c8a-d118-4b67-9e24-dad966b92ac0.json",
+      ".migration/evidence/runs/DRILL-03.md",
+      ".migration/handoffs/DRILL-03.md",
+      ".migration/returns/DRILL-03.afs-verifier.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-03.afs-migrator.yaml: gates.mutation_changed=1.0 but .migration/evidence/runs/DRILL-03.md has no mutation gate run with a result; run the profile's mutation gate through afs-run. Fix it and commit."
+    ],
+    "blocks_before": 1,
+    "decision": "allow",
+    "why": "same failure twice; wrote .migration/handoffs/DRILL-03.md"
+  }
+]

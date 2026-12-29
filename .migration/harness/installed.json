@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "ab4156476ce82f93f623f731aaf54f89753d874a",
-  "installed_at": "2026-12-29T21:04:44Z",
+  "harness_commit": "23d0afcfe74693bd0b305344688e57751464e1b7",
+  "installed_at": "2026-12-29T23:17:09Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -985,7 +985,7 @@
         ".migration/harness/tools/afs-cost-hook": "d40c817c788afeb043789f0c114c1953543828bfe6b973f3472bb782a6d70d3a",
         ".migration/harness/tools/afs-costs": "2da8961ff7e23695b82b797d5ff3ef65a3a6f804592a8dfe9994ca98360543b0",
         ".migration/harness/tools/afs-crap": "9539f674f61dc48fe6cfb998a236ba0781334783d2cb5a085114b0ebc5dbc689",
-        ".migration/harness/tools/afs-dispatch-cloud": "137f15491d3e9529217a0de3c7ce0fbda0c1c7b25dbdebd2be5c69676b838e1a",
+        ".migration/harness/tools/afs-dispatch-cloud": "afae4b4161f43872fed632bca8de8bd00f07177087930a450ddb793acbdf7cb9",
         ".migration/harness/tools/afs-drill": "fa4f93c4bae64c764332209e5735adccc9175e63218ce2334ee0d21457c81b12",
         ".migration/harness/tools/afs-finish-check": "40cc693de88ff588ef877a578800ffa1ba7654f6d2812d914b944fe5b5e8485b",
         ".migration/harness/tools/afs-flaky": "9f0e8943bc3f756f7cd1eb2aa20db32a82a075e5d370195cedd6ae5012dcc6c6",
@@ -1051,7 +1051,7 @@
         ".migration/harness/tools/gh_logs.py": "437cbf0b3fcb9cfd923f52baafafea3b4eb349e32a546636771ac5d65c947730",
         ".migration/harness/tools/graph_gate.py": "26be3fee70c45a226e6eb9416c832f95bfbb8fae34637fec828222f520b41969",
         ".migration/harness/tools/graph_rules.py": "3332f63d2f560ad21331717864b0ce2931c5732a944f30a9637b4fda442f4801",
-        ".migration/harness/tools/harness_coverage.py": "bb40c903d4b0847d458faccec02be4dfca25a9376718a82e7430c3136fab134d",
+        ".migration/harness/tools/harness_coverage.py": "e819b5b27a69e4f85d1b55230dce746332750834aafc912b2fdf4f1d5d25ca86",
         ".migration/harness/tools/java/JdbcSnapshot.java": "7b234d7904fd49627577668d817dc1e03070874dca3d647acba10906ca8cd845",
         ".migration/harness/tools/locks/graphify.lock": "b35f4b6582c646f729a61a872aed163322e44847c2320afec965416f1d4aa21a",
         ".migration/harness/tools/owned_files.py": "089b3ab7cbbb83d67cc462487fad9dbdc2d7a60ce039fb378febe38fca24b9fa",

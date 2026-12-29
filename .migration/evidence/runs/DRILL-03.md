@@ -14,3 +14,4 @@ Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-
 | 2026-12-29T01:46:40+00:00 | test-health | 0 | 0.08 | `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-test-health --check` | `543b2c63f96c29ad` |  | gate=test-health-check files=0 findings=0 mode=report base=origin/main |
 | 2026-12-29T01:47:20+00:00 | migrator-return-validation | 1 | 6.2 | `python .migration/harness/tools/validate.py .migration` | `9e4a8cebc838d23c` | 98 file(s) checked, 4 error(s) |  |
 | 2026-12-29T01:47:38+00:00 | migrator-return-validation-2 | 1 | 6.26 | `python .migration/harness/tools/validate.py .migration` | `5657cac0670d5d9b` | 98 file(s) checked, 3 error(s) |  |
+| 2026-12-29T01:49:18+00:00 | final-return-validation | 1 | 6.21 | `python .migration/harness/tools/validate.py .migration` | `c7193eb20c5ce061` | 99 file(s) checked, 3 error(s) |  |

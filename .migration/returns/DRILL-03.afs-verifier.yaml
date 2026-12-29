@@ -21,10 +21,11 @@ findings:
   - severity: major
     where: .migration/returns/DRILL-03.afs-migrator.yaml
     what: "The Migrator return is invalid: PR reference and rules/no_rules are missing, and its mutation score has no recorded run."
-    evidence: "run: migrator-return-validation"
+    evidence: "run: migrator-return-validation-2"
 tests_added: []
 ledger_issues: []
 quirk_tickets: []
 rules: []
 no_rules:
   drill/total.txt: "This plain-text drill artifact defines no business rule or use case."
+handoff: .migration/handoffs/DRILL-03.md

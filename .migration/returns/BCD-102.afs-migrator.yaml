@@ -1,18 +1,23 @@
 role: afs-migrator
 ticket: BCD-102
-issue: martins-vds/ai-factory-dotnet-target#276
-pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/298
+issue: martins-vds/ai-factory-dotnet-target#301
+pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/302
 gates:
   build: 0
   behavior: 0
   idiom: 0
   crap: 0
-  mutation_changed: "n/a: not run, handed off"
+  mutation_changed: 0.818
   regression: 0
-  spec: null
-  target_graph: 1
+  spec: 1
+  target_graph: 0
+gate_exit_codes:
+  target_graph: 0
+  spec: 1
+  mutation_changed_exit: 0
 evidence_logs:
   - .migration/evidence/runs/BCD-102.md
+  - .migration/evidence/mutants/BCD-102.md
 ledger_updated:
   - catalog.books-data
 quirk_tickets: []
@@ -21,3 +26,70 @@ handoff: .migration/handoffs/BCD-102.md
 specialty: data
 specialty_evidence:
   - .migration/evidence/data/BCD-102.md
+rules:
+  - capability: catalog.books-data
+    ledger_rule: fields-map-one-to-one
+    rule: Copy every Books column without renaming or dropping a field.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_UnruledMapping_RefusesBeforeChangingRows
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: all-rows-retained
+    rule: Transfer every supplied row without adding or dropping rows.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_InvalidSnapshot_RefusesWithoutPartialReplacement
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: ids-preserved
+    rule: Preserve imported Ids and refuse duplicate keys.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_InvalidSnapshot_RefusesWithoutPartialReplacement
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: null-distinct-from-empty
+    rule: Preserve NULL versus empty string and refuse null-if-empty transforms.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_UnruledMapping_RefusesBeforeChangingRows
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: active-is-boolean
+    rule: Preserve true and false and refuse invalid boolean values.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_InvalidSnapshot_RefusesWithoutPartialReplacement
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: created-date-unchanged
+    rule: Preserve CreatedDate without timezone conversion or timestamp normalization.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_UnruledMapping_RefusesBeforeChangingRows
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: idempotent-load
+    rule: Repeated loading leaves exactly the supplied snapshot rows.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_RepeatedLoad_ReplacesRowsAndReseedsPastHighestId
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: no-book-references
+    rule: Books has no foreign-key references and unruled references are refused.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_UnruledMapping_RefusesBeforeChangingRows
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: identity-reseed
+    rule: A generated identity after loading exceeds the highest imported Id.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_RepeatedLoad_ReplacesRowsAndReseedsPastHighestId
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: valid-snapshot
+    rule: Refuse invalid manifests or field values and duplicate keys without partial replacement.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_InvalidSnapshot_RefusesWithoutPartialReplacement
+    enforced: true
+  - capability: catalog.books-data
+    ledger_rule: provisioned-schema
+    rule: Refuse loading without the reviewed Books schema rather than provisioning it.
+    use_case: BooksTransfer.LoadAsync
+    test: tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_MissingSchema_RefusesRatherThanProvisioning
+    enforced: true

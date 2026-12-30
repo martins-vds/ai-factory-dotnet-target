@@ -1,0 +1,5 @@
+AFS-RESULT gate=spec-mutation score=0.750 killed=15 survived=5 files=11 base=all
+ticket: bookcatalog-data
+commit: f35705ebc7fe59f423a3667081564c4fb0ae0556
+run: 52755342409-1
+exit: 0

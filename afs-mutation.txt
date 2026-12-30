@@ -1,0 +1,30 @@
+afs-mutation: 135 C# mutant(s) in 11 file(s); running 20 against the spec. The unmutated spec passed in 634s, so each mutant's timeout is 1901s, and a run whose mutants all survive takes about 211 minutes
+  [1/20] killed   src/BookCatalog.DataTransfer/BooksTransfer.cs:18 String: '"DELETE FROM [dbo].[Books] WITH (TABLOCKX)"' -> '""' (10s)
+  [2/20] killed   src/BookCatalog.DataTransfer/BooksTransfer.cs:74 String: '"@author"' -> '""' (10s)
+  [3/20] killed   src/BookCatalog.DataTransfer/SnapshotReader.cs:15 String: '"Books"' -> '""' (10s)
+  [4/20] killed   src/BookCatalog.DataTransfer/SnapshotReader.cs:29 String: '","' -> '""' (9s)
+  [5/20] killed   src/BookCatalog.DataTransfer/SnapshotReader.cs:37 Negation: '!parser.EndOfData' -> 'parser.EndOfData' (9s)
+  [6/20] killed   src/BookCatalog.DataTransfer/SnapshotReader.cs:49 String: '"Author"' -> '""' (9s)
+  [7/20] killed   src/BookCatalog.DataTransfer/SnapshotReader.cs:56 Equality: '!=' -> '==' (9s)
+  [8/20] survived src/BookCatalog.DataTransfer/SnapshotReader.cs:65 String: '"y"' -> '""' (620s)
+  [9/20] killed   src/BookCatalog.DataTransfer/SnapshotReader.cs:66 Boolean: 'false' -> 'true' (11s)
+  [10/20] survived src/BookCatalog.DataTransfer/TransferCommand.cs:20 String: '"export"' -> '""' (618s)
+  [11/20] survived src/BookCatalog.DataTransfer/TransferCommand.cs:38 Boolean: 'false' -> 'true' (621s)
+  [12/20] survived src/BookCatalog.DataTransfer/TransferCommand.cs:67 String: '"manifest.json"' -> '""' (619s)
+  [13/20] killed   src/BookCatalog.DataTransfer/TransferMapping.cs:8 String: '"IsActive"' -> '""' (10s)
+  [14/20] survived src/BookCatalog.DataTransfer/TransferMapping.cs:23 Logical: '||' -> '&&' (620s)
+  [15/20] killed   src/BookCatalog.DataTransfer/TransferMapping.cs:20 Equality: '!=' -> '==' (10s)
+  [16/20] killed   src/BookCatalog.DataTransfer/TransferMapping.cs:22 Equality: '!=' -> '==' (10s)
+  [17/20] killed   src/BookCatalog.DataTransfer/TransferMapping.cs:31 Equality: '==' -> '!=' (10s)
+  [18/20] killed   src/BookCatalog.DataTransfer/TransferMapping.cs:33 Equality: '==' -> '!=' (10s)
+  [19/20] killed   src/BookCatalog.DataTransfer/TransferMapping.cs:35 Negation: '!valid' -> 'valid' (9s)
+  [20/20] killed   src/BookCatalog.Functions/BookQueries.cs:15 Equality: '==' -> '!=' (22s)
+AFS-TOOL afs-mutation exit=0
+afs-mutation: spec score=0.750 killed=15 survived=5 skipped=0 files=11 jobs=1 base=all (a report: mutants only the customer spec ran)
+AFS-RESULT gate=spec-mutation score=0.750 killed=15 survived=5 files=11 base=all
+  tests: --spec (C# source mutants, at most 20, cs_spec_mutation.py); runner for src/BookCatalog.DataTransfer/BooksTransfer.cs: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-spec run
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:65 String
+  survived: src/BookCatalog.DataTransfer/TransferCommand.cs:20 String
+  survived: src/BookCatalog.DataTransfer/TransferCommand.cs:38 Boolean
+  survived: src/BookCatalog.DataTransfer/TransferCommand.cs:67 String
+  survived: src/BookCatalog.DataTransfer/TransferMapping.cs:23 Logical

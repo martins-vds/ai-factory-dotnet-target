@@ -9,5 +9,15 @@
       ".migration/handoffs/bookcatalog-data.md": "476087f144191d36d50a792b4a415a08dbd5be21",
       ".migration/returns/bookcatalog-data.afs-auditor.yaml": "015543a1069b1fea295de06869330b21f6b049ee"
     }
+  },
+  {
+    "at": "2026-12-30T14:14:21Z",
+    "ticket": "bookcatalog-data",
+    "role": "afs-auditor",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/bookcatalog-data.afs-auditor.yaml": "8840af84c532400fb5d132974184875cb9b4efb9"
+    }
   }
 ]

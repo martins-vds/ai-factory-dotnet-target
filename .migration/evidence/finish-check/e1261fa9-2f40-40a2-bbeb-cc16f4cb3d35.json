@@ -1,0 +1,43 @@
+[
+  {
+    "at": "2026-12-30T10:45:47Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5333,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/evidence/data/BCD-102.verifier.md"
+    ],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-verifier",
+    "changed": [
+      ".migration/costs/e1261fa9-2f40-40a2-bbeb-cc16f4cb3d35.json",
+      ".migration/evidence/data/BCD-102.verifier.md",
+      ".migration/evidence/mutants/308.md",
+      ".migration/evidence/runs/308.md",
+      ".migration/evidence/runs/BCD-102.md",
+      ".migration/returns/BCD-102.afs-verifier.yaml",
+      "tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/BCD-102.afs-verifier.yaml": "9ee281e674e6763ba26df2720c196359e6d277c1"
+    }
+  }
+]

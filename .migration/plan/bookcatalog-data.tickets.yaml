@@ -1,0 +1,49 @@
+slice: bookcatalog-data
+tickets:
+  - id: BCD-101
+    title: Specify the pinned Book data transfer
+    role: afs-characterizer
+    specialty: null
+    files:
+      - .migration/spec/bookcatalog-data/
+      - .migration/evidence/bookcatalog-data/characterization.md
+      - .migration/ledger/catalog.localdb.yaml
+    capabilities:
+      - catalog.localdb
+    blocked_by: []
+  - id: BCD-103
+    title: Version the Books schema and rollback
+    role: afs-migrator
+    specialty: null
+    files:
+      - database/migrations/0001-books.up.sql
+      - database/migrations/0001-books.down.sql
+    capabilities: []
+    blocked_by: []
+  - id: BCD-102
+    title: Load and reconcile the pinned Books snapshot
+    role: afs-migrator
+    specialty: data
+    files:
+      - BookCatalog.slnx
+      - .migration/profile.yaml
+      - .migration/data/mapping.yaml
+      - src/BookCatalog.DataTransfer/
+      - tests/BookCatalog.DataTransfer.Tests/
+      - .migration/ledger/catalog.localdb.yaml
+      - .migration/evidence/data/BCD-102.md
+    capabilities:
+      - catalog.localdb
+    blocked_by:
+      - BCD-101
+      - BCD-103
+    builds:
+      - command=bookcatalog-data-load
+      - command=bookcatalog-data-export
+cross_slice:
+  - file: .migration/ledger/catalog.localdb.yaml
+    slices:
+      - bookcatalog-read
+      - bookcatalog-write
+      - bookcatalog-data
+    note: Shared SQL persistence/data-preservation capability; the data slice settles the one-time transfer fate.

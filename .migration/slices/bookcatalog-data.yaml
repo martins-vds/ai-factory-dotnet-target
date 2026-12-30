@@ -1,0 +1,9 @@
+epic: 211
+data_paths:
+  source:
+    - "endpoint=GET /Books/Details/{id}"
+  target:
+    - "command=bookcatalog-data-load"
+    - "command=bookcatalog-data-export"
+entry_points:
+  target: []

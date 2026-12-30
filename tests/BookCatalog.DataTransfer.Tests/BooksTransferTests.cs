@@ -181,6 +181,30 @@ public sealed class BooksTransferTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task LoadAsync_EmptySnapshotWithInvalidHeader_RefusesWithoutReplacingRows()
+    {
+        await transfer.LoadAsync(Fixture);
+        var expected = await transfer.ReadAsync();
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            const string csv = "Id,Wrong,Author,ISBN,PublishedYear,IsActive,CreatedDate\n";
+            await File.WriteAllTextAsync(Path.Combine(directory, "Books.csv"), csv);
+            var manifest = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(Fixture, "manifest.json")))!;
+            manifest["tables"]!["Books"]!["sha256"] = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(csv)));
+            manifest["tables"]!["Books"]!["rows"] = 0;
+            await File.WriteAllTextAsync(Path.Combine(directory, "manifest.json"), manifest.ToJsonString());
+
+            await Assert.ThrowsAsync<InvalidDataException>(() => transfer.LoadAsync(directory));
+            Assert.Equal(expected, await transfer.ReadAsync());
+        }
+        finally
+        {
+            Directory.Delete(directory, true);
+        }
+    }
+
+    [Fact]
     public async Task LoadAsync_MissingSchema_RefusesRatherThanProvisioning()
     {
         await ExecuteAsync(connectionString, "DROP TABLE [dbo].[Books]");
@@ -250,6 +274,26 @@ public sealed class BooksTransferTests : IAsyncLifetime
             Assert.Contains("\"  A \"\"quoted\"\", title  \"", csv);
             Assert.Contains(@"\N,\N,True,2025-03-04 05:06:07.1234567", csv);
             Assert.Contains("Other author,,2024,False,2024-12-31 23:59:58", csv);
+            await transfer.LoadAsync(directory);
+            Assert.Equal(expected, await transfer.ReadAsync());
+        }
+        finally
+        {
+            Directory.Delete(directory, true);
+        }
+    }
+
+    [Fact]
+    public async Task Command_CsvExport_LeadingCommaCanBeReloaded()
+    {
+        await transfer.LoadAsync(Fixture);
+        await ExecuteAsync(connectionString, "UPDATE [dbo].[Books] SET [Title] = N',leading comma' WHERE [Id] = 11");
+        var expected = await transfer.ReadAsync();
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            using var output = new StringWriter();
+            Assert.Equal(0, await new TransferCommand(transfer).RunAsync(["export", "--out", directory], output));
             await transfer.LoadAsync(directory);
             Assert.Equal(expected, await transfer.ReadAsync());
         }

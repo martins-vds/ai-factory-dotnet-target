@@ -1,0 +1,39 @@
+[
+  {
+    "at": "2026-12-30T09:11:59Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 9289,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/data/BCD-102.md",
+      ".migration/evidence/runs/BCD-102.md",
+      ".migration/ledger/catalog.books-data.yaml",
+      ".migration/profile.yaml",
+      ".migration/returns/BCD-102.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/BCD-102.afs-migrator.yaml": "077d6ba075989f4e08d15bd4b0dc43084a624b0f"
+    }
+  }
+]

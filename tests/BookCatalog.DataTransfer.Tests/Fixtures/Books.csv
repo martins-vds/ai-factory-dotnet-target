@@ -1,0 +1,3 @@
+Id,Title,Author,ISBN,PublishedYear,IsActive,CreatedDate
+11,"  A ""quoted"", title  ",Åuthor,\N,\N,True,2025-03-04T05:06:07.1234567
+101,Second book,Other author,,2024,False,2024-12-31T23:59:58

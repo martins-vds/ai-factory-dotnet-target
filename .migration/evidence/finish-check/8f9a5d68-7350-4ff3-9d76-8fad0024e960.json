@@ -1,0 +1,77 @@
+[
+  {
+    "at": "2026-12-30T06:11:15Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 8768,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/runs/BCD-102.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] You changed none of your ticket's files (`BookCatalog.slnx`, `.migration/profile.yaml`, `.migration/data/mapping.yaml`, `src/BookCatalog.DataTransfer/`, `tests/BookCatalog.DataTransfer.Tests/`, `.migration/ledger/catalog.books-data.yaml`, `.migration/ledger/catalog.localdb.yaml`, `.migration/evidence/data/BCD-102.md`), so the ticket isn't done. Do what the ticket asks first, then write your return.",
+      "[mechanical] No return file. Write and commit `.migration/returns/BCD-102.afs-migrator.yaml` with `role: afs-migrator`, `ticket: BCD-102`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/BCD-102.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/BCD-102.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "block",
+    "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-30T06:11:52Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 9226,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/d3079a5c-56b9-4436-bcce-c6c7469c5faa.json",
+      ".migration/evidence/runs/BCD-102.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] You changed none of your ticket's files (`BookCatalog.slnx`, `.migration/profile.yaml`, `.migration/data/mapping.yaml`, `src/BookCatalog.DataTransfer/`, `tests/BookCatalog.DataTransfer.Tests/`, `.migration/ledger/catalog.books-data.yaml`, `.migration/ledger/catalog.localdb.yaml`, `.migration/evidence/data/BCD-102.md`), so the ticket isn't done. Do what the ticket asks first, then write your return.",
+      "[mechanical] No return file. Write and commit `.migration/returns/BCD-102.afs-migrator.yaml` with `role: afs-migrator`, `ticket: BCD-102`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/BCD-102.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/BCD-102.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 1,
+    "decision": "allow",
+    "why": "same failure twice; wrote .migration/handoffs/BCD-102.md"
+  }
+]

@@ -1,11 +1,14 @@
 role: afs-auditor
 ticket: bookcatalog-data
-issue: martins-vds/ai-factory-dotnet-target#311
+issue: martins-vds/ai-factory-dotnet-target#318
 scope: bookcatalog-data
-report: null
-capabilities_checked: null
-gaps: null
-graph_inconsistencies: null
-verdict: null
-pr: martins-vds/ai-factory-dotnet-target#312
-handoff: .migration/handoffs/bookcatalog-data.md
+report: .migration/evidence/bookcatalog-data/report.md
+capabilities_checked: 1
+gaps: []
+graph_inconsistencies:
+  - "The later checkout's committed target graph is stale; the verified acceptance-run graph was built and gated for the audited commit."
+verdict: complete
+acceptance_run: .migration/evidence/acceptance-runs/52735986633-1.json
+spec_mutation_score: "AFS-RESULT gate=spec-mutation score=0.750 killed=15 survived=5 files=11 base=all"
+human_check: requested
+pr: martins-vds/ai-factory-dotnet-target#319

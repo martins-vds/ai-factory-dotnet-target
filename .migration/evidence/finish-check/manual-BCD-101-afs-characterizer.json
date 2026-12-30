@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-30T04:56:36Z",
+    "ticket": "BCD-101",
+    "role": "afs-characterizer",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/BCD-101.afs-characterizer.yaml": "703d50352ebcc3e93b96b9a8dbd232bef2c5a96a",
+      ".migration/spec/bookcatalog-data/books-transfer.yaml": "386696d5a31350e25ffaee377e1f42c6fa27ddbf"
+    }
+  }
+]

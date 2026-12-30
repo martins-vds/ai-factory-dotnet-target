@@ -1,0 +1,17 @@
+role: afs-planner
+ticket: map-211-planner-3
+issue: martins-vds/ai-factory-dotnet-target#211
+pr: martins-vds/ai-factory-dotnet-target#292
+handoff: null
+plan: .migration/plan/bookcatalog-data.md
+slices:
+  - name: bookcatalog-data
+    anchor: "GET /Books/Details/{id} → Books table; target bookcatalog-data-load/export commands"
+    tickets: 3
+    blocked_by: []
+design_tickets: []
+data_slices:
+  - bookcatalog-data
+unmapped_capabilities: []
+open_questions:
+  - "If the post-implementation target graph cannot trace the .NET load/export commands to Books, should the Program Orchestrator open a graph-enricher ticket before slice acceptance?"

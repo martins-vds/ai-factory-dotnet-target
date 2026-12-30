@@ -1,6 +1,5 @@
 # BookCatalog data-transfer slice
 
-**Draft published under operator authorization; implementation is not authorized by this plan.**
 Parent decision map: [#211](https://github.com/martins-vds/ai-factory-dotnet-target/issues/211).
 Plan tickets: `.migration/plan/bookcatalog-data.tickets.yaml`. Source and target graph anchors:
 `.migration/slices/bookcatalog-data.yaml`.
@@ -38,10 +37,12 @@ not new HTTP endpoints or startup hooks.
   check nevertheless; it should pass trivially.
 - Check the snapshot manifest before load, then reconcile all 7 rows and checksums over every
   mapped column, recording the snapshot digest and generated reconciliation report.
-- `catalog.localdb` is the integration capability this slice settles. Its current fate is
-  in-progress; only the Migrator may move it to migrated after the evidence passes. The existing
-  `catalog.book-entity` entry continues to describe the Book model/validation and is not a second
-  transfer ledger.
+- `catalog.books-data` is the `kind: data` capability for the Books table transfer, created by
+  BCD-101 with `status: pending`, `verification: pending` and `slice: bookcatalog-data`. BCD-102
+  marks it `migrated` with `verification: differential` and the pinned reconciliation report
+  only after the transfer and reconciliation pass. `catalog.localdb` remains a separate
+  `kind: integration` capability; its in-progress state is not transfer proof. The existing
+  `catalog.book-entity` entry continues to describe the Book model/validation.
 - #212 authorizes moving the snapshotted data; #214 requires reviewed, versioned schema scripts
   and operator-owned application. #247 has a human “not required” ruling for production cutover,
   rollback runbook, write freeze, and switchover, although the issue remains open. Do not change
@@ -53,7 +54,9 @@ Execution order is BCD-101, BCD-103, then BCD-102. BCD-103 has no prerequisite; 
 order does not make BCD-101 a blocker for it.
 
 1. **[BCD-101 (#275)](https://github.com/martins-vds/ai-factory-dotnet-target/issues/275) — afs-characterizer: Specify the pinned Book data transfer.**
-   No blockers. Write the customer spec and characterization evidence for `catalog.localdb`.
+   No blockers. Create `.migration/ledger/catalog.books-data.yaml` as described above and write the
+   customer spec and characterization evidence for `catalog.books-data`. Keep its status and
+   verification pending until BCD-102 proves the transfer.
    Keep source observations, snapshot facts, and ruling-derived expectations distinct. The spec
    covers the exact 7-row snapshot, all mapped fields, nullability, boolean conversion, preserved
    keys, unchanged `CreatedDate`, idempotent repeat, and trivial RI. Expected verification:
@@ -83,7 +86,10 @@ order does not make BCD-101 a blocker for it.
    Through `afs-run`, prove idempotency, 7 = 7 rows, checksums for all seven mapped columns,
    preserved keys and trivial RI. Commit the report under
    `.migration/evidence/data/BCD-102.md` with the exact source digest; do not commit source or
-   target CSVs. Update `catalog.localdb` to `migrated` / `differential` only on passing evidence.
+   target CSVs. Update `catalog.books-data` to `migrated` / `differential` only on passing evidence,
+   citing that pinned reconciliation report and the invariant tests. BCD-102 may update
+   `catalog.localdb` notes, but must not use that integration entry as the transfer proof or
+   change its status or verification on the strength of the transfer alone.
    No application-startup loading or cutover is included.
 
 ## Graph check and technical note
@@ -99,11 +105,13 @@ graph acceptance based on the stale committed target graph.
 
 ## Scope and ledger accounting
 
-This slice owns `catalog.localdb` for the one-time LocalDB-to-SQL-Server data preservation path.
-`catalog.book-entity` remains the separate shared Book model capability; no other ledger
-capability is deferred by this plan. The file `.migration/ledger/catalog.localdb.yaml` is shared
-with the already-planned read and write slices; all three plan files record that cross-slice
-file. No new capability is unmapped or proposed for deferral.
+This slice owns the proposed `catalog.books-data` capability for the one-time Books transfer;
+BCD-101 creates its ledger entry and BCD-102 proves it. `catalog.localdb` remains the separate
+integration capability, and `catalog.book-entity` remains the separate shared Book model
+capability. No other ledger capability is deferred by this plan. The file
+`.migration/ledger/catalog.localdb.yaml` is shared with the already-planned read and write slices;
+all three plan files record that cross-slice file. No capability is unmapped or proposed for
+deferral.
 
 Open tracker states are intentionally left alone: #247 remains open despite its “not required”
 decision comment, and #274 remains open research but does not block this slice.

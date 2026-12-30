@@ -7,9 +7,9 @@ tickets:
     files:
       - .migration/spec/bookcatalog-data/
       - .migration/evidence/bookcatalog-data/characterization.md
-      - .migration/ledger/catalog.localdb.yaml
+      - .migration/ledger/catalog.books-data.yaml
     capabilities:
-      - catalog.localdb
+      - catalog.books-data
     blocked_by: []
   - id: BCD-103
     title: Version the Books schema and rollback
@@ -31,10 +31,11 @@ tickets:
       - .migration/data/mapping.yaml
       - src/BookCatalog.DataTransfer/
       - tests/BookCatalog.DataTransfer.Tests/
+      - .migration/ledger/catalog.books-data.yaml
       - .migration/ledger/catalog.localdb.yaml
       - .migration/evidence/data/BCD-102.md
     capabilities:
-      - catalog.localdb
+      - catalog.books-data
     blocked_by:
       - BCD-101
       - BCD-103
@@ -47,4 +48,4 @@ cross_slice:
       - bookcatalog-read
       - bookcatalog-write
       - bookcatalog-data
-    note: Shared SQL persistence/data-preservation capability; the data slice settles the one-time transfer fate.
+    note: Shared SQL persistence integration capability; BCD-102 may update notes, not use it as transfer proof.

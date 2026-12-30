@@ -36,5 +36,46 @@
     "blocks_before": 0,
     "decision": "block",
     "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-30T00:37:27Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5789,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "database/migrations/0001-books.up.sql",
+      "database/migrations/0001-books.down.sql",
+      "tests/BookCatalog.Functions.Tests/BooksSchemaMigrationTests.cs"
+    ],
+    "enabled": true,
+    "ticket": "BCD-103",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/ecd5626a-0639-4d0f-8f32-e4eebfed6950.json",
+      ".migration/evidence/runs/BCD-103.md",
+      ".migration/handoffs/BCD-103.md",
+      ".migration/returns/BCD-103.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 1,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/BCD-103.md": "63e5304874b1b1ac3e81f8566f706585294709d1",
+      ".migration/returns/BCD-103.afs-migrator.yaml": "8765e84a83b4fa85c00afb7740020d400943d9f2"
+    }
   }
 ]

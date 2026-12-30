@@ -1,0 +1,14 @@
+{
+  "source": {
+    "engine": "fixture"
+  },
+  "taken_at": "2026-12-30T02:43:51Z",
+  "taken_by": "BCD-101",
+  "null": "\\N",
+  "tables": {
+    "Books": {
+      "rows": 7,
+      "sha256": "0454da4f2bc3eaad286ce60473b5745bbd1f4889ef5566dbe3d25e8ef0a53a90"
+    }
+  }
+}

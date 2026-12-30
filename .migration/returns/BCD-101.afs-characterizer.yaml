@@ -1,12 +1,20 @@
 role: afs-characterizer
 ticket: BCD-101
-issue: martins-vds/ai-factory-dotnet-target#275
-pr: martins-vds/ai-factory-dotnet-target#279
-tier_used: {A: 0, B: 0, C: 0}
-suite: null
-predicted_vs_observed: {match: 0, differs: 0}
-ledger_updated: []
+issue: martins-vds/ai-factory-dotnet-target#295
+pr: martins-vds/ai-factory-dotnet-target#296
+tier_used: {A: 1, B: 0, C: 0}
+suite:
+  path: .migration/spec/bookcatalog-data
+  cases: 2
+  passing: "n/a: command lines are pending BCD-102"
+  run_log: .migration/evidence/runs/BCD-101.md
+predicted_vs_observed: {match: 1, differs: 0}
+ledger_updated: [catalog.books-data, catalog.localdb]
 quirk_tickets: []
 review_only_requests: []
-spec: null
-handoff: .migration/handoffs/BCD-101.md
+spec:
+  files:
+    - .migration/spec/bookcatalog-data/books-transfer.yaml
+    - .migration/spec/bookcatalog-data/books-export.schema.json
+  cases: 2
+  rules_proved: 8

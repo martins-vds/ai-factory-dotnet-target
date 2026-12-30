@@ -81,6 +81,41 @@ issues:
   returns:
   - .migration/returns/BCD-102.afs-verifier.yaml
 - number: 311
-  disposition: retained-open
-  outstanding: 'slice acceptance audit for bookcatalog-data (this Auditor ticket): verify run 52735986633, audit the capability, spec mutation report, return with verdict'
-  blocker: 'none; in progress (first session handed off on #312 at this reconciliation step, now supplied by the operator)'
+  disposition: completed
+  pull_requests:
+  - 328
+  returns:
+  - .migration/returns/bookcatalog-data.afs-auditor.yaml
+- number: 314
+  disposition: completed
+  pull_requests:
+  - 315
+  - 328
+  returns:
+  - .migration/returns/bookcatalog-data.afs-auditor.yaml
+- number: 318
+  disposition: completed
+  pull_requests:
+  - 319
+  - 328
+  returns:
+  - .migration/returns/bookcatalog-data.afs-auditor.yaml
+- number: 322
+  disposition: completed
+  pull_requests:
+  - 323
+  - 325
+  returns:
+  - .migration/returns/BCD-104.afs-characterizer.yaml
+- number: 324
+  disposition: completed
+  pull_requests:
+  - 325
+  returns:
+  - .migration/returns/BCD-104.afs-characterizer.yaml
+- number: 327
+  disposition: completed
+  pull_requests:
+  - 328
+  returns:
+  - .migration/returns/bookcatalog-data.afs-auditor.yaml

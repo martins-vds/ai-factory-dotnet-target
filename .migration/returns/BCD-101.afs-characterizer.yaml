@@ -18,3 +18,4 @@ spec:
     - .migration/spec/bookcatalog-data/books-export.schema.json
   cases: 2
   rules_proved: 8
+handoff: .migration/handoffs/BCD-101.md

@@ -1,0 +1,42 @@
+[
+  {
+    "at": "2026-12-30T10:09:01Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5333,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/evidence/data/BCD-102.verifier.md"
+    ],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/data/BCD-102.verifier.md",
+      ".migration/evidence/runs/BCD-102.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] `.migration/returns/BCD-102.afs-migrator.yaml` exists but this branch didn't update it. Update it with this session's gates and PR, and commit it.",
+      "[mechanical] You changed none of your ticket's files (`BookCatalog.slnx`, `.migration/profile.yaml`, `.migration/data/mapping.yaml`, `src/BookCatalog.DataTransfer/`, `tests/BookCatalog.DataTransfer.Tests/`, `.migration/ledger/catalog.books-data.yaml`, `.migration/ledger/catalog.localdb.yaml`, `.migration/evidence/data/BCD-102.md`), so the ticket isn't done. Do what the ticket asks and commit it, or, if it can't be done, write a handoff saying why (afs-handoff) and set `handoff:` in your return.",
+      "[mechanical] You have uncommitted work (2 file(s), `git status` lists them): .migration/evidence/runs/BCD-102.md, .migration/evidence/data/BCD-102.verifier.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "block",
+    "why": "block 1 of 2"
+  }
+]

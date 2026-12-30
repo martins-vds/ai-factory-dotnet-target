@@ -14,8 +14,13 @@ gates:
 evidence_logs:
   - .migration/evidence/runs/BCD-102.md
   - .migration/evidence/runs/308.md
+  - .migration/evidence/mutants/308.md
   - .migration/evidence/data/BCD-102.verifier.md
-findings: []
+findings:
+  - severity: minor
+    where: src/BookCatalog.DataTransfer/TransferMapping.cs:20
+    what: Tests do not exercise some unapproved table names, keys, and extra mapping fields; related validation mutants survived.
+    evidence: .migration/evidence/mutants/308.md
 tests_added:
   - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::Command_CsvExport_LeadingCommaCanBeReloaded
   - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_EmptySnapshotWithInvalidHeader_RefusesWithoutReplacingRows

@@ -35,7 +35,7 @@ No missing, misplaced, broken-flow, integration or untested capability gap was e
 
 ## Spec mutation
 
-Report generation is in progress.
+The spec-mutation run was interrupted before completion because the session ran low on time. Its partial output is not a score or acceptance evidence; the report must be generated in a continuation.
 
 ## Ticket reconciliation and human check
 

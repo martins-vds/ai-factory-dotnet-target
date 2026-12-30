@@ -1,17 +1,19 @@
 role: afs-migrator
 ticket: BCD-103
-issue: martins-vds/ai-factory-dotnet-target#277
-pr: martins-vds/ai-factory-dotnet-target#281
+issue: martins-vds/ai-factory-dotnet-target#284
+pr: martins-vds/ai-factory-dotnet-target#285
 gates:
-  build: null
-  behavior: null
-  idiom: null
-  crap: null
-  mutation_changed: "n/a: not run, handed off"
-  regression: null
+  build: 0
+  behavior: 0
+  idiom: 0
+  crap: 0
+  mutation_changed: "n/a: no mutable code changed"
+  regression: 0
 evidence_logs:
   - .migration/evidence/runs/BCD-103.md
 ledger_updated: []
 quirk_tickets: []
 new_tickets: []
-handoff: .migration/handoffs/BCD-103.md
+handoff: none
+rules: []
+no_rules: {}

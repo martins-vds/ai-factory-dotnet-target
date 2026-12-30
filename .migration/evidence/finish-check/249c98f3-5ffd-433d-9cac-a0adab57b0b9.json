@@ -1,0 +1,42 @@
+[
+  {
+    "at": "2026-12-30T11:42:35Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5173,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/evidence/bookcatalog-data/",
+      ".migration/evidence/acceptance-runs/",
+      ".migration/evidence/ticket-reconciliation/211.yaml"
+    ],
+    "enabled": true,
+    "ticket": "bookcatalog-data",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/evidence/runs/bookcatalog-data.md",
+      ".migration/handoffs/bookcatalog-data.md",
+      ".migration/returns/bookcatalog-data.afs-auditor.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/bookcatalog-data.md": "2f0459489aaf8b32427f6c27b0bde79a57ddb2ee",
+      ".migration/returns/bookcatalog-data.afs-auditor.yaml": "52639c0da0133cfe05f7bf6db87f8b163910678c"
+    }
+  }
+]

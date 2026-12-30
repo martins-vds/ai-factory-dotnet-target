@@ -1,0 +1,48 @@
+[
+  {
+    "at": "2026-12-30T02:47:27Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5891,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-101",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/bookcatalog-data/characterization.md",
+      ".migration/evidence/runs/BCD-101.md",
+      ".migration/handoffs/BCD-101.md",
+      ".migration/ledger/catalog.localdb.yaml",
+      ".migration/returns/BCD-101.afs-characterizer.yaml",
+      ".migration/spec/bookcatalog-data/books-export.schema.json",
+      ".migration/spec/bookcatalog-data/books-transfer.yaml",
+      ".migration/spec/bookcatalog-data/fixtures/seven-books/Books.csv",
+      ".migration/spec/bookcatalog-data/fixtures/seven-books/manifest.json"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/BCD-101.md": "c57c3c5b1d80b728ceb0e9fe04750e5936af7743",
+      ".migration/returns/BCD-101.afs-characterizer.yaml": "4ef1e30a45310baae6f2e8a00be0dc44bf419e83",
+      ".migration/spec/bookcatalog-data/books-export.schema.json": "0cb182e3428c0be6403d28d30d20cede2b8fa6f8",
+      ".migration/spec/bookcatalog-data/books-transfer.yaml": "5381b9d3cb0c6efce0d72d352ada49df0d18dd42",
+      ".migration/spec/bookcatalog-data/fixtures/seven-books/Books.csv": "43ac7ae51eaf501f71332021549343e872ff4925",
+      ".migration/spec/bookcatalog-data/fixtures/seven-books/manifest.json": "7bb833f37cbdf9cf974f8ba577aa13098760a9fc"
+    }
+  }
+]

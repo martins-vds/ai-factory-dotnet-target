@@ -1,0 +1,852 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-30T07:33:06.103Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T07:33:07.603Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T07:33:14.716Z",
+      "detail": "rtk bypass bash -lc 'cd /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target; printf \"SOURCE\\n\"; if test \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:33:29.874Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/handoffs/BCD-102.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:33:29.875Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/returns/BCD-102.afs-migrator.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:33:29.875Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/profile.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:33:29.875Z",
+      "detail": "rtk bypass python .migration/harness/tools/check_inputs.py --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:33:33.894Z",
+      "tool": "issue_read"
+    },
+    {
+      "at": "2026-12-30T07:33:33.895Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T07:33:33.895Z",
+      "tool": "vote_memory"
+    },
+    {
+      "at": "2026-12-30T07:33:38.767Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-30T07:33:45.626Z",
+      "detail": "rtk bypass bash -lc 'python .migration/harness/tools/check_inputs.py <<'\"'\"'TICKET'\"'\"' Continuation of BCD-102: rerun t\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:33:50.555Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T07:33:54.030Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name target-graph -- python .migration/harness/tools/afs-\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:34:00.611Z",
+      "detail": "rtk bypass python .migration/harness/tools/afs-graph-query --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:34:00.611Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/ledger/catalog.books-data.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:34:00.612Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name spec -- python .migration/harness/tools/afs-spec run",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:34:35.621Z",
+      "detail": "root|knowledge-graph|SNAPSHOT",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T07:34:35.621Z",
+      "detail": "rtk git status --short; rtk bypass python .migration/harness/tools/afs-mutation --help; rtk bypass python .migration/har\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:34:35.622Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/evidence/data/BCD-102.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:34:40.839Z",
+      "detail": "rtk bypass bash -lc 'python .migration/harness/tools/afs-graph-query find bookcatalog-data --side target --root .afs-gra\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:34:44.820Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name target-command-paths -- bash -c 'python .migration/h\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:34:51.608Z",
+      "detail": "rtk bypass python .migration/harness/tools/afs-gates --help; rtk bypass python .migration/harness/tools/afs-preflight --\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:34:51.608Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.DataTransfer.Tests/BooksTransferTe\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:34:51.608Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/schemas/return.schema.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:34:55.392Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:37:03.609Z",
+      "tool": "task"
+    },
+    {
+      "at": "2026-12-30T07:37:06.270Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/returns/BCD-102.afs-migrator.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:06.270Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/ledger/catalog.books-data.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:06.271Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/evidence/data/BCD-102.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:06.271Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.DataTransfer.Tests/BooksTransferTe\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:06.271Z",
+      "detail": "rules:|mutation|continuation|issue|pull request|handoff|return",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T07:37:07.737Z",
+      "detail": "mutation_changed|ledger_updated|specialty_evidence|continuation|handoff|rules",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T07:37:07.751Z",
+      "detail": "rtk bypass bash -lc 'printf \"SPEC LOG PROGRESS\\n\"; tail -n 18 .migration/runs/BCD-102/*-spec.log | tail -n 22; printf \"B\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:37:09.933Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/validate.py",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:09.933Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/validate.py",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:09.933Z",
+      "detail": "continuation|mutation_changed.*score|gates.*mutation|exit_code|exit status",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T07:37:09.933Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/schemas/return.schema.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:12.189Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-finish-check",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:12.189Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_return_contract.py",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:12.189Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/ticket_guard.py",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:12.190Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/schemas/return.schema.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:37:16.291Z",
+      "detail": "rtk bypass bash -lc 'printf \"SPEC LOG\\n\"; tail -n 8 .migration/runs/BCD-102/*-spec.log; printf \"MUTATION CONFIG\\n\"; cat \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:37:22.046Z",
+      "detail": "**/*stryker*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T07:37:22.046Z",
+      "detail": "*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T07:37:22.047Z",
+      "detail": "stryker|config|timeout",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T07:37:25.906Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:39:25.951Z",
+      "tool": "read_agent"
+    },
+    {
+      "at": "2026-12-30T07:39:31.718Z",
+      "detail": "rtk bypass bash -lc 'printf \"SPEC PROGRESS\\n\"; tail -n 8 .migration/runs/BCD-102/*-spec.log; printf \"SPECS\\n\"; grep -c \"\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:39:39.213Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-mutation",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:39:42.422Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:41:45.647Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-30T07:41:49.562Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-30T07:41:57.316Z",
+      "detail": "rtk git show --stat --oneline HEAD; rtk bypass bash -lc 'printf \"SPEC LOG TAIL\\n\"; tail -n 8 .migration/runs/BCD-102/*-s\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:42:05.615Z",
+      "detail": "spec-1|gate_names|gate_name|fresh|gates\\.|profile_gates|latest",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T07:42:08.017Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-finish-check",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T07:42:11.049Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:44:20.459Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T07:44:27.021Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:46:31.248Z",
+      "detail": "rtk bypass bash -lc 'printf \"SPEC PROGRESS\\n\"; tail -n 10 .migration/runs/BCD-102/*-spec.log; printf \"RESETS\\n\"; grep -c\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:46:34.719Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:48:38.376Z",
+      "detail": "rtk bypass python -c 'import pathlib,yaml; files=sorted(pathlib.Path(\".migration/spec\").glob(\"*/*.yaml\")); print(\"\\n\".jo\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:48:43.672Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:50:48.693Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T07:50:54.302Z",
+      "detail": "rtk bypass python .migration/harness/tools/validate.py .migration; rtk bypass bash -lc 'printf \"SPEC PROGRESS\\n\"; tail -\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:51:14.188Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:52:42.442Z",
+      "detail": "rtk bypass python .migration/harness/tools/afs-gates --ticket BCD-102 --only build,idiom,tests,crap",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:53:18.291Z",
+      "detail": "rtk bypass bash -lc 'sed -n \"124,134p\" .migration/runs/BCD-102/20261230T073400691106Z-spec.log; git status --short'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:53:23.403Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:54:32.484Z",
+      "detail": "rtk bypass python .migration/harness/tools/afs-gates --ticket BCD-102 --only mutation_changed,coupling",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:55:20.754Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T07:55:23.971Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T07:57:28.519Z",
+      "detail": "rtk bypass bash -lc 'printf \"MUTATION PROGRESS\\n\"; tail -n 12 .migration/runs/BCD-102/*mutation_changed*.log; printf \"MU\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T07:57:47.517Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T08:06:20.609Z",
+      "detail": "rtk bypass python .migration/harness/tools/afs-gates --ticket BCD-102 --only spec",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T08:06:55.351Z",
+      "detail": "rtk bypass bash -lc 'grep \"AFS-RESULT gate=mutation\" .migration/runs/BCD-102/*mutation_changed*.log; tail -n 8 .migratio\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T08:07:09.019Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T08:07:13.872Z",
+      "detail": "rtk bypass python .migration/harness/tools/validate.py .migration; rtk git diff --check",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T08:07:13.872Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-30T08:07:27.100Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T08:07:30.458Z",
+      "detail": "rtk bypass python .migration/harness/tools/validate.py .migration; rtk git diff --check",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T08:07:30.458Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-30T08:07:42.199Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-30T08:07:56.513Z",
+      "detail": "rtk git show --stat --oneline HEAD; rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name preflight -- pyt\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T08:08:18.958Z",
+      "tool": "pull_request_read"
+    },
+    {
+      "at": "2026-12-30T08:08:18.958Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T08:18:29.780Z",
+      "detail": "rtk bypass bash -lc 'printf \"SPEC RETRY COMMANDS\\n\"; grep -n \"bookcatalog-data\" .migration/runs/BCD-102/*spec-0.log; pri\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T08:18:43.113Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T08:20:02.339Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T08:22:09.444Z",
+      "tool": "stop_bash"
+    },
+    {
+      "at": "2026-12-30T08:22:11.773Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-30T08:22:17.944Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-30T08:22:27.755Z",
+      "tool": "codeql_checker"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": "afs-migrator",
+  "branch": "copilot/bcd-102-load-and-reconcile-pinned-books-snapshot-again",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "requestId",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "parentToolCallId",
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "parentToolCallId",
+        "turnId"
+      ],
+      "external_tool.completed": [
+        "requestId"
+      ],
+      "external_tool.requested": [
+        "arguments",
+        "hasHandler",
+        "requestId",
+        "sessionId",
+        "toolCallId",
+        "toolName",
+        "workingDirectory"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "output",
+        "parentToolCallId",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input",
+        "parentToolCallId"
+      ],
+      "permission.completed": [
+        "requestId",
+        "result",
+        "toolCallId"
+      ],
+      "permission.requested": [
+        "agentMode",
+        "assistedApprovalAssessment",
+        "ownerSessionId",
+        "permissionMode",
+        "permissionRequest",
+        "promptRequest",
+        "requestId"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.model_change": [
+        "contextTier",
+        "managedModelControls",
+        "newModel",
+        "reasoningEffort",
+        "source"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "reasoningSummary",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "subagent.completed": [
+        "agentDisplayName",
+        "agentName",
+        "durationMs",
+        "firstDispatchedModel",
+        "interactionId",
+        "model",
+        "modelSelectionSource",
+        "toolCallId",
+        "totalTokens",
+        "totalToolCalls"
+      ],
+      "subagent.configured": [
+        "model",
+        "multiTurn",
+        "reasoningEffort"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "subagent.started": [
+        "agentDescription",
+        "agentDisplayName",
+        "agentName",
+        "agentType",
+        "executionMode",
+        "interactionId",
+        "model",
+        "modelSelectionSource",
+        "resumable",
+        "taskModelSource",
+        "toolCallId"
+      ],
+      "system.message": [
+        "content",
+        "contentBlocks",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "system.notification": [
+        "causalDependencies",
+        "content",
+        "kind",
+        "responsesReasoning"
+      ],
+      "tool.execution_complete": [
+        "causalDependencies",
+        "error",
+        "fileEdits",
+        "interactionId",
+        "model",
+        "ownerNativeSessionId",
+        "result",
+        "rte",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "mcpConfigServerName",
+        "mcpConfigSource",
+        "mcpServerName",
+        "mcpToolName",
+        "mcpTransport",
+        "model",
+        "ownerNativeSessionId",
+        "readOnly",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "agentTaskId",
+        "causalDependencies",
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "responsesReasoning",
+        "source",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 92,
+      "assistant.turn_end": 68,
+      "assistant.turn_start": 68,
+      "external_tool.completed": 1,
+      "external_tool.requested": 1,
+      "hook.end": 180,
+      "hook.start": 181,
+      "permission.completed": 72,
+      "permission.requested": 72,
+      "session.auto_mode_resolved": 1,
+      "session.model_change": 1,
+      "session.start": 1,
+      "session.tool_baseline": 1,
+      "session.usage_record": 68,
+      "skill.context_delivered_ref": 5,
+      "skill.invoked": 5,
+      "subagent.completed": 1,
+      "subagent.configured": 1,
+      "subagent.selected": 2,
+      "subagent.started": 1,
+      "system.message": 2,
+      "system.notification": 1,
+      "tool.execution_complete": 93,
+      "tool.execution_start": 93,
+      "user.message": 5
+    },
+    "events": 1016,
+    "usage_fields": [
+      "apiCallIdFromUsageId",
+      "usage"
+    ]
+  },
+  "ended_at": "2026-12-30T08:22:30.619Z",
+  "event": "agentStop",
+  "harness_tools": [
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-finish-check"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "afs-gates"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-mutation"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-preflight"
+    },
+    {
+      "count": 12,
+      "exit": 0,
+      "tool": "afs-run"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "afs-run"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-services"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-test-health"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-understand"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_inputs.py"
+    },
+    {
+      "count": 5,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 4,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/e9f46554-cbc3-4621-ab54-31fe384fb46e/events.jsonl",
+  "models": {
+    "gpt-6-luna": {
+      "cache_read": 62476,
+      "cache_write": 25060,
+      "input": 87551,
+      "output": 1503,
+      "reasoning": 109,
+      "requests": 5
+    },
+    "gpt-6.1-sol": {
+      "cache_read": 4786011,
+      "cache_write": 97915,
+      "input": 4884115,
+      "output": 11644,
+      "reasoning": 3706,
+      "requests": 63
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-30T08:22:41+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "e9f46554-cbc3-4621-ab54-31fe384fb46e",
+  "shutdown_wait_s": "skipped: the coding agent writes session.shutdown after session hooks",
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-evidence"
+    },
+    {
+      "count": 1,
+      "skill": "afs-graph-query"
+    },
+    {
+      "count": 1,
+      "skill": "afs-ledger"
+    },
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    }
+  ],
+  "started_at": "2026-12-30T07:33:00.373Z",
+  "surface": "coding-agent",
+  "tool_counts": {
+    "apply_patch": 4,
+    "bash": 27,
+    "codeql_checker": 1,
+    "glob": 2,
+    "issue_read": 1,
+    "pull_request_read": 1,
+    "read_agent": 1,
+    "read_bash": 14,
+    "report_progress": 4,
+    "rg": 6,
+    "secret_scanning": 4,
+    "skill": 5,
+    "stop_bash": 1,
+    "task": 1,
+    "view": 20,
+    "vote_memory": 1
+  },
+  "usage_records": {
+    "credits": 59.2655,
+    "nano_aiu": 59265488000,
+    "records": 68,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.usage_record"
+}

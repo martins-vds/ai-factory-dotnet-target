@@ -1,0 +1,116 @@
+[
+  {
+    "at": "2026-12-30T08:22:30Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 10422,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/e9f46554-cbc3-4621-ab54-31fe384fb46e.json",
+      ".migration/evidence/mutants/BCD-102.md",
+      ".migration/evidence/runs/BCD-102.md",
+      ".migration/returns/BCD-102.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[stuck] Your return reports a handoff (`.migration/handoffs/BCD-102.md`) but this branch didn't commit it. Write the `## Handoff` section with afs-handoff and commit `.migration/handoffs/BCD-102.md`."
+    ],
+    "blocks_before": 0,
+    "decision": "block",
+    "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-30T08:23:45Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 10776,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/e9f46554-cbc3-4621-ab54-31fe384fb46e.20261230T082241Z.json",
+      ".migration/costs/e9f46554-cbc3-4621-ab54-31fe384fb46e.json",
+      ".migration/evidence/mutants/BCD-102.md",
+      ".migration/evidence/runs/BCD-102.md",
+      ".migration/handoffs/BCD-102.md",
+      ".migration/returns/BCD-102.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 1,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/BCD-102.md": "d2141ba3db121864a96d6ea42ae235cc162648ad",
+      ".migration/returns/BCD-102.afs-migrator.yaml": "e0e2badc5b5c6b774170dd8fc192149060d0ebb4"
+    }
+  },
+  {
+    "at": "2026-12-30T08:24:00Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 10985,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/e9f46554-cbc3-4621-ab54-31fe384fb46e.20261230T082241Z.json",
+      ".migration/costs/e9f46554-cbc3-4621-ab54-31fe384fb46e.20261230T082356Z.json",
+      ".migration/costs/e9f46554-cbc3-4621-ab54-31fe384fb46e.json",
+      ".migration/evidence/mutants/BCD-102.md",
+      ".migration/evidence/runs/BCD-102.md",
+      ".migration/handoffs/BCD-102.md",
+      ".migration/returns/BCD-102.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 1,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/BCD-102.md": "d2141ba3db121864a96d6ea42ae235cc162648ad",
+      ".migration/returns/BCD-102.afs-migrator.yaml": "e0e2badc5b5c6b774170dd8fc192149060d0ebb4"
+    }
+  }
+]

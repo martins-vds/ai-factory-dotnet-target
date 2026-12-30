@@ -1,0 +1,39 @@
+[
+  {
+    "at": "2026-12-30T14:14:43Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4503,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/evidence/bookcatalog-data/"
+    ],
+    "enabled": true,
+    "ticket": "bookcatalog-data",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/evidence/bookcatalog-data/report.md",
+      ".migration/evidence/runs/bookcatalog-data.md",
+      ".migration/returns/bookcatalog-data.afs-auditor.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/bookcatalog-data.afs-auditor.yaml": "8840af84c532400fb5d132974184875cb9b4efb9"
+    }
+  }
+]

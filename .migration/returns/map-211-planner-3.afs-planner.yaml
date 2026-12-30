@@ -1,7 +1,7 @@
 role: afs-planner
 ticket: map-211-planner-3
 issue: martins-vds/ai-factory-dotnet-target#211
-pr: null
+pr: martins-vds/ai-factory-dotnet-target#292
 handoff: null
 plan: .migration/plan/bookcatalog-data.md
 slices:

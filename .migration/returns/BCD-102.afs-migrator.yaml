@@ -1,7 +1,7 @@
 role: afs-migrator
 ticket: BCD-102
-issue: martins-vds/ai-factory-dotnet-target#301
-pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/302
+issue: martins-vds/ai-factory-dotnet-target#305
+pr: https://github.com/martins-vds/ai-factory-dotnet-target/pull/306
 gates:
   build: 0
   behavior: 0
@@ -9,7 +9,7 @@ gates:
   crap: 0
   mutation_changed: 0.818
   regression: 0
-  spec: 1
+  spec: ci
   target_graph: 0
 gate_exit_codes:
   target_graph: 0
@@ -22,7 +22,7 @@ ledger_updated:
   - catalog.books-data
 quirk_tickets: []
 new_tickets: []
-handoff: .migration/handoffs/BCD-102.md
+handoff: none
 specialty: data
 specialty_evidence:
   - .migration/evidence/data/BCD-102.md

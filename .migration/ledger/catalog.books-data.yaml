@@ -70,5 +70,5 @@ notes: >-
   The #246 ruling defines the data-preservation path; #274 remains non-blocking research and does not
   authorize changing CreatedDate. BCD-102 reconciled the exact pinned snapshot twice and reproduced the
   report after independent review. This proves transfer, not catalog.localdb integration or production
-  cutover. The fresh target graph omits both .NET CLI command nodes; the report records the enricher gap
-  for the Program Orchestrator and does not claim data-path graph acceptance.
+  cutover. The updated harness resolved both .NET CLI command nodes, and the fresh target graph and
+  command-path checks passed. The full spec result is deferred to the PR's Gates job.

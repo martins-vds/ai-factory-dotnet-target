@@ -1,0 +1,38 @@
+[
+  {
+    "at": "2026-12-30T00:11:11Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4740,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-101",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/BCD-101.md",
+      ".migration/handoffs/BCD-101.md",
+      ".migration/returns/BCD-101.afs-characterizer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/BCD-101.md": "8a442edeb90f21f3099eafe37b98bdc4ba6c0c37",
+      ".migration/returns/BCD-101.afs-characterizer.yaml": "4330884ff84fd914ab60a3f8a562527c2cbdc8ac"
+    }
+  }
+]

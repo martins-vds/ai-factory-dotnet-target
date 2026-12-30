@@ -1,0 +1,41 @@
+id: catalog.books-data
+kind: data
+title: Books snapshot transfer
+source:
+  location: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:8-28
+boundary: "Transfer the Books snapshot into the target SQL Server Books table."
+slice: bookcatalog-data
+tickets: ["martins-vds/ai-factory-dotnet-target#295"]
+quirks: ["martins-vds/ai-factory-dotnet-target#246"]
+status: pending
+verification: pending
+evidence:
+  - .migration/spec/bookcatalog-data/books-transfer.yaml
+  - .migration/evidence/bookcatalog-data/characterization.md
+  - .migration/evidence/runs/BCD-101.md
+rules:
+  - id: fields-map-one-to-one
+    rule: "Copy every Books column to the target Books table without renaming it or dropping a field."
+    source: martins-vds/ai-factory-dotnet-target#246
+  - id: all-rows-retained
+    rule: "Transfer every row from the supplied Books snapshot without adding or dropping rows."
+    source: martins-vds/ai-factory-dotnet-target#246
+  - id: ids-preserved
+    rule: "Preserve each imported Id value in the target."
+    source: martins-vds/ai-factory-dotnet-target#246
+  - id: null-distinct-from-empty
+    rule: "Keep NULL distinct from an empty string in nullable source values."
+    source: martins-vds/ai-factory-dotnet-target#246
+  - id: active-is-boolean
+    rule: "Map IsActive to a boolean while preserving true and false values."
+    source: martins-vds/ai-factory-dotnet-target#246
+  - id: created-date-unchanged
+    rule: "Copy CreatedDate unchanged, without time-zone conversion or timestamp normalization."
+    source: martins-vds/ai-factory-dotnet-target#246
+  - id: idempotent-load
+    rule: "Loading the same snapshot more than once leaves the same target rows as one load."
+    source: martins-vds/ai-factory-dotnet-target#246
+  - id: no-book-references
+    rule: "Books has no foreign-key references; the referential-integrity check passes trivially."
+    source: martins-vds/ai-factory-dotnet-target#246
+notes: "The #246 ruling defines the data-preservation path; #274 remains non-blocking research on the legacy server's time zone and does not authorize changing CreatedDate."

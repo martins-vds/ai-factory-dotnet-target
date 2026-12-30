@@ -1,0 +1,41 @@
+[
+  {
+    "at": "2026-12-30T04:57:06Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 6424,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/ledger/catalog.localdb.yaml"
+    ],
+    "enabled": true,
+    "ticket": "BCD-101",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/BCD-101.md",
+      ".migration/ledger/catalog.books-data.yaml",
+      ".migration/returns/BCD-101.afs-characterizer.yaml",
+      ".migration/spec/bookcatalog-data/books-transfer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/BCD-101.afs-characterizer.yaml": "703d50352ebcc3e93b96b9a8dbd232bef2c5a96a",
+      ".migration/spec/bookcatalog-data/books-transfer.yaml": "386696d5a31350e25ffaee377e1f42c6fa27ddbf"
+    }
+  }
+]

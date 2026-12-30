@@ -1,0 +1,12 @@
+{
+  "source": {"engine": "synthetic"},
+  "taken_at": "2026-01-01T00:00:00Z",
+  "taken_by": "fixture",
+  "null": "\\N",
+  "tables": {
+    "Books": {
+      "rows": 2,
+      "sha256": "d78ed9260da044faf31d5ce00051f857508e724bf3f51d3fb96ab4c8f559a744"
+    }
+  }
+}

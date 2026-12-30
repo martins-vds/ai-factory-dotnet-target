@@ -5,14 +5,30 @@ source:
   location: shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:8-28
 boundary: "Transfer the Books snapshot into the target SQL Server Books table."
 slice: bookcatalog-data
-tickets: ["martins-vds/ai-factory-dotnet-target#295"]
+tickets: ["martins-vds/ai-factory-dotnet-target#295", "martins-vds/ai-factory-dotnet-target#276"]
 quirks: ["martins-vds/ai-factory-dotnet-target#246"]
-status: pending
-verification: pending
+target:
+  components:
+    - src/BookCatalog.DataTransfer/BooksTransfer.cs::BooksTransfer
+    - src/BookCatalog.DataTransfer/TransferCommand.cs::TransferCommand
+    - src/BookCatalog.DataTransfer/SnapshotReader.cs::SnapshotReader
+    - src/BookCatalog.DataTransfer/TransferMapping.cs::TransferMapping
+status: migrated
+verification: differential
 evidence:
   - .migration/spec/bookcatalog-data/books-transfer.yaml
   - .migration/evidence/bookcatalog-data/characterization.md
   - .migration/evidence/runs/BCD-101.md
+  - .migration/evidence/data/BCD-102.md
+  - .migration/evidence/runs/BCD-102.md
+  - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_Fixture_PreservesEveryMappedValue
+  - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_RepeatedLoad_ReplacesRowsAndReseedsPastHighestId
+  - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_UnruledMapping_RefusesBeforeChangingRows
+  - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_InvalidSnapshot_RefusesWithoutPartialReplacement
+  - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_OdbcTimestampAndBitRepresentations_PreservesValues
+  - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::LoadAsync_MissingSchema_RefusesRatherThanProvisioning
+  - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::Command_CsvExport_LiteralNullMarker_RemainsText
+  - tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs::Command_MalformedCsv_ReturnsCleanFailureWithoutChangingRows
 rules:
   - id: fields-map-one-to-one
     rule: "Copy every Books column to the target Books table without renaming it or dropping a field."
@@ -38,4 +54,21 @@ rules:
   - id: no-book-references
     rule: "Books has no foreign-key references; the referential-integrity check passes trivially."
     source: martins-vds/ai-factory-dotnet-target#246
-notes: "The #246 ruling defines the data-preservation path; #274 remains non-blocking research on the legacy server's time zone and does not authorize changing CreatedDate."
+  - id: identity-reseed
+    rule: "After import, a generated identity must exceed the highest imported Id."
+    source: martins-vds/ai-factory-dotnet-target#246
+    no_spec: "The protected transfer cases only export imported rows; the direct SQL Server use-case test also inserts a new row and proves reseeding."
+  - id: valid-snapshot
+    rule: "Refuse a snapshot with mismatched manifest counts or checksums, invalid field values or duplicate keys without partially replacing Books."
+    source: martins-vds/ai-factory-dotnet-target#276
+    no_spec: "The protected customer cases supply valid fixtures; malformed manifests and rollback are proved by direct loader refusal tests."
+  - id: provisioned-schema
+    rule: "Loading requires the reviewed Books schema to exist; the loader must never create or migrate it."
+    source: martins-vds/ai-factory-dotnet-target#276
+    no_spec: "Customer-spec reset always provisions the schema; the direct loader test drops Books and proves refusal without schema creation."
+notes: >-
+  The #246 ruling defines the data-preservation path; #274 remains non-blocking research and does not
+  authorize changing CreatedDate. BCD-102 reconciled the exact pinned snapshot twice and reproduced the
+  report after independent review. This proves transfer, not catalog.localdb integration or production
+  cutover. The updated harness resolved both .NET CLI command nodes, and the fresh target graph and
+  command-path checks passed. The full spec result is deferred to the PR's Gates job.

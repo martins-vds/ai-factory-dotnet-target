@@ -1,0 +1,1361 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-30T06:09:03.271Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:09:05.683Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:09:11.659Z",
+      "detail": "rtk bypass bash -c 'pwd; test -d .source && git -C .source rev-parse HEAD; awk '\\''/^sha:/{print $2}'\\'' .migration/sour\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:09:22.378Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:09:26.227Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/check_inputs.py",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:09:26.227Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/profile.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:09:26.227Z",
+      "detail": ".migration/handoffs/*BCD-102*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T06:09:26.227Z",
+      "tool": "issue_read"
+    },
+    {
+      "at": "2026-12-30T06:09:33.003Z",
+      "detail": "rtk bypass bash -c 'gh issue view 276 --repo martins-vds/ai-factory-dotnet-target --json body --jq .body | python .migra\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:09:43.679Z",
+      "detail": "rtk bypass python .migration/harness/tools/check_inputs.py <<'TICKET' > Operator decision: BCD-101 (#275) and BCD-103 (#\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:09:47.687Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:09:49.385Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:09:53.846Z",
+      "detail": ".migration/data/**/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T06:09:53.846Z",
+      "detail": "snapshot.*fetch|fetch.*snapshot|run-id|digest",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:09:53.846Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/plan/bookcatalog-data.tickets.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:09:53.846Z",
+      "tool": "actions_list"
+    },
+    {
+      "at": "2026-12-30T06:10:03.031Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/data_snapshot.py",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:10:03.031Z",
+      "detail": "def fetch|def cmd_fetch|add_parser\\(\"fetch|run_id|run-id|artifact",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:10:03.031Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/data/snapshot/manifest.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:10:03.031Z",
+      "tool": "actions_get"
+    },
+    {
+      "at": "2026-12-30T06:10:06.142Z",
+      "tool": "actions_get"
+    },
+    {
+      "at": "2026-12-30T06:10:15.717Z",
+      "detail": "rtk curl -fL --output /tmp/BCD-102-snapshot.zip 'https://productionresultssa2.blob.core.windows.net/actions-results/9e81\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:10:24.397Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-30T06:10:29.371Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:10:35.233Z",
+      "detail": "rtk bypass bash -c 'python .migration/harness/tools/afs-graph-query find Books --side target; .migration/harness/tools/a\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:10:35.233Z",
+      "detail": ".migration/spec/bookcatalog-data/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T06:10:35.233Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/ledger/catalog.books-data.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:10:35.233Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/BookCatalog.slnx",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:10:43.877Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/spec/bookcatalog-data/books-transfer.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:10:43.877Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/evidence/bookcatalog-data/characterizatio\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:10:43.877Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/BookCatalog.Functi\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:10:43.877Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/BooksSchemaMigrati\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:10:43.877Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.SpecReset/Program.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:10:47.156Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:10:48.726Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:10:51.553Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:10:53.392Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:10:55.059Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:10:58.367Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:11:03.972Z",
+      "tool": "task"
+    },
+    {
+      "at": "2026-12-30T06:11:06.175Z",
+      "detail": "rtk rg -n \"serve\\.commands|commands:\" . --glob '!\\.github/agents/**'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:06.175Z",
+      "detail": "rtk rg -n \"bookcatalog-data-(load|export)|snapshot-dir|output-dir|--format|ProcessStartInfo|ArgumentList|command=\" src t\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:07.610Z",
+      "detail": "rtk rg -n \"\\.serve|serve|enrich|deterministic|SQL|sql\" . --glob '!\\.github/agents/**'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:07.794Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:11:09.023Z",
+      "detail": "rtk rg --files -g '!**/.github/agents/**'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:10.742Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:11:11.768Z",
+      "detail": "rtk nl -ba tests/BookCatalog.SpecReset/Program.cs && rtk nl -ba tests/BookCatalog.SpecReset/ResetRunner.cs && rtk nl -ba\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:11.768Z",
+      "detail": "rtk nl -ba database/migrations/0001-books.up.sql && rtk nl -ba src/BookCatalog.Functions/BookCatalogDbContext.cs && rtk \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:18.815Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.Functions/BookCatalog.Functions.cspr\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:11:18.815Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:11:18.815Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/database/migrations/0001-books.up.sql",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:11:18.815Z",
+      "detail": "**/*{GLOSSARY,glossary,stryker}*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T06:11:18.815Z",
+      "detail": "rtk bypass bash -c 'git status --short; unzip -l /tmp/BCD-102-snapshot.zip; dotnet new console --help | head -35; dotnet\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:34.380Z",
+      "tool": "read_agent"
+    },
+    {
+      "at": "2026-12-30T06:11:41.031Z",
+      "tool": "write_agent"
+    },
+    {
+      "at": "2026-12-30T06:11:43.017Z",
+      "detail": "rtk rg --hidden --no-ignore -n \"serve\\.commands|commands|interpol|ArgumentList|command=|deterministic|bookcatalog-data\" \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:43.017Z",
+      "detail": "rtk nl -ba /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/profile.yaml",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:45.093Z",
+      "detail": "rtk nl -ba /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs_spec_http.py\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:45.093Z",
+      "detail": "rtk nl -ba /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/enrich_graph.py \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:46.769Z",
+      "detail": "rtk rg -n \"MANAGE_CMD|MAPPING_ARG|def.*command|command.*C#|entry point|method.*command\" /home/runner/work/ai-factory-dot\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:48.986Z",
+      "detail": "rtk bypass bash -c 'ls ~/.nuget/packages/microsoft.data.sqlclient; ls ~/.nuget/packages/yamldotnet 2>/dev/null; ls ~/.nu\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:11:48.986Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-mutation",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:11:48.986Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/data_reconcile.py",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:11:54.850Z",
+      "detail": "rtk bypass bash -c 'dotnet nuget locals global-packages --list; ls /opt; cat stryker-config.json; printenv NUGET_PACKAGE\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:12:03.221Z",
+      "tool": "read_agent"
+    },
+    {
+      "at": "2026-12-30T06:12:16.444Z",
+      "tool": "gh-advisory-database"
+    },
+    {
+      "at": "2026-12-30T06:12:20.487Z",
+      "tool": "gh-advisory-database"
+    },
+    {
+      "at": "2026-12-30T06:12:29.029Z",
+      "detail": "rtk bypass bash -c 'set -e; dotnet new console -n BookCatalog.DataTransfer -o src/BookCatalog.DataTransfer -f net11.0 --\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:13:20.054Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-30T06:13:22.124Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T06:13:48.376Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:13:48.414Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T06:13:54.142Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/BookCatalog.slnx",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:13:54.142Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.DataTransfer.Tests/BookCatalog.Dat\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:13:54.143Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name transfer-red -- dotnet test tests/BookCatalog.DataTr\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:14:13.489Z",
+      "detail": "rtk bypass bash -c 'sha256sum tests/BookCatalog.DataTransfer.Tests/Fixtures/Books.csv; dotnet list src/BookCatalog.DataT\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:14:26.593Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/handoffs/BCD-102.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:14:26.594Z",
+      "detail": "rtk curl -fsSL https://api.nuget.org/v3-flatcontainer/microsoft.data.sqlclient/index.json",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:14:26.594Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/evidence/finish-check/8f9a5d68-7350-4ff3-\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:14:31.774Z",
+      "tool": "gh-advisory-database"
+    },
+    {
+      "at": "2026-12-30T06:14:36.112Z",
+      "detail": "rtk dotnet add src/BookCatalog.DataTransfer package Microsoft.Data.SqlClient --version 8.0.0",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:14:47.018Z",
+      "tool": "web_fetch"
+    },
+    {
+      "at": "2026-12-30T06:14:52.445Z",
+      "tool": "gh-advisory-database"
+    },
+    {
+      "at": "2026-12-30T06:14:55.968Z",
+      "detail": "rtk dotnet add src/BookCatalog.DataTransfer package Microsoft.Bcl.Cryptography --version 11.0.1",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:15:58.369Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:16:01.600Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name transfer-green -- dotnet test tests/BookCatalog.Data\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:16:46.378Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:16:49.611Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name transfer-validation-red -- dotnet test tests/BookCat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:17:31.935Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:17:36.307Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/Program.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:17:46.948Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:17:50.188Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name transfer-validation-green -- dotnet test tests/BookC\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:18:14.078Z",
+      "detail": "rtk bypass bash -c 'command -v sqlcmd || true; ls /opt/mssql-tools*/bin/sqlcmd 2>/dev/null; python .migration/harness/to\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:18:14.078Z",
+      "detail": "data.*load|snapshot.*format|\\{snapshot\\}|\"load\"|\"export\"",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:18:14.078Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs_spec_http.py",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:18:19.009Z",
+      "detail": "\"load\"|\"export\"",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:18:25.916Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/database/README.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:18:25.917Z",
+      "detail": "rtk bypass bash -c 'python -c \"import pyodbc; print(pyodbc.drivers())\"; docker compose ps --format json; find /opt /usr/\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:18:25.917Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/compose.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:19:12.104Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:19:19.612Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name target-graph -- python .migration/harness/tools/afs-\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:19:19.613Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name build -- dotnet build --nologo",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:19:37.086Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name schema-provision -- bash -c 'set -e; docker compose \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:19:45.786Z",
+      "detail": "rtk bypass bash -c 'set -e; .migration/harness/tools/afs-run --ticket BCD-102 --name pinned-load -- bash -c '\\''export C\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:19:54.836Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T06:20:05.349Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:20:13.661Z",
+      "detail": "rtk bypass bash -c 'python - <<'\\''PY'\\'' import csv,os with open(\".migration/data/snapshot/Books.csv\",newline=\"\",encodi\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:20:25.695Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:20:29.723Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name odbc-format-red -- dotnet test tests/BookCatalog.Dat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:20:44.183Z",
+      "detail": "rtk bypass python - <<'PY' import csv with open('.migration/data/snapshot/Books.csv', newline='') as f: rows=list(csv.Di\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:20:52.161Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:20:59.146Z",
+      "detail": "rtk bypass bash -c 'set -e; .migration/harness/tools/afs-run --ticket BCD-102 --name transfer-odbc-green -- dotnet test \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:21:50.800Z",
+      "detail": "rtk bypass bash -c 'set -e; cp .migration/data/target-export/Books.csv /tmp/BCD-102-first-books.csv; .migration/harness/\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:21:50.800Z",
+      "detail": "stryker-config|test-project|def.*csharp|config\\[",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:21:50.800Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/enrich_graph.py",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:21:50.800Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-gates",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:22:26.301Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:22:29.263Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name empty-snapshot-red -- dotnet test tests/BookCatalog.\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:22:48.555Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:22:51.717Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name transfer-edge-green -- dotnet test tests/BookCatalog\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:23:10.769Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-30T06:23:15.146Z",
+      "detail": "rtk git status --short --untracked-files=all",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:23:26.384Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.gitignore",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:23:29.960Z",
+      "detail": "**/.gitignore",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T06:23:32.435Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/.gitignore",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:23:35.884Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:23:38.447Z",
+      "detail": "rtk git status --short --untracked-files=all",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:23:45.712Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:23:54.826Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name format -- dotnet format --include src/BookCatalog.Da\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:24:12.473Z",
+      "detail": "rtk bypass python .migration/harness/tools/afs-gates --ticket BCD-102",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:26:19.874Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/evidence/data/BCD-102.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:26:19.876Z",
+      "detail": "rtk bypass bash -c 'python .migration/harness/tools/afs-graph-query find Book --side source --limit 5; python .migration\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:26:19.876Z",
+      "detail": "idiom-0|build-0|tests-0|spec-0",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:26:24.966Z",
+      "detail": "rtk bypass bash -c 'ls .migration/runs/BCD-102/*idiom-0.log; sed -n \"1,35p\" .migration/runs/BCD-102/*idiom-0.log; git di\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:27:03.393Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-30T06:27:06.998Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T06:27:16.780Z",
+      "detail": "rtk bypass bash -c 'tail -12 .migration/runs/BCD-102/*spec-0.log; ls .migration/runs/BCD-102/*crap* .migration/runs/BCD-\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:27:30.181Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:27:38.056Z",
+      "detail": "def stryker|def run_cs|config|solution",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:27:42.119Z",
+      "detail": "def run_stryker|def stryker_available",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:27:47.949Z",
+      "detail": "stryker|extra|env",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:27:52.110Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:27:57.009Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-30T06:28:07.694Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket BCD-102 --name snapshot-hidden-tests -- bash -c 'set -e; mv .migrat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:28:26.632Z",
+      "tool": "secret_scanning"
+    },
+    {
+      "at": "2026-12-30T06:28:31.310Z",
+      "tool": "report_progress"
+    },
+    {
+      "at": "2026-12-30T06:28:38.945Z",
+      "detail": "rtk bypass bash -c 'git log -2 --oneline; git show --stat --oneline HEAD; git rev-parse origin/main; tail -8 .migration/\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:28:56.817Z",
+      "tool": "task"
+    },
+    {
+      "at": "2026-12-30T06:28:56.818Z",
+      "tool": "task"
+    },
+    {
+      "at": "2026-12-30T06:28:59.896Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T06:29:00.666Z",
+      "tool": "codeql_checker"
+    },
+    {
+      "at": "2026-12-30T06:29:03.032Z",
+      "detail": "cd /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target && git --no-pager status && git --no-pager diff -\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:29:03.033Z",
+      "detail": "src/BookCatalog.DataTransfer/**/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T06:29:03.033Z",
+      "detail": "tests/**/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T06:29:03.033Z",
+      "detail": ".migration/spec/bookcatalog-data/**/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-30T06:29:03.104Z",
+      "detail": "git --no-pager status --short && git --no-pager diff --stat 4d7d5325ded623eeaad5bdea3d412e54add17199...b53eefc && git --\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:29:07.499Z",
+      "detail": "rtk git --no-pager diff --no-ext-diff --unified=80 4d7d5325ded623eeaad5bdea3d412e54add17199...b53eefc -- src/BookCatalog\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:29:07.499Z",
+      "detail": "CODING_STANDARDS|CONTRIBUTING|coding standards|standards",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:29:11.305Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/BooksTransfer.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.305Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/Program.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.305Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/SnapshotReader.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.305Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/TransferCommand.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.306Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/TransferMapping.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.306Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/BookCatalog.DataTransfe\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.306Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.DataTransfer.Tests/BooksTransferTe\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.834Z",
+      "detail": "cd /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target && rtk git --no-pager diff --stat 4d7d5325ded623e\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:29:11.834Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/BooksTransfer.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.834Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/Program.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.835Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/TransferCommand.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.835Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.DataTransfer.Tests/BooksTransferTe\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.836Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/spec/bookcatalog-data/books-transfer.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:11.836Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/evidence/data/BCD-102.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:16.489Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/SnapshotReader.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:16.490Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/TransferMapping.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:16.491Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/data/mapping.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:16.492Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/profile.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:16.492Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.DataTransfer.Tests/Fixtures/Books.\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:16.492Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.DataTransfer.Tests/Fixtures/manife\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:16.492Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/spec/bookcatalog-data/books-export.schema\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:22.238Z",
+      "detail": "rtk git --no-pager show b53eefc:database/migrations/0001-books.up.sql && rtk git --no-pager show b53eefc:.migration/data\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:29:22.238Z",
+      "detail": "rtk find . -maxdepth 3 -type f \\( -iname 'CONTRIBUTING*' -o -iname '*CODING*STANDARD*' -o -iname 'Directory.Build.*' -o \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:29:22.238Z",
+      "detail": "rtk nl -ba src/BookCatalog.DataTransfer/TransferCommand.cs && rtk nl -ba src/BookCatalog.DataTransfer/SnapshotReader.cs \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:29:37.000Z",
+      "detail": "bookcatalog-data-(load|export)|DataTransfer|CREATE TABLE|ALTER TABLE",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:29:37.000Z",
+      "detail": "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/database/migrations/0001-books.up.sql",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-30T06:29:37.003Z",
+      "detail": "cd /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target && rtk git --no-pager diff 4d7d5325ded623eeaad5bd\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-30T06:29:37.003Z",
+      "detail": "MalformedLineException",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-30T06:29:58.417Z",
+      "detail": "MalformedLineException",
+      "tool": "rg"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": "afs-migrator",
+  "branch": "copilot/bcd-102-load-and-reconcile-pinned-books-snapshot",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "requestId",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "parentToolCallId",
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "parentToolCallId",
+        "turnId"
+      ],
+      "external_tool.requested": [
+        "arguments",
+        "hasHandler",
+        "requestId",
+        "sessionId",
+        "toolCallId",
+        "toolName",
+        "workingDirectory"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "output",
+        "parentToolCallId",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input",
+        "parentToolCallId"
+      ],
+      "permission.completed": [
+        "requestId",
+        "result",
+        "toolCallId"
+      ],
+      "permission.requested": [
+        "agentMode",
+        "assistedApprovalAssessment",
+        "ownerSessionId",
+        "permissionMode",
+        "permissionRequest",
+        "promptRequest",
+        "requestId"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.model_change": [
+        "contextTier",
+        "managedModelControls",
+        "newModel",
+        "reasoningEffort",
+        "source"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "reasoningSummary",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "skill.invoked_ref": [
+        "allowedTools",
+        "contentId",
+        "contentLength",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "subagent.completed": [
+        "agentDisplayName",
+        "agentName",
+        "durationMs",
+        "firstDispatchedModel",
+        "interactionId",
+        "model",
+        "modelSelectionSource",
+        "toolCallId",
+        "totalTokens",
+        "totalToolCalls"
+      ],
+      "subagent.configured": [
+        "model",
+        "multiTurn",
+        "reasoningEffort"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "subagent.started": [
+        "agentDescription",
+        "agentDisplayName",
+        "agentName",
+        "agentType",
+        "executionMode",
+        "interactionId",
+        "model",
+        "modelSelectionSource",
+        "resumable",
+        "taskModelSource",
+        "toolCallId"
+      ],
+      "system.message": [
+        "content",
+        "contentBlocks",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "system.notification": [
+        "causalDependencies",
+        "content",
+        "kind",
+        "responsesReasoning"
+      ],
+      "tool.execution_complete": [
+        "causalDependencies",
+        "error",
+        "fileEdits",
+        "interactionId",
+        "model",
+        "ownerNativeSessionId",
+        "result",
+        "rte",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "mcpConfigServerName",
+        "mcpConfigSource",
+        "mcpServerName",
+        "mcpToolName",
+        "mcpTransport",
+        "model",
+        "ownerNativeSessionId",
+        "readOnly",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "agentTaskId",
+        "causalDependencies",
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "responsesReasoning",
+        "source",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 161,
+      "assistant.turn_end": 118,
+      "assistant.turn_start": 119,
+      "external_tool.requested": 1,
+      "hook.end": 329,
+      "hook.start": 330,
+      "permission.completed": 174,
+      "permission.requested": 174,
+      "session.auto_mode_resolved": 1,
+      "session.model_change": 1,
+      "session.start": 1,
+      "session.tool_baseline": 1,
+      "session.usage_record": 119,
+      "skill.context_delivered_ref": 19,
+      "skill.invoked": 18,
+      "skill.invoked_ref": 1,
+      "subagent.completed": 2,
+      "subagent.configured": 3,
+      "subagent.selected": 4,
+      "subagent.started": 3,
+      "system.message": 4,
+      "system.notification": 4,
+      "tool.execution_complete": 186,
+      "tool.execution_start": 187,
+      "user.message": 6
+    },
+    "events": 1966,
+    "usage_fields": [
+      "apiCallIdFromUsageId",
+      "usage"
+    ]
+  },
+  "ended_at": "2026-12-30T06:30:13.863Z",
+  "event": "agentStop",
+  "harness_tools": [
+    {
+      "count": 25,
+      "exit": 0,
+      "tool": "afs-run"
+    },
+    {
+      "count": 5,
+      "exit": 1,
+      "tool": "afs-run"
+    },
+    {
+      "count": 3,
+      "exit": 2,
+      "tool": "afs-run"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-services"
+    },
+    {
+      "count": 1,
+      "exit": 2,
+      "tool": "afs-services"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-understand"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_inputs.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 4,
+      "exit": 0,
+      "tool": "data_reconcile.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/d3079a5c-56b9-4436-bcce-c6c7469c5faa/events.jsonl",
+  "models": {
+    "gpt-6-luna": {
+      "cache_read": 236515,
+      "cache_write": 61090,
+      "input": 297650,
+      "output": 5833,
+      "reasoning": 3104,
+      "requests": 15
+    },
+    "gpt-6.1-sol": {
+      "cache_read": 10116386,
+      "cache_write": 152015,
+      "input": 10268695,
+      "output": 31759,
+      "reasoning": 8716,
+      "requests": 98
+    },
+    "mai-code-2-flash": {
+      "cache_read": 172032,
+      "cache_write": 0,
+      "input": 241770,
+      "output": 3757,
+      "reasoning": 2253,
+      "requests": 6
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-30T06:30:37+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "d3079a5c-56b9-4436-bcce-c6c7469c5faa",
+  "shutdown_wait_s": "skipped: the coding agent writes session.shutdown after session hooks",
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-data-pipeline"
+    },
+    {
+      "count": 1,
+      "skill": "afs-evidence"
+    },
+    {
+      "count": 1,
+      "skill": "afs-graph-query"
+    },
+    {
+      "count": 1,
+      "skill": "afs-handoff"
+    },
+    {
+      "count": 1,
+      "skill": "afs-implement"
+    },
+    {
+      "count": 1,
+      "skill": "afs-ledger"
+    },
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    },
+    {
+      "count": 1,
+      "skill": "afs-specialty"
+    },
+    {
+      "count": 1,
+      "skill": "code-review"
+    },
+    {
+      "count": 1,
+      "skill": "csharp-xunit"
+    },
+    {
+      "count": 1,
+      "skill": "diagnosing-bugs"
+    },
+    {
+      "count": 1,
+      "skill": "dispatching-parallel-agents"
+    },
+    {
+      "count": 1,
+      "skill": "dotnet-best-practices"
+    },
+    {
+      "count": 1,
+      "skill": "sql-code-review"
+    },
+    {
+      "count": 1,
+      "skill": "sql-optimization"
+    },
+    {
+      "count": 1,
+      "skill": "sql-server-table-reconciliation"
+    },
+    {
+      "count": 1,
+      "skill": "tdd"
+    }
+  ],
+  "started_at": "2026-12-30T06:08:57.253Z",
+  "surface": "coding-agent",
+  "tool_counts": {
+    "actions_get": 2,
+    "actions_list": 1,
+    "apply_patch": 12,
+    "bash": 58,
+    "codeql_checker": 1,
+    "gh-advisory-database": 4,
+    "glob": 8,
+    "issue_read": 1,
+    "read_agent": 2,
+    "read_bash": 5,
+    "report_progress": 2,
+    "rg": 13,
+    "secret_scanning": 2,
+    "skill": 19,
+    "task": 3,
+    "update_todo": 1,
+    "view": 51,
+    "web_fetch": 1,
+    "write_agent": 1
+  },
+  "trigger_id": "ec13b159-f6e1-453b-a66b-5cdb89302b58",
+  "usage_records": {
+    "credits": 121.0913,
+    "nano_aiu": 121091265200,
+    "records": 119,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.usage_record"
+}

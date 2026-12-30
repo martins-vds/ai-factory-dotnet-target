@@ -1,0 +1,13 @@
+tables:
+  - source: Books
+    target: Books
+    key: [Id]
+    columns:
+      Id: Id
+      Title: Title
+      Author: Author
+      ISBN: ISBN
+      PublishedYear: PublishedYear
+      IsActive: {from: IsActive, as: bool}
+      CreatedDate: CreatedDate
+    refs: {}

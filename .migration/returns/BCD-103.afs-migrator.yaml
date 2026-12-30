@@ -1,0 +1,17 @@
+role: afs-migrator
+ticket: BCD-103
+issue: martins-vds/ai-factory-dotnet-target#277
+pr: martins-vds/ai-factory-dotnet-target#281
+gates:
+  build: null
+  behavior: null
+  idiom: null
+  crap: null
+  mutation_changed: null
+  regression: null
+evidence_logs:
+  - .migration/evidence/runs/BCD-103.md
+ledger_updated: []
+quirk_tickets: []
+new_tickets: []
+handoff: .migration/handoffs/BCD-103.md

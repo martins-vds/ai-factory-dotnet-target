@@ -1,0 +1,34 @@
+AFS-TOOL afs-mutation exit=0
+afs-mutation: ok score=0.863 threshold=0.8 killed=202 survived=32 skipped=60 files=11 jobs=1 base=all
+AFS-RESULT gate=mutation score=0.863 threshold=0.8 killed=202 survived=32 files=11 base=all
+  tests: Stryker.NET (the target's stryker-config.json); runner for src/BookCatalog.DataTransfer/BooksTransfer.cs: dotnet stryker
+  survived: src/BookCatalog.DataTransfer/BooksTransfer.cs:29 Statement mutation 11
+  survived: src/BookCatalog.DataTransfer/BooksTransfer.cs:48 Statement mutation 103
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:20 String mutation 162
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:30 String mutation 168
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:33 String mutation 175
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:42 Statement mutation 181
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:42 String mutation 182
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:47 String mutation 186
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:58 String mutation 204
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:65 String mutation 211
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:65 String mutation 212
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:65 String mutation 213
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:66 String mutation 221
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:66 String mutation 222
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:66 String mutation 223
+  survived: src/BookCatalog.DataTransfer/SnapshotReader.cs:67 String mutation 225
+  survived: src/BookCatalog.DataTransfer/TransferCommand.cs:24 String mutation 236
+  survived: src/BookCatalog.DataTransfer/TransferCommand.cs:36 Statement mutation 242
+  survived: src/BookCatalog.DataTransfer/TransferCommand.cs:38 Boolean mutation 244
+  survived: src/BookCatalog.DataTransfer/TransferCommand.cs:38 Boolean mutation 245
+  survived: src/BookCatalog.DataTransfer/TransferCommand.cs:54 String mutation 255
+  survived: src/BookCatalog.DataTransfer/TransferCommand.cs:55 String mutation 256
+  survived: src/BookCatalog.DataTransfer/TransferMapping.cs:15 Linq method mutation (Single() to SingleOrDefault()) 277
+  survived: src/BookCatalog.DataTransfer/TransferMapping.cs:17 Linq method mutation (Single() to SingleOrDefault()) 279
+  survived: src/BookCatalog.DataTransfer/TransferMapping.cs:20 Logical mutation 285
+  survived: src/BookCatalog.DataTransfer/TransferMapping.cs:20 Logical mutation 286
+  survived: src/BookCatalog.DataTransfer/TransferMapping.cs:20 Logical mutation 287
+  survived: src/BookCatalog.DataTransfer/TransferMapping.cs:20 Logical mutation 288
+  survived: src/BookCatalog.DataTransfer/TransferMapping.cs:20 Logical mutation 289
+  survived: src/BookCatalog.DataTransfer/TransferMapping.cs:26 String mutation 306

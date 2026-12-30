@@ -1,0 +1,63 @@
+$ /home/runner/.afs/dotnet-tools/crap4csharp src/BookCatalog.DataTransfer/BooksTransfer.cs src/BookCatalog.DataTransfer/Program.cs src/BookCatalog.DataTransfer/SnapshotReader.cs src/BookCatalog.DataTransfer/TransferCommand.cs src/BookCatalog.DataTransfer/TransferMapping.cs --crap-threshold 30
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  BookCatalog.DataTransfer -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.DataTransfer/bin/Debug/net11.0/BookCatalog.DataTransfer.dll
+  BookCatalog.DataTransfer.Tests -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.DataTransfer.Tests/bin/Debug/net11.0/BookCatalog.DataTransfer.Tests.dll
+Test run for /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.DataTransfer.Tests/bin/Debug/net11.0/BookCatalog.DataTransfer.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/coverage/crap4csharp-native_net11.0_20261230111953.trx
+
+Passed!  - Failed:     0, Passed:    23, Skipped:     0, Total:    23, Duration: 8 s - BookCatalog.DataTransfer.Tests.dll (net11.0)
+
+Attachments:
+  /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/coverage/96340a0d-6728-4ee6-91ef-8d994d62137f/coverage.cobertura.xml
+CRAP Report
+===========
+Method                         Class                                 CC    Cov%     CRAP
+----------------------------------------------------------------------------------------
+Validate                       BookCatalog.DataTransfer.TransferMapping   16  100.0%     16.0
+ParseBoolean                   BookCatalog.DataTransfer.SnapshotReader   12  100.0%     12.0
+Read                           BookCatalog.DataTransfer.SnapshotReader   11   95.7%     11.0
+RunAsync                       BookCatalog.DataTransfer.TransferCommand    5   90.0%      5.0
+ExportCsvAsync                 BookCatalog.DataTransfer.TransferCommand    5  100.0%      5.0
+ReadAsync                      BookCatalog.DataTransfer.BooksTransfer    4  100.0%      4.0
+LoadAsync                      BookCatalog.DataTransfer.BooksTransfer    3  100.0%      3.0
+InsertAsync                    BookCatalog.DataTransfer.BooksTransfer    3  100.0%      3.0
+Quote                          BookCatalog.DataTransfer.TransferCommand    2  100.0%      2.0
+ExecuteAsync                   BookCatalog.DataTransfer.BooksTransfer    1  100.0%      1.0
+$ /home/runner/.afs/dotnet-tools/crap4csharp src/BookCatalog.Functions/Book.cs src/BookCatalog.Functions/BookCatalogDbContext.cs src/BookCatalog.Functions/BookMutations.cs src/BookCatalog.Functions/BookQueries.cs src/BookCatalog.Functions/BooksCreateFunctions.cs src/BookCatalog.Functions/BooksEditDeleteFunctions.cs src/BookCatalog.Functions/BooksFunctions.cs src/BookCatalog.Functions/Program.cs --crap-threshold 30
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  BookCatalog.Functions -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/src/BookCatalog.Functions/bin/Debug/net11.0/BookCatalog.Functions.dll
+  BookCatalog.SpecReset -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.SpecReset/bin/Debug/net11.0/BookCatalog.SpecReset.dll
+  BookCatalog.Functions.Tests -> /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/bin/Debug/net11.0/BookCatalog.Functions.Tests.dll
+Test run for /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/tests/BookCatalog.Functions.Tests/bin/Debug/net11.0/BookCatalog.Functions.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/coverage/crap4csharp-native_net11.0_20261230112049.trx
+
+Passed!  - Failed:     0, Passed:    89, Skipped:     0, Total:    89, Duration: 50 s - BookCatalog.Functions.Tests.dll (net11.0)
+
+Attachments:
+  /home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/coverage/926ce194-75a2-42d2-99fa-b1b7294c7ddb/coverage.cobertura.xml
+CRAP Report
+===========
+Method                         Class                                 CC    Cov%     CRAP
+----------------------------------------------------------------------------------------
+EditBook                       BookCatalog.Functions.BooksEditDeleteFunctions    5  100.0%      5.0
+CreateBook                     BookCatalog.Functions.BooksCreateFunctions    4  100.0%      4.0
+UpdateAsync                    BookCatalog.Functions.BookMutations    2  100.0%      2.0
+DeleteAsync                    BookCatalog.Functions.BookMutations    2  100.0%      2.0
+Validate                       BookCatalog.Functions.BookMutations    2  100.0%      2.0
+DeleteBook                     BookCatalog.Functions.BooksEditDeleteFunctions    2  100.0%      2.0
+GetBook                        BookCatalog.Functions.BooksFunctions    2  100.0%      2.0
+get_Books                      BookCatalog.Functions.BookCatalogDbContext    1  100.0%      1.0
+CreateAsync                    BookCatalog.Functions.BookMutations    1  100.0%      1.0
+ListAsync                      BookCatalog.Functions.BookQueries      1  100.0%      1.0
+FindAsync                      BookCatalog.Functions.BookQueries      1  100.0%      1.0
+InvalidJson                    BookCatalog.Functions.BooksCreateFunctions    1  100.0%      1.0
+ExecuteResultAsync             BookCatalog.Functions.BooksCreateFunctions.ProblemResult    1  100.0%      1.0
+InvalidJson                    BookCatalog.Functions.BooksEditDeleteFunctions    1  100.0%      1.0
+ExecuteResultAsync             BookCatalog.Functions.BooksEditDeleteFunctions.ProblemResult    1  100.0%      1.0
+ListBooks                      BookCatalog.Functions.BooksFunctions    1  100.0%      1.0
+AFS-TOOL afs-crap exit=0
+AFS-RESULT gate=crap verdict=pass projects=2 files=13 over=0 errors=0 threshold=30 base=all

@@ -57,12 +57,15 @@ rules:
   - id: identity-reseed
     rule: "After import, a generated identity must exceed the highest imported Id."
     source: martins-vds/ai-factory-dotnet-target#246
+    no_spec: "The protected transfer cases only export imported rows; the direct SQL Server use-case test also inserts a new row and proves reseeding."
   - id: valid-snapshot
     rule: "Refuse a snapshot with mismatched manifest counts or checksums, invalid field values or duplicate keys without partially replacing Books."
     source: martins-vds/ai-factory-dotnet-target#276
+    no_spec: "The protected customer cases supply valid fixtures; malformed manifests and rollback are proved by direct loader refusal tests."
   - id: provisioned-schema
     rule: "Loading requires the reviewed Books schema to exist; the loader must never create or migrate it."
     source: martins-vds/ai-factory-dotnet-target#276
+    no_spec: "Customer-spec reset always provisions the schema; the direct loader test drops Books and proves refusal without schema creation."
 notes: >-
   The #246 ruling defines the data-preservation path; #274 remains non-blocking research and does not
   authorize changing CreatedDate. BCD-102 reconciled the exact pinned snapshot twice and reproduced the

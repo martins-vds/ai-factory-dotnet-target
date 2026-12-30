@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "c1ec497d510e5968b8c85efe07af2ca1b012dfde",
-  "installed_at": "2026-12-30T04:35:11Z",
+  "harness_commit": "8e6bc883f87dd9d97b7cd10631ccfe245006958f",
+  "installed_at": "2026-12-30T07:15:58Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -985,7 +985,7 @@
         ".migration/harness/tools/afs-cost-hook": "d40c817c788afeb043789f0c114c1953543828bfe6b973f3472bb782a6d70d3a",
         ".migration/harness/tools/afs-costs": "2da8961ff7e23695b82b797d5ff3ef65a3a6f804592a8dfe9994ca98360543b0",
         ".migration/harness/tools/afs-crap": "9539f674f61dc48fe6cfb998a236ba0781334783d2cb5a085114b0ebc5dbc689",
-        ".migration/harness/tools/afs-dispatch-cloud": "afae4b4161f43872fed632bca8de8bd00f07177087930a450ddb793acbdf7cb9",
+        ".migration/harness/tools/afs-dispatch-cloud": "15a93704e3bbfbc2cc31d325700c0605f26cef0554b58a47357238d0aeae971a",
         ".migration/harness/tools/afs-drill": "fa4f93c4bae64c764332209e5735adccc9175e63218ce2334ee0d21457c81b12",
         ".migration/harness/tools/afs-finish-check": "40cc693de88ff588ef877a578800ffa1ba7654f6d2812d914b944fe5b5e8485b",
         ".migration/harness/tools/afs-flaky": "9f0e8943bc3f756f7cd1eb2aa20db32a82a075e5d370195cedd6ae5012dcc6c6",
@@ -1045,7 +1045,7 @@
         ".migration/harness/tools/data_reconcile.py": "d3c7e44ba1c178e1386ca022b795df462f807cb447a31115d52b047a7f3ed1da",
         ".migration/harness/tools/data_snapshot.py": "816f11fe9c505e03c1188da2c2ba5563c797d83f458d289d324a0138fbb6b0ae",
         ".migration/harness/tools/drills.json": "657393e6991b81d61fc97e0b3dd1254ae8471718b44c6a3f8dcd4a0d885a4349",
-        ".migration/harness/tools/enrich_graph.py": "d0c35164cda6a69a02b3a8d11e466d0bfd03840ae1158aed3f02b50fa9349bd0",
+        ".migration/harness/tools/enrich_graph.py": "936f1368d6989dae94f6838a3a62a8ea6499d4f12f44edf913b4c2c2b90fd486",
         ".migration/harness/tools/extract_slice.py": "254a4455213b9a70625cb0542ca4a797b7927e251e17cb6e22f41675e8c9b4ca",
         ".migration/harness/tools/fog_rewalk.py": "b86c3581384a9f7b469d0d20348018489fd2ac667fc52c0425649be847101bd3",
         ".migration/harness/tools/gh_logs.py": "437cbf0b3fcb9cfd923f52baafafea3b4eb349e32a546636771ac5d65c947730",

@@ -1,0 +1,55 @@
+[
+  {
+    "at": "2026-12-30T06:58:18Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 12452,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/d3079a5c-56b9-4436-bcce-c6c7469c5faa.20261230T062957Z.json",
+      ".migration/costs/d3079a5c-56b9-4436-bcce-c6c7469c5faa.json",
+      ".migration/data/mapping.yaml",
+      ".migration/evidence/data/BCD-102.md",
+      ".migration/evidence/runs/BCD-102.md",
+      ".migration/handoffs/BCD-102.md",
+      ".migration/ledger/catalog.books-data.yaml",
+      ".migration/profile.yaml",
+      ".migration/returns/BCD-102.afs-migrator.yaml",
+      "BookCatalog.slnx",
+      "src/BookCatalog.DataTransfer/.gitignore",
+      "src/BookCatalog.DataTransfer/BookCatalog.DataTransfer.csproj",
+      "src/BookCatalog.DataTransfer/BooksTransfer.cs",
+      "src/BookCatalog.DataTransfer/Program.cs",
+      "src/BookCatalog.DataTransfer/SnapshotReader.cs",
+      "src/BookCatalog.DataTransfer/TransferCommand.cs",
+      "src/BookCatalog.DataTransfer/TransferMapping.cs",
+      "tests/BookCatalog.DataTransfer.Tests/.gitignore",
+      "tests/BookCatalog.DataTransfer.Tests/BookCatalog.DataTransfer.Tests.csproj",
+      "tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs",
+      "tests/BookCatalog.DataTransfer.Tests/Fixtures/Books.csv",
+      "tests/BookCatalog.DataTransfer.Tests/Fixtures/manifest.json"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] `.migration/returns/BCD-102.afs-migrator.yaml` has no `gates.mutation_changed`. Copy the score `afs-mutation` printed for your changed files from your journal; if it truly doesn't apply, write `n/a: <reason>` (e.g. `n/a: no mutable code changed`, or `n/a: not run, handed off`). It can't be left empty."
+    ],
+    "blocks_before": 0,
+    "decision": "block",
+    "why": "block 1 of 2"
+  }
+]

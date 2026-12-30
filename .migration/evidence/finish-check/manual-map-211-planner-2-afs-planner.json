@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2026-12-30T00:17:28Z",
+    "ticket": "map-211-planner-2",
+    "role": "afs-planner",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/plan/bookcatalog-data.md": "4287a72ef3ff960bde3595ab5365d0276817e616",
+      ".migration/plan/bookcatalog-data.tickets.yaml": "1d6ce6fc55c84dd5a5f38cf466dd741382eeccdf",
+      ".migration/returns/map-211-planner-2.afs-planner.yaml": "e30180282e5a6086578eb489109bd74828d3fbba"
+    }
+  }
+]

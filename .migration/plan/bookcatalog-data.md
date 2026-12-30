@@ -63,8 +63,16 @@ order does not make BCD-101 a blocker for it.
    No blockers. Supply reviewed, versioned SQL Server schema scripts for the Books table matching
    `src/BookCatalog.Functions/Book.cs` and its EF Core mapping, with a corresponding rollback for
    every forward script. The operator or deploy pipeline applies and rolls back these scripts;
-   the application never creates, alters, or drops schema at startup. Verify forward, schema,
-   rollback, and reapplication on a disposable real SQL Server database through `afs-run`.
+   the application never creates, alters, or drops schema at startup. Its complete write scope is:
+   - `database/migrations/0001-books.up.sql`
+   - `database/migrations/0001-books.down.sql`
+   - `tests/BookCatalog.Functions.Tests/BooksSchemaMigrationTests.cs`
+
+   Add a test run by the normal `dotnet test` gate against the gates' real SQL Server service,
+   using a disposable test database: apply up, verify the Books schema against `Book.cs` and
+   the EF Core mapping (columns, types, nullability, identity/key, lengths, and other mapped
+   details), apply down and verify the Books table no longer exists, then apply up again and
+   verify the schema again. Run the test through `afs-run`; never run rollback on production.
    This prerequisite does not transfer or reconcile data, and does not change ledger fates.
 3. **[BCD-102 (#276)](https://github.com/martins-vds/ai-factory-dotnet-target/issues/276) — afs-migrator (data): Load and reconcile the pinned Books snapshot.**
    Blocked by BCD-101 and BCD-103. Deliver the mapping, target-side `data.load` and `data.export` commands,

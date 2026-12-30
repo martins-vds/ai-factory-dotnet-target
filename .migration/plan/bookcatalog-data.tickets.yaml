@@ -18,6 +18,7 @@ tickets:
     files:
       - database/migrations/0001-books.up.sql
       - database/migrations/0001-books.down.sql
+      - tests/BookCatalog.Functions.Tests/BooksSchemaMigrationTests.cs
     capabilities: []
     blocked_by: []
   - id: BCD-102

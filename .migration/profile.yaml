@@ -63,6 +63,7 @@ rtk:
 data:
   masking: false
   snapshot_owner: martins-vds
+  snapshot_pin: c64c82b6caa005dbf68d6815daaabbd415b5a0f0d09677d603d0a0dbd1816ea3  # data_reconcile.py snapshot fingerprint of afs-snapshot from run 52466244577 (#245)
   # stand-in #245 (martins-vds, 2026-12-28): the snapshot source is the seeded legacy LocalDB, which only opens on
   # Windows. seed runs the legacy app once (Application_Start creates and seeds App_Data\BookCatalog.mdf); export-odbc
   # exports every table but EF6's migration history (ADR-0032 amendment)

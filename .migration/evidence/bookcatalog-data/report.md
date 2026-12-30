@@ -1,6 +1,6 @@
 # BookCatalog data slice — acceptance evidence
 
-- Audit ticket: [#314](https://github.com/martins-vds/ai-factory-dotnet-target/issues/314); planned tickets: BCD-101, BCD-102 and BCD-103.
+- Audit ticket: [#318](https://github.com/martins-vds/ai-factory-dotnet-target/issues/318); planned tickets: BCD-101, BCD-102 and BCD-103.
 - Audited commit: `f35705ebc7fe59f423a3667081564c4fb0ae0556`; source pin: `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`.
 - This is a capability audit, not human sign-off or approval to close the epic.
 
@@ -35,8 +35,14 @@ No missing, misplaced, broken-flow, integration or untested capability gap was e
 
 ## Spec mutation
 
-The spec-mutation run was interrupted before completion because the session ran low on time. Its partial output is not a score or acceptance evidence; the report must be generated in a continuation.
+[Spec mutation report run 52755342409, attempt 1](https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52755342409) completed on the audited commit. Its artifact reports `AFS-RESULT gate=spec-mutation score=0.750 killed=15 survived=5 files=11 base=all`. This is a report, not a gate; it sampled 20 of 135 mutants. The artifact lists these five survivors:
+
+- `src/BookCatalog.DataTransfer/SnapshotReader.cs:65 String`: `"y"` → `""`
+- `src/BookCatalog.DataTransfer/TransferCommand.cs:20 String`: `"export"` → `""`
+- `src/BookCatalog.DataTransfer/TransferCommand.cs:38 Boolean`: `false` → `true`
+- `src/BookCatalog.DataTransfer/TransferCommand.cs:67 String`: `"manifest.json"` → `""`
+- `src/BookCatalog.DataTransfer/TransferMapping.cs:23 Logical`: `||` → `&&`
 
 ## Ticket reconciliation and human check
 
-The operator-supplied [reconciliation](../ticket-reconciliation/211.yaml) was reviewed, not regenerated. Its ten completed entries identify landed work or continuations and their role returns; #311 is retained open for this audit. The continuation #314 was created after that reconciliation and is not represented in its snapshot. The operator owns the side-by-side human comparison. It has not been claimed or performed here; the accepted run's `exchanges/spec-*.json` files are available on its `afs/acceptance/52735986633-1` evidence branch for that comparison.
+The operator-supplied [reconciliation](../ticket-reconciliation/211.yaml), merged in [#313](https://github.com/martins-vds/ai-factory-dotnet-target/pull/313), was reviewed, not regenerated. Its ten completed entries identify landed work or continuations and their role returns; #311 is retained open for this audit. The continuation #314 was created after that reconciliation and is not represented in its snapshot. The operator's side-by-side human comparison is requested; it has not been performed here. The accepted run's `exchanges/spec-*.json` files are available on its `afs/acceptance/52735986633-1` evidence branch for that comparison.

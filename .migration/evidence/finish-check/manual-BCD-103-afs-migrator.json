@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-30T02:06:45Z",
+    "ticket": "BCD-103",
+    "role": "afs-migrator",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/BCD-103.afs-migrator.yaml": "ea4ed4ef203023751c956c4193da97830f536fc9"
+    }
+  }
+]

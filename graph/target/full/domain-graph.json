@@ -1,0 +1,644 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "BookCatalog",
+    "languages": [
+      "csharp"
+    ],
+    "frameworks": [
+      "Azure Functions",
+      "Entity Framework Core"
+    ],
+    "description": "Book catalog service: an HTTP API for browsing and maintaining books, plus a console tool that exports and reloads catalog snapshots.",
+    "analyzedAt": "2026-12-30T17:15:00.000Z",
+    "gitCommitHash": "df5389d0d3cbc570163f3bb53e38206fcb590815",
+    "analyzedCommit": "82b6c46440db7997fa82ba0bb5bc56fc8fb62c90"
+  },
+  "nodes": [
+    {
+      "id": "domain:catalog-management",
+      "type": "domain",
+      "name": "Catalog Management",
+      "summary": "Serves and maintains the book catalog through HTTP endpoints. Reads list active books; writes validate input before persisting.",
+      "tags": [
+        "catalog",
+        "http",
+        "crud"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entities": [
+          "Book"
+        ],
+        "businessRules": [
+          "Book fields are validated (Required, StringLength, Range) before create/update",
+          "Listings return only active books, ordered by title (case-insensitive) then id",
+          "CreatedDate is stamped on creation",
+          "Missing books yield 404; validation failures yield 400 problem+json"
+        ],
+        "crossDomainInteractions": [
+          "Shares the Books table with Catalog Data Transfer"
+        ]
+      }
+    },
+    {
+      "id": "domain:catalog-data-transfer",
+      "type": "domain",
+      "name": "Catalog Data Transfer",
+      "summary": "Console tool that exports the Books table to verified CSV/JSON snapshots and loads snapshots back into SQL Server. Guards integrity with manifests, checksums and a mapping schema.",
+      "tags": [
+        "data-transfer",
+        "cli",
+        "csv",
+        "integrity"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entities": [
+          "BookRow",
+          "Snapshot",
+          "Manifest",
+          "TransferMapping"
+        ],
+        "businessRules": [
+          "CSV export writes a manifest with row count and SHA-256",
+          "Snapshot load verifies checksum, header and row count",
+          "Mapping must preserve table, key, seven columns and bool transform",
+          "Load replaces Books transactionally with identity insert and reseed"
+        ],
+        "crossDomainInteractions": [
+          "Reads and replaces the Books data managed by Catalog Management"
+        ]
+      }
+    },
+    {
+      "id": "flow:browse-books",
+      "type": "flow",
+      "name": "Browse Books",
+      "summary": "Lists active books or fetches one book by id.",
+      "tags": [
+        "read",
+        "query"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /books, GET /books/{id}",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:create-book",
+      "type": "flow",
+      "name": "Create Book",
+      "summary": "Parses a JSON body, validates it and inserts a new book.",
+      "tags": [
+        "write",
+        "validation"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "POST /api/books",
+        "entryType": "http",
+        "entryPointLabel": "POST /books"
+      }
+    },
+    {
+      "id": "flow:edit-book",
+      "type": "flow",
+      "name": "Edit Book",
+      "summary": "Validates and updates mutable fields of an existing book.",
+      "tags": [
+        "write",
+        "validation"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "PUT /api/books/{id}",
+        "entryType": "http",
+        "entryPointLabel": "PUT /books/{id}"
+      }
+    },
+    {
+      "id": "flow:delete-book",
+      "type": "flow",
+      "name": "Delete Book",
+      "summary": "Removes a book by id, reporting whether it existed.",
+      "tags": [
+        "write"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "DELETE /api/books/{id}",
+        "entryType": "http",
+        "entryPointLabel": "DELETE /books/{id}"
+      }
+    },
+    {
+      "id": "flow:export-snapshot",
+      "type": "flow",
+      "name": "Export Snapshot",
+      "summary": "Reads all Books rows and writes JSON or CSV output; CSV includes a manifest.",
+      "tags": [
+        "export",
+        "csv"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "DataTransfer export (json|csv)",
+        "entryType": "cli"
+      }
+    },
+    {
+      "id": "flow:load-snapshot",
+      "type": "flow",
+      "name": "Load Snapshot",
+      "summary": "Verifies a CSV snapshot and transactionally replaces the Books table with it.",
+      "tags": [
+        "load",
+        "integrity"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entryPoint": "DataTransfer load",
+        "entryType": "cli"
+      }
+    },
+    {
+      "id": "step:browse-books:list-active-books",
+      "type": "step",
+      "name": "List Active Books",
+      "summary": "Queries active books without tracking, ordered by title then id.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
+      "lineRange": [
+        5,
+        10
+      ]
+    },
+    {
+      "id": "step:browse-books:find-book-by-id",
+      "type": "step",
+      "name": "Find Book By Id",
+      "summary": "Looks up a single book without tracking.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookQueries.cs",
+      "lineRange": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "step:browse-books:respond-or-404",
+      "type": "step",
+      "name": "Respond or Return 404",
+      "summary": "Returns the book(s), or 404 when a requested book is missing.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksFunctions.cs",
+      "lineRange": [
+        8,
+        21
+      ]
+    },
+    {
+      "id": "step:create-book:parse-request",
+      "type": "step",
+      "name": "Parse JSON Request",
+      "summary": "Reads the request body as a book payload; rejects malformed JSON.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "lineRange": [
+        9,
+        51
+      ]
+    },
+    {
+      "id": "step:create-book:validate-book",
+      "type": "step",
+      "name": "Validate Book",
+      "summary": "Runs DataAnnotations validation and raises per-field errors with camelCase keys.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        53,
+        59
+      ]
+    },
+    {
+      "id": "step:create-book:insert-book",
+      "type": "step",
+      "name": "Insert Book",
+      "summary": "Stamps CreatedDate and saves the new book.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        12,
+        20
+      ]
+    },
+    {
+      "id": "step:create-book:return-result",
+      "type": "step",
+      "name": "Return 201 or 400",
+      "summary": "Returns 201 with the book, or 400 problem+json listing validation errors.",
+      "tags": [
+        "http",
+        "errors"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "lineRange": [
+        9,
+        51
+      ]
+    },
+    {
+      "id": "step:edit-book:parse-request",
+      "type": "step",
+      "name": "Parse JSON Request",
+      "summary": "Reads the update payload from the request body.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "lineRange": [
+        9,
+        46
+      ]
+    },
+    {
+      "id": "step:edit-book:validate-book",
+      "type": "step",
+      "name": "Validate Book",
+      "summary": "Validates the updated values against the Book rules.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        53,
+        59
+      ]
+    },
+    {
+      "id": "step:edit-book:update-book",
+      "type": "step",
+      "name": "Update Book",
+      "summary": "Updates mutable fields of the existing book; returns null if it does not exist.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        22,
+        38
+      ]
+    },
+    {
+      "id": "step:edit-book:return-result",
+      "type": "step",
+      "name": "Return Result",
+      "summary": "Returns the updated book, 404 if missing, or 400 on validation failure.",
+      "tags": [
+        "http",
+        "errors"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "lineRange": [
+        9,
+        46
+      ]
+    },
+    {
+      "id": "step:delete-book:delete-book",
+      "type": "step",
+      "name": "Delete Book",
+      "summary": "Deletes the book by id and reports whether it existed.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BookMutations.cs",
+      "lineRange": [
+        40,
+        51
+      ]
+    },
+    {
+      "id": "step:delete-book:return-result",
+      "type": "step",
+      "name": "Return 204 or 404",
+      "summary": "Responds 204 when deleted, 404 when the book was not found.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "lineRange": [
+        48,
+        54
+      ]
+    },
+    {
+      "id": "step:export-snapshot:dispatch-command",
+      "type": "step",
+      "name": "Dispatch Export Command",
+      "summary": "Pattern-matches CLI arguments to JSON or CSV export.",
+      "tags": [
+        "cli"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.DataTransfer/TransferCommand.cs",
+      "lineRange": [
+        10,
+        27
+      ]
+    },
+    {
+      "id": "step:export-snapshot:read-books",
+      "type": "step",
+      "name": "Read Books Rows",
+      "summary": "Reads all Books rows ordered by Id.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/BookCatalog.DataTransfer/BooksTransfer.cs",
+      "lineRange": [
+        45,
+        62
+      ]
+    },
+    {
+      "id": "step:export-snapshot:write-csv-and-manifest",
+      "type": "step",
+      "name": "Write CSV and Manifest",
+      "summary": "Writes Books.csv with a unique null marker and a manifest holding row count and SHA-256.",
+      "tags": [
+        "csv",
+        "integrity"
+      ],
+      "complexity": "complex",
+      "filePath": "src/BookCatalog.DataTransfer/TransferCommand.cs",
+      "lineRange": [
+        29,
+        72
+      ]
+    },
+    {
+      "id": "step:load-snapshot:validate-mapping",
+      "type": "step",
+      "name": "Validate Mapping",
+      "summary": "Checks the YAML mapping preserves table, key, seven columns and bool transform.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/BookCatalog.DataTransfer/TransferMapping.cs",
+      "lineRange": [
+        10,
+        40
+      ]
+    },
+    {
+      "id": "step:load-snapshot:verify-snapshot",
+      "type": "step",
+      "name": "Verify Snapshot",
+      "summary": "Validates manifest checksum, header and row count, returning parsed rows.",
+      "tags": [
+        "integrity",
+        "csv"
+      ],
+      "complexity": "complex",
+      "filePath": "src/BookCatalog.DataTransfer/SnapshotReader.cs",
+      "lineRange": [
+        10,
+        59
+      ]
+    },
+    {
+      "id": "step:load-snapshot:replace-books",
+      "type": "step",
+      "name": "Replace Books Transactionally",
+      "summary": "Replaces the Books table with identity insert and reseed inside one transaction.",
+      "tags": [
+        "persistence",
+        "transaction"
+      ],
+      "complexity": "complex",
+      "filePath": "src/BookCatalog.DataTransfer/BooksTransfer.cs",
+      "lineRange": [
+        11,
+        43
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:browse-books",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:create-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:edit-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-management",
+      "target": "flow:delete-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-data-transfer",
+      "target": "flow:export-snapshot",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-data-transfer",
+      "target": "flow:load-snapshot",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:catalog-data-transfer",
+      "target": "domain:catalog-management",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Exports and reloads the Books data served by the catalog API",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:browse-books",
+      "target": "step:browse-books:list-active-books",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:browse-books",
+      "target": "step:browse-books:find-book-by-id",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:browse-books",
+      "target": "step:browse-books:respond-or-404",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "flow:create-book",
+      "target": "step:create-book:parse-request",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:create-book",
+      "target": "step:create-book:validate-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:create-book",
+      "target": "step:create-book:insert-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "flow:create-book",
+      "target": "step:create-book:return-result",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:edit-book",
+      "target": "step:edit-book:parse-request",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:edit-book",
+      "target": "step:edit-book:validate-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:edit-book",
+      "target": "step:edit-book:update-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "flow:edit-book",
+      "target": "step:edit-book:return-result",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:delete-book",
+      "target": "step:delete-book:delete-book",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:delete-book",
+      "target": "step:delete-book:return-result",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:export-snapshot",
+      "target": "step:export-snapshot:dispatch-command",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:export-snapshot",
+      "target": "step:export-snapshot:read-books",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:export-snapshot",
+      "target": "step:export-snapshot:write-csv-and-manifest",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "flow:load-snapshot",
+      "target": "step:load-snapshot:validate-mapping",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:load-snapshot",
+      "target": "step:load-snapshot:verify-snapshot",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:load-snapshot",
+      "target": "step:load-snapshot:replace-books",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.9
+    }
+  ],
+  "layers": [],
+  "tour": []
+}

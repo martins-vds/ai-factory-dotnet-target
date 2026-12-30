@@ -1,0 +1,56 @@
+[
+  {
+    "at": "2026-12-30T06:30:14Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 12151,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "BCD-102",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/d3079a5c-56b9-4436-bcce-c6c7469c5faa.20261230T062957Z.json",
+      ".migration/costs/d3079a5c-56b9-4436-bcce-c6c7469c5faa.json",
+      ".migration/data/mapping.yaml",
+      ".migration/evidence/data/BCD-102.md",
+      ".migration/evidence/runs/BCD-102.md",
+      ".migration/handoffs/BCD-102.md",
+      ".migration/profile.yaml",
+      "BookCatalog.slnx",
+      "src/BookCatalog.DataTransfer/.gitignore",
+      "src/BookCatalog.DataTransfer/BookCatalog.DataTransfer.csproj",
+      "src/BookCatalog.DataTransfer/BooksTransfer.cs",
+      "src/BookCatalog.DataTransfer/Program.cs",
+      "src/BookCatalog.DataTransfer/SnapshotReader.cs",
+      "src/BookCatalog.DataTransfer/TransferCommand.cs",
+      "src/BookCatalog.DataTransfer/TransferMapping.cs",
+      "tests/BookCatalog.DataTransfer.Tests/.gitignore",
+      "tests/BookCatalog.DataTransfer.Tests/BookCatalog.DataTransfer.Tests.csproj",
+      "tests/BookCatalog.DataTransfer.Tests/BooksTransferTests.cs",
+      "tests/BookCatalog.DataTransfer.Tests/Fixtures/Books.csv",
+      "tests/BookCatalog.DataTransfer.Tests/Fixtures/manifest.json"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/BCD-102.afs-migrator.yaml` with `role: afs-migrator`, `ticket: BCD-102`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/BCD-102.md`). See afs-migration-contract \u2192 Return files."
+    ],
+    "blocks_before": 0,
+    "decision": "block",
+    "why": "block 1 of 2"
+  }
+]

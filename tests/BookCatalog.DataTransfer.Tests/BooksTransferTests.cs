@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Diagnostics;
 
 namespace BookCatalog.DataTransfer.Tests;
 
@@ -250,6 +251,72 @@ public sealed class BooksTransferTests : IAsyncLifetime
             Assert.Contains(@"\N,\N,True,2025-03-04 05:06:07.1234567", csv);
             Assert.Contains("Other author,,2024,False,2024-12-31 23:59:58", csv);
             await transfer.LoadAsync(directory);
+            Assert.Equal(expected, await transfer.ReadAsync());
+        }
+        finally
+        {
+            Directory.Delete(directory, true);
+        }
+    }
+
+    [Fact]
+    public async Task Command_CsvExport_LiteralNullMarker_RemainsText()
+    {
+        await transfer.LoadAsync(Fixture);
+        await ExecuteAsync(connectionString, """
+            UPDATE [dbo].[Books] SET [Title] = N'\N', [Author] = N'\N_' WHERE [Id] = 11;
+            UPDATE [dbo].[Books] SET [ISBN] = N'\N' WHERE [Id] = 101;
+            """);
+        var expected = await transfer.ReadAsync();
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            using var output = new StringWriter();
+            await new TransferCommand(transfer).RunAsync(["export", "--out", directory], output);
+            await transfer.LoadAsync(directory);
+            Assert.Equal(expected, await transfer.ReadAsync());
+        }
+        finally
+        {
+            Directory.Delete(directory, true);
+        }
+    }
+
+    [Fact]
+    public async Task Command_MalformedCsv_ReturnsCleanFailureWithoutChangingRows()
+    {
+        await transfer.LoadAsync(Fixture);
+        var expected = await transfer.ReadAsync();
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            const string csv = "Id,Title,Author,ISBN,PublishedYear,IsActive,CreatedDate\n11,\"unterminated\n";
+            await File.WriteAllTextAsync(Path.Combine(directory, "Books.csv"), csv);
+            var manifest = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(Fixture, "manifest.json")))!;
+            manifest["tables"]!["Books"]!["sha256"] =
+                Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(csv)));
+            await File.WriteAllTextAsync(Path.Combine(directory, "manifest.json"), manifest.ToJsonString());
+
+            var start = new ProcessStartInfo("dotnet")
+            {
+                WorkingDirectory = Root,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            };
+            foreach (var argument in new[]
+                { "run", "--no-build", "--project", "src/BookCatalog.DataTransfer", "--", "load", directory })
+            {
+                start.ArgumentList.Add(argument);
+            }
+            start.Environment["ConnectionStrings__BookCatalog"] = connectionString;
+            using var process = Process.Start(start)!;
+            var stdout = process.StandardOutput.ReadToEndAsync();
+            var stderr = process.StandardError.ReadToEndAsync();
+            await process.WaitForExitAsync();
+            Assert.Equal(1, process.ExitCode);
+            Assert.Empty(await stdout);
+            Assert.StartsWith("Data transfer failed.", await stderr);
+            Assert.DoesNotContain("Unhandled exception", await stderr);
             Assert.Equal(expected, await transfer.ReadAsync());
         }
         finally

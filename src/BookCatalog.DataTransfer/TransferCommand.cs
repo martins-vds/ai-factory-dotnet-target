@@ -27,6 +27,12 @@ public sealed class TransferCommand(BooksTransfer transfer)
 
     private static async Task ExportCsvAsync(string directory, IReadOnlyList<BookRow> books)
     {
+        var strings = books.SelectMany(book => new[] { book.Title, book.Author, book.ISBN }).ToHashSet();
+        var nullMarker = "\\N";
+        while (strings.Contains(nullMarker))
+        {
+            nullMarker += "_";
+        }
         Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, "Books.csv");
         await using (var writer = new StreamWriter(path, false, new UTF8Encoding(false)))
@@ -36,8 +42,8 @@ public sealed class TransferCommand(BooksTransfer transfer)
             {
                 string[] values =
                 [
-                    book.Id.ToString(CultureInfo.InvariantCulture), book.Title, book.Author, book.ISBN ?? "\\N",
-                    book.PublishedYear?.ToString(CultureInfo.InvariantCulture) ?? "\\N",
+                    book.Id.ToString(CultureInfo.InvariantCulture), book.Title, book.Author, book.ISBN ?? nullMarker,
+                    book.PublishedYear?.ToString(CultureInfo.InvariantCulture) ?? nullMarker,
                     book.IsActive.ToString(), book.CreatedDate.ToString("yyyy-MM-dd HH:mm:ss.FFFFFFF", CultureInfo.InvariantCulture)
                 ];
                 await writer.WriteLineAsync(string.Join(",", values.Select(Quote)));
@@ -47,11 +53,15 @@ public sealed class TransferCommand(BooksTransfer transfer)
         {
             source = new { engine = "sqlserver" },
             taken_at = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture),
-            @null = "\\N",
+            @null = nullMarker,
             tables = new Dictionary<string, object>
             {
-                ["Books"] = new { rows = books.Count, sha256 = Convert.ToHexString(
-                    SHA256.HashData(await File.ReadAllBytesAsync(path))).ToLowerInvariant() }
+                ["Books"] = new
+                {
+                    rows = books.Count,
+                    sha256 = Convert.ToHexString(
+                    SHA256.HashData(await File.ReadAllBytesAsync(path))).ToLowerInvariant()
+                }
             }
         };
         await File.WriteAllTextAsync(Path.Combine(directory, "manifest.json"), JsonSerializer.Serialize(manifest));

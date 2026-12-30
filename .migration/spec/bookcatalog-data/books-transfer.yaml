@@ -1,0 +1,141 @@
+capability: catalog.localdb
+title: Transfer Books from a pinned snapshot
+cases:
+  - title: A standalone seven-book snapshot preserves every mapped value
+    rule:
+      - fields-map-one-to-one
+      - all-rows-retained
+      - ids-preserved
+      - null-distinct-from-empty
+      - active-is-boolean
+      - created-date-unchanged
+      - no-book-references
+    ruling: martins-vds/ai-factory-dotnet-target#246
+    given:
+      commands:
+        - name: bookcatalog-data-load
+          args: [.migration/spec/bookcatalog-data/fixtures/seven-books]
+    when:
+      command:
+        name: bookcatalog-data-export
+        args: [--format, json]
+    then:
+      status: 0
+      schema: .migration/spec/bookcatalog-data/books-export.schema.json
+      json:
+        - Id: 11
+          Title: Fixture Book 01
+          Author: Fixture Author A
+          ISBN: null
+          PublishedYear: null
+          IsActive: true
+          CreatedDate: "2025-03-04T05:06:07"
+        - Id: 17
+          Title: Fixture Book 02
+          Author: Fixture Author B
+          ISBN: ""
+          PublishedYear: 2024
+          IsActive: false
+          CreatedDate: "2024-12-31T23:59:58"
+        - Id: 29
+          Title: Fixture Book 03
+          Author: Fixture Author C
+          ISBN: "9780000000001"
+          PublishedYear: 1998
+          IsActive: true
+          CreatedDate: "2002-06-07T08:09:10"
+        - Id: 43
+          Title: Fixture Book 04
+          Author: Fixture Author D
+          ISBN: "9780000000002"
+          PublishedYear: null
+          IsActive: false
+          CreatedDate: "2010-01-02T03:04:05"
+        - Id: 58
+          Title: Fixture Book 05
+          Author: Fixture Author E
+          ISBN: null
+          PublishedYear: 2001
+          IsActive: true
+          CreatedDate: "2015-07-08T09:10:11"
+        - Id: 76
+          Title: Fixture Book 06
+          Author: Fixture Author F
+          ISBN: "9780000000003"
+          PublishedYear: 2020
+          IsActive: true
+          CreatedDate: "2020-02-29T12:13:14"
+        - Id: 101
+          Title: Fixture Book 07
+          Author: Fixture Author G
+          ISBN: "9780000000004"
+          PublishedYear: 2100
+          IsActive: false
+          CreatedDate: "2030-12-31T23:59:59"
+
+  - title: Repeating the same snapshot load leaves one unchanged copy of each book
+    rule: [idempotent-load, all-rows-retained]
+    ruling: martins-vds/ai-factory-dotnet-target#246
+    given:
+      commands:
+        - name: bookcatalog-data-load
+          args: [.migration/spec/bookcatalog-data/fixtures/seven-books]
+        - name: bookcatalog-data-load
+          args: [.migration/spec/bookcatalog-data/fixtures/seven-books]
+    when:
+      command:
+        name: bookcatalog-data-export
+        args: [--format, json]
+    then:
+      status: 0
+      schema: .migration/spec/bookcatalog-data/books-export.schema.json
+      json:
+        - Id: 11
+          Title: Fixture Book 01
+          Author: Fixture Author A
+          ISBN: null
+          PublishedYear: null
+          IsActive: true
+          CreatedDate: "2025-03-04T05:06:07"
+        - Id: 17
+          Title: Fixture Book 02
+          Author: Fixture Author B
+          ISBN: ""
+          PublishedYear: 2024
+          IsActive: false
+          CreatedDate: "2024-12-31T23:59:58"
+        - Id: 29
+          Title: Fixture Book 03
+          Author: Fixture Author C
+          ISBN: "9780000000001"
+          PublishedYear: 1998
+          IsActive: true
+          CreatedDate: "2002-06-07T08:09:10"
+        - Id: 43
+          Title: Fixture Book 04
+          Author: Fixture Author D
+          ISBN: "9780000000002"
+          PublishedYear: null
+          IsActive: false
+          CreatedDate: "2010-01-02T03:04:05"
+        - Id: 58
+          Title: Fixture Book 05
+          Author: Fixture Author E
+          ISBN: null
+          PublishedYear: 2001
+          IsActive: true
+          CreatedDate: "2015-07-08T09:10:11"
+        - Id: 76
+          Title: Fixture Book 06
+          Author: Fixture Author F
+          ISBN: "9780000000003"
+          PublishedYear: 2020
+          IsActive: true
+          CreatedDate: "2020-02-29T12:13:14"
+        - Id: 101
+          Title: Fixture Book 07
+          Author: Fixture Author G
+          ISBN: "9780000000004"
+          PublishedYear: 2100
+          IsActive: false
+          CreatedDate: "2030-12-31T23:59:59"

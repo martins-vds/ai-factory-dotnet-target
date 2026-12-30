@@ -73,6 +73,103 @@ cases:
           IsActive: false
           CreatedDate: "2030-12-31T23:59:59"
 
+  # The JSON shape is ruled in #23; the snapshot values are governed by #246.
+  # shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:23-30 finds details without an active filter.
+  - title: An active snapshot book is available by its preserved id
+    rule: [fields-map-one-to-one, ids-preserved, null-distinct-from-empty, active-is-boolean, created-date-unchanged]
+    ruling: martins-vds/ai-factory-dotnet-target#246
+    given:
+      commands:
+        - name: bookcatalog-data-load
+          args: [.migration/spec/bookcatalog-data/fixtures/seven-books]
+    when: {http: {method: GET, path: /api/books/11}}
+    then:
+      status: 200
+      json:
+        id: 11
+        title: Fixture Book 01
+        author: Fixture Author A
+        isbn: null
+        publishedYear: null
+        isActive: true
+        createdDate: "2025-03-04T05:06:07"
+      schema: &book-json-schema
+        type: object
+        required: [id, title, author, isbn, publishedYear, isActive, createdDate]
+        additionalProperties: false
+        properties:
+          id: {type: integer}
+          title: {type: string}
+          author: {type: string}
+          isbn: {type: [string, "null"]}
+          publishedYear: {type: [integer, "null"]}
+          isActive: {type: boolean}
+          createdDate: {type: string}
+
+  - title: An inactive snapshot book is available by its preserved id
+    rule: [fields-map-one-to-one, ids-preserved, null-distinct-from-empty, active-is-boolean, created-date-unchanged]
+    ruling: martins-vds/ai-factory-dotnet-target#246
+    given:
+      commands:
+        - name: bookcatalog-data-load
+          args: [.migration/spec/bookcatalog-data/fixtures/seven-books]
+    when: {http: {method: GET, path: /api/books/17}}
+    then:
+      status: 200
+      json:
+        id: 17
+        title: Fixture Book 02
+        author: Fixture Author B
+        isbn: ""
+        publishedYear: 2024
+        isActive: false
+        createdDate: "2024-12-31T23:59:58"
+      schema: *book-json-schema
+
+  # shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:13-20 filters active books and orders by title.
+  - title: The snapshot list contains only active books in title order
+    rule: [fields-map-one-to-one, ids-preserved, null-distinct-from-empty, active-is-boolean, created-date-unchanged]
+    ruling: martins-vds/ai-factory-dotnet-target#246
+    given:
+      commands:
+        - name: bookcatalog-data-load
+          args: [.migration/spec/bookcatalog-data/fixtures/seven-books]
+    when: {http: {method: GET, path: /api/books}}
+    then:
+      status: 200
+      json:
+        - id: 11
+          title: Fixture Book 01
+          author: Fixture Author A
+          isbn: null
+          publishedYear: null
+          isActive: true
+          createdDate: "2025-03-04T05:06:07"
+        - id: 29
+          title: Fixture Book 03
+          author: Fixture Author C
+          isbn: "9780000000001"
+          publishedYear: 1998
+          isActive: true
+          createdDate: "2002-06-07T08:09:10"
+        - id: 58
+          title: Fixture Book 05
+          author: Fixture Author E
+          isbn: null
+          publishedYear: 2001
+          isActive: true
+          createdDate: "2015-07-08T09:10:11"
+        - id: 76
+          title: Fixture Book 06
+          author: Fixture Author F
+          isbn: "9780000000003"
+          publishedYear: 2020
+          isActive: true
+          createdDate: "2020-02-29T12:13:14"
+      schema:
+        type: array
+        items: *book-json-schema
+
   - title: Repeating the same snapshot load leaves one unchanged copy of each book
     rule: [idempotent-load, all-rows-retained]
     ruling: martins-vds/ai-factory-dotnet-target#246

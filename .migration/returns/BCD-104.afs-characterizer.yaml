@@ -1,0 +1,29 @@
+role: afs-characterizer
+ticket: BCD-104
+issue: martins-vds/ai-factory-dotnet-target#324
+pr: martins-vds/ai-factory-dotnet-target#325
+gates:
+  build: 0
+  idiom: 0
+  tests: 0
+  crap: 0
+  mutation_changed: "n/a: no mutable code changed"
+  test_health: 0
+  spec: ci
+evidence_logs:
+  - .migration/evidence/runs/BCD-104.md
+tier_used: {A: 0, B: 0, C: 0}
+suite:
+  path: .migration/spec/bookcatalog-data
+  cases: 5
+  passing: 5
+  run_log: .migration/evidence/runs/BCD-104.md
+exchange_verification: 6 successful setup loads; all 3 GETs followed their case's load. The other loads were in export-only cases.
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: []
+quirk_tickets: []
+review_only_requests: []
+spec:
+  files: [.migration/spec/bookcatalog-data/books-transfer.yaml]
+  cases: 3
+  rules_proved: 5

@@ -1,0 +1,248 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-30T20:56:33.521Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T20:56:35.295Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-30T20:56:40.821Z",
+      "tool": "vote_memory"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": "afs-analyst",
+  "branch": "copilot/adr-0114-harness-probe-skills-discovery",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "requestId",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "turnId"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input"
+      ],
+      "permission.completed": [
+        "requestId",
+        "result",
+        "toolCallId"
+      ],
+      "permission.requested": [
+        "agentMode",
+        "assistedApprovalAssessment",
+        "ownerSessionId",
+        "permissionMode",
+        "permissionRequest",
+        "promptRequest",
+        "requestId"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "reasoningSummary",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "system.message": [
+        "content",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "tool.execution_complete": [
+        "interactionId",
+        "model",
+        "result",
+        "rte",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "model",
+        "toolCallId",
+        "toolName",
+        "turnId"
+      ],
+      "user.message": [
+        "agentTaskId",
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "responsesReasoning",
+        "source",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 4,
+      "assistant.turn_end": 4,
+      "assistant.turn_start": 4,
+      "hook.end": 9,
+      "hook.start": 10,
+      "permission.completed": 1,
+      "permission.requested": 1,
+      "session.auto_mode_resolved": 1,
+      "session.start": 1,
+      "session.tool_baseline": 1,
+      "session.usage_record": 4,
+      "skill.context_delivered_ref": 2,
+      "skill.invoked": 2,
+      "subagent.selected": 1,
+      "system.message": 1,
+      "tool.execution_complete": 3,
+      "tool.execution_start": 3,
+      "user.message": 2
+    },
+    "events": 54,
+    "usage_fields": [
+      "apiCallIdFromUsageId",
+      "usage"
+    ]
+  },
+  "ended_at": "2026-12-30T20:56:47.968Z",
+  "event": "agentStop",
+  "harness_tools": [
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/5fbfcd0a-f8e6-45b2-906b-9eddf0e9a273/events.jsonl",
+  "models": {
+    "gpt-6.1-terra": {
+      "cache_read": 107983,
+      "cache_write": 38279,
+      "input": 146274,
+      "output": 879,
+      "reasoning": 302,
+      "requests": 4
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-30T20:56:50+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "5fbfcd0a-f8e6-45b2-906b-9eddf0e9a273",
+  "shutdown_wait_s": "skipped: the coding agent writes session.shutdown after session hooks",
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    }
+  ],
+  "started_at": "2026-12-30T20:56:28.256Z",
+  "surface": "coding-agent",
+  "tool_counts": {
+    "skill": 2,
+    "vote_memory": 1
+  },
+  "usage_records": {
+    "credits": 4.0358,
+    "nano_aiu": 4035843000,
+    "records": 4,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.usage_record"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "at": "2026-12-30T20:56:48Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3751,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": null,
+    "role": null,
+    "changed": [],
+    "decision": "allow",
+    "why": "no ticket/role for this session"
+  }
+]

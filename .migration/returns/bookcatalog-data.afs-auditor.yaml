@@ -1,0 +1,11 @@
+role: afs-auditor
+ticket: bookcatalog-data
+issue: martins-vds/ai-factory-dotnet-target#311
+scope: bookcatalog-data
+report: null
+capabilities_checked: null
+gaps: null
+graph_inconsistencies: null
+verdict: null
+pr: martins-vds/ai-factory-dotnet-target#312
+handoff: .migration/handoffs/bookcatalog-data.md

@@ -1,4 +1,4 @@
-capability: catalog.localdb
+capability: catalog.books-data
 title: Transfer Books from a pinned snapshot
 cases:
   - title: A standalone seven-book snapshot preserves every mapped value

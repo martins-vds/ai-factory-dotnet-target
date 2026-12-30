@@ -6,46 +6,19 @@ source:
   location: shared-legacy-app/src/BookCatalog.Web/Web.config:6-8
 boundary: "EF6 ApplicationDbContext connects through BookCatalogContext to a SQL Server LocalDB MDF file under DataDirectory."
 slice: bookcatalog-read
-tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70", "martins-vds/ai-factory-dotnet-target#288"]
-quirks: ["martins-vds/ai-factory-dotnet-target#246"]
+tickets: ["martins-vds/ai-factory-dotnet-target#15", "martins-vds/ai-factory-dotnet-target#70"]
+quirks: ["martins-vds/ai-factory-dotnet-target#18"]
 target:
   components:
     - src/BookCatalog.Functions/Program.cs
     - src/BookCatalog.Functions/BookCatalogDbContext.cs::BookCatalogDbContext
     - src/BookCatalog.Functions/BookQueries.cs::BookQueries
 status: in-progress
-verification: characterized
-characterization_tier: A
-no_replay: "This capability is a one-time database snapshot transfer, not a replayable source HTTP exchange; the pinned artifact and command cases are its evidence."
+verification: spec-derived
+characterization_tier: C
 evidence:
   - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_OrdersBySqlCollationThenId
   - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_OrdersBySqlCollationThenId
   - .migration/evidence/runs/BCR-102.md
-  - .migration/evidence/bookcatalog-data/characterization.md
-  - .migration/evidence/runs/BCD-101.md
-rules:
-  - id: fields-map-one-to-one
-    rule: "Copy every Books column to the target Books table without renaming it or dropping a field."
-    source: martins-vds/ai-factory-dotnet-target#246
-  - id: all-rows-retained
-    rule: "Transfer every row from the supplied Books snapshot without adding or dropping rows."
-    source: martins-vds/ai-factory-dotnet-target#246
-  - id: ids-preserved
-    rule: "Preserve each imported Id value in the target."
-    source: martins-vds/ai-factory-dotnet-target#246
-  - id: null-distinct-from-empty
-    rule: "Keep NULL distinct from an empty string in nullable source values."
-    source: martins-vds/ai-factory-dotnet-target#246
-  - id: active-is-boolean
-    rule: "Map IsActive to a boolean while preserving true and false values."
-    source: martins-vds/ai-factory-dotnet-target#246
-  - id: created-date-unchanged
-    rule: "Copy CreatedDate unchanged, without time-zone conversion or timestamp normalization."
-    source: martins-vds/ai-factory-dotnet-target#246
-  - id: idempotent-load
-    rule: "Loading the same snapshot more than once leaves the same target rows as one load."
-    source: martins-vds/ai-factory-dotnet-target#246
-  - id: no-book-references
-    rule: "Books has no foreign-key references; the referential-integrity check passes trivially."
-    source: martins-vds/ai-factory-dotnet-target#246
-notes: "The #246 ruling settles replacement of the LocalDB store and the data-preservation path; the pinned transfer is characterized in BCD-101. #274 remains non-blocking research on the legacy server's time zone, which does not authorize changing CreatedDate."
+no_rules: "Provider and connection wiring is an integration concern; production data-store and preservation fate remains unresolved under quirk #18. Test-reset safety is recorded under catalog.sample-seed-data."
+notes: "Target profile names SQL Server 2022 and operator approved per-case HTTP-adapter reset fixtures; the durable production data-store and data-preservation fate is not resolved by the test-fixture decision."

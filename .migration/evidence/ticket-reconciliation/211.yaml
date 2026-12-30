@@ -1,0 +1,86 @@
+epic: 211
+scope: slice-epic-descendants
+generated_by: reconcile_epic.py (ADR-0049)
+issues:
+- number: 275
+  disposition: completed
+  pull_requests:
+  - 296
+  - 302
+  - 306
+  returns:
+  - .migration/returns/BCD-101.afs-characterizer.yaml
+  - .migration/returns/BCD-102.afs-migrator.yaml
+- number: 276
+  disposition: completed
+  pull_requests:
+  - 298
+  - 302
+  - 306
+  - 309
+  returns:
+  - .migration/returns/BCD-102.afs-migrator.yaml
+  - .migration/returns/BCD-102.afs-verifier.yaml
+- number: 277
+  disposition: completed
+  pull_requests:
+  - 281
+  - 285
+  returns:
+  - .migration/returns/BCD-103.afs-migrator.yaml
+- number: 284
+  disposition: completed
+  pull_requests:
+  - 285
+  returns:
+  - .migration/returns/BCD-103.afs-migrator.yaml
+- number: 288
+  disposition: completed
+  pull_requests:
+  - 296
+  - 302
+  - 306
+  returns:
+  - .migration/returns/BCD-101.afs-characterizer.yaml
+  - .migration/returns/BCD-102.afs-migrator.yaml
+- number: 293
+  disposition: completed
+  pull_requests:
+  - 296
+  - 302
+  - 306
+  returns:
+  - .migration/returns/BCD-101.afs-characterizer.yaml
+  - .migration/returns/BCD-102.afs-migrator.yaml
+- number: 295
+  disposition: completed
+  pull_requests:
+  - 296
+  - 302
+  - 306
+  returns:
+  - .migration/returns/BCD-101.afs-characterizer.yaml
+  - .migration/returns/BCD-102.afs-migrator.yaml
+- number: 301
+  disposition: completed
+  pull_requests:
+  - 302
+  - 306
+  returns:
+  - .migration/returns/BCD-102.afs-migrator.yaml
+- number: 305
+  disposition: completed
+  pull_requests:
+  - 306
+  returns:
+  - .migration/returns/BCD-102.afs-migrator.yaml
+- number: 308
+  disposition: completed
+  pull_requests:
+  - 309
+  returns:
+  - .migration/returns/BCD-102.afs-verifier.yaml
+- number: 311
+  disposition: retained-open
+  outstanding: 'slice acceptance audit for bookcatalog-data (this Auditor ticket): verify run 52735986633, audit the capability, spec mutation report, return with verdict'
+  blocker: 'none; in progress (first session handed off on #312 at this reconciliation step, now supplied by the operator)'

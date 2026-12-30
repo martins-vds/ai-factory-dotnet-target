@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-30T10:44:51Z",
+    "ticket": "BCD-102",
+    "role": "afs-verifier",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/BCD-102.afs-verifier.yaml": "9ee281e674e6763ba26df2720c196359e6d277c1"
+    }
+  }
+]

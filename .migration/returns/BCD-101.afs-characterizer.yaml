@@ -1,7 +1,7 @@
 role: afs-characterizer
 ticket: BCD-101
-issue: martins-vds/ai-factory-dotnet-target#288
-pr: martins-vds/ai-factory-dotnet-target#289
+issue: martins-vds/ai-factory-dotnet-target#293
+pr: martins-vds/ai-factory-dotnet-target#294
 tier_used: {A: 1, B: 0, C: 0}
 suite:
   path: .migration/spec/bookcatalog-data

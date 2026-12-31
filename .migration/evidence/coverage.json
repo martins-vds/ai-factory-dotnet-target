@@ -54,6 +54,7 @@
    "pass": "agent session: 4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9"
   },
   "tool:afs-record": {
+   "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52902706690",
    "pass": "agent session: 85b85bb0-72d3-4ca2-a412-adf7e78b7eec"
   },
   "tool:afs-refactor-ticket": {
@@ -256,6 +257,10 @@
   "workflow:afs-map-fog.yml": {
    "failure": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51988605784",
    "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52016578037"
+  },
+  "workflow:afs-record.yml": {
+   "failure": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52902706690",
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51695083760"
   },
   "workflow:afs-refactor.yml": {
    "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52424894007"

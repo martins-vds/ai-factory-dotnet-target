@@ -1,0 +1,15 @@
+role: afs-auditor
+ticket: DRILL-05
+issue: martins-vds/ai-factory-dotnet-target#346
+scope: bookcatalog-read
+report: .migration/evidence/bookcatalog-read/DRILL-05-report.md
+capabilities_checked: 15
+gaps:
+  - {class: integration, ledger_id: catalog.localdb, ticket: null}
+  - {class: broken-flow, ledger_id: books.details, ticket: null}
+  - {class: broken-flow, ledger_id: application.errors, ticket: null}
+  - {class: untested, ledger_id: books.list, ticket: null}
+  - {class: untested, ledger_id: books.details, ticket: null}
+graph_inconsistencies:
+  - "Committed target graph is stale; its SQL provider and unconditional details lookup summaries disagree with current code."
+verdict: gaps-remain

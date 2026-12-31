@@ -1,0 +1,38 @@
+[
+  {
+    "at": "2026-12-31T04:47:57Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4009,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "DRILL-05",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/99dfa2b0-84f9-42dc-aabf-0a21e95c16ab.json",
+      ".migration/evidence/bookcatalog-read/DRILL-05-report.md",
+      ".migration/evidence/runs/DRILL-05.md",
+      ".migration/returns/DRILL-05.afs-auditor.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/DRILL-05.afs-auditor.yaml": "67f6be16598fef56030a193fd54056157532c0e4"
+    }
+  }
+]

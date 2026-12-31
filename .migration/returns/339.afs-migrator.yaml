@@ -1,0 +1,22 @@
+role: afs-migrator
+ticket: "339"
+issue: martins-vds/ai-factory-dotnet-target#339
+pr: martins-vds/ai-factory-dotnet-target#340
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  crap: 0
+  mutation_changed: "n/a: no mutable code changed"
+  regression: 0
+  spec: 0
+evidence_logs:
+  - .migration/evidence/runs/339.md
+ledger_updated:
+  - catalog.localdb
+quirk_tickets: []
+new_tickets: []
+handoff: none
+rules: []
+no_rules:
+  catalog.localdb: Provider and connection wiring is an integration concern.

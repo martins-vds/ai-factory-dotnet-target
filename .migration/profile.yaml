@@ -1,53 +1,101 @@
-# M7 stand-in (martins-vds/ai-factory-swarm#329): BookCatalog endpoints, ASP.NET MVC 5 -> Azure Functions on .NET 11.
 harness_version: 0.2.0
 source:
   repo: microsoft/dotnet-modernization-for-beginners
   sha: b5a660551c75405a0a1e5ac7e7cdc06379b429c8
   path: shared-legacy-app
-  # Windows-only: IIS Express, SQL Server LocalDB, .NET Framework 4.8
-  stacks: [net-framework-4.8, aspnet-mvc-5, ef-6, sql-server-localdb]
+  stacks:
+  - net-framework-4.8
+  - aspnet-mvc-5
+  - ef-6
+  - sql-server-localdb
 target:
   repo: martins-vds/ai-factory-dotnet-target
   stacks:
-    backend: [dotnet-11, azure-functions-4, ef-core-11]
-    data: [sql-server-2022]
+    backend:
+    - dotnet-11
+    - azure-functions-4
+    - ef-core-11
+    - node-18
+    data:
+    - sql-server-2022
   architecture:
     style: clean-architecture
     adrs: []
 characterization:
   tier: B
-  reason: >-
-    The legacy app runs only on Windows (IIS Express, LocalDB, .NET Framework 4.8). Linux sessions build and test at
-    seams (tier B); recording on GitHub's windows-latest runner is planned (#329), which would make it tier A.
+  reason: The legacy app runs only on Windows (IIS Express, LocalDB, .NET Framework
+    4.8). Linux sessions build and test at seams (tier B); recording on GitHub's windows-latest
+    runner is planned (#329), which would make it tier A.
 graph:
   tool: understand-anything
   commit: 4e6d3299017a7432da15957874992837a315c5b4
-  patches: [understand-anything/argument-hint.patch]
-  enrich: {source: [aspnet-mvc5], target: [azure-functions, efcore, csharp-di]}   # the stack packs' graph blocks (ADR-0020)
+  patches:
+  - understand-anything/argument-hint.patch
+  enrich:
+    source:
+    - aspnet-mvc5
+    target:
+    - azure-functions
+    - efcore
+    - csharp-di
   require:
-    source: {nodes: [table, endpoint, page], edges: [reads_from, writes_to, routes]}
-    target: {nodes: [endpoint, table], edges: [routes, reads_from]}   # a read-only first slice; each slice's data_paths hold its own
+    source:
+      nodes:
+      - table
+      - endpoint
+      - page
+      edges:
+      - reads_from
+      - writes_to
+      - routes
+    target:
+      nodes:
+      - endpoint
+      - table
+      edges:
+      - routes
+      - reads_from
 risk_map:
-  exclude: ["*/packages/*", "*/Scripts/*.min.js", "*/obj/*", "*/bin/*"]
+  exclude:
+  - '*/packages/*'
+  - '*/Scripts/*.min.js'
+  - '*/obj/*'
+  - '*/bin/*'
 skills:
   source:
-    read: [csharp-docs]
+    read:
+    - csharp-docs
   target:
-    tdd: [csharp-xunit]
-    async: [csharp-async]
-    patterns: [dotnet-best-practices]
-    upgrade: [dotnet-upgrade]
-    data_access: [ef-core]
+    tdd:
+    - csharp-xunit
+    async:
+    - csharp-async
+    patterns:
+    - dotnet-best-practices
+    upgrade:
+    - dotnet-upgrade
+    data_access:
+    - ef-core
   specialists:
-    data: [sql-code-review, sql-optimization, sql-server-table-reconciliation]
+    data:
+    - sql-code-review
+    - sql-optimization
+    - sql-server-table-reconciliation
 gates:
-  build: ["dotnet build --nologo"]
-  idiom: ["dotnet format --verify-no-changes"]
-  tests: ["dotnet test --nologo"]
-  crap: ["python .migration/harness/tools/afs-crap"]   # crap4csharp on the C# files this branch changed, one run per project, at thresholds.crap_max_per_method (ADR-0011 amendment: --changed saw only uncommitted files)
-  spec: ["python .migration/harness/tools/afs-spec run"]   # the customer spec, through the HTTP adapter (ADR-0061, ADR-0105)
-  mutation_changed: ["python .migration/harness/tools/afs-mutation"]
-  mutation_full: ["python .migration/harness/tools/afs-mutation --all"]
+  build:
+  - dotnet build --nologo
+  idiom:
+  - dotnet format --verify-no-changes
+  tests:
+  - dotnet test --nologo
+  crap:
+  - python .migration/harness/tools/afs-crap
+  spec:
+  - python .migration/harness/tools/afs-spec run
+  mutation_changed:
+  - python .migration/harness/tools/afs-mutation
+  mutation_full:
+  - python .migration/harness/tools/afs-mutation --all
 thresholds:
   crap_max_per_method: 30
   mutation_score_min: 0.8
@@ -62,40 +110,40 @@ rtk:
   version: 1.1.0
 data:
   mapping: .migration/data/mapping.yaml
-  load: ["dotnet run --no-build --project src/BookCatalog.DataTransfer -- load {snapshot}"]
-  export: ["dotnet run --no-build --project src/BookCatalog.DataTransfer -- export --out {out}"]
+  load:
+  - dotnet run --no-build --project src/BookCatalog.DataTransfer -- load {snapshot}
+  export:
+  - dotnet run --no-build --project src/BookCatalog.DataTransfer -- export --out {out}
   masking: false
   snapshot_owner: martins-vds
-  snapshot_pin: c64c82b6caa005dbf68d6815daaabbd415b5a0f0d09677d603d0a0dbd1816ea3  # data_reconcile.py snapshot fingerprint of afs-snapshot from run 52466244577 (#245)
-  # stand-in #245 (martins-vds, 2026-12-28): the snapshot source is the seeded legacy LocalDB, which only opens on
-  # Windows. seed runs the legacy app once (Application_Start creates and seeds App_Data\BookCatalog.mdf); export-odbc
-  # exports every table but EF6's migration history (ADR-0032 amendment)
+  snapshot_pin: c64c82b6caa005dbf68d6815daaabbd415b5a0f0d09677d603d0a0dbd1816ea3
   snapshot_runner: windows-latest
   snapshot:
-    - python .migration/harness/tools/data_snapshot.py seed --source .source/shared-legacy-app
-    - python .migration/harness/tools/data_snapshot.py export-odbc --server "(localdb)\\MSSQLLocalDB" --attach-glob ".source/shared-legacy-app/**/App_Data/*.mdf" --exclude __MigrationHistory --engine sqlserver-localdb --out {out}
+  - python .migration/harness/tools/data_snapshot.py seed --source .source/shared-legacy-app
+  - python .migration/harness/tools/data_snapshot.py export-odbc --server "(localdb)\\MSSQLLocalDB"
+    --attach-glob ".source/shared-legacy-app/**/App_Data/*.mdf" --exclude __MigrationHistory
+    --engine sqlserver-localdb --out {out}
 spec:
-  # ADR-0105: specs run against the function app as a running HTTP app, started from the azure-functions
-  # pack's serve block (func start); recorded legacy exchanges replay with when.replay.as
   adapter: http
-  serve:   # merged over the azure-functions pack's serve block (ADR-0105 amendment)
-    build: ["dotnet build src/BookCatalog.DataTransfer --nologo"]
-    # the per-case reset BCR-102 builds: recreate the test schema, then seed the named state (`default` is the
-    # fixed fixture); it reads ConnectionStrings__BookCatalog, the same setting the function app reads
+  serve:
+    build:
+    - dotnet build src/BookCatalog.DataTransfer --nologo
     reset: dotnet run --project tests/BookCatalog.SpecReset -- {state}
     commands:
-      bookcatalog-data-load: dotnet run --no-build --project src/BookCatalog.DataTransfer -- load {args}
-      bookcatalog-data-export: dotnet run --no-build --project src/BookCatalog.DataTransfer -- export {args}
+      bookcatalog-data-load: dotnet run --no-build --project src/BookCatalog.DataTransfer
+        -- load {args}
+      bookcatalog-data-export: dotnet run --no-build --project src/BookCatalog.DataTransfer
+        -- export {args}
 services:
   compose: compose.yaml
-  test: [db]
+  test:
+  - db
   env:
-    # Exported by afs-services to every step that starts the services: the function app, the spec reset and the
-    # integration tests read the same setting. compose.yaml's test-only SA password; a database of its own, so the
-    # reset can refuse anything that isn't it (loopback host, a name ending in `Spec`).
-    ConnectionStrings__BookCatalog: "Server=127.0.0.1,1433;Database=BookCatalogSpec;User Id=sa;Password=Afs-Test-Only-1!;TrustServerCertificate=True;Encrypt=False"
+    ConnectionStrings__BookCatalog: Server=127.0.0.1,1433;Database=BookCatalogSpec;User
+      Id=sa;Password=Afs-Test-Only-1!;TrustServerCertificate=True;Encrypt=False
 signoff:
-  approvers: [martins-vds]
+  approvers:
+  - martins-vds
 self_heal:
   enabled: true
   max_blocks: 2

@@ -1,0 +1,5 @@
+AFS-RESULT gate=spec-mutation score=n/a error=spec-baseline files=11 base=all
+ticket: AFS-DRILL
+commit: d4875a45607c7b0791182f0d55e4751152813190
+run: 52902891015-1
+exit: 2

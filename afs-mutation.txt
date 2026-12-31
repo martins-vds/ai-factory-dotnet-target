@@ -1,0 +1,18 @@
+afs-mutation: the unmutated spec doesn't pass, so its mutants can't be scored:
+  File "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-spec", line 1256, in <module>
+    afs_trace.run(main)
+  File "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs_trace.py", line 21, in run
+    code = main()
+           ^^^^^^
+  File "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-spec", line 1205, in main
+    results = run_cases(cases, adapter, pending, fail_fast=a.fail_fast, diverged=diverged)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs-spec", line 969, in run_cases
+    adapter.setup()
+  File "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs_spec_http.py", line 126, in setup
+    afs_serve.run(self.conf, cmd, cwd, "afs-spec http: build")
+  File "/home/runner/work/ai-factory-dotnet-target/ai-factory-dotnet-target/.migration/harness/tools/afs_serve.py", line 44, in run
+    raise ServeError(f"{label} command failed (exit {r.returncode}): {cmd}")
+afs_serve.ServeError: afs-spec http: build command failed (exit 127): afs-drill-no-such-build
+AFS-TOOL afs-mutation exit=2
+AFS-RESULT gate=spec-mutation score=n/a error=spec-baseline files=11 base=all

@@ -1,0 +1,37 @@
+[
+  {
+    "at": "2026-12-31T05:01:59Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4930,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "339",
+    "role": "afs-verifier",
+    "changed": [
+      ".migration/costs/ece0e9ea-1499-467a-8673-ad71ec82a680.json",
+      ".migration/evidence/runs/339.md",
+      ".migration/returns/339.afs-verifier.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/339.afs-verifier.yaml": "89151a3b421165b063d1f8061d2a492e971c9888"
+    }
+  }
+]

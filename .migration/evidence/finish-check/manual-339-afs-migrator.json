@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-31T04:33:39Z",
+    "ticket": "339",
+    "role": "afs-migrator",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/339.afs-migrator.yaml": "0018d609231b8b0d2bdf4c45a067a6a59ce41155"
+    }
+  }
+]

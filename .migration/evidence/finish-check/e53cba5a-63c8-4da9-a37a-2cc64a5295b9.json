@@ -1,0 +1,39 @@
+[
+  {
+    "at": "2026-12-31T04:34:05Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3630,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/ledger/catalog.localdb.yaml"
+    ],
+    "enabled": true,
+    "ticket": "339",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/runs/339.md",
+      ".migration/ledger/catalog.localdb.yaml",
+      ".migration/returns/339.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/339.afs-migrator.yaml": "0018d609231b8b0d2bdf4c45a067a6a59ce41155"
+    }
+  }
+]

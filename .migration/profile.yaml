@@ -99,3 +99,7 @@ signoff:
 self_heal:
   enabled: true
   max_blocks: 2
+
+# ADR-0064: the coupling guard blocks on new test lines; turned on after the coupling-guard-blocks drill was caught on this C# target (martins-vds/afs-debug#1 ruling 4)
+test_health:
+  block: true

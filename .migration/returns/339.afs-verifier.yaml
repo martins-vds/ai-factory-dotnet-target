@@ -1,0 +1,23 @@
+role: afs-verifier
+ticket: "339"
+issue: martins-vds/ai-factory-dotnet-target#343
+pr: martins-vds/ai-factory-dotnet-target#344
+verdict: pass
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  crap: "n/a: no C# source files changed against main"
+  mutation_changed: "n/a: no mutable code changed"
+  regression: 0
+  spec: 0
+evidence_logs:
+  - .migration/evidence/runs/339.md
+findings: []
+tests_added: []
+ledger_issues:
+  - "The ruling describes #312 as data-slice acceptance, but #312 is a blocked checkpoint. The later audit in #328 reports no remaining gaps and requests human comparison; the ledger itself only cites #312 as the data slice."
+quirk_tickets: []
+rules: []
+no_rules:
+  catalog.localdb: Provider and connection wiring is an integration concern; test-reset safety belongs to catalog.sample-seed-data.

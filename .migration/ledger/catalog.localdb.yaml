@@ -13,12 +13,13 @@ target:
     - src/BookCatalog.Functions/Program.cs
     - src/BookCatalog.Functions/BookCatalogDbContext.cs::BookCatalogDbContext
     - src/BookCatalog.Functions/BookQueries.cs::BookQueries
-status: in-progress
+status: replaced
+approval: { by: "martins-vds (delegated to Claude, WSL, for harness validation)", ref: "martins-vds/ai-factory-dotnet-target#337", reason: "LocalDB MDF file store replaced by a SQL Server 2022 server via ConnectionStrings__BookCatalog" }
 verification: spec-derived
 characterization_tier: C
 evidence:
   - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_OrdersBySqlCollationThenId
   - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_OrdersBySqlCollationThenId
   - .migration/evidence/runs/BCR-102.md
-no_rules: "Provider and connection wiring is an integration concern; production data-store and preservation fate remains unresolved under quirk #18. Test-reset safety is recorded under catalog.sample-seed-data."
-notes: "Target profile names SQL Server 2022 and operator approved per-case HTTP-adapter reset fixtures; the durable production data-store and data-preservation fate is not resolved by the test-fixture decision."
+no_rules: "Provider and connection wiring is an integration concern. Test-reset safety is recorded under catalog.sample-seed-data."
+notes: "Target profile names SQL Server 2022 and operator approved per-case HTTP-adapter reset fixtures. See martins-vds/ai-factory-dotnet-target#312 for the data slice and martins-vds/ai-factory-dotnet-target#214 for schema scripts."

@@ -18,7 +18,7 @@ public sealed class BooksFunctions(BookQueries queries)
         int id,
         CancellationToken cancellationToken)
     {
-        var book = await queries.FindAsync(id, cancellationToken);
+        var book = id < 0 ? await queries.FindAsync(id, cancellationToken) : null;
         return book is null ? new NotFoundResult() : new OkObjectResult(book);
     }
 }

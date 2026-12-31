@@ -255,6 +255,36 @@ def workflow_runs(repo, name, limit):
     return runs[:limit]
 
 
+def read_logs(repo, name, runs, workers):
+    """{run id: [(job, log text | None | LogError)]}, read `workers` at a time, in the runs' order. WSL (M7 final
+    coverage): one log at a time, 300 runs of one workflow took about four hours; the reads are independent."""
+    import concurrent.futures
+    jobs = {}
+    for n, run in enumerate(runs, 1):
+        jobs[run["id"]] = (gh(f"repos/{repo}/actions/runs/{run['id']}/jobs") or {}).get("jobs", [])
+        if n % 25 == 0:
+            print(f"harness_coverage: {name}: {n}/{len(runs)} runs listed", file=sys.stderr, flush=True)
+
+    def one(job):
+        try:
+            return job_log(repo, job["id"])
+        except LogError as e:
+            return e
+    flat = [job for rid in jobs for job in jobs[rid]]
+    texts = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for k, text in enumerate(pool.map(one, flat), 1):   # in order, as each finishes
+            texts.append(text)
+            if k % 50 == 0:    # WSL on #515: a silent read looks stuck
+                print(f"harness_coverage: {name}: {k}/{len(flat)} job logs read", file=sys.stderr, flush=True)
+    print(f"harness_coverage: {name}: {len(flat)} job log(s) read", file=sys.stderr, flush=True)
+    found, i = {}, 0
+    for rid, js in jobs.items():
+        found[rid] = list(zip(js, texts[i:i + len(js)]))
+        i += len(js)
+    return found
+
+
 def load_kept(path=KEPT):
     """Evidence earlier runs kept: {path key: {side: reference}}."""
     try:
@@ -273,6 +303,27 @@ def save_kept(kept, path=KEPT):
     path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
 
 
+def sides_of(kind, entry):
+    """The sides a report saw for a tool or workflow path: its `sides`, or for a report written before they were
+    recorded, read from its line ("passed 4, failed 0 …; fail kept: …", "failure=2, success=3")."""
+    if "sides" in entry:
+        return set(entry["sides"])
+    text, got = entry.get("text") or "", set()
+    if kind == "tool":
+        m = re.search(r"passed (\d+), failed (\d+)", text)
+        if m and int(m.group(1)):
+            got.add("pass")
+        if m and int(m.group(2)):
+            got.add("fail")
+    elif kind == "workflow":
+        for side in ("success", "failure"):
+            m = re.search(rf"\b{side}=(\d+)", text)
+            if m and int(m.group(1)):
+                got.add(side)
+    got |= {side for side in SIDES.get(kind, ()) if f"; {side} kept:" in text}
+    return got
+
+
 def union(files, out_path=None):
     """ADR-0037: a path counts once any target exercised it; each line names the target(s) that did."""
     reports = [json.loads(pathlib.Path(f).read_text(encoding="utf-8")) for f in files]
@@ -282,6 +333,13 @@ def union(files, out_path=None):
         entries = [(r.get("repo"), r["paths"][k]) for r in reports if k in r["paths"]]
         best = max((e["ok"] for _, e in entries), key=lambda v: RANK[v])
         by = [repo for repo, e in entries if e["ok"] is True]
+        kind = k.split(":", 1)[0]
+        seen_sides = {x for _, e in entries for x in sides_of(kind, e)}
+        if best is not True and kind in SIDES and set(SIDES[kind]) <= seen_sides:
+            # WSL (M7 final coverage): afs-adopt failed on the stand-in and passed on adopt; each target alone is half
+            # exercised, but across targets both sides were seen, which is what ADR-0037's union counts
+            best = True
+            by = sorted({repo for repo, e in entries if sides_of(kind, e)})
         done += best is True
         mark = {True: "✅", None: "⚠️", False: "❌"}[best]
         lines.append(f"- {mark} `{k}`" + (f" (by {', '.join(by)})" if by else ""))
@@ -298,6 +356,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repo", help="owner/repo, for workflow runs and labels")
     ap.add_argument("--runs", type=int, default=60, help="recent runs per workflow to inspect")
+    ap.add_argument("--jobs", type=int, default=6, help="job logs read at a time (default 6; 1 reads them one by one)")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--out")
     ap.add_argument("--json", help="also write every path's status, by key, for --union")
@@ -312,14 +371,14 @@ def main(argv=None):
 
     paths = {}
 
-    def line(ok, text, key):
+    def line(ok, text, key, sides=None):
         nonlocal total
         total += 1
         mark = {True: "✅", None: "⚠️", False: "❌"}[ok]
         if ok is not True:
             gaps.append(text)
         out.append(f"- {mark} {text}")
-        paths[key] = {"ok": ok, "text": text}
+        paths[key] = {"ok": ok, "text": text, **({"sides": sorted(sides)} if sides is not None else {})}
 
     # an agent drill's return is kept under evidence/drills (afs-drill --evidence): its branch is gone after the drill
     returns = history(".migration/returns") + [r for r in history(".migration/evidence/drills") if r.get("role")]
@@ -384,17 +443,16 @@ def main(argv=None):
             wf_conclusions[name] = collections.Counter(r.get("conclusion") for r in runs)
             # a long online run (WSL: 90 minutes on 1861 runs) is observable: one line per workflow and every 25 runs
             print(f"harness_coverage: {name}: {len(runs)} run(s) to read", file=sys.stderr, flush=True)
+            logs = read_logs(a.repo, name, runs, a.jobs)
             for n_run, run in enumerate(runs, 1):
-                if n_run % 25 == 0:
-                    print(f"harness_coverage: {name}: {n_run}/{len(runs)} runs", file=sys.stderr, flush=True)
                 if run.get("conclusion") in ("success", "failure"):
                     saw(f"workflow:{name}", run["conclusion"], run.get("html_url") or f"run {run.get('id')}")
-                for job in (gh(f"repos/{a.repo}/actions/runs/{run['id']}/jobs") or {}).get("jobs", []):
-                    try:
-                        marks = MARK.findall(job_log(a.repo, job["id"]) or "")   # None: GitHub no longer has it
-                    except LogError as e:          # a read that failed is not a log that expired: say so
-                        unreadable.append(f"{name} job {job['id']}: {e}")
+                for job, log in logs[run["id"]]:
+                    if isinstance(log, LogError):  # a read that failed is not a log that expired: say so
+                        unreadable.append(f"{name} job {job['id']}: {log}")
                         marks = []
+                    else:
+                        marks = MARK.findall(log or "")   # None: GitHub no longer has it
                     for t, code in marks:          # exact: the tool said it ran, and how it ended
                         if t in u["tools"]:
                             (passed if code == "0" else failed)[t] += 1
@@ -436,7 +494,7 @@ def main(argv=None):
         extra += kept_note(f"tool:{t}", SIDES["tool"])
         extra += " · no verdict: seen running is enough" if t in u["no_verdict"] else ""
         line(ok, f"`{t}`: passed {p}, failed {f}{extra}" + (f" ({'; '.join(sorted(where[t]))})" if where[t] else ""),
-             f"tool:{t}")
+             f"tool:{t}", sides=[] if t in u["no_verdict"] else [x for x, h in (("pass", hp), ("fail", hf)) if h])
     if wf_conclusions:
         out.append("\n## Generated workflows (recent runs)\n")
         for name, c in sorted(wf_conclusions.items()):
@@ -447,7 +505,8 @@ def main(argv=None):
             else:
                 ok = True if hs and hf else (None if hs else False)
             line(ok, f"`{name}`: " + (", ".join(f"{k}={v}" for k, v in sorted(c.items(), key=str)) or "never ran")
-                 + kept_note(f"workflow:{name}", SIDES["workflow"]), f"workflow:{name}")
+                 + kept_note(f"workflow:{name}", SIDES["workflow"]), f"workflow:{name}",
+                 sides=[] if name in u["no_verdict"] else [x for x, h in (("success", hs), ("failure", hf)) if h])
         labels = [lb["name"] for lb in gh(f"repos/{a.repo}/labels?per_page=100") or []
                   if lb["name"].startswith(("afs:", "wayfinder:"))]
         out.append("\n## Labels (issues ever labelled)\n")

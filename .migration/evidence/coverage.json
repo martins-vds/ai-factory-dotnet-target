@@ -81,6 +81,7 @@
    "pass": "journal: spec (.migration/evidence/runs)"
   },
   "tool:afs-test-health": {
+   "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52901040177",
    "pass": "journal: test-health (.migration/evidence/runs)"
   },
   "tool:afs-understand": {
@@ -147,6 +148,7 @@
    "pass": "agent session: 5d15d85d-1743-4f55-8d7a-4e6e3545b394"
   },
   "tool:check_runtime.py": {
+   "fail": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52900703209",
    "pass": "journal: runtime (.migration/evidence/runs)"
   },
   "tool:check_signoff.py": {
@@ -267,6 +269,7 @@
    "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52466244577"
   },
   "workflow:afs-spec-mutation.yml": {
+   "failure": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52902891015",
    "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52799812043"
   },
   "workflow:afs-stack-refresh.yml": {

@@ -266,6 +266,9 @@
    "failure": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52466585532",
    "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52466244577"
   },
+  "workflow:afs-spec-mutation.yml": {
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52799812043"
+  },
   "workflow:afs-stack-refresh.yml": {
    "failure": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/51834834583",
    "success": "https://github.com/martins-vds/ai-factory-dotnet-target/actions/runs/52305641540"

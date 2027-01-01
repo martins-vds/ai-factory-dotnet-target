@@ -42,6 +42,17 @@ tickets:
     builds:
       - command=bookcatalog-data-load
       - command=bookcatalog-data-export
+  - id: REF-20270101-BOOKCATALOG-DATA
+    title: Move src/BookCatalog.DataTransfer/BooksTransfer.cs's private static methods into their own class, preserving behaviour
+    role: afs-migrator
+    specialty: null
+    files:
+    - src/BookCatalog.DataTransfer/
+    - tests/BookCatalog.DataTransfer.Tests/
+    - tests/BookCatalog.Functions.Tests/BooksSchemaMigrationTests.cs
+    capabilities: []
+    blocked_by: []
+    refactor: true
 cross_slice:
   - file: .migration/ledger/catalog.localdb.yaml
     slices:

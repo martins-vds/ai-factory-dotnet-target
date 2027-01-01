@@ -115,3 +115,13 @@ deferral.
 
 Open tracker states are intentionally left alone: #247 remains open despite its “not required”
 decision comment, and #274 remains open research but does not block this slice.
+
+## REF-20270101-BOOKCATALOG-DATA: Move src/BookCatalog.DataTransfer/BooksTransfer.cs's private static methods into their own class, preserving behaviour
+
+**Role:** `afs-migrator`, ticket `REF-20270101-BOOKCATALOG-DATA`: **restructure `src/BookCatalog.DataTransfer/BooksTransfer.cs` without changing what it does** (ADR-0072, a periodic refactor of the `bookcatalog-data` slice).
+
+`src/BookCatalog.DataTransfer/BooksTransfer.cs` keeps 2 private static methods: `InsertAsync`, `ExecuteAsync`. Move them into a new `internal static class` in `src/BookCatalog.DataTransfer/` and the same namespace, as `internal static` methods named for what they do, and have the code that used them call them there. Leave instance methods where they are. Every page, response, command output and stored value stays exactly as it is.
+
+**Tests are the safety net, not part of the job.** Change an existing test only if the restructuring itself makes it fail, and for every test you change say why in your return's `notes`. Don't keep aliases or wrappers so the old private names still work. The tests you had to change are this ticket's measurement: each one knows how the code is built, not what it does.
+
+Load `afs-migration-contract` and run `afs-setup-check` first. Run every gate through `afs-run`: build, behaviour, spec, idiom, CRAP, mutation on the changed code, regression. Commit your return `.migration/returns/REF-20270101-BOOKCATALOG-DATA.afs-migrator.yaml`, or a handoff.

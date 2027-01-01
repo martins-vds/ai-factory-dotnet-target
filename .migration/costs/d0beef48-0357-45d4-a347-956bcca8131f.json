@@ -1,0 +1,549 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-28T22:58:03.101Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T22:58:07.001Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T22:58:10.271Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T22:58:13.326Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T22:58:17.619Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-target/.github/agents/afs-program-orchestrator.agent.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-28T22:58:17.619Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-target/.migration/profile.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-28T22:58:17.620Z",
+      "detail": "rtk bash -lc 'test -d .source && git -C .source rev-parse HEAD; awk '\\''/^sha:/{print $2}'\\'' .migration/source.lock; to\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:31.165Z",
+      "detail": "rtk gh issue list --repo martins-vds/ai-factory-dotnet-target --state open --label wayfinder:map --json number,title,url",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:31.165Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/afs-services check --role afs-program-orchestrator; python .migration/harn\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:31.166Z",
+      "detail": "rtk gh issue list --repo martins-vds/ai-factory-dotnet-target --state all --search 'wayfinder' --limit 100 --json number\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:37.660Z",
+      "detail": "rtk gh issue view 211 --repo martins-vds/ai-factory-dotnet-target --json title,body,url,labels,comments",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:37.660Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/211/sub_issues",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:37.660Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/211/timeline --paginate",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:41.431Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/211/sub_issues --paginate --jq '.[] | [.number,.title,.stat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:44.414Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/211/sub_issues --paginate --jq '.[] | [.number,.title,.stat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:48.892Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/212/comments --jq '.[] | {author:.user.login,body:.body,url\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:48.893Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/213/comments --jq '.[] | {author:.user.login,body:.body,url\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:48.894Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/214/comments --jq '.[] | {author:.user.login,body:.body,url\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:48.895Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/17/comments --jq '.[] | {author:.user.login,body:.body,url:\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:48.895Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/19/comments --jq '.[] | {author:.user.login,body:.body,url:\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:54.824Z",
+      "detail": "rtk gh issue view 212 --repo martins-vds/ai-factory-dotnet-target --json title,body,url,state,labels",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:54.824Z",
+      "detail": "rtk gh issue view 213 --repo martins-vds/ai-factory-dotnet-target --json title,body,url,state,labels",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:54.825Z",
+      "detail": "rtk gh issue view 214 --repo martins-vds/ai-factory-dotnet-target --json title,body,url,state,labels",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:54.825Z",
+      "detail": "rtk gh issue view 17 --repo martins-vds/ai-factory-dotnet-target --json title,body,url,state,labels",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:58:54.825Z",
+      "detail": "rtk gh issue view 19 --repo martins-vds/ai-factory-dotnet-target --json title,body,url,state,labels",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:59:08.201Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T22:59:21.064Z",
+      "detail": "rtk gh issue close --help | sed -n '1,160p'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:59:21.064Z",
+      "detail": "rtk gh issue edit --help | sed -n '1,160p'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:59:21.064Z",
+      "detail": "rtk gh auth status",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:59:35.540Z",
+      "detail": "rtk gh issue create --repo martins-vds/ai-factory-dotnet-target --title 'Capture and verify the production BookCatalog s\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:59:42.273Z",
+      "detail": "rtk gh issue create --repo martins-vds/ai-factory-dotnet-target --title 'Specify BookCatalog data mapping and reconcilia\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:59:42.273Z",
+      "detail": "rtk gh issue create --repo martins-vds/ai-factory-dotnet-target --title 'Approve production cutover and rollback runbook\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T22:59:50.149Z",
+      "detail": "rtk gh issue edit 211 --add-sub-issue 245,246,247 --repo martins-vds/ai-factory-dotnet-target && rtk gh issue edit 246 -\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:03.198Z",
+      "detail": "rtk gh issue edit 212,213,214,17,19 --add-assignee @me --repo martins-vds/ai-factory-dotnet-target && rtk gh issue close\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:06.418Z",
+      "detail": "rtk gh issue edit 212 --add-assignee @me --repo martins-vds/ai-factory-dotnet-target",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:06.418Z",
+      "detail": "rtk gh issue edit 213 --add-assignee @me --repo martins-vds/ai-factory-dotnet-target",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:06.418Z",
+      "detail": "rtk gh issue edit 214 --add-assignee @me --repo martins-vds/ai-factory-dotnet-target",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:06.419Z",
+      "detail": "rtk gh issue edit 17 --add-assignee @me --repo martins-vds/ai-factory-dotnet-target",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:06.419Z",
+      "detail": "rtk gh issue edit 19 --add-assignee @me --repo martins-vds/ai-factory-dotnet-target",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:14.286Z",
+      "detail": "rtk gh issue close 212 --repo martins-vds/ai-factory-dotnet-target --reason completed --comment 'Resolution recorded in \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:14.286Z",
+      "detail": "rtk gh issue close 213 --repo martins-vds/ai-factory-dotnet-target --reason completed --comment 'Resolution recorded in \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:14.286Z",
+      "detail": "rtk gh issue close 214 --repo martins-vds/ai-factory-dotnet-target --reason completed --comment 'Resolution recorded in \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:14.287Z",
+      "detail": "rtk gh issue close 17 --repo martins-vds/ai-factory-dotnet-target --reason 'not planned' --comment 'No longer in scope: \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:14.287Z",
+      "detail": "rtk gh issue close 19 --repo martins-vds/ai-factory-dotnet-target --reason 'not planned' --comment 'No longer in scope: \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:28.011Z",
+      "detail": "rtk gh issue edit 211 --repo martins-vds/ai-factory-dotnet-target --body $'## Destination\\n\\nChart the remaining decisio\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:34.208Z",
+      "detail": "rtk gh api repos/martins-vds/ai-factory-dotnet-target/issues/211/sub_issues --paginate --jq '.[] | [.number,.title,.stat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:34.209Z",
+      "detail": "rtk gh issue view 212,213,214,17,19 --repo martins-vds/ai-factory-dotnet-target --json number,title,state,reason,labels",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:34.209Z",
+      "detail": "rtk git status --short",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:34.209Z",
+      "detail": "rtk gh issue view 245,246,247 --repo martins-vds/ai-factory-dotnet-target --json number,title,state,labels,body",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:39.644Z",
+      "detail": "rtk gh issue view 212 --repo martins-vds/ai-factory-dotnet-target --json number,title,state,stateReason && rtk gh issue \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:39.645Z",
+      "detail": "rtk gh issue view 17 --repo martins-vds/ai-factory-dotnet-target --json number,title,state,stateReason && rtk gh issue v\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:39.645Z",
+      "detail": "rtk gh issue view 245 --repo martins-vds/ai-factory-dotnet-target --json number,title,state,labels,body,parent,blockedBy\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:39.645Z",
+      "detail": "rtk gh issue view 246 --repo martins-vds/ai-factory-dotnet-target --json number,title,state,labels,body,parent,blockedBy\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:00:39.645Z",
+      "detail": "rtk gh issue view 247 --repo martins-vds/ai-factory-dotnet-target --json number,title,state,labels,body,parent,blockedBy\u2026",
+      "tool": "bash"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": null,
+  "branch": "main",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "turnId"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input"
+      ],
+      "instruction.update": [
+        "authority",
+        "boundary",
+        "content",
+        "fallback",
+        "lifetime",
+        "name"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "escalation",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.context_changed": [
+        "branch",
+        "cwd",
+        "gitRoot",
+        "headCommit",
+        "hostType",
+        "repository",
+        "repositoryHost"
+      ],
+      "session.info": [
+        "infoType",
+        "message"
+      ],
+      "session.model_change": [
+        "contextTier",
+        "managedModelControls",
+        "newModel",
+        "previousModel",
+        "providerRouting",
+        "reasoningEffort",
+        "source"
+      ],
+      "session.permission_grants_recorded": [
+        "urlsRevoked"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "system.message": [
+        "content",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "tool.execution_complete": [
+        "error",
+        "interactionId",
+        "model",
+        "result",
+        "rte",
+        "sandboxEnforcement",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "model",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 26,
+      "assistant.turn_end": 23,
+      "assistant.turn_start": 23,
+      "hook.end": 23,
+      "hook.start": 24,
+      "instruction.update": 1,
+      "session.auto_mode_resolved": 1,
+      "session.context_changed": 1,
+      "session.info": 1,
+      "session.model_change": 1,
+      "session.permission_grants_recorded": 1,
+      "session.start": 1,
+      "session.tool_baseline": 1,
+      "session.usage_record": 23,
+      "skill.context_delivered_ref": 4,
+      "skill.invoked": 4,
+      "system.message": 1,
+      "tool.execution_complete": 54,
+      "tool.execution_start": 54,
+      "user.message": 1
+    },
+    "events": 268,
+    "usage_fields": [
+      "apiCallIdFromUsageId",
+      "usage"
+    ]
+  },
+  "ended_at": "2026-12-28T23:01:07.184Z",
+  "event": "sessionEnd",
+  "harness_tools": [
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-services"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/d0beef48-0357-45d4-a347-956bcca8131f/events.jsonl",
+  "models": {
+    "mai-code-2-flash": {
+      "cache_read": 818688,
+      "cache_write": 0,
+      "input": 948336,
+      "output": 9812,
+      "reasoning": 4096,
+      "requests": 23
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-28T23:01:07+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "d0beef48-0357-45d4-a347-956bcca8131f",
+  "shutdown_wait_s": null,
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    },
+    {
+      "count": 1,
+      "skill": "afs-to-tickets"
+    },
+    {
+      "count": 1,
+      "skill": "afs-wayfinder"
+    }
+  ],
+  "started_at": "2026-12-28T22:57:56.269Z",
+  "surface": "local",
+  "tool_counts": {
+    "bash": 47,
+    "skill": 5,
+    "view": 2
+  },
+  "usage_records": {
+    "credits": 0.912,
+    "nano_aiu": 912018800,
+    "records": 23,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.usage_record"
+}

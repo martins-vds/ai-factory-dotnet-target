@@ -1,0 +1,377 @@
+{
+  "days": {},
+  "schema": "afs-cost-verdicts/1",
+  "sessions": {
+    "10613df0-13d9-45b4-bce0-2a2f67be4c58": {
+      "credits": 10.003,
+      "cross_checked": null,
+      "day": "2026-12-26",
+      "source": "usage_records",
+      "usd": 0.1
+    },
+    "10aae658-bdc4-4f16-aca5-5364ba6711b4": {
+      "credits": 9.0864,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.0909
+    },
+    "1278b3c8-cb17-4841-bd6f-be07568a3f3b": {
+      "credits": 12.6194,
+      "cross_checked": null,
+      "day": "2026-12-23",
+      "source": "usage_checkpoint",
+      "usd": 0.1262
+    },
+    "15d7d102-4c15-489e-8f00-1efcf5aa3c13": {
+      "credits": 9.1109,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.0911
+    },
+    "17650133-3889-4c87-b7af-03977dc2c595": {
+      "credits": 5.206,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.0521
+    },
+    "249c98f3-5ffd-433d-9cac-a0adab57b0b9": {
+      "credits": 16.0706,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.1607
+    },
+    "2ac8ed84-f321-4570-977d-505af7297c18": {
+      "credits": 13.0509,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.1305
+    },
+    "385cb716-3397-46b3-aca5-0a54c40a7acb": {
+      "credits": 8.7996,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.088
+    },
+    "4581b019-05bc-405e-8e39-49bbf53f9656": {
+      "credits": 45.7234,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.4572
+    },
+    "4c0ee5bf-91ca-499a-a1eb-9e5d8612bee9": {
+      "credits": 1257.6349,
+      "cross_checked": null,
+      "day": "2026-12-28",
+      "source": "usage_checkpoint",
+      "usd": 12.5763
+    },
+    "5830fc68-4b08-421f-a5ca-818427ced46a": {
+      "credits": 20.8884,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.2089
+    },
+    "5d15d85d-1743-4f55-8d7a-4e6e3545b394": {
+      "credits": 62.0735,
+      "cross_checked": null,
+      "day": "2026-12-26",
+      "source": "usage_records",
+      "usd": 0.6207
+    },
+    "60de52e8-51fb-491f-b2f5-8cbff92fa215": {
+      "credits": 51.6987,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.517
+    },
+    "6d33bf02-7599-46e0-9c27-e797b860c8de": {
+      "credits": 16.5621,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.1656
+    },
+    "700ad702-633f-4c60-91c3-54df49de7cca": {
+      "credits": 7.6529,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.0765
+    },
+    "73adb7cc-1fb0-4d38-b439-db1e84229bd0": {
+      "credits": 33.5914,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_checkpoint",
+      "usd": 0.3359
+    },
+    "7faa01f6-1734-4959-9c80-c17ceb72a3a2": {
+      "credits": 6.1225,
+      "cross_checked": null,
+      "day": "2026-12-29",
+      "source": "usage_records",
+      "usd": 0.0612
+    },
+    "80939f57-bc4c-476a-afd1-b1da7b5e531a": {
+      "credits": 16.1024,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.161
+    },
+    "8249bc76-145b-47c4-a415-a8e0d8747bed": {
+      "credits": 17.698,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.177
+    },
+    "859e2d5d-518b-41e9-85e0-180100275853": {
+      "credits": 4.3276,
+      "cross_checked": null,
+      "day": "2026-12-24",
+      "source": "usage_records",
+      "usd": 0.0433
+    },
+    "85b85bb0-72d3-4ca2-a412-adf7e78b7eec": {
+      "credits": 22.3401,
+      "cross_checked": null,
+      "day": "2026-12-24",
+      "source": "usage_records",
+      "usd": 0.2234
+    },
+    "8c7c3a35-257d-4629-99af-046a0a0300bc": {
+      "credits": 49.0914,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.4909
+    },
+    "8d95842f-34d3-4b68-87cb-a4a8913a45c8": {
+      "credits": 42.5352,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.4254
+    },
+    "90f5c5ef-28dc-4169-a507-64747a81f5df": {
+      "credits": 13.0617,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.1306
+    },
+    "9222a87c-09bc-411d-b261-29db2078cbaf": {
+      "credits": 105.8645,
+      "cross_checked": null,
+      "day": "2026-12-23",
+      "source": "usage_checkpoint",
+      "usd": 1.0586
+    },
+    "94b4c3f1-f987-4f37-9c1c-873c2f320991": {
+      "credits": 10.3292,
+      "cross_checked": null,
+      "day": "2026-12-29",
+      "source": "usage_records",
+      "usd": 0.1033
+    },
+    "98cc4968-f23e-4faf-8080-44b44b2b6257": {
+      "credits": 72.8987,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.729
+    },
+    "9b4c4676-a546-4705-a47e-6fb51ce90e14": {
+      "credits": 12.0438,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.1204
+    },
+    "a0b3f07d-eafa-4e10-aa5f-ba4bf4797909": {
+      "credits": 20.0599,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.2006
+    },
+    "a1b8e45b-3a2e-4fab-aaee-ec008d5dba8f": {
+      "credits": 12.2316,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.1223
+    },
+    "a62fe4ed-eec7-4422-ade2-283c8ad0f585": {
+      "credits": 19.9593,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.1996
+    },
+    "ad1bef7e-3e4b-4acf-8330-3a0016670af8": {
+      "credits": 8.9495,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.0895
+    },
+    "af411ca2-c936-4a31-a05f-de743d328afe": {
+      "credits": 11.8975,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.119
+    },
+    "afe2573c-af43-4eca-a791-8c1a5d26da1b": {
+      "credits": 1.5106,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.0151
+    },
+    "b7241c4b-22d4-4e4d-b410-2c727085cae4": {
+      "credits": 12.0472,
+      "cross_checked": null,
+      "day": "2026-12-26",
+      "source": "usage_records",
+      "usd": 0.1205
+    },
+    "bbc30a9a-8728-4adb-ab76-48fd46146eb9": {
+      "credits": 52.4056,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.5241
+    },
+    "c33f597e-212d-4e03-8937-c6c36ca3a423": {
+      "credits": 5.3119,
+      "cross_checked": null,
+      "day": "2026-12-24",
+      "source": "usage_records",
+      "usd": 0.0531
+    },
+    "c988bc21-a7f2-4294-83ac-b18e17b85aad": {
+      "credits": 16.744,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.1674
+    },
+    "cc528278-e421-4632-9900-e7968e9900fd": {
+      "credits": 17.0277,
+      "cross_checked": null,
+      "day": "2026-12-23",
+      "source": "usage_checkpoint",
+      "usd": 0.1703
+    },
+    "d0beef48-0357-45d4-a347-956bcca8131f": {
+      "credits": 0.912,
+      "cross_checked": null,
+      "day": "2026-12-28",
+      "source": "usage_records",
+      "usd": 0.0091
+    },
+    "d3079a5c-56b9-4436-bcce-c6c7469c5faa": {
+      "credits": 221.9438,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 2.2194
+    },
+    "e1261fa9-2f40-40a2-bbeb-cc16f4cb3d35": {
+      "credits": 76.2116,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.7621
+    },
+    "e313c667-39dd-4cf2-8080-069a8b85472c": {
+      "credits": 8.8037,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.088
+    },
+    "e53cba5a-63c8-4da9-a37a-2cc64a5295b9": {
+      "credits": 27.9849,
+      "cross_checked": null,
+      "day": "2026-12-31",
+      "source": "usage_records",
+      "usd": 0.2798
+    },
+    "e902d057-9218-4e37-867f-adc3fa162248": {
+      "credits": 10.5368,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.1054
+    },
+    "e9f46554-cbc3-4621-ab54-31fe384fb46e": {
+      "credits": 67.9063,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.6791
+    },
+    "ea1ca333-7a49-472e-911b-d2c65f304e7d": {
+      "credits": 15.0941,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.1509
+    },
+    "eb723cf4-40fa-4a18-8086-230091cc9059": {
+      "credits": 3.9833,
+      "cross_checked": null,
+      "day": "2026-12-26",
+      "source": "usage_records",
+      "usd": 0.0398
+    },
+    "ecd5626a-0639-4d0f-8f32-e4eebfed6950": {
+      "credits": 12.139,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.1214
+    },
+    "ece0e9ea-1499-467a-8673-ad71ec82a680": {
+      "credits": 24.6886,
+      "cross_checked": null,
+      "day": "2026-12-31",
+      "source": "usage_records",
+      "usd": 0.2469
+    },
+    "ed29060a-8859-4dfb-a599-3d064eabbcf6": {
+      "credits": 10.8185,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.1082
+    },
+    "ed4c11df-ac5c-4cc8-9b40-6e286dab62ee": {
+      "credits": 20.4554,
+      "cross_checked": null,
+      "day": "2026-12-30",
+      "source": "usage_records",
+      "usd": 0.2046
+    },
+    "ff75e19b-285a-419e-aaf9-9595e556067a": {
+      "credits": 31.2828,
+      "cross_checked": null,
+      "day": "2026-12-25",
+      "source": "usage_records",
+      "usd": 0.3128
+    }
+  }
+}
